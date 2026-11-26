@@ -320,3 +320,128 @@ Run one trial (from the root of this worktree, about 2 minutes a body, up to thr
 After commit `3f12954` the owner rejected every form of the dish and scoop around the window ("none of them work the scoop leaves a non smoth surface", then "this experiments fails"). Trials `s3-w1` to `s3-w6` and `s3-d1` to `s3-d4` and sections 14.4 and 14.5 of the record are in the working tree, not committed. The working body is therefore undecided around the window: the rest of `s3-v1` stands (port, pipe, cone neck tilted 6°, 3 / 5 mm wall chosen earlier; the owner called the 3 / 6 mm `s3-v2` "getting there").
 
 The owner asked for a night run by an Opus model to explore this one problem widely. The prompt is `Analizes_ocarinas/Low_voicing/Night_run_prompt_window_dish.md`; the target pictures are in `Analizes_ocarinas/Low_voicing/reference_photos/night_run_targets/` (third-party images, kept out of git). The run leaves `Night_run_log.md`, new sheets and section 15 of the record.
+
+# Night run of 2026-11-25/26
+
+An unattended Opus session ran the owner's night-run prompt (`Analizes_ocarinas/Low_voicing/Night_run_prompt_window_dish.md`): a smooth window and dish on the seed P4, judged against target 1 (the game render). Full record: `Analizes_ocarinas/Low_voicing/Night_run_log.md` (every trial, what it changed, checks, a grade by eye) and section 15 of `Low_voicing.md`.
+
+**Where the work is: not in this worktree.** The session could not write to `.claude/worktrees/low-voicing` (the app refuses writes from one worktree's session into another's). Everything is in `.claude/worktrees/ocarina-low-voicing-dish-009b14` (branch `claude/ocarina-low-voicing-dish-009b14`, same commit `f7e1553`), uncommitted. To bring it here, copy the new files listed below from that worktree, or commit them there and merge.
+
+**Count.** 73 trials built or attempted on P4-80 (01:40 to 02:40, about 1.6 minutes each with the mesh refined only near the window, three at a time): 57 pass every check, 13 fail a named check, 3 failed to build. Every trial, what it changed, its checks and a grade by eye are in `Night_run_log.md`. Sheets: `sheet_s3_night_best.png` (open first), then `sheet_s3_night_A/B/C/C2/D/E/G.png`.
+
+**Does any trial reach target 1?** Not exactly. The best come close, with one smooth form and no second edge, but none has target 1's closed oval rim:
+- at the top the rim must meet the window's upper corners, as long as nothing is cut above the window's upper edge;
+- at the bottom the dish opens out where the ramp runs out, because this body curves away fast along the jet.
+
+**The cause, found:** the rough "second ring" of every earlier dish was a crease, 20° to 37°, where the dish's floor meets the rule's window cut along its 18.7 × 14.8 mm ellipse at the outer face. Carrying the window's own cut on above the outer face as one swept surface into the dish (`night_cut`) removes it, and leaves the window, labium, ramp and windway exactly as the rule makes them (hash `bc6b77560773`). The rough rims of `s3-w*` were the mesh: too coarse for a 2.5 to 3 mm rim.
+
+**The best three:**
+1. **`s3-nB23`**: one oval dish 22 × 38 mm, long along the body, its middle 3 mm toward the tail. It has a level floor 1.5 mm under the skin, a clear rim, and the window near its upper bulb-side end, the window's cut flowing into the floor. The nearest to target 1 of the bodies that pass every check.
+2. **`s3-nB19`**: the same symmetric, 22 × 36 mm, floor 1.2 mm: the cleanest surface of the dishes with a floor.
+3. **`s3-nE10`**: the same cutter with no floor, one smooth bowl. Nearer the blue ceramic (target 2), for a scoop rather than a dish.
+
+Close behind:
+- `s3-nB24`: `s3-nB23` with a crisper rim;
+- `s3-nD5`: a soft, rimless hollow;
+- `s3-nE13`: the scoop in target 1's layout;
+- `s3-nG7d`: 7 mm wall, the most target-like look of all, but it fails `volume_capped_air`.
+
+**What needs the owner's decision:**
+1. **Dish with a floor, or a scoop?**
+   - dish with a floor: `s3-nB19` / `s3-nB20` / `s3-nB23`, or the softer, rimless `s3-nD5`;
+   - scoop: `s3-nE10` / `s3-nE13`.
+2. **A cut above the window's upper edge.**
+   - Every passing body of the night leans the cut's wall back at 45° for at most 0.4 mm above the edge, under the neck's foot. The keep-out rule needs it on a 6 mm back. The owner's rule of 2026-11-25 said nothing above that edge; this is 0.4 mm. (The dishes of 14.2 to 14.5 in fact cut 1 to 2 mm above it, unnoticed.)
+   - A rounder top like target 1's needs the rim 1.5 to 3 mm above the edge (`s3-nC2`, `s3-nC8`, `s3-nC9`). That reverses the owner's rule, and two of three such builds had mesh faults at the neck's foot.
+3. **The bottom of the dish is open.** On this body the skin falls away fast past the window's ramp, so the dish opens out at the bottom where the ramp runs out. Target 1's closed rim would need more plastic downstream (to be designed), or a trench (tried, rough).
+4. **7 mm or 6 mm.** The 7 mm dishes look the most like target 1 (`s3-nG7c`) but fail `volume_capped_air` and, as built, `wall_thickness` (one 0.03 mm spot near the left thumb hole).
+5. **New voicing hashes** from family A (`17432b16aae6`, `4c1c2b1db97b`, `e277238d5ceb`) and the unhashed flare-exponent trials are not recommended: under the one cutter they change nothing visible. The recommended bodies all keep the rule's window, hash `bc6b77560773`.
+6. **Whether the one cutter becomes an add-on option**, hashed or not. It changes nothing below the window's outer face. Nothing is printed, and no print is proposed until the owner says the implementation is refined.
+
+**How to rebuild the best one** (from the root of the night's worktree; Git Bash, about 1.6 minutes):
+
+    PYTHONIOENCODING=utf-8 "/c/Program Files/Blender Foundation/Blender 5.1/blender.exe" -b --factory-startup --python Analizes_ocarinas/Low_voicing/night_trials.py -- --only P4:s3-nB19 > Analizes_ocarinas/Low_voicing/night_logs/s3-nB19.log 2>&1
+    python Analizes_ocarinas/Low_voicing/night_views.py s3-nB19
+    python Analizes_ocarinas/Low_voicing/sheet_series3.py --night
+
+The settings are in the `TRIALS` rows of `night_trials.py` (`night_cut` = the one cutter, `night_skin` = the skin and its refinement); the hooks are `night_dish.py`. The add-on is not changed: it is wrapped at run time, as `uneven_wall.py` and `tandem_neck.py` do.
+
+**New files of the night** (all in `Analizes_ocarinas/Low_voicing/` of the night's worktree, none committed):
+- code: `night_dish.py`, `night_trials.py`, `night_views.py`, `night_wall.py`, `night_test_cut.py`, `night_table.py`, `night_best.py`;
+- records and settings: `night_grades.json`, `night_sheets.json`, `Night_run_log.md`;
+- `night_grids/` (height grids, metrics) and `night_logs/`;
+- pictures and results: `images_s3/P4_s3-n*`, `trials_s3/P4_s3-n*.json`, `sheet_s3_night_*.png`;
+- edited: `sheet_series3.py` (a `--night` mode that makes only the night sheets), section 15 of `Low_voicing.md`, and this block.
+
+Also written by the builds: `addon_checks/P4-80-s3-n*` and `addon_out/P4-80-s3-n*` (meshes, about 30 MB each, not for git), and `series3_trials.json` (merged by the runner).
+
+# Window dish, batch 2 (2026-11-25, morning)
+
+The owner's notes on the night run: s3-nE8 "looks promising" but "2 separate cuts leaves a second ring"; s3-nB23 "not that smooth and is lopsided"; s3-nE10 "still shows a less noticeable crease" and "the finish on the lower edges of the dish is noticeable rather than a unified concave elipse cut"; "include rounded top and cut above the edge".
+
+The full record is `Analizes_ocarinas/Low_voicing/Morning_run_log.md` and section 16 of `Low_voicing.md`. The work is in this worktree (`ocarina-low-voicing-dish-009b14`), uncommitted. No add-on file changed.
+
+**Result.** 37 trials, all built: 35 pass every check, and the two 7 mm bodies fail only `volume_capped_air` (the 7 mm wall). The best bodies have one concave oval bowl with one clear rim closed all round, and no second ring in raking light. The window's wall flows into the bowl, and the top reaches 2 mm above the window's upper edge: `s3-mU2`, `s3-mU7`, `s3-mV4`, and `s3-mU6` (which moves the left thumb hole). Open first: `sheet_s3_morning_best.png`.
+
+**Causes found** (16.1):
+1. The add-on's window walls are faceted at 12 levels; they are now rebuilt from its own formula every 0.1 mm, matching at its levels to 1e-5 mm.
+2. The lip's flanks were one 4 mm facet at the outer face; now subdivided.
+3. The cutter's profile was sampled coarsely, and its facets showed as rings. With 48 even steps, the faces over 3° fall from 9.1 % to 3.6 %.
+4. A floor kept above the outer face cannot close on this domed skin; the bowl now follows the outside and keeps the 4 mm over the chamber.
+
+**Marked plainly.** In the best bodies the rule's window cut is exact up to 2.5 mm (outer face 4.0). Above that, the window's walls and the ramp's last 3 to 4 mm are rounded into the bowl. The outline, area (62.8 mm²), lip and pipe are the rule's, and the hash `bc6b77560773` does not change. No print has checked this. Keeping the rule's cut whole to the outer face brings an edge back (`s3-mH1`, `s3-mV3`).
+
+**For the owner:**
+1. Whether the window's walls may be rounded from 2.5 mm up.
+2. Which bowl: `s3-mU2` / `s3-mU7` (32 mm), `s3-mV4` (35 mm, deeper), or `s3-mU6` (38 mm centred, with the left thumb hole 3 mm toward the bulb, an ergonomic change).
+3. For s3-nE8's carved depth: `s3-mW2` (6 mm face, NAMED TEST of 3 mm under the bowl, passes every check) or `s3-mG2` (7 mm, fails the capped air because of the wall).
+4. The floor-or-scoop question is answered in `floor_vs_scoop.png`.
+
+**Rebuild:** `bash Analizes_ocarinas/Low_voicing/morning_run.sh s3-mU2`, then `python Analizes_ocarinas/Low_voicing/sheet_series3.py --morning`.
+
+# Window dish, batch 3 (2026-11-25, late morning)
+
+The owner: "A visible edge is not acceptable ... have the voicing cut as just an extruded shape of the teardrop and the smithing made with a second book like the dish". Built as: the window a straight prism of the teardrop, plus a second solid (a smaller, deeper bowl) that carries the rule's ramp at the lip, joined into one cutter. Record: section 17 of `Low_voicing.md`, "Batch 3" in `Morning_run_log.md`.
+
+**Result.** 22 trials (group `prism`, `s3-p*`). 21 pass every check of the add-on; `s3-pA6` (the rule's 4 mm beside a straight window) fails the outside keep-out. The labium measures exactly the rule's in every one: 20.00°, 0.400 mm edge, window 62.83 mm².
+- The ramp made level across without a floor (`s3-pA9`, `s3-pB*`) thins the labium's sides beyond the rule: 3.6 to 12.9 mm² under 1.32 mm, which the add-on's wall check does not look at. Not recommended.
+- Recommended: `s3-pC1` to `s3-pC4`. One smaller, deeper bowl; the window a plain hole; a smooth valley into the lip with a short faint V at the tip; none thinner than the rule.
+- `s3-pC5` keeps the rule's V: the rule's labium shape, with a strip below the window.
+- Open first: `sheet_s3_prism_best.png`.
+
+**Marked plainly:**
+- A new window shape in every body: straight walls at a mean of 2.5 to 3.0 mm against the rule's outer face at 4.0.
+- `s3-pC1` to `s3-pC4` also make the labium level across further from the tip.
+- 2 mm of plastic beside the window: a named test of the 4 mm rule.
+- The hash does not see this, and no print has checked it.
+- The tuning is not predicted: sharp in direction, by an unknown amount. It needs the kernel told about the new window, or a print.
+
+**For the owner:**
+1. Whether this is the reading meant.
+2. The level ramp with the floor (`s3-pC*`) or the rule's V (`s3-pC5`).
+3. Which size: `s3-pC1` (20 × 26) or `s3-pC2` (22 × 28).
+
+# Window dish, batch 4 (2026-11-25, midday)
+
+The owner sent four photos of teardrop windows in hollows that follow the teardrop, and asked for "a more tailored contour cut for this voicing and at the same time ... the same target shape but with a more round voicing", keeping "the simpler cut ... without a complicated dish cut". Record: section 18 of `Low_voicing.md`, "Batch 4" in `Morning_run_log.md`.
+
+**Result.** 23 trials (groups `contour`, `round`). 15 pass every check; the 2 bare round references fail `voicing_keepouts` at the window's upper edge, the same point as the night's bare `s3-nE1` (the 6 mm thumb face, not the round window); 6 one-cutter contours are refused by their cutter (their leftover pictures are stale).
+- The teardrop hollow works on the prism base (`s3-qP4`, `s3-qP5`, `s3-qP6`): the photo look, a plain hole at the upper end of a hollow that narrows down the jet.
+- It cannot work on the morning's one cutter: the rule's flare reaches any hollow narrower than the oval.
+- The rounder window (tip radius 2.5 or 3.7 mm from the kernel's own family, the same area and length, new hashes `507db1c43af9` / `06d0e8a38945`) with the morning's oval bowl (`s3-oB2`, `s3-oB4`) is the nearest yet to target 1.
+- Open first: `sheet_s3_contour_best.png`.
+
+**Marked plainly:**
+- The round windows are new voicings, against the rule of 2026-11-17, unprinted.
+- The prism bodies are a new window shape the hash does not see, with 2 mm of plastic beside the window (named test).
+- The one-cutter bowls round the window's walls from 2.5 mm up.
+- No tuning is predicted.
+
+**For the owner:**
+1. The teardrop hollow (prism) or the oval with a rounder window.
+2. A rounder window at all, and which tip radius.
+3. Whether the kernel should be told about the straight window.
+
+# Handover of the two voicing options, circular and teardrop (2026-11-25)
+
+The window line of the low-voicing experiment now stands as two voicing options, a teardrop window (the rule) and a circular window (the kernel's teardrop family with a larger tip radius: built as an egg at tip radius 3.7 mm, a near-circle at the soft length still to build). Each has two outsides: the one-cutter oval bowl, or a straight window with a hollow shaped to the teardrop. Read `Analizes_ocarinas/Low_voicing/Handover_round_and_teardrop_voicings.md` first: the options with their best trials and numbers, what is marked, the owner's decisions, next steps, how to rebuild, traps and files.

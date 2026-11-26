@@ -8,3 +8,7 @@ dist/
 Analizes_ocarinas/ECAN3_experimental/models/*.stl
 Analizes_ocarinas/ECAN3_experimental/output/*/stage1.npz
 Analizes_ocarinas/ECAN3_experimental/output/*.log
+
+# Low-voicing round bowl runs: the owner's third-party photo and every card that contains it stay on disk only
+Analizes_ocarinas/Low_voicing/reference_photos/round_bowl_targets/
+Analizes_ocarinas/Low_voicing/*_vs_photo.png

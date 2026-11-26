@@ -17,6 +17,13 @@ REF = HERE / "ref_oot_blend" / "images"
 T = json.loads((HERE / "series3_trials.json").read_text(encoding="utf-8"))
 DESK = json.loads((HERE / "walls_desk_model.json").read_text(encoding="utf-8")) if (HERE / "walls_desk_model.json").exists() else {}
 CW, PAD = 520, 14
+GRADES = json.loads((HERE / "night_grades.json").read_text(encoding="utf-8")) if (HERE / "night_grades.json").exists() else {}
+if (HERE / "morning_grades.json").exists():         # batch 2 (2026-11-25, morning)
+    GRADES.update(json.loads((HERE / "morning_grades.json").read_text(encoding="utf-8")))
+CUTREC = (json.loads((HERE / "night_grids" / "cut_records.json").read_text(encoding="utf-8"))
+          if (HERE / "night_grids" / "cut_records.json").exists() else {})
+B4GAPS = (json.loads((HERE / "night_grids" / "b4_gaps.json").read_text(encoding="utf-8"))          # B4 refined: measured thumb-hole gaps
+          if (HERE / "night_grids" / "b4_gaps.json").exists() else {})
 OUT_ROWS = (("thumbface", "Straight at the thumb face (the player at the top)", 300), ("end", "Along the body: the player on the left, the deck up", 300),
             ("bodysection", "The same, cut through the lip (red cross); air is blue; grid 10 mm", 330),
             ("back34", "From below and beyond, the tail toward the camera", 300), ("player", "From the player", 190),
@@ -85,17 +92,88 @@ def lines(key):
     if "conductance_left_L" in d:
         out.append(f"Thumb holes' effect left (model): L {100 * d['conductance_left_L']:.0f} %, R {100 * d['conductance_left_R']:.0f} %, "
                    f"both {100 * d['conductance_left_LR']:.0f} %")
+    nc = (r.get("night") or {}).get("cut") or {}
+    tr_ = (r.get("param_overrides") or {}).get("voicing_rules.teardrop_tip_radius_mm")
+    if tr_ is not None:
+        out.append(f"ROUNDER WINDOW: tip radius {tr_:g} mm (rule 1.0), same area and length; NEW VOICING HASH, unprinted")
+    if nc.get("mode") == "prism_bowl":
+        hz = nc["hole_rim_z_mm"]
+        out.append(f"Bowl {nc['rim_extent_y_mm'][1] - nc['rim_extent_y_mm'][0]:.0f} x {nc['rim_extent_xw_mm'][1] - nc['rim_extent_xw_mm'][0]:.0f} mm, "
+                   f"deepest {nc['bowl_depth_most_mm']:.1f} mm; window a straight prism")
+        out.append(f"Hole rim {hz['least']:.1f} mm (sides) to {hz['back']:.1f} mm (upper edge), lip {r['labium_edge_mm']:.2f} mm at {r['labium_angle_deg']:.1f}°")
+        out.append(f"Plastic beside the window {nc['plastic_under_bowl_least_mm']:.1f} mm, beyond {float((nc.get('cfg') or {}).get('prism', {}).get('near_r', 6.0)):g} mm {nc.get('plastic_under_bowl_far_least_mm') or float('nan'):.1f}, "
+                   f"over the windway {nc.get('roof_plastic_least_mm') or float('nan'):.1f}")
+        out.append("NEW WINDOW SHAPE: the hash does not see it; unprinted; tuning not predicted")
+    elif nc.get("mode") == "rays":
+        # round bowl run (2026-11-25): the ray cutter (round_dish._ray_cut)
+        rc_ = (nc.get("cfg") or {}).get("rays") or {}
+        hz = nc["hole_rim_z_mm"]
+        sk_ = ((r.get("night") or {}).get("skin") or {})
+        if rc_.get("skin_only"):
+            rd_ = sk_.get("rdish") or {}
+            out.append(f"Bowl IN THE WALL (thickness field): {2 * float(rd_.get('b') or 0):.0f} x {2 * float(rd_.get('a') or 0):.0f} mm, {rd_.get('D')} mm deep, "
+                       f"profile {rd_.get('prof')}; the cutter makes only the straight hole")
+        else:
+            out.append(f"Bowl {nc['rim_extent_y_mm'][1] - nc['rim_extent_y_mm'][0]:.0f} x {nc['rim_extent_xw_mm'][1] - nc['rim_extent_xw_mm'][0]:.0f} mm "
+                       f"(top {-nc['rim_extent_xw_mm'][0]:.1f} mm above the upper edge), {rc_.get('D')} mm deep, profile {rc_.get('prof')}"
+                       + (f" (rolled rim {rc_.get('rim_w')} mm)" if rc_.get("prof") == "shoulder" else "") + "; RAY CUTTER")
+        out.append(f"Hole rim {hz['least']:.1f} mm (sides) to {hz['back'] or 0:.1f} mm (upper edge), lip {r['labium_edge_mm']:.2f} mm at {r['labium_angle_deg']:.1f}°; "
+                   f"plastic beside the window {nc['plastic_under_bowl_least_mm']:.1f} mm")
+        for k_, lab_ in (("crest", "PROUD RIM (crest)"), ("pad", "PAD under the rim")):
+            if sk_.get(k_):
+                out.append(f"{lab_}: {sk_[k_].get('h')} mm high, {sk_[k_].get('w')} mm wide")
+        out.append("NEW WINDOW SHAPE: the hash does not see it; NAMED TEST of the 4 mm rule; unprinted; tuning not predicted")
+    elif nc.get("mode") == "bowl":
+        ez = nc["edge_z_mm"]
+        c2 = CUTREC.get(r.get("trial"), nc)
+        out.append(f"Bowl {nc['rim_extent_y_mm'][1] - nc['rim_extent_y_mm'][0]:.0f} x {nc['rim_extent_xw_mm'][1] - nc['rim_extent_xw_mm'][0]:.0f} mm, "
+                   f"top {-nc['rim_extent_xw_mm'][0]:.1f} mm above the upper edge, deepest {nc['bowl_depth_most_mm']:.1f} mm")
+        out.append(f"Rule's window cut exact to {c2.get('z_kept_exactly_mm', float('nan')):.1f} mm (outer face {nc['wall_at_window_rule_mm']:g}), "
+                   f"ramp exact {c2.get('ramp_rule_kept_mm', float('nan')):.1f} of {nc['ramp_rule_mm']:.1f} mm")
+        out.append(f"Hole edge {ez['least']:.1f} to {ez['most']:.1f} mm up; plastic under the bowl {nc['plastic_under_bowl_least_mm']:.1f} mm, "
+                   f"over the windway {nc.get('roof_plastic_least_mm') or float('nan'):.1f} mm")
+        mvd = (r.get("night") or {}).get("thumbs_moved")
+        if mvd:
+            out.append("LEFT THUMB HOLE MOVED (ergonomic change): " + ", ".join(f"{k} {v[0]:+g} mm" for k, v in mvd.items()))
+        if str(r.get("trial", "")).startswith("s3-y"):
+            fl = nc.get("flow") or {}
+            if fl:
+                out.append(f"Flow out {fl['tip']['flow_out_mm']:.1f} mm at the tip, {fl['tail']['flow_out_mm']:.1f} at the sides, {fl['back']['flow_out_mm']:.1f} at the upper edge; "
+                           f"hole xw to {nc['hole_extent_xw_mm'][1]:.1f}")
+            gp = B4GAPS.get(r.get("trial"))
+            if gp:
+                out.append(f"Gaps to the thumb holes (measured): left {gp['L_thumb']:.1f} mm, right {gp['R_thumb']:.1f} mm")
+    elif nc:
+        out.append(f"One cutter ({nc.get('mode', 'sweep')}): rim {nc.get('rim_y_extent_mm', [0, 0])[1] - nc.get('rim_y_extent_mm', [0, 0])[0]:.0f} mm along the body; "
+                   + (f"floor {nc['floor_above_outer_face_mm'][0]:+.1f} to {nc['floor_above_outer_face_mm'][1]:+.1f} mm over the outer face" if "floor_above_outer_face_mm" in nc else ""))
+    gr = GRADES.get(r.get("trial"))
+    if gr and str(r.get("trial", "")).startswith("s3-y"):
+        out.append(f"Seen: {gr}")
+    elif gr and str(r.get("trial", "")).startswith("s3-x"):
+        out.append(f"My grade by eye against the photo: {gr}   (A reads as the photo, B one difference left, C a different form)")
+    elif gr:
+        out.append(f"My grade by eye against target 1: {gr}   (A one smooth form, B one seam, C rough)")
     bad = r.get("unexpected") or []
     out.append("Checks: no unexpected failure" if not bad else "Checks FAIL: " + ", ".join(bad))
+    if SHORT:
+        # batch 2 sheets: only the lines about the dish (the body is the same in every column); long lines cut to the column
+        keep = ("Voicing hash", "Wall ", "Bowl ", "Rule's window", "Hole edge", "Hole rim", "Plastic beside", "NEW WINDOW", "ROUNDER WINDOW", "LEFT THUMB", "One cutter", "My grade", "Checks",
+                "PROUD RIM", "PAD under", "ROUND WINDOW", "Flow out", "Gaps to", "Seen:")
+        import textwrap
+        n_what = 2 if len(r["what"]) > 96 else 1
+        rest = [s for s in out[n_what:] if s.startswith(keep)]
+        out = textwrap.wrap(r["what"], 80)[:3] + [s if len(s) <= 82 else s[:81] + "…" for s in rest]
     return out, not bad
 
 
-def sheet(name, title, sub, keys, rows, ref=None):
+SHORT = False
+
+
+def sheet(name, title, sub, keys, rows, ref=None, head_h=190):
     keys = [k for k in keys if k in T and "build_failed" not in T[k]]
     if not keys:
         return
     f_h, f_t, f_s = font(20, True), font(15, True), font(13)
-    head_h = 190
     n_ref = 1 if ref else 0
     W = PAD + (len(keys) + n_ref) * (CW + PAD)
     H = 70 + head_h + sum(h + 26 for _, _, h in rows) + PAD
@@ -202,5 +280,117 @@ def main():
           ["P4:s3-ba", "P4:s3-cA", "P4:s3-cB", "P1:s3-c0", "P1:s3-cA", "P1:s3-cB"], OUT_ROWS[:4] + IN_ROWS[:2], None)
 
 
+NIGHT_ROWS = (("thumbclose", "Straight at the thumb face, close (the player at the top; the add-on's render, cut out and enlarged)", 330),
+              ("back34close", "From below and beyond, close (the tail toward the camera)", 300),
+              ("thumbface", "Straight at the thumb face (the player at the top)", 300),
+              ("dish", "Raking light, height and crease map over the window face (night_views.py; the neck at the top, the tail to the right)", 372),
+              ("section", "Close cut through the window: the jet runs left to right", 200))
+NIGHT_SUB = ("P4-80, port 20°, pipe +4° and 57 mm, cone neck tilted 6°, wall 3 / 6 mm unless said. Night run of 2026-11-25/26 "
+             "(Night_run_log.md). Hash bc6b77560773 is the rule's window; any other hash, or 'cut changed', is a window no print has tested.")
+
+
+def night(only=None):
+    """The sheets of the night run (python sheet_series3.py --night [name ...]). The other sheets are not made again."""
+    p4 = lambda *names: [f"P4:{n}" for n in names]      # noqa: E731
+    sheets = {
+        "sheet_s3_night_A.png": ("Night, family A: the add-on's own cut settings (nA1, nA2 with the rule's dish ways; nA3 to nA8 under the one-cutter dish of nB19)",
+                                 p4("s3-nA1", "s3-nA2", "s3-nA3", "s3-nA5", "s3-nA6", "s3-nA7", "s3-nA8")),
+        "sheet_s3_night_B.png": ("Night, family B: one cutter, the window's flare rolled into a level floor inside an oval rim",
+                                 p4("s3-nB4", "s3-nB9", "s3-nB12", "s3-nB16", "s3-nB19", "s3-nB23", "s3-nB24")),
+        "sheet_s3_night_C.png": ("Night, family C: the dish's shape and place (nC1: the rule's cut; the rest: one cutter into an oval)",
+                                 p4("s3-nC1", "s3-nB4", "s3-nB5", "s3-nC3", "s3-nC5", "s3-nB20", "s3-nB17")),
+        "sheet_s3_night_C2.png": ("Night, family C: the top of the dish against the window's upper edge (owner, 2026-11-25: \"the dish should not cut above the upper of the voicing window\")",
+                                  p4("s3-nB19", "s3-nC8", "s3-nC9", "s3-nC2")),
+        "sheet_s3_night_D.png": ("Night, families D and F: smoothing the wall, and the mesh refined only near the window",
+                                 p4("s3-nF1", "s3-nF2", "s3-nD1", "s3-nD2", "s3-nD5", "s3-nD6", "s3-nD7")),
+        "sheet_s3_night_E.png": ("Night, family E: one cutter, the window's flare run on into the dish as a scoop (no floor)",
+                                 p4("s3-nE1", "s3-nE5", "s3-nE6", "s3-nE9", "s3-nE10", "s3-nE11", "s3-nE13")),
+        "sheet_s3_night_G.png": ("Night, family G: the same shapes on a 5, 6 and 7 mm thumb face",
+                                 p4("s3-nG5b", "s3-nB12", "s3-nG7b", "s3-nG7c", "s3-nE12", "s3-nE10", "s3-nE8")),
+    }
+    extra = HERE / "night_sheets.json"
+    if extra.exists():                                  # sheets decided during the night (best six, later families)
+        for name, (title, keys) in json.loads(extra.read_text(encoding="utf-8")).items():
+            sheets[name] = (title, keys)
+    for name, (title, keys) in sheets.items():
+        if only and name not in only:
+            continue
+        sheet(name, title, NIGHT_SUB, keys, NIGHT_ROWS, None, head_h=245)
+
+
+MORNING_SUB = ("P4-80, port 20°, pipe +4° and 57 mm, cone neck tilted 6°, wall 3 / 6 mm unless said. Batch 2 of 2026-11-25 (morning): "
+               "one concave bowl, the window a hole in it. Grades by eye against target 1.")
+
+
+def morning(only=None):
+    """The sheets of batch 2 (python sheet_series3.py --morning [name ...]), from morning_sheets.json."""
+    global SHORT
+    SHORT = True
+    src = HERE / "morning_sheets.json"
+    if not src.exists():
+        return
+    for name, (title, keys) in json.loads(src.read_text(encoding="utf-8")).items():
+        if only and name not in only:
+            continue
+        if name.startswith("sheet_s3_round_b"):             # the round bowl run and B4 refined: their own rows (round_bowl, round_b4)
+            continue
+        sheet(name, title, MORNING_SUB, keys, NIGHT_ROWS, None, head_h=200)
+
+
+ROUND_ROWS = (("rg_face", "Glossy, straight at the face (as the photo's top left; round_views.py, one soft light from the neck side)", 330),
+              ("rg_tail34", "Glossy, three-quarter from the tail side", 330),
+              ("rg_low", "Glossy, low and grazing from beyond the labium (as the photo's bottom right)", 330),
+              ("rv_face", "Matte (the add-on's flat-shaded look), straight at the face", 330),
+              ("dish", "Raking light, height and crease map over the window face (night_views.py; the neck at the top, the tail to the right)", 372),
+              ("section", "Close cut through the window: the jet runs left to right", 200))
+ROUND_SUB = ("P4-80, port 20°, pipe +4° and 57 mm, cone neck tilted 6°, wall 3 / 6 mm. Round bowl run of 2026-11-25 (Round_bowl_log.md): the ROUND "
+             "window (soft length, tip radius 1.0, NEW VOICING HASH 5f3adc096c76) in every column; s3-xA1 is s3-oS3 built again. Grades by eye against the owner's photo.")
+
+
+def round_bowl(only=None):
+    """The sheets of the round bowl run (python sheet_series3.py --round [name ...]): the entries of morning_sheets.json named
+    sheet_s3_round_bowl_*, with the photo-matched glossy and matte rows."""
+    global SHORT
+    SHORT = True
+    if (HERE / "round_grades.json").exists():
+        GRADES.update(json.loads((HERE / "round_grades.json").read_text(encoding="utf-8")))
+    src = HERE / "morning_sheets.json"
+    for name, (title, keys) in json.loads(src.read_text(encoding="utf-8")).items():
+        if not name.startswith("sheet_s3_round_bowl") or (only and name not in only):
+            continue
+        sheet(name, title, ROUND_SUB, keys, ROUND_ROWS, None, head_h=230)
+
+
+B4_SUB = ("P4-80, port 20°, pipe +4° and 57 mm, cone neck tilted 6°, wall 3 / 6 mm. Round bowl, B4 refined (2026-11-25, Round_b4_log.md): s3-xB4, "
+          "the owner's pick, refined one change at a time; s3-yA1 is s3-xB4 built again. Every column: the ROUND window (NEW VOICING HASH 5f3adc096c76) and "
+          "the window's walls rounded into the bowl above 2.5 mm (hash-blind). Gaps: dish edge to the thumb holes' edges, measured.")
+
+
+def round_b4(only=None):
+    """The sheets of B4 refined (python sheet_series3.py --b4 [name ...]): the entries of morning_sheets.json named sheet_s3_round_b4_*,
+    with the photo-matched glossy and matte rows; under each column the measured thumb-hole gaps and a note (night_grids/b4_notes.json)."""
+    global SHORT
+    SHORT = True
+    notes = json.loads((HERE / "night_grids" / "b4_notes.json").read_text(encoding="utf-8")) if (HERE / "night_grids" / "b4_notes.json").exists() else {}
+    GRADES.update({k: v for k, v in notes.items()})
+    src = HERE / "morning_sheets.json"
+    for name, (title, keys) in json.loads(src.read_text(encoding="utf-8")).items():
+        if not name.startswith("sheet_s3_round_b4") or (only and name not in only):
+            continue
+        sheet(name, title, B4_SUB, keys, ROUND_ROWS, None, head_h=245)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--b4" in sys.argv:
+        round_b4([a for a in sys.argv[sys.argv.index("--b4") + 1:]] or None)
+        sys.exit(0)
+    if "--round" in sys.argv:
+        round_bowl([a for a in sys.argv[sys.argv.index("--round") + 1:]] or None)
+        sys.exit(0)
+    if "--morning" in sys.argv:
+        morning([a for a in sys.argv[sys.argv.index("--morning") + 1:]] or None)
+    elif "--night" in sys.argv:
+        night([a for a in sys.argv[sys.argv.index("--night") + 1:]] or None)
+    else:
+        main()

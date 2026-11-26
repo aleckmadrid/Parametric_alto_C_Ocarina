@@ -840,3 +840,608 @@ Thumb holes 11.8 / 13.8 mm, window area 62.8 mm², plastic 69.0 cm³ in all four
 - Kept to the owner's line (`s3-d1`, `s3-d2`), the upper 2.5 mm of the window stand on the rim's slope.
 
 Sheet: [sheet_s3_dish_P4.png](sheet_s3_dish_P4.png). Not committed. Next, if the owner takes this way: a window cut made for a dish floor (its ramp ending on the floor, no cone above the outer face), as a named voicing variant with its own stub.
+
+## 15. Night run of 2026-11-25/26: a smooth window and dish (seed P4 only)
+
+The owner rejected every dish and scoop of 14.1 to 14.5 on the look ("none of them work the scoop leaves a non smoth surface", "this experiments fails") and asked for an unattended night of wide exploration of this one problem, judged against target 1 (the game render: an oval dish with one clear rim and a smooth floor, long along the body, the window inside it near the foot of the neck). The full record, trial by trial with a grade, is [Night_run_log.md](Night_run_log.md).
+
+**Where it is.** This session could not write to `.claude/worktrees/low-voicing` (the app refuses writes from one worktree's session into another's), so the night's work is in the worktree `.claude/worktrees/ocarina-low-voicing-dish-009b14` (branch `claude/ocarina-low-voicing-dish-009b14`), which was at the same commit `f7e1553` and clean when the night began. Nothing committed or pushed; no add-on, kernel, parameter, test, tool, doc, calibration or measurement file changed.
+
+Working body of every trial unless said: P4-80, port 20°, pipe +4° and 57 mm, cone neck 25.4 → 15.2 mm tilted 6°, wall 3 mm on the deck and 6 mm on the thumb face.
+
+**In one paragraph.** 73 trials were built or attempted between 01:40 and 02:40, at about 1.6 minutes each: 57 pass every check, 13 fail a named check, 3 failed to build. **No trial reaches target 1 exactly**, but the night found what made every earlier dish rough and a way around it. The rough "second ring" was a crease where any dish floor meets the rule's window cut. Carrying the window's own cut on, above the window's outer face, as one swept surface into the dish removes it, with the window, labium and ramp left exactly as the rule makes them (hash `bc6b77560773`). The best passing body, `s3-nB23`, is one oval dish long along the body, with a clear rim, a level floor and the window near its upper bulb-side end, with no second edge. It differs from the render in two ways:
+- its rim meets the window's upper corners at the top, because nothing may be cut above the window's upper edge;
+- it is open at the bottom, where the ramp runs out, because the body curves away fast there.
+
+### 15.1 What was tried, by family
+
+New code, all outside the add-on: [night_dish.py](night_dish.py) (the hooks), [night_trials.py](night_trials.py) (group `night`), [night_views.py](night_views.py) (raking-light sheets from a 0.1 mm height grid: two low lights, a 45° light, height contours, a crease map of the angle between neighbouring faces, profiles; and close crops of the owner's two usual views), [night_wall.py](night_wall.py) (the wall under the dish), [night_test_cut.py](night_test_cut.py) (tests a cutter in under a minute), [night_table.py](night_table.py).
+
+- **A. The add-on's own cut settings** (`s3-nA1` to `s3-nA8`). Changing the add-on's own cut. The flare exponent alone (`s3-nA1`) already turns the cut into a scoop with no ring, but it changes the window below the outer face without changing the hash. Inside a separate dish it fights the rim (`s3-nA2`). Under the one-cutter dish:
+  - a wider opening (`s3-nA3`, hash `17432b16aae6`) changes nothing visible;
+  - a narrower one folds the cutter (`s3-nA4`, failed);
+  - the older "cone" cut turns faceted (`s3-nA5`, hash `4c1c2b1db97b`);
+  - flare exponents 2.4 and 1.2 and a 2 mm opening (`s3-nA6`, `s3-nA8`, `s3-nA7`, hash `e277238d5ceb`) look exactly like the rule's cut.
+  So the window's own cut does not need to change for a smooth dish.
+- **B. A dish floor that follows the window cutter** (`s3-nB*`): the window's cut runs on above the outer face as one swept surface: a round-over leaving along the add-on's own facet, a level floor under the skin, a rim with no kink. The family that works. The cut is carried on from the outer face along the add-on's own facet, so no crease is left where the window's flare meets the floor (dark crease map in every one of them). It needed four fixes, in order:
+  - the 45° lean at the upper edge (keep-out);
+  - `taper`, the floor's depth fading out downstream instead of a trench past the ramp;
+  - `g2`, a curvature-continuous round-over, against a soft inner ring;
+  - `g2_smooth`, against a line from the window's widest points.
+  Best: `s3-nB19`, `s3-nB20`, `s3-nB16`, `s3-nB23`.
+- **C. Dish shape and place** (`s3-nC*`, and the shape variants of B). A plain ellipse (n = 2) reads best; squarer (n = 2.6, `s3-nC3`) looks boxy. Long along the body (22 × 36 to 22 × 38 mm) is natural on this body. Moving the oval 3 mm toward the tail puts the window toward the dish's bulb end, as on target 1 (`s3-nC4`, `s3-nB20`). A clearer rim (`s3-nC5`, `s3-nB15`) reads more like target 1 but leaves a small step at its top in raking light. **Above the window's upper edge:** a top 1.5 to 3 mm above the edge (`s3-nC2`, `s3-nC8`, `s3-nC9`) gives target 1's rounded top, but two of three ran into Boolean faults at the neck's foot.
+- **D. Smoothing as a last pass** (`s3-nD1` to `s3-nD5`). Smoothing the wall thickness (`s3-nD1`, `s3-nD2`) gives the smoothest surfaces of the night, but a hollow too soft to read as a dish, with the window's ring still inside. Combined with the cutter, on a skin dish whose floor stays 1 mm above the outer face (`s3-nD5`), the window's flare rolls into the soft hollow with no ring: an organic, thumb-pressed look, one smooth form without target 1's clear rim. A smoothing pass on the finished mesh after the window is cut was not built: the Boolean output is irregular and the window's acoustic faces are next to it, and the cutter made it unnecessary.
+- **E. One shape for both** (`s3-nE*`): the same swept cutter with no floor, a scoop from the window to the rim. The same cutter with no floor gives one smooth bowl, nearer the blue ceramic (target 2) than the game render. The cleanest single forms of the night: `s3-nE9`, `s3-nE10`, `s3-nE6`, `s3-nE13`. The first ones (`s3-nE1`, `s3-nE2`) set the reach per direction and came out as a rounded square; an outline set directly (the `oval` mode) fixed that.
+- **F. Mesh refined only around the window** (`s3-nF1` to `s3-nF4`): red-green refinement within 30 mm (once) and 24 mm (twice), no T-junctions. Refining within 30 / 24 mm gives 0.4 mm faces near the window at a third of the build time of splitting everywhere: `s3-nF1` 93 s against 314 s for `s3-d1`, the same look. One level is too coarse, and the rim comes out stepped (`s3-nF2`). Three levels show nothing more (`s3-nF3`, `s3-nF4`).
+- **G. Wall depth** (`s3-nG5`, `s3-nG7`, `s3-nG5b`, `s3-nG7b`, `s3-nG7c`, `s3-nE8`, `s3-nE12`). 5 mm leaves room only for a shallow scoop (`s3-nG5`, `s3-nG5b`). 6 mm is the working depth. 7 mm looks best: deep, with a crisp rim (`s3-nG7`, `s3-nE8`, `s3-nG7b`, `s3-nG7c`, `s3-nG7d`). It always fails `volume_capped_air` (−0.57 %, limit 0.5 %, the thumb holes' long chimneys). It fails the keep-out unless the lean reaches about 1 mm above the upper edge (`s3-nG7c`). A 36 mm dish leaves a 0.03 mm knife edge by the 12.3 mm left thumb hole (`wall_thickness`), which a 30 mm dish avoids (`s3-nG7d`, which fails only the capped air).
+- References: `s3-nR4` (twin of `s3-d4` with the local mesh).
+
+### 15.2 The best ten
+
+All but the last row pass every check, keep the rule's window (hash `bc6b77560773`: window area 62.8 mm², labium 20.0° and 0.40 mm, windway roof 2.995 mm, as on the rule's body) and keep the thumb holes at 11.8 / 13.8 mm. The crease p99 is the 99th percentile of the angle between neighbouring faces over the dish, outside the rule's cut. A clear rim raises it by design, so it ranks smoothness only between shapes of the same kind. Grades are mine by eye against target 1 (A one smooth form, B one seam, C rough); no trial reached a plain A, because none has target 1's closed rim.
+
+| Trial | Settings | Voicing hash | Checks | Plastic | Crease p99 | Grade |
+| --- | --- | --- | --- | --- | --- | --- |
+| `s3-nB23` | wall 3 / 6 mm; one cutter, oval 22 × 38 mm shifted +3, floor 1.5 mm deep, rim 3 mm, rim point 0.2 mm over the skin; g2, taper 1.0, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.0 cm³ | 19° | A- |
+| `s3-nB19` | wall 3 / 6 mm; one cutter, oval 22 × 36 mm, floor 1.2 mm deep, rim 3 mm, rim point 0.2 mm over the skin; g2, taper 1.0, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.1 cm³ | 19° | A- |
+| `s3-nB24` | wall 3 / 6 mm; one cutter, oval 22 × 38 mm shifted +3, floor 1.5 mm deep, rim 3 mm, rim point 0.3 mm over the skin; g2, taper 1.0, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.0 cm³ | 19° | A- |
+| `s3-nB20` | wall 3 / 6 mm; one cutter, oval 22 × 38 mm shifted +3, floor 1.2 mm deep, rim 3 mm, rim point 0.2 mm over the skin; g2, taper 1.0, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.0 cm³ | 19° | A- |
+| `s3-nB16` | wall 3 / 6 mm; one cutter, oval 22 × 36 mm, floor 1.5 mm deep, rim 3 mm, rim point 0.2 mm over the skin; g2, taper 1.0; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.0 cm³ | 19° | A- |
+| `s3-nD5` | wall 3 / 6 mm; one cutter, oval 22 × 26 mm, scoop, rim 1 mm, rim point 0.1 mm over the skin; g2, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge; skin dish 24 × 34 mm, floor keeps 1 mm, smoothed 40× | `bc6b77560773` | all pass | 69.0 cm³ | 12° | A- |
+| `s3-nE10` | wall 3 / 6 mm; one cutter, oval 24 × 34 mm, scoop, rim 2 mm, rim point 0.35 mm over the skin; g2, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.2 cm³ | 11° | A- |
+| `s3-nE13` | wall 3 / 6 mm; one cutter, oval 22 × 38 mm shifted +3, scoop, rim 2 mm, rim point 0.35 mm over the skin; g2, g2_smooth 12; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.2 cm³ | 13° | A- |
+| `s3-nE9` | wall 3 / 6 mm; one cutter, oval 24 × 34 mm, scoop, rim 2 mm, rim point 0.2 mm over the skin; g2; 45° lean ≤ 0.4 mm at the upper edge | `bc6b77560773` | all pass | 69.2 cm³ | 13° | A- |
+| `s3-nG7c` | wall 3 / 7 mm; one cutter, oval 22 × 36 mm, floor 1.7 mm deep, rim 3 mm, rim point 0.2 mm over the skin; g2, taper 1.0; top cut 1 mm above the upper edge | `bc6b77560773` | volume_capped_air, wall_thickness | 74.4 cm³ | 32° | A- |
+
+Pictures to open first: [sheet_s3_night_best.png](sheet_s3_night_best.png) (the six beside `s3-d4`), then `images_s3/P4_s3-nB23_thumbclose.png`, `_back34close.png` and `_dish.png`. Family sheets: [A](sheet_s3_night_A.png), [B](sheet_s3_night_B.png), [C](sheet_s3_night_C.png), [C, the top](sheet_s3_night_C2.png), [D and F](sheet_s3_night_D.png), [E](sheet_s3_night_E.png), [G](sheet_s3_night_G.png).
+
+### 15.3 What made the roughness, and the evidence
+
+Before the night I was asked to test, not take on trust, that the roughness comes from two shapes made by two pieces of code meeting at an edge. That is right for the main fault, the second ring. There are four other causes besides.
+
+1. **The second ring is a crease where a dish floor meets the window's cut.** The rule's cut ("ellipse") is a loft from the window outline to an ellipse at the window's outer face, 18.7 × 14.8 mm on the seed. At that face its wall stands about 37° from level at the sides, 20° at the ramp's end and upright at the upper edge, and above it the add-on's cutter goes on flaring up to `z_top`, 2.4 mm higher. A floor at the outer face's level meets it along that ellipse at a crease of 20° to 37°.
+   - *Evidence:* every trial with the rule's cutter and a dish drawn into the skin shows the ring on the crease map: `s3-nF1` (the dish of `s3-d1`), `s3-nC1`, `s3-nR4` (twin of `s3-d4`), `s3-nD1`, `s3-nD2`, `s3-nF2`.
+   - Every trial where the cut is carried on above the outer face along the add-on's own facet (families B and E, 40-odd bodies) shows no crease there, with the same window: hash `bc6b77560773`, 62.8 mm², labium 20.0° and 0.40 mm.
+   - On `s3-d1` the dish (18 × 26 mm) was hardly longer along the jet than that ellipse, so dish rim and window ring lay almost on each other. That is why it read as "a second edge inside".
+2. **The mesh was too coarse for a narrow rim.** A rim 2.5 to 3 mm wide that rises up to 2 mm needs faces of about 0.4 mm. At 0.8 mm it comes out in visible steps (`s3-nF2` against `s3-nC1`, the same dish). The rough rims of `s3-w1` to `s3-w3` were this. Refining only within 24 to 30 mm of the window gives 0.4 mm there at a third of the build time of splitting everywhere (`s3-nF1` 93 s, `s3-d1` 314 s). Finer still (`s3-nF3`, `s3-nF4`) shows nothing more.
+3. **A joint that is only tangent shows as a soft ring** in the flat-shaded renders. A round-over that meets the floor at the same slope but a different curvature (cubic: `s3-nB4`, `s3-nC6`, `s3-nB7`) shows a faint inner ring though the crease map is dark. With a quintic (no change of curvature: `s3-nB12`, `s3-nB19`) it is gone.
+4. **The body is strongly curved along the jet.** The chamber's radius is 25 mm along the jet and 269 mm along the body. The extra plastic of a 6 mm back therefore lies in a band along the body, and 10 mm downstream of the window the skin has already fallen about 1.7 mm below the window's outer face. So the dish is naturally long along the body, as target 1 is, but it cannot have target 1's closed rim at the bottom:
+   - a floor kept above the outer face fades out downstream in straight facets (`s3-nB4`);
+   - a floor dropped below it makes a trench just past the ramp (`s3-nB8`, `s3-nB9`, `s3-nB11`);
+   - a floor whose depth fades out as the skin falls (`taper`) gives a clean dish that is open at the bottom, where the ramp runs out (`s3-nB12`).
+5. **The 45° keep-out at the window's upper edge.** Right at that edge, beside the neck's foot (only about 1 mm wide there), the 6 mm skin stands 0.13 mm above the outer face (0.94 mm on a 7 mm back). An upright wall there fails `voicing_keepouts` (`s3-nA1`, `s3-nE1` to `s3-nE4`, `s3-nB1`, `s3-nB2`). A wall leaning back at 45° for at most 0.4 mm passes (`s3-nB4` on). The dishes of 14.2 to 14.5 passed only because they were placed by the chamber's vertices: along the jet the skin points lie 1 to 2 mm further out than their vertices, so those dishes cut 1 to 2 mm above the window's upper edge without anyone noticing.
+
+The ramp's own end (the rule's 20° ramp meeting the skin about 10.5 mm beyond the lip at a crease of 35° to 40°, within 0.2 mm above the outer face) is part of the window. It is the one crease left in the best bodies.
+
+### 15.4 Dead ends
+
+- **A dish drawn into the skin, with the rule's cut** (14.4, 14.5; `s3-nF1`, `s3-nC1`, `s3-nR4`): always two edges, by cause 1. No size or rim fixes it. A larger dish (`s3-nC1`) at least separates them, and reads most like target 1 of these.
+- **The add-on's flare exponent as the dish** (`s3-nA1`): it works on the look, a scoop with no ring. But it changes the window's cut below the outer face, and `cone_flare_exponent` is not in the hash, so the body would carry the rule's hash with another window. Not acceptable as it stands. With a separate dish it fights the dish's rim (`s3-nA2`, grade C).
+- **Other window openings under the cutter**: 1.5 mm to each side folds the cutter (`s3-nA4`, build failed); 4.5 mm (`s3-nA3`, new hash `17432b16aae6`) looks the same as the rule's 3 mm. Flare exponents 2.4 and 1.2 and a 2 mm opening look the same as the rule's cut under the cutter (`s3-nA6`, `s3-nA8`, `s3-nA7`); the older "cone" cut turns faceted (`s3-nA5`). None is worth a new voicing.
+- **Dropping the floor past the ramp** (`drop`): a trench below the ramp's end, with or without the quintic (`s3-nB8`, `s3-nB9`, `s3-nB11`).
+- **Smoothing the wall thickness alone** (`s3-nD1`, `s3-nD2`): the smoothest surfaces of the night (crease p99 3° to 5°), but too soft to read as a dish, and the window's ring stays, because the window is cut after.
+- **5 mm and 7 mm backs as they are**: 5 mm leaves room for only a 0.6 to 0.7 mm floor, too shallow to read as a dish (`s3-nG5`, `s3-nG5b`). 7 mm gives the best-looking depth but fails `volume_capped_air` as every 7 mm back did (`s3-nG7d` fails only that), and needs about 1 mm above the upper edge for the keep-out.
+- **The rim above the window's upper edge with the quintic settings** (`s3-nC7`, `s3-nC9`): the add-on's window Boolean fails both times (about 1170 non-manifold edges), and `s3-nC8` has two self-intersections. My guess is the cutter lying almost on the neck's flank, because rim heights are measured on the skin alone; not fixed.
+- **Less smoothing on the smoothed dish** (`s3-nD6` to `s3-nD8`): the rim comes back, and so does an inner ring where the cutter meets the dish's floor.
+- **Finer meshes than 0.4 mm** (`s3-nF3`, `s3-nF4`): no visible gain, 20 % slower.
+
+### 15.5 What I would do next
+
+1. **Choose between a dish with a floor and a scoop.** If the owner likes either, make the window cutter's part above the outer face an option of the add-on:
+   - the dish with a floor: `s3-nB19`, or the softer `s3-nD5`;
+   - the scoop: `s3-nE10`.
+   It is one swept surface and it leaves the window below the outer face exactly as the rule makes it. So whether it belongs in the voicing hash, or is a setting of the shell like the uneven wall, is for the owner to decide. Then build it on P0 to P3 (the oval would follow the window and the body) and make a stub for a print, when the owner allows prints.
+2. **A closed rim at the bottom, if target 1's closed oval matters.** It needs more plastic downstream of the window than a 6 mm back gives. The next things to try:
+   - shift the uneven wall's extra thickness toward the labium side, so the skin does not fall away so fast there;
+   - a small chamber shoulder;
+   - or accept the dish open at the bottom, where the ramp runs out.
+3. **The top of the dish.** With nothing cut above the window's upper edge, the rim must meet the window at its upper corners. `s3-nC2`, `s3-nC8` and `s3-nC9` show the rim passing 1.5 to 3 mm above the edge, as on target 1. That is the owner's call: it reverses their 2026-11-25 rule.
+4. **7 mm with short chimneys.** The deepest, most target-like dish (`s3-nG7d`) fails only the capped air. The short chimneys hollowed from inside at the thumb holes (planned since 14, never built) would shorten the thumb holes' chimneys and may win the 0.07 % back.
+5. **The 45° lean at the upper edge** (0.4 mm above the edge, under the neck's foot) is needed by the keep-out on any 6 mm back. The owner should know it is there. The neck's foot could instead be widened 1 mm right at the edge to cover that spot.
+
+## 16. Batch 2 of 2026-11-25 (morning): one concave bowl, the window a hole in it (seed P4 only)
+
+The owner's notes on the night run:
+- "P4 s3-nE8 looks promising, the fault is in what was pointed, with making 2 separate cuts leaves a second ring"
+- "S3-nb23 is not that smooth and is lopsided, moving the thin holes may be needed but still it's not smooth beyond the lopsided effect"
+- "S3-nE10 still shows a less noticeable crease however it's still there and the finish on the lower edges of the dish is noticeable rather than a unified concave elipse cut"
+- "Let's now run further tests and include rounded top and cut above the edge"
+
+They also asked what a floor and a scoop are. The full record, round by round with a grade for each trial, is [Morning_run_log.md](Morning_run_log.md). It is in the same worktree as section 15 (`ocarina-low-voicing-dish-009b14`), uncommitted, with no add-on file changed. The working body is the same.
+
+**In one paragraph.** 37 trials were built (06:20 to 06:52). 35 pass every check. The two 7 mm bodies fail only `volume_capped_air`, which the 7 mm wall fails whatever its dish. None failed to build.
+- The best bodies have one concave oval bowl, one clear rim closed all round (the bottom included) and no second ring in raking light. The window's wall flows into the bowl, and the bowl reaches 2 mm above the window's upper edge with a rounded top: `s3-mU2`, `s3-mU7`, `s3-mV4`, and `s3-mU6`, which moves the left thumb hole.
+- Four causes of the night's roughness were found and removed (16.1).
+- **Marked plainly:** in these bodies the rule's window cut is exact only up to 2.5 mm, with the outer face at 4.0. Above that the window's walls, and the ramp's last 3 to 4 mm, are rounded into the bowl. The outline, the window area (62.8 mm²), the lip and the pipe are the rule's, and the hash `bc6b77560773` does not change. No print has checked this.
+
+### 16.1 Four causes of the night's roughness
+
+1. **The rule's window walls are faceted.** The add-on's "ellipse" cut is a loft through 12 levels about 0.55 mm apart, and each level is a small crease. They are the faint rings inside every funnel of the night.
+   - The bowl cutter rebuilds the walls from the add-on's own formula every 0.1 mm (`_fine_rings`).
+   - At the add-on's own levels it matches the add-on's rings to under 1e-5 mm, so it is the same surface without the facets.
+2. **The lip's straight flanks are one segment each** (2.5 mm in the outline, 4.2 mm at the outer face). The night's profiles were 4 mm apart there, a flat strip at the bottom of every dish. They are now subdivided to 0.25 mm (`subdivide`).
+3. **The profile was sampled coarsely.** The round-over had 14 steps, the floor 22, and each step a facet edge of 5 to 8°: concentric rings in raking light. This is the likeliest "less noticeable crease" of `s3-nE10`.
+   - With 48 steps spaced evenly along the curve, the share of the bowl's faces bent more than 3° falls from 9.1 % (`s3-mT2`) to 3.6 % (`s3-mU1`, nothing else changed). The night's best are at 8 to 10 %.
+   - Crease maps: `night_grids/crease_cmp.png` and `crease_cmp2.png`.
+4. **The bottom opened out.** The window sits on a dome of the thick skin: 1.9 mm above the outer face at the lip, falling back to the outer face's level at the window's upper edge and about 20 mm downstream (`night_probe.py`). A floor kept above the outer face cannot close there.
+   - The bowl now follows the outside: the outside smoothed, less a depth that is greatest in the middle and nothing at the outline.
+   - A smooth floor under it keeps the rule's 4 mm of plastic over the chamber and the voicing pocket. So the rim closes all round.
+
+`s3-mR1` (the night's `s3-nE10` with only cause 2 fixed) looks as before. The other three causes matter more.
+
+### 16.2 The bowl cutter
+
+`night_cut = {bowl: {...}}`, in `night_dish._bowl_cut`, with its own cutter test (`morning_test_cut.py`, 3 s, no body).
+- **The bowl:** B = S − D·(1 − ρ^p)^q, where S is the outside (the thick skin and the neck) smoothed over `sig` mm, and ρ = 1 on the superellipse outline (`a`, `xc`, `b`, `n`, `shift`).
+  - Floors: `under` mm of plastic over the chamber and pocket; `roof` mm over the windway (`roof_mode = soft` makes the bowl shallower there smoothly).
+  - Named options: `drop` near the window, `keep_ramp`.
+- **The window's wall** is the rule's (fine rings, subdivided) up to where it meets B. A quintic round-over then joins it to B: `lip` mm down the wall, `lip_out` mm out, no curvature at either end, sampled evenly (`even`, `m_l`).
+- **Beyond:** B runs along lines that cannot cross (away from a short segment on the window's middle line) to the outline, then just above the outside (`eps`), with an optional rounded rim (`rim_round`).
+- **Thumb holes:** a trial may move them from outside (`night_thumbs`, a hook on the add-on's template positions).
+
+### 16.3 What was tried
+
+- **H (crisp hole edge)** `s3-mH1`, `s3-mH2`: one bowl, rim closed. The funnel's top reads as a sharp countersunk ring: a second ring. Rejected.
+- **T (the wall flowing in)** `s3-mT1` to `s3-mT4`. The longer the flow, the less ring: 2 mm down and 7 mm out (`s3-mT2`), or 2.5 and 9 mm (`s3-mT3`). A fuller curve (`s3-mT4`) brings the ring back.
+- **J (lowered near the window, NAMED TESTS)** `s3-mJ1` to `s3-mJ3`: a pocket inside the bowl with its own edge. Rejected.
+- **K (top above the edge)** `s3-mK1`, `s3-mK2`: a hard floor over the windway left a flat ledge cut into the neck's foot. Fixed by the soft top.
+- **S (shape)** `s3-mS1` to `s3-mS5`: the rim rounded 1.0 to 1.2 mm reads softer and still clear; 2.2 mm deep reads more carved; a flatter floor makes the funnel stand out; 1.3 mm deep is weak.
+- **U (dense, even round-over and soft top)** `s3-mU1` to `s3-mU9`: the cure of the rings. 2 mm above the edge is clean; 3.5 mm shows faint streaks where the cut crosses the neck's coarse facets; 5 mm shows clear ones.
+- **M (left thumb hole moved 3 mm toward the bulb)** `s3-mM1`, `s3-mU6`, `s3-mU9`, `s3-mV2`: the hole goes from 13.3 to 16.1 mm from the window, room for a 38 mm bowl centred on the window. **An ergonomic change**, not checked against the owner's hand layout.
+- **G (7 mm)** `s3-mG1`, `s3-mG2`: s3-nE8's depth as one bowl. They fail only `volume_capped_air` (−0.57 %, limit 0.5 %): every 7 mm body measures 79.545 cm³ whatever its dish, every 6 mm body 79.656 cm³.
+- **W (3 to 3.4 mm under the whole bowl, NAMED TESTS of the 4 mm rule)** `s3-mW1` to `s3-mW4`: the 7 mm look on the 6 mm face. All pass every check; `s3-mW2` has the cleanest surface of the batch (3.0 %). The window's walls are lower: the hole edge is at 3.0 to 3.7 mm.
+- **V (together)** `s3-mV1` to `s3-mV4`.
+  - `s3-mV4` is the best that keeps the rule's 4 mm.
+  - `s3-mV3` keeps the rule's cut whole up to the outer face at the ramp's far end, and an edge comes back there.
+
+### 16.4 The best
+
+All have hash `bc6b77560773`, window 62.8 mm² and 20° / 0.40 mm at the lip. "Exact to": the height up to which the rule's window cut is the rule's (outer face 4.0). "Ramp": the length of ramp that is the rule's (rule 9.9 mm).
+
+| Trial | What | Exact to / ramp | Hole edge | Under the bowl / over the windway | Bowl faces over 3° | Checks | Grade |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `s3-mU2` | 25 × 32 mm, 1.8 mm deep, top 2 mm above the edge, flow 2 / 7 mm, dense, soft top | 2.5 / 6.8 mm | 3.6–4.4 mm | 4.1 / 2.1 mm | 3.7 % | all pass | A |
+| `s3-mU7` | `s3-mU2` with flow 2.5 / 9 mm | 2.5 / 6.4 | 3.6–4.4 | 4.1 / 2.1 | 3.9 % | all pass | A |
+| `s3-mV4` | 25 × 35 mm, 2.2 mm deep, flow 2.5 / 9, rim rounded 1.0 mm | 2.5 / 6.0 | 3.4–4.1 | 4.1 / 2.0 | 4.6 % | all pass | A |
+| `s3-mU6` | `s3-mU2` 38 mm long, centred; LEFT THUMB HOLE MOVED 3 mm | 2.5 / 6.8 | 3.6–4.3 | 4.1 / 2.0 | 4.2 % | all pass | A |
+| `s3-mW2` | 2.8 mm deep, 3 mm under the bowl (NAMED TEST), flow 2.5 / 9, rim rounded | 2.5 / 6.0 | 3.0–3.7 | 3.5 / 2.0 | 3.0 % | all pass | A |
+| `s3-mG2` | 7 mm thumb face, 2.8 mm deep, flow 2.5 / 9, rim rounded | 2.5 / 7.6 | 4.0–4.7 | 4.4 / 2.7 | 3.5 % | volume_capped_air | A |
+| `s3-mU5` | `s3-mU2` with the rim rounded 1.0 mm | 2.5 / 6.8 | 3.6–4.4 | 4.1 / 2.1 | 3.7 % | all pass | A- |
+| `s3-mV2` | 26.5 × 38 mm, top 3.5 mm above, 2.2 deep; LEFT THUMB HOLE MOVED | 2.5 / 6.0 | 3.4–4.1 | 4.0 / 1.7 | 6.7 % | all pass | A- |
+| `s3-mW1` | `s3-mW2` with flow 2 / 7, sharp rim (NAMED TEST, 3 mm under) | 2.5 / 6.0 | 3.0–3.7 | 3.5 / 2.0 | 3.1 % | all pass | A- |
+| `s3-mG1` | 7 mm, 2.8 mm deep, flow 2 / 7 (coarse round-over) | 2.5 / 8.2 | 4.1–4.8 | 4.4 / 2.6 | 7.4 % | volume_capped_air | A- |
+
+Sheets: `sheet_s3_morning_best.png` (these against the night's `s3-nB23`), then `_1_crisp_or_flow`, `_2_dense`, `_3_top`, `_4_shape`, `_5_thumb_and_7mm`, `_6_lower_wall`. Floor or scoop: `floor_vs_scoop.png`.
+
+### 16.5 Corrections to section 15
+
+- The night's "second ring" had more causes than the crease at the outer face. The add-on's faceted walls and the cutter's coarse sampling (16.1) were still there in `s3-nB19`, `s3-nB23` and `s3-nE10`.
+- Section 15 says the window's cut "does not need to change for a smooth dish". With a crisp edge at the outer face that leaves a ring (`s3-mH1`). The unified look needs the walls rounded from about 2.5 mm up (16.3, T).
+- The open bottom is not a limit of the 6 mm back. A bowl that follows the outside and keeps the 4 mm over the chamber closes all round.
+- The rim above the upper edge, which failed in the night's Booleans (`s3-nC7`, `s3-nC9`), built in all 37 bowls this morning. The likely cause, not proven: the night's cutter took its rim height from the thick skin alone, so over the neck's foot (level with the outer face to within 0.1 mm for 3 mm above the edge, `night_probe.py`) its rim lay 0.1 mm above the neck's face, all but touching it. The bowl reads the neck too, and cuts across it.
+
+### 16.6 Dead ends
+
+- A crisp hole edge in a bowl (H): a second ring.
+- Lowering only near the window (J): a pocket with its own edge.
+- A hard floor over the windway: a ledge.
+- A fuller round-over curve: the ring comes back.
+- The top 5 mm above the edge: it crosses the neck's flank.
+- Keeping the ramp whole to the outer face (`s3-mV3`): an edge at the ramp's end.
+- Subdividing alone (`s3-mR1`).
+
+### 16.7 What the owner decides, and what I would do next
+
+1. **The window's walls above 2.5 mm.** The unified look rounds the window's walls into the bowl from 2.5 mm up (outer face 4.0), and the ramp is the rule's for its first 6 to 7.6 mm (of 9.9).
+   - It is a change to the window's cut that the hash does not see, so it needs the owner's yes and, in the end, a print.
+   - If the owner wants the rule's cut whole to the outer face, the price is a visible edge: a ring round the hole (`s3-mH1`) or across the ramp's end (`s3-mV3`).
+2. **Which bowl:**
+   - `s3-mU2` or `s3-mU7` (rule's 4 mm, 32 mm);
+   - `s3-mV4` (35 mm, deeper, softer rim);
+   - `s3-mU6` (38 mm centred, needs the left thumb hole moved 3 mm toward the bulb);
+   - for the carved look of s3-nE8: `s3-mW2` (6 mm face, 3 mm under the bowl) or `s3-mG2` (7 mm, fails the capped air because of the wall).
+3. **The top above the edge.** 2 mm is clean. Going higher (3.5 mm) needs the neck's own mesh refined at its foot, so the cut does not show the neck's facets.
+4. **Still in every body:** the ramp's V-shaped channel below the lip. It is the rule's voicing and was left alone.
+5. **If the owner picks one,** make the bowl cutter an option of the add-on and build it on P0 to P3. No print is proposed until the owner says the implementation is refined.
+
+**Reproduce** (from the worktree's root, Git Bash; about 2 minutes a body):
+
+    bash Analizes_ocarinas/Low_voicing/morning_run.sh s3-mU2 s3-mV4
+    python Analizes_ocarinas/Low_voicing/morning_metrics.py s3-mU2 s3-mV4
+    python Analizes_ocarinas/Low_voicing/sheet_series3.py --morning
+
+New files: `morning_trials.py`, `morning_run.sh`, `morning_test_cut.py`, `morning_plot_cut.py`, `morning_table.py`, `morning_metrics.py`, `night_probe.py`, `floor_vs_scoop.py`, `morning_grades.json`, `morning_sheets.json`, `Morning_run_log.md`, `floor_vs_scoop.png`, `sheet_s3_morning_*.png`, `images_s3/P4_s3-m*`, `trials_s3/P4_s3-m*.json`, `night_grids/` (cut_*, probe_*, metrics_inside.json, cut_records.json). Edited: `night_dish.py` (the bowl cutter, the fine rings, the thumb hook; the night's modes unchanged) and `sheet_series3.py` (`--morning`).
+
+## 17. Batch 3 of 2026-11-25 (late morning): the window a straight prism, the smoothing a second solid (seed P4 only)
+
+The owner on batch 2: "A visible edge is not acceptable, so we can cut deeper with a smaller cut since the above render go way out, cutting depose allows more area for the smoothing. I instigar for this experiment attempting this have the voicing cut as just an extruded shape of the teardrop and the smithing made with a second book like the dish".
+
+My reading, which the owner should confirm:
+- the window cut becomes a straight prism of the teardrop outline;
+- the smoothing is a second solid, as with the dish trials;
+- that solid is smaller and deeper than the morning's bowls.
+
+Record: the "Batch 3" part of [Morning_run_log.md](Morning_run_log.md). Group `prism`, trials `s3-p*`, cutter `night_dish._prism_bowl_cut`. The same worktree, uncommitted, no add-on file changed.
+
+**In one paragraph.** 22 trials. 21 pass every check of the add-on; `s3-pA6` (the rule's 4 mm beside the window) fails the outside keep-out. In every trial the labium measures exactly the rule's: 20.00°, edge 0.400 mm, offset −0.200 mm; window 9.650 × 8.806 mm, 62.83 mm².
+- The add-on's wall check does not look at the voicing. My own measure around the lip (`prism_thin.py`, against the rule's labium on `s3-mH1`) found that the ramp made level across thins the labium's sides beyond the rule: `s3-pA9` and `s3-pB*` have 3.6 to 12.9 mm² thinner than the rule and under 1.32 mm, least 0.45 mm. **Those bodies break the 1.32 mm rule beyond what the rule does.** They stay as records, not recommended.
+- The recommended bodies are `s3-pC1` to `s3-pC4`: the level ramp with a labium floor, none thinner than the rule. They have:
+  - one smaller, deeper bowl (20 × 26 or 22 × 28 mm, 3.0 to 3.4 mm deep);
+  - the window a plain hole with a thin rounded rim, and no funnel ring;
+  - a smooth valley into the lip, with a short faint V just below the tip.
+- `s3-pC5` keeps the rule's V. It is the only kind whose labium shape across the window is the rule's, and the V shows as a strip below the window.
+- **Marked plainly:**
+  - a new window shape in every one: straight walls at a mean of 2.5 to 3.0 mm (0.4 at the lip, 3.3 to 3.7 at the upper edge; the rule's outer face at 4.0);
+  - in `s3-pC1` to `s3-pC4`, a labium level across further from the tip;
+  - 2 mm of plastic beside the window away from the lip: a NAMED TEST of the 4 mm rule, in every trial except `s3-pA6` and `s3-pB8` (2.5 mm).
+  - The hash does not see any of it, and no print has checked it.
+  - The tuning is not predicted. A shorter window wall makes the notes sharp, but the amount against the rule's own (flared, eta_w-calibrated) window is unknown; it needs the kernel told about the new window, or a print.
+
+### 17.1 How the second solid is built
+
+- **The ramp moves into the second solid,** since a bare prism has none. On the middle line, from the lip to 4.5 mm beyond, the bowl is the rule's own ramp. That is where the add-on's labium check reads it: the angle from 0.5 to 4 mm, the edge at 0.02 mm.
+  - Around that, the correction spreads as a bell (3.5 mm) and fades over 3 mm upstream and 5 mm downstream.
+  - A pinned zone, and then a "gutter" toward the ramp, were tried first and left a trench and a box with straight creases.
+- **Floors.**
+  - 1.6 mm over the windway, smooth. It keeps the rim high at the window's upper edge, so the depth comes at the sides and downstream.
+  - 2 mm of plastic beside the window within 6 mm of the outline (NAMED TEST of the 4 mm rule), 4 mm beyond.
+  - Around the lip, from `s3-pC*` on: never thinner than both the rule's own labium and 1.4 mm (`labium_floor`), the labium's core exempt.
+- **The hole's rim** is rounded 0.5 mm by the second solid, except at the lip.
+- **The grid** has lines on the lip and on the middle line.
+  - The first build of `s3-pA1` to `s3-pA8` failed `voicing_dimensions` (lip 0.272 mm, window length 9.83 mm): grid cells straddling the outline took a low value from inside the window.
+  - Filled from outside, with the lip's outline points at the rule's edge height, every trial was rebuilt and passes it.
+
+### 17.2 Findings
+
+- **The rule's V and the labium.** The rule's V at the pointed tip shows as a strip below the window when carried into the second solid. Making the ramp level across removes the strip, but thins the labium's sides beyond the rule. With the labium floor, only a short faint V is left, just below the tip, where the rule's own labium is thinner than 1.4 mm. The V cannot go entirely without making the labium thinner than the rule.
+- **Straight walls need the bowl below the outer face.** A straight-walled window passes the outside keep-out only when the bowl beside it lies below the outer face. With the rule's 4 mm beside it (`s3-pA6`), the rim stands at the opening above the outer face (90° steep).
+- **What remains of an "edge":** a soft shadow at the lip's height either side of the tip, where the bowl slopes down to the ramp. A wider bell does not soften it (`s3-pB7`).
+- **Size.** All of these clear the left thumb hole without moving it. 22 × 28 mm (`s3-pC2`) has the most natural proportions.
+- **Measure.** The add-on's `wall_thickness` reads 2.42 to 2.51 mm on these bodies "away from the voicing and the tubes". It does not cover the plastic around the lip, which only `prism_thin.py` measures.
+
+### 17.3 What the owner decides
+
+1. **The reading.** Whether this reading of "extruded teardrop + second bool" is the one meant. If so, the tuning comes next: give the kernel the new window and let it size the chamber (a new hash), or print one.
+2. **The labium:**
+   - the level ramp with the labium floor (`s3-pC1` to `s3-pC4`: a short faint V at the tip; the labium level across further out);
+   - or the rule's V (`s3-pC5`: the rule's labium shape, with a strip below the window).
+3. **Size and depth:** `s3-pC1` (20 × 26) or `s3-pC2` (22 × 28); the plastic beside the window, 2 mm or 2.5 mm, both named tests of the 4 mm rule.
+
+Sheets: `sheet_s3_prism_best.png` (the floor bodies beside the morning's `s3-mU2`, with `s3-pA9` for comparison), `sheet_s3_prism_1_v_or_level.png`, `sheet_s3_prism_2_size_depth.png`. New files: `prism_table.py`, `prism_thin.py`. `night_dish.py` gained `_prism_bowl_cut`, `_heightfield_solid` and the labium floor; `morning_metrics.py` gained the rim heights and the band measures.
+
+## 18. Batch 4 of 2026-11-25 (midday): a hollow shaped to the teardrop, and a rounder window (seed P4 only)
+
+The owner sent four photos of ocarinas with teardrop windows and wrote that there is "some inconsistency with our approach since we are looking to match the voicing cavity with a different voicing for tear drop shaped voicings"; "let's keep the simpler cut refined before without a complicated dish cut. Now let's explore a more tailored contour cut for this voicing and at the same time explore the same target shape but with a more round voicing".
+
+Record: "Batch 4" in [Morning_run_log.md](Morning_run_log.md). Groups `contour` (`s3-q*`) and `round` (`s3-o*`). The same worktree, uncommitted, no add-on file changed. The photos stay in the session's uploads only.
+
+**In one paragraph.** 23 trials. 15 pass every check; the 2 bare round-window references fail `voicing_keepouts` (the thick thumb face stands 0.13 mm above the outer face right at the window's upper edge (the check's steepest point: xw 0.00 mm, 0.127 mm high, on both), the same point and height as on the night's bare `s3-nE1` (tip radius 1)); 6 one-cutter contours are refused by their own cutter, and their leftover pictures are from the faulty-outline build.
+- **The hollow shaped to the teardrop works on the prism base.** `s3-qP4`, `s3-qP5`, `s3-qP6`: the window a plain straight-walled hole at the upper end of a shield-shaped hollow that narrows down the jet, one clear rim all round, as in the photos.
+- **It cannot work on the morning's one cutter.** There the rule's flare, kept up to 2.5 mm and widening above the outer face, reaches any hollow that is shallow at its sides. The hollow has to be about as large as the morning's oval.
+- **A rounder window comes from the kernel's own teardrop family**, with a larger tip radius: 2.5 or 3.7 mm against the rule's 1.0, the same area and cut-up length. With the morning's oval bowl (`s3-oB2`, `s3-oB4`, `s3-oB1`, `s3-oB5`) it gives a near-oval hole in a clean oval dish, the nearest yet to target 1.
+- **With the teardrop hollow on the prism base** (`s3-oP3`, `s3-oP4`) the rounder window is as clean.
+- **Marked plainly:**
+  - the round windows are new voicing hashes (`507db1c43af9`, `06d0e8a38945`), against the owner's rule of 2026-11-17, unprinted;
+  - the prism-base bodies are a new window shape the hash does not see, with 2 mm of plastic beside the window (a named test of the 4 mm rule);
+  - the one-cutter bowls round the window's walls from 2.5 mm up (as `s3-mU2`);
+  - the tuning of none of these is predicted.
+
+### 18.1 What was built
+
+- **The contour** (`_contour_poly`, `_contour_field`) is the kernel's own teardrop construction, scaled up and run on down the jet.
+  - The outline is the hull of a broad end around the window (`side`, `back`) and a tip circle (`tip_r`) `down` mm beyond the lip.
+  - The depth is D·(1 − ρ^p): p 2.0 at the neck and sides, 1.3 downstream, blended over a wide angle; a finite crossing angle everywhere.
+  - It plugs into both cutters: `_bowl_cut` and `_prism_bowl_cut`, key `contour`.
+- **The rounder window** is the parameter override `voicing_rules.teardrop_tip_radius_mm` (merged with the 57 mm pipe). The kernel solves the width (8.67 / 8.24 mm) and the windway follows.
+  - The bare builds confirmed the window to 0.002 mm and the labium at 20.00° and 0.400 mm.
+  - `_fine_rings` matched the add-on's rings, as for the rule's window.
+
+### 18.2 Findings
+
+- **The faulty outline.** The contour's first outline bulged its straight flanks outward (a gap between two far-apart points, interpolated in angle), and that showed as a notch in the rim. Fixed, and every contour trial was rebuilt.
+- **The one-cutter base.** On the one cutter the teardrop hollow is refused at the worst point: 14.7 mm down the jet, 9.0 mm out, the hole's edge at 5.3 mm. The first builds of those trials passed only because of the bulging outline.
+- **The rule's ramp on a round tip.** Keeping it (`s3-oP1`, `s3-oP2`) turns batch 3's strip into a U-shaped channel. The level ramp with the labium floor (`s3-oP3`, `s3-oP4`) avoids it, at the cost of the labium being level across beside the middle line.
+- **The labium.** Every prism trial and every `s3-oB*` body is at least as thick as its own rule's labium (`prism_thin.py` against the bare body of the same window).
+
+### 18.3 What the owner decides
+
+1. **The teardrop hollow** (prism base: `s3-qP4`, fuller `s3-qP6`, long-tailed `s3-qP5`) **or the target-1 oval with a rounder window** (`s3-oB2`, `s3-oB4`).
+2. **A rounder window at all:** it is a new voicing, against the rule of 2026-11-17. If yes, which tip radius: 2.5 mm (a blunter teardrop) or 3.7 mm (an egg). Either needs a stub print before it can be trusted.
+3. **For the prism base:** whether the kernel should be told about the straight window (its tuning is not predicted), and the labium question of section 17 (a level ramp with a short V at the tip, or the rule's V or U with its strip or channel).
+
+Sheets: `sheet_s3_contour_best.png`, `sheet_s3_contour_prism.png`, `sheet_s3_round_windows.png`, `sheet_s3_round_prism.png`.
+
+## 19. Round bowl run of 2026-11-25: the round window in a round soft bowl, against the owner's photo (seed P4 only)
+
+**Superseded in part (2026-11-25):** the owner picked `s3-xB4` after this run. Where this text calls family B a dead end or `s3-xG8` the best, read section 19.7 first.
+
+The owner chose the round window for the low voicing ("this is the one that fits the lower voicing") and gave a target for the
+outside: four views of a blue ceramic ocarina with a round window in a round, soft bowl ("target this voicing bowl shape like in the
+pictured ones, here is a multi angle view"; `reference_photos/round_bowl_targets/`, third-party, not for git). Body as section 18's
+`s3-oS3`: P4-80, port 20°, pipe +4° and 57 mm, cone neck tilted 6°, wall 3 / 6 mm, the round window (soft length, tip radius 1.0,
+8.890 × 9.048 mm, 62.83 mm², **hash `5f3adc096c76`: a new voicing against the rule of 2026-11-17**). 43 bodies, `s3-xA1` to
+`s3-xJ3`. Full record: `Round_bowl_log.md`. Nothing committed, no add-on file changed, nothing printed.
+
+### 19.1 The photo, measured
+
+The window's diameter is taken at the outer edge of its unglazed ring. In window diameters:
+- the bowl is 2.86 across (fair) and 2.62 along the jet (fair), so a little longer along the body than along the jet;
+- the window's centre sits at 0.40 from the neck end (fair);
+- the rim's highlight band is 0.06–0.10 of the width;
+- the depth is about 0.11 of the width, from the low view (poor);
+- the hole's bevel is about 0.05.
+
+In our millimetres that is a bowl about 23–25 mm across and about 2.7 mm deep at the window.
+
+The photo's window has its upper edge 4.8 mm under the bowl's top. Ours sits at the neck's foot, so our bowl's top can only be 2 mm
+above it (3.5 mm shows the neck's facets: `s3-xI2`). The window therefore sits at 0.28 of our bowl.
+
+### 19.2 What was tried, by family
+
+- **A, the pictures.** `round_views.py` renders four views matched to the photo's angles, each twice: matte (the add-on's
+  flat-shaded look) and glossy (a dark blue glaze under one soft light from the neck side, smooth-shaded, split at 35°). On `s3-oS3`
+  (rebuilt as `s3-xA1`, identical) the glossy views showed at once what the matte ones hid: a thin rim line, the funnel's ring and
+  the ramp's wedge.
+- **B, the one cutter retuned** (`s3-xB1` to `xB4`): round outlines, short or long round-overs, rims rounded 2.5–5 mm. The rule's
+  flare stays a funnel at the bowl's floor at every setting. Dead end.
+- **C, a straight window and a second solid** (`s3-xC1` to `xC9`).
+  - The prism mode's height-field solid shows its grid at the rim (`xC1`, `xC2`).
+  - So, a new **ray cutter** (`round_dish._ray_cut`). The window is a prism of the rule's outline; the bowl is one surface sampled
+    along rays from the window's centre, ring by ring. Its field is the prism mode's (floors, roof, the ramp held on the middle
+    line, the labium floor), evaluated point by point.
+  - It gives one round bowl and a plain hole (`xC3`).
+  - Tilts and wide ramp fades make folds (`xC7`, `xC8`); the rule's V makes a channel (`xC9`).
+- **D, one analytic bowl** (solved in `round_family_d.py`, not built).
+  - Through the labium's top at 20° and 3.27 mm at the upper edge, any single quadric is a cup 15–20 mm across and 5.6–5.9 mm deep.
+  - A paraboloid whose slope is 20° at the edge itself reads 35.5° on the add-on's check.
+  - So the photo's proportions and the rule's labium cannot both hold in one analytic bowl on a 6 mm face. Dead end.
+- **E, the bowl pressed into the wall** (`s3-xE1`, `xE2`; `round_skin.py`).
+  - The pressed surface is the softest of the run.
+  - But the voicing's own solid stands inside the 6 mm wall around the window, up to 3.0–3.3 mm. Pressed below it, it leaves a
+    collar and the labium is not cut: `xE1` fails `voicing_dimensions` and `voicing_orientation`. Carved, it leaves a second ring
+    (`xE2`).
+  - This was also the night run's "ring inside" (`s3-nD1`, `s3-nD5`). Dead end on this body.
+- **F, the rolled rim** (`s3-xF1` to `xF7`).
+  - A quintic shoulder over the last 3–5 mm ends level with the outside. The rim's crease (99th percentile) falls from 52.5° on
+    `xA1` to 8.3°.
+  - Smoothing the core of the labium floor removed a 0.05 mm deficit at its edge and shortened the groove below the hole to a tick of about 2 mm (`xF3`).
+- **G, a proud rim** (`s3-xG1` to `xG8`): a crest in the thickness field, 0.35–0.8 mm high and 4–5 mm wide, full away from the neck.
+  - It gives the photo's crescent, dark band and second highlight.
+  - The thumb holes are untouched (sizes unchanged), and `voicing_keepouts` and `volume_capped_air` pass.
+- **H, depth** (`s3-xH1` to `xH4`).
+  - A bowl deeper than about 3.1 mm at the window reads further from the photo.
+  - The local pad reads as a collar.
+  - The 7 mm face fails `volume_capped_air` and `voicing_keepouts`.
+- **I, size and place** (`s3-xI1` to `xI5`).
+  - 23 × 26 mm (`xI1`) puts the far rim on the body's crest, where it catches a crescent.
+  - 22 mm is too tight, and 26 × 30 is wide.
+  - The top 3.5 mm up shows the neck's facets.
+  - The right thumb hole moved 4 mm to the rim (an ergonomic change) fails `volume_capped_air`.
+- **Not tried:** F's rolling-ball fillet on a ring (`blend_fillet.py`); H's 3.4 mm under the bowl (only 3.0 mm, `xH4`); I's
+  refinement of the neck's own mesh at its foot; a crest that deliberately reaches a thumb hole.
+- **J, own ideas** (`s3-xJ1` to `xJ3`).
+  - The ray cutter is itself the prompt's lofted cutter, with the bowl field kept.
+  - A pure loft (one quintic per ray, no field) and a rim from one number (a smooth minimum, as a signed-distance union) both fold
+    beside the window.
+
+### 19.3 The best ten
+
+All ten share:
+- the ray cutter, an ellipse outline and a 5 mm rolled shoulder;
+- the rule's ramp held on the middle line (20.00°, edge 0.398 mm; 0.400 on `xI1` and `xF3`, built before the lip's 0.03 mm round), with the labium floor smoothed across the core;
+- the marks: new voicing hash, **new window shape** (straight walls), **named test of the 4 mm rule** (a 2.0–2.6 mm floor within
+  9 mm of the window);
+- checks: no unexpected failure in any of them; prism_thin 0 in all.
+
+| Trial | Outline (jet × body) | Depth, p | Beside the window | Crest (h / w / offset / fade) | Grade |
+| --- | --- | --- | --- | --- | --- |
+| `s3-xG8` | 23 × 26 mm, top 2 mm up | 3.2 mm, 1.6 | 2.97 mm (floor 2.6) | 0.35 / 4.5 / 1.0 / 1.0 | B+ |
+| `s3-xG5` | 23 × 26 | 3.2, 1.6 | 2.97 (2.6) | 0.5 / 4 / 1.0 / 0.6 | B+ |
+| `s3-xG3` | 23 × 26 | 3.6, 1.6 | 2.64 (2.0) | 0.5 / 4 / 1.0 / 0.6 | B+ |
+| `s3-xG7` | 23 × 26 | 3.6, 1.6 | 2.64 (2.0) | 0.5 / 4 / 0 (on the rim) / 0.6 | B+ |
+| `s3-xI1` | 23 × 26 | 3.6, 1.6 | 2.64 (2.0) | none | B |
+| `s3-xF5` | 26 × 26 | 3.6, 1.6 | 2.68 (2.0) | none | B |
+| `s3-xG6` | 23 × 26 | 3.6, 1.6 | 2.64 (2.0) | 0.35 / 4.5 / 1.0 / 1.0 | B |
+| `s3-xG4` | 23 × 26 | 3.6, 1.6 | 2.64 (2.0) | 0.8 / 5 / 1.0 / 0.6 | B |
+| `s3-xI4` | 26 × 30 | 3.6, 1.6 | 2.54 (2.0) | none | B |
+| `s3-xF3` | 26 × 26 | 3.0, 2.0 | 2.87 (2.0) | none | B |
+
+No trial reaches A. A sign (B+, B−) ranks within a letter: no trial has a single difference left. On the best (`s3-xG8`,
+checked at full size and flat-shaded) these remain:
+- a short tick (about 2 mm) below the hole, where the labium floor brings the rule's V back beside the level ramp;
+- a far slope steeper than the photo's in the low view. The rule's 20° ramp has to run 4.5 mm beyond the lip (the add-on's check
+  reads 0.5 to 4 mm), starting from a lip 5.5 mm under a 6 mm face;
+- faint concentric facet rings from the ray cutter's rings (about 5° on the crease map; 6.7 % of the bowl's faces over 3°, against
+  2.3 % for the one cutter);
+- a short streak beside the hole at its widest point, where the ramp correction's upstream fade meets the hole's side;
+- with the crest, a faint second contour at its outer foot in the flat-shaded view.
+
+### 19.4 The nine points, on the best
+
+| Point | `s3-xG8` | `s3-xG3` | `s3-xI1` |
+| --- | --- | --- | --- |
+| 1 plain round hole, narrow bevel | yes (0.4 mm round) | yes | yes |
+| 2 close to round, 2.5–3 diameters | yes (2.9) | yes | yes |
+| 3 window in the upper half | yes, at 0.28 (photo 0.40) | same | same |
+| 4 one concave floor, deepest at the hole | yes, with the ramp's valley beyond the lip | same | same |
+| 5 rolled shoulder | yes | yes | yes |
+| 6 far rim a little proud | yes (light crest) | yes | no |
+| 7 the floor is the ramp | mostly (the tick) | mostly | mostly |
+| 8 thumb holes at the rim | no (where the template puts them; moving one fails `volume_capped_air`) | no | no |
+| 9 shallow, about 0.1 of the width | yes (2.7–3.0 mm) | a little deeper (3.1) | a little deeper |
+
+**The two unsure points, settled by trial:**
+- **The proud rim matters.** With a 0.35–0.5 mm crest the far rim lights as the photo's does; without it, only a short bowl's far
+  rim catches a crescent.
+- **The depth** is the photo's at about 2.7–3.1 mm at the window's sides; deeper reads worse.
+
+### 19.5 The numbers that would define the bowl as a rule (the best three)
+
+These are for the owner's move into the kernel's voicing record and the add-on's window cut; no code is written.
+- The voicing frame: xw runs from the windway exit along the jet, y across, z out from the window's inner plane (the rule's outer
+  face is at z = 4).
+- `night_grids/rule_numbers.json` has the numbers in full, with the finished body's heights at fixed stations
+  (`round_rule_numbers.py`).
+
+**In the voicing frame (within reach of the hole: what the tuning depends on):**
+- **The window:** the round window with straight walls (a prism of the outline), a 0.4 mm quarter round on the hole's edge, and
+  0.03 mm in the lip's zone.
+- **The ramp:**
+  - the rule's 20° and 0.4 mm edge on the middle line, from the lip to 4.5 mm beyond;
+  - level across: the plane within 0.3 mm of the middle line, and the labium floor (never thinner than both the rule's own labium
+    and 1.4 mm) in full from 0.85 mm;
+  - the correction a bell 3.5 mm across, fading over 3 mm upstream and 5 mm downstream.
+- **The floors:**
+  - plastic beside the window 2.6 mm (`xG8`, `xG5`) or 2.0 mm (`xG3`), within 9 mm of the outline;
+  - 4 mm elsewhere (measured: 5.5 mm at the least beyond 9 mm, so not reached there), and 1.6 mm over the windway roof.
+- **The hole's rim heights that result:**
+
+  | Trial | Sides | Upper edge | Lip |
+  | --- | --- | --- | --- |
+  | `xG8`, `xG5` | 2.99 mm | 3.64 mm | 0.4 mm |
+  | `xG3` | 2.66 mm | 3.55 mm | 0.4 mm |
+
+- **The outline:** an ellipse from 2.0 mm above the upper edge to 12.1 mm beyond the lip (xw −2.0 to 21.0), ±13 mm across, centred
+  on the middle line. The window's centre sits at 0.28 of its length.
+- **The depth profile,** along rays from the window's centre (ρ is 0 there and 1 on the outline):
+  - D·(1 − ρ^p), with D 3.2 mm (`xG8`, `xG5`) or 3.6 mm (`xG3`) and p 1.6;
+  - then a quintic over the last 5 mm that ends level with the outside, with no jump of slope or curvature.
+- **Heights of `xG8`** (z, mm):
+
+  | Along the middle line, beyond the lip | 0.5 mm | 2.0 | 4.0 | 6.1 | 8.1 | 10.1 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | z | 0.59 | 1.13 | 1.86 (the rule's plane) | 2.82 | 3.70 | 4.03 |
+
+  | Across at the window's centre | 5 mm | 6 | 8 | 10 | 12 |
+  | --- | --- | --- | --- | --- | --- |
+  | z | 3.09 | 3.33 | 4.03 | 5.10 | 5.39 |
+
+**Following the body's outside:**
+- **The bowl's outer half and the rim.** The depth is counted from the outside smoothed 2.5 mm, and the shoulder ends on the outside
+  itself (smoothed 0.4 mm). At the rim the outside stands at 4.0 mm at the neck end, 3.8 mm at the far end and 5.4 mm at the sides.
+- **The crest (G):**
+  - a bump (1 − t²)³ across a band 4–4.5 mm wide, its top 1 mm outside the outline;
+  - 0.35 mm high (`xG8`) or 0.5 mm (the others);
+  - full from straight downstream round to the sides, fading to nothing toward the neck (fade 1.0 for `xG8`, 0.6 for the others);
+  - drawn in the wall's thickness field: plastic added, which follows the body entirely.
+
+**What the owner decides:**
+1. Whether the straight-walled window and 2–2.6 mm of plastic beside it are acceptable. Both are marked tests, and the hash does not
+   see the straight walls. A lower window wall makes the notes sharp: about +80 cents at a 3 mm wall against 4 mm by the kernel's
+   window conductance, with nothing else changed. That is the direction only.
+2. The crest, or not.
+3. The depth: 2.6 mm beside the window (`xG8`) or 2.0 mm (`xG3`).
+4. Whether the tick below the hole is acceptable, or the labium question should be reopened: the level ramp with its floor, or the
+   rule's V and its channel (`xC9`).
+
+**Sheets and pictures:**
+- `sheet_s3_round_bowl_best.png`: glossy and matte views, the best six beside `s3-xA1`.
+- One sheet per family: `sheet_s3_round_bowl_A_B`, `_C`, `_C2`, `_F`, `_G`, `_G2`, `_E_H`, `_I_J`.
+- `round_bowl_vs_photo.png`: the photo beside the best two. It contains the photo, so keep it out of git.
+
+### 19.6 Family K: the dish 1–2 mm from the thumb holes (the owner's note after the run)
+
+The owner: "the outer dish keep it 1mm or 2 mm away from the thumb holes, in the images it doesn't get to close". On the run's
+best, the dish came 1.0 mm from the left hole (the crest's foot; 4 mm for the plain rim) but 9.4–12.6 mm from the right one. The
+template puts the right hole (xw 17.7, y +30.2, radius 6.3) about 9 mm further from the window than the left (xw 12.8, y −21.6,
+radius 5.5).
+
+| Trial | Dish | Gap left / right | Grade |
+| --- | --- | --- | --- |
+| `s3-xK5` | centred, 23 × 28.6 mm, crest | 1.6 / 8.2 mm | B+ |
+| `s3-xK6` | 23 × 39.5 mm, 4.9 mm toward the tail, crest, 3.0 mm beside the window | 1.6 / 1.6 mm | B |
+| `s3-xK3` | the same with 2.6 mm beside the window | 1.6 / 1.6 mm | B− |
+| `s3-xK7` | 23 × 41.8 mm, 5.0 mm toward the tail, plain rim | 1.65 / 1.84 mm | B− |
+
+All of family K passes every check, and the thumb holes are unchanged.
+
+To reach both holes the bowl becomes a broad oval with the window off-centre across it, and the streak beside the hole at its
+widest points grows. A round bowl reaches the left hole only. Both together, as the photo, need the right thumb hole about 7 mm
+nearer the window: an ergonomic change, not built (4 mm already failed `volume_capped_air`, `s3-xI5`).
+
+The owner decides: the broad oval to both holes (`s3-xK6`), the round bowl to the left hole (`s3-xK5`), or the right thumb hole
+moved, with its air put back. Sheet: `sheet_s3_round_bowl_K.png`.
+
+### 19.7 The owner's choice: `s3-xB4` (2026-11-25)
+
+The owner: "From the run the one that hold more closely accurate is the P4-s3-xb4 work a plan to refine this approach in a subsequent run".
+
+This overrides sections 19.2 to 19.5 where they call family B a dead end and `s3-xG8` the best: those were the session's readings, and the owner did not give a reason. `s3-xB4` is the one cutter on the rule's window (hash unchanged, 4.32 mm under the bowl), round 26 × 26 mm, long flow, rim rounded 5 mm. It measures 1.55 mm deep and ends 3.4 / 11.6 mm from the thumb holes (the owner asks 1 to 2 mm).
+
+The plan for the next run is `low_voicing_round_B4.md`: `s3-xB4` as the reference, one change at a time (grid and faults, the rim to the thumb holes, the roll, depth with the 4 mm kept, the flow, a proud rim), then combined. Nothing is built for it yet.
+
+## 20. Round bowl, B4 refined (2026-11-25): `s3-xB4` made clean and repeatable (seed P4 only)
+
+The owner picked `s3-xB4` from the round bowl run: "From the run the one that hold more closely accurate is the P4-s3-xb4 work a
+plan to refine this approach in a subsequent run". What reads right in it, in the owner's words: "the voicing hole does not get
+some sharp edges to the sides, the  wide flow of the bowl that allows a seamless transition onto the shell, the round shape
+although it could be more elipsed but only if the height of the blend can be compromise". And: "the outer dish keep it 1mm or
+2 mm await from the thumb holes". Prompt `low_voicing_round_B4.md`; full record `Round_b4_log.md`; trials `s3-y*` in
+`round_b4_trials.py`. 45 bodies built, 43 pass. Nothing committed, no add-on file changed, nothing printed.
+
+### 20.1 What was found on `s3-xB4`
+
+- **The rim's worst crease (52.8°) was a raised lip 0.5 mm above the window's upper edge,** not the neck's foot. Above the upper
+  edge the outside has a valley where the neck's flank meets the domed skin; smoothed for the bowl, the valley filled, so the bowl
+  lay 0.1 to 0.5 mm above the outside there. The cutter cut nothing above the upper edge, and the hole's round-over met the skin
+  at about 48°.
+- **The stepped rim at the upper corners** is the rim's crease (about 10°) running diagonally across the cutter's rays; neither a
+  finer bowl grid nor a finer skin changes it.
+- **The notch at the hole's upper corners:** each round-over curve left the wall in the direction of one 0.1 mm segment of the
+  flare, which jumps where the flare bends above the outer face.
+- **The wedge below the hole** is the rule's ramp, kept exactly for 6 mm beyond the lip, with the V of the pointed tip. It cannot go
+  without leaving the rule's ramp.
+- **The flow is not 9 mm anywhere:** it is capped at 55 % of the room to the outline (3.9 mm at the tip, 2.2 at the sides, 1.1 at
+  the upper edge); `lip_out` never binds.
+- **Depth inside the rule:** about 0.4 mm more is all there is (1.94 mm at most with 4 mm under).
+
+### 20.2 What fixed what (new options of `night_dish._bowl_cut`, all off by default; `s3-yA2` = `s3-yA1` after the edits, identical)
+
+| Fault | Option | Result |
+| --- | --- | --- |
+| raised lip at the upper edge | `top_follow` | gone; worst rim crease 52.8° → 38° (the neck's own foot) |
+| notch at the upper corners | `t1_fd` 0.4, rays "normal" | band beside the hole p99 8.2° → 4.8°, max 47° → 8.5° |
+| rim line and staircase | `rim_prof` "quintic" (+ `rim_out`) | rim crease 10–11° → 1.4–2.0°; no staircase |
+| lines beyond the kept ramp | `flow_smooth` | a little fainter |
+| sides 1–2 mm from the thumb holes | outline `b` (fitted by preview) | 1.46–1.60 mm from the left hole; the right stays 10 mm off |
+
+Did not help or failed: finer bowl grid, finer skin, `keep_ramp` (a ridge at the ramp's end), `lip_z`, `fs_smooth`, more rays
+(`subdivide` 0.15: worse), the local pad (fails `topology`), a crest on the rim (fails `topology`). Refused by the cutter: a top
+1 mm above the upper edge; a far rim nearer than xw 21.
+
+### 20.3 The best three
+
+| | `s3-yH7` | `s3-yH9` | `s3-yH10` |
+| --- | --- | --- | --- |
+| Outline (along the body × jet) | 29.1 × 24 mm, far rim xw 22 | 31.2 × 24 mm, far rim xw 22 | 28.8 × 26 mm, far rim xw 24 |
+| Rim | no rim line (quintic run on 1.5 mm) | a soft rolled band (quintic ending on the outline) | no rim line |
+| Gaps L / R | 1.46 / 10.00 mm | 1.46 / 10.12 mm | 1.60 / 9.81 mm |
+| Depth | 1.32 mm | 1.45 mm | 1.56 mm |
+| Band p99 (max) / rim far, side | 4.8° (8.5°) / 1.6°, 1.7° | 4.8° (10.5°) / 3.5°, 3.0° | 4.7° (9.0°) / 2.0°, 1.6° |
+
+Common to all three: the round window (hash `5f3adc096c76`), the walls kept exactly to 2.52 mm and rounded above (hash-blind),
+the rule's ramp exact for 6.0 mm beyond the lip, 4.21 to 4.22 mm under the bowl, 2.05 to 2.06 mm over the windway roof, `top_follow`,
+`t1_fd` 0.4, rays "normal", `flow_smooth` 20, D 2.2, p 2.0, q 1.5, lip 2.5, cap 55 %. All pass (the two `hole_limits` failures of
+every body excepted); thumb holes, capped air (−0.43 %) and cavity mode (1.36 × F6) as `s3-xB4`. The full settings, the heights at
+fixed stations and what each still shows are in `Round_b4_log.md`, "The best three", and `night_grids/b4_numbers.json`.
+
+Still showing on all three: the wedge (the rule's ramp), the neck's own coarse facets at its foot, a faint shadow at the hole's
+upper corners in the glossy view from the tail.
+
+### 20.4 Decisions for the owner
+
+1. How short: far rim at xw 24 (`s3-yH10`), 22 (`s3-yH7`) or 21 (`s3-yH3`); with the quintic rim none reads as an edge.
+2. The flow as `s3-xB4`'s or longer (`s3-yH4`).
+3. A proud far rim (`s3-yH5`) or a level one.
+4. No rim line (`s3-yH7`, `s3-yH10`) or a soft rolled band at the rim (`s3-yH9`).
+
+**The owner's choice (2026-11-25):** `s3-yH7` ("s3-yH7 (xw 22)"): far rim at xw 22, no rim line; and "Keep yH7's flow"
+(`s3-xB4`'s flow, not `s3-yH4`); and "Keep it level" (the far rim, not `s3-yH5`). So `s3-yH7` as built is the owner's shape.
+Then: "keep it centered, you can try moving the left thumb hole farther, prepare a plan for an extra round of testing and
+iteration, in this case full testing to incorporate with the main and keeping to the standards and researched theory". The
+right thumb hole stays. The plan is `low_voicing_round_H7.md` (not run yet): part 1 moves the left thumb hole toward the bulb
+with the bowl as built and widened; part 2 puts the design into the add-on as options off by default on a new branch, tells
+the kernel about the rounded walls, and runs the full tests.
+
+Sheets: `sheet_s3_round_b4_*.png`, first `sheet_s3_round_b4_best.png`. `round_b4_vs_photo.png` contains the third-party photo:
+keep it out of git.
