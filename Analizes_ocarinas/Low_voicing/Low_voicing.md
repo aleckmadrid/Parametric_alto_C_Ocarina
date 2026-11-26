@@ -1445,3 +1445,53 @@ the kernel about the rounded walls, and runs the full tests.
 
 Sheets: `sheet_s3_round_b4_*.png`, first `sheet_s3_round_b4_best.png`. `round_b4_vs_photo.png` contains the third-party photo:
 keep it out of git.
+
+## 21. Round bowl, the left thumb hole moved (2026-11-25): Part 1 of the H7 round (seed P4 only)
+
+The owner chose `s3-yH7` ("s3-yH7 (xw 22)", "Keep yH7's flow", "Keep it level") and then: "keep it centered, you can try moving
+the left thumb hole farther, prepare a plan for an extra round of testing and iteration, in this case full testing to incorporate
+with the main and keeping to the standards and researched theory". Prompt `low_voicing_round_H7.md` (Part 1 here; Part 2, the
+add-on port, on its own branch); full record `Round_h7_log.md`; trials `s3-z*` in `round_h7_trials.py`. 11 bodies built; nothing
+committed, no add-on file changed, nothing printed. Every moved hole is an ergonomic change.
+
+### 21.1 On another machine
+
+Run on a Mac (M4 Pro) from a copy of the folder. **Every record is from Blender 5.1.2**, the version of the committed records
+(rebuilt 2026-11-26). The round was first built on Blender 5.2.0, which refuses the add-on's way of setting the cavity modifier's
+inputs (`cavity_nodes.set_modifier_inputs`: `modifier[identifier] = value`); `machine_compat.py` sets them the 5.2 way from outside
+(on 5.1.2 it does nothing), and skips exFAT's `._*` twins in the record merge. The 5.1.2 rebuild gave the same bodies: every check
+the same, volumes within 1.5e-6 cm³, gaps and moved holes identical (one `s3-zC2` grid within 0.019 mm). **`s3-zA1` (= `s3-yH7`)
+repeats the Windows record:** plastic 68.927 cm³, cutter 2903.7 mm³, hole xw 0 to 17.79 / y −8.11 to +8.24, gaps 1.46 / 10.00 mm,
+depth 1.32 mm, cavity 1.36 × F6, the same checks.
+
+### 21.2 What the move does
+
+The left thumb hole moved 2, 4 and 5.5 mm toward the bulb (template `ds`) goes almost straight across the jet in the voicing frame
+(y −21.55 → −23.57 / −25.62 / −27.17 mm). It keeps its 6.01 mm chimney and its 11.83 mm diameter, so the kernel's hole is the same;
+the window distance grows 12.9 → 14.8 / 16.7 / 18.2 mm; `ergo_thumbs` +9.8 → +7.8 / +5.9 / +4.5 mm (ok +4 to +10); capped air
+−0.43 → −0.30 / −0.17 / −0.09 %; cavity mode 1.36 × F6 at every step. At 5.5 mm `ergo_rest_space` warns: the check's section
+through the L pinky now crosses the thumb hole and its walk stops at once; the body's land is unchanged (18.77 mm from the pinky's
+centre, measured on the mesh). The gaps are measured against bare bodies with the same move (`s3-zR2/4/55`; they fail
+`voicing_keepouts` exactly as the bare `s3-oS1` does).
+
+### 21.3 B and C
+
+| Step | B: the bowl as `s3-yH7`, gaps L / R | C: the bowl widened, b, outline, gaps L / R | C: flow at the sides, depth, band p99 |
+| --- | --- | --- | --- |
+| 0 (`s3-zA1`) | 1.46 / 10.00 mm | 14.53, 29.1 × 24 mm | 3.4–3.5 mm, 1.32 mm, 4.8° |
+| 2 mm | `s3-zB2` 3.45 / 10.00 | `s3-zC2` 16.59, 33.2 × 24, 1.61 / 8.25 | 4.7–4.8, 1.54, 5.1° |
+| 4 mm | `s3-zB4` 5.49 / 10.00 | `s3-zC4b` 18.96, 37.9 × 24, 1.52 / 6.35 (`s3-zC4`, b 18.75: 1.71) | 6.1, 1.66, 5.7° |
+| 5.5 mm | `s3-zB55` 7.05 / 10.00 | `s3-zC55` 20.45, 40.9 × 24, 1.60 / 5.10 | 7.0, 1.71, 6.1° |
+
+In B every number of the bowl is `s3-yH7`'s; a strip of plain thumb face opens between the dish and the hole. In C the dish keeps
+about 1.5 mm from the hole: wider, flatter across and a little deeper; the tip, the upper edge and the far rim are unchanged; at 4
+and 5.5 mm a broad oval with a little more ripple at the upper corners beside the neck. All pass (the two `hole_limits` failures of
+every body excepted). Stage D (a diagonal move) not built: no step limits the hole's sideways offset and the chimney is 6.01 mm
+everywhere it moves, so a sideways part has nothing to fix.
+
+### 21.4 The best, and the decisions
+
+Best two of B: `s3-zB4`, `s3-zB2`; of C: `s3-zC2`, `s3-zC4b` (`sheet_s3_round_h7_best.png`; all steps on
+`sheet_s3_round_h7_A_C.png`). **My pick: `s3-zB4`** (the owner's bowl exactly, 5.5 mm of plain face before the bowl, `ergo_thumbs`
+mid-band, no check changed); against it, the owner's earlier "the outer dish keep it 1mm or 2 mm await from the thumb holes", which
+C keeps. The owner decides how far (2, 4, 5.5 mm or not at all) and whether the bowl widens with the hole.

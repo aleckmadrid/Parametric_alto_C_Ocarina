@@ -191,6 +191,7 @@ Test a cutter alone first, without building the body (3 s each; writes `night_gr
 New, all in `Analizes_ocarinas/Low_voicing/`, none committed:
 - **Code:** `morning_trials.py`, `morning_run.sh`, `morning_test_cut.py`, `morning_plot_cut.py`, `morning_table.py`, `morning_metrics.py`, `prism_table.py`, `prism_thin.py`, `night_probe.py`, `floor_vs_scoop.py`.
 - **Records:** `morning_grades.json`, `morning_sheets.json`, `Morning_run_log.md`, this file.
+- **Plans:** `low_voicing_round_zB4.md` (2026-11-26, the run after H7: the owner's pick `s3-zB4` into the add-on, on branch `claude/round-bowl-addon`).
 - **Outputs:** `floor_vs_scoop.png`; `sheet_s3_morning_*`, `sheet_s3_prism_*`, `sheet_s3_contour_*` and `sheet_s3_round_*` PNGs; `images_s3/P4_s3-{m,p,q,o}*`; `trials_s3/P4_s3-{m,p,q,o}*.json`; `night_grids/` (cut_*, probe_*, metrics_inside.json, cut_records.json, thin_vs_rule.json).
 - **Stale:** the images and grids of `s3-qA1` to `s3-qA5` and `s3-oC1` are from a faulty-outline build; those trials no longer build.
 
@@ -397,3 +398,85 @@ atomically: three parallel runs had corrupted it), `sheet_series3.py` (`--b4`), 
 - Plastic added in the skin (pad, crest) under the one cutter's rim leaves self-intersections; a crest outside the rim is fine.
 - The preview (`b4_preview.py`) shows the lower of skin and cutter, not the Boolean's trim line: judge rim zigzags on built bodies.
 - Three `night_views.py` runs in parallel corrupted `night_grids/metrics.json` (fixed).
+
+## Round bowl, left thumb hole moved (2026-11-25, Part 1 of `low_voicing_round_H7.md`)
+
+**Read this block first for the thumb hole.** Record `Round_h7_log.md`; section 21 of `Low_voicing.md`. Trials `s3-z*` (group `h7`)
+in `round_h7_trials.py`. 11 bodies built; nothing committed; no add-on file changed; nothing printed. Run on a Mac; every record is from Blender
+5.1.2 (rebuilt 2026-11-26; first built on 5.2.0, the same bodies; see "On this machine" below). Part 2 (the add-on port) is on its own branch, `claude/round-bowl-addon`.
+
+**What it kept:** `s3-yH7`'s bowl, centred and symmetric (the owner: "keep it centered"); the right thumb hole where it is; the round
+window (hash `5f3adc096c76`); 4 mm under the bowl. **What it changed:** the left thumb hole, moved toward the bulb with
+`night_thumbs = {"L_thumb": (ds, 0)}`, `ds` −2 / −4 / −5.5 mm: an ERGONOMIC CHANGE on every record.
+
+**The reference:** `s3-zA1` = `s3-yH7` built again on the Mac: the record repeats (plastic 68.927 cm³, cutter 2903.7 mm³, gaps 1.46 /
+10.00 mm, depth 1.32 mm, checks).
+
+**The hole at each step** (same in B and C): 11.83 mm in a 6.01 mm chimney at every step; 12.9 → 14.8 / 16.7 / 18.2 mm from the
+window; `ergo_thumbs` +9.8 → +7.8 / +5.9 / +4.5 mm (ok +4 to +10); capped air −0.43 → −0.30 / −0.17 / −0.09 %; cavity 1.36 × F6.
+
+**Stage B (the bowl as `s3-yH7`):** `s3-zB2`, `s3-zB4`, `s3-zB55`: gaps L / R 3.45, 5.49, 7.05 / 10.00 mm; the bowl's numbers all
+`s3-yH7`'s. **Stage C (the bowl widened, the dish about 1.5 mm from the hole):** `s3-zC2` (b 16.59, 1.61 / 8.25 mm), `s3-zC4b` (b 18.96,
+1.52 / 6.35; `s3-zC4` at b 18.75 came 1.71 and was refitted), `s3-zC55` (b 20.45, 1.60 / 5.10): wider, flatter across, the flow at
+the sides 4.8 to 7.0 mm. **Stage D** (diagonal) not built: nothing for a sideways part to fix.
+
+**The best:** of B `s3-zB4` and `s3-zB2`; of C `s3-zC2` and `s3-zC4b` (`sheet_s3_round_h7_best.png`). **My pick: `s3-zB4`** (stage B,
+`ds` −4 mm); against it, the owner's earlier 1 to 2 mm note, which C keeps.
+
+**Failed or flagged:** the bare references `s3-zR2/4/55` fail `voicing_keepouts` (as `s3-oS1`); `ergo_rest_space` warns at 5.5 mm
+(`s3-zR55`, `s3-zB55`, `s3-zC55`): the check's section through the L pinky crosses the moved thumb hole; the land is unchanged.
+Every body fails the two `hole_limits` (expected).
+
+**Decisions for the owner:** how far the left thumb hole moves (2, 4, 5.5 mm or not at all); whether the bowl widens with it (C) or
+stays as `s3-yH7` (B).
+
+**On this machine (Mac, exFAT, Blender 5.1.2 at `~/Applications/Blender-5.1.2.app`, the default in `round_h7_run.sh`):**
+- The 5.1.2 rebuild repeats the 5.2 records: every check the same, volumes within 1.5e-6 cm³, gaps and moved holes identical
+  (one `s3-zC2` grid within 0.019 mm). Details in `Round_h7_log.md`, "Rebuilt on Blender 5.1.2".
+- Blender 5.2 (`/Applications/Blender.app`, not used for the records) refuses `modifier[identifier] = value` in `ocarina_addon/cavity_nodes.set_modifier_inputs`: every add-on build fails.
+  The 5.2 form is `modifier.properties.inputs.<identifier>.value`. Part 1 patches it from outside (`machine_compat.py`); the add-on
+  itself needs the fix (or Blender 5.1).
+- exFAT writes `._<name>` twins; anything that globs `*.json` picks them up (`machine_compat.py` skips them in the record merge).
+- System Python: `~/.venvs/ocarina` (numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2), passed as `OCARINA_PYTHON` by `round_h7_run.sh`.
+
+**How to rebuild** (worktree root):
+
+    bash Analizes_ocarinas/Low_voicing/round_h7_run.sh s3-zA1 s3-zB4
+    ~/Applications/Blender-5.1.2.app/Contents/MacOS/Blender -b --factory-startup --python Analizes_ocarinas/Low_voicing/round_wide_grid.py -- s3-zR4 s3-zB4
+    ~/.venvs/ocarina/bin/python Analizes_ocarinas/Low_voicing/round_hole_gap.py --ref s3-zR4 s3-zB4     # never without --ref for a moved hole
+    ~/.venvs/ocarina/bin/python Analizes_ocarinas/Low_voicing/b4_gaps.py --ref s3-zR4 s3-zB4
+    ~/.venvs/ocarina/bin/python Analizes_ocarinas/Low_voicing/sheet_series3.py --h7
+
+**New files** (none committed): `round_h7_trials.py`, `round_h7_run.sh`, `round_h7_test_cut.py`, `machine_compat.py`,
+`Round_h7_log.md`, `sheet_s3_round_h7_A_C.png`, `sheet_s3_round_h7_best.png`, `night_grids/h7_notes.json`,
+`night_grids/thumb_holes_s3-zR2.json`, `_s3-zR4.json`, `_s3-zR55.json`. **Edited:** `round_hole_gap.py`, `b4_gaps.py`,
+`b4_fit_side.py`, `b4_preview_gap.py` (`--ref`), `b4_preview.py` (loads `round_h7_trials`), `sheet_series3.py` (`--h7`),
+`morning_sheets.json`, `Low_voicing.md` (section 21), this file.
+
+**Traps met:**
+- `round_hole_gap.py` without `--ref` rewrites `night_grids/thumb_holes.json` (the template's places; other scripts read it).
+- A moved hole needs a bare reference with the same move, or the old place and the new opening both count as "the dish".
+- The cutter preview read 0.13 to 0.20 mm low on the wider C bowls (0.06 on `s3-zA1`); the dish reaches less far past a wider outline.
+- The close thumb-face crop (`_thumbclose`) cuts the left hole off; use the full thumb-face view and the bulb-side three-quarter.
+
+## After the H7 round: the owner picks `s3-zB4` (2026-11-26)
+
+The owner's answers to decisions 13 to 17 of the build notes (`prompts/addon-v1-notes.md` on branch `claude/round-bowl-addon`):
+- **"s3-zB4"** (13, 14): the left thumb hole moves 4 mm toward the bulb (`ds` -4, `dw` 0); the bowl is `s3-yH7`'s, not widened (stage B).
+- **"Keep 4.0 mm wall"** (15): V0 stays 80 cm3 with the wall at the window as the throat; the t_eff sizing stays an unused option.
+- **"Keep as option"** (16): the round bowl stays the add-on's variant `P4-bowl`, off by default; rule version 3 stays the default.
+- **"Local commits only"** (17): the add-on work stays in local commits on `claude/round-bowl-addon`; nothing pushed, no pull
+  request, no merge.
+
+Plan: `low_voicing_round_zB4.md`. What that run did on the add-on branch (4 commits after the H7 run's 6; nothing in this worktree
+but this block):
+- `[P4-bowl]` carries `thumb_offsets_mm = { L_thumb = [-4.0, 0.0] }`. `P4-bowl-80-zb4`, the variant as it is, is `P4-bowl-80-L4`
+  byte for byte (the add-on's `s3-zB4`); with the move off it is `P4-bowl-80-yh7` byte for byte.
+- The add-on builds on Blender 5.2 (`cavity_nodes.set_modifier_inputs`, the fix of `machine_compat.py`); the records stay 5.1.2's.
+  This worktree's copy of the add-on is older and still needs `machine_compat.py` on 5.2.
+- Decision 18, measured with `tools/exit_corner_plastic.py` (nothing changed): on rule version 3 the plastic over the windway's
+  roof at the exit corners is 0.44 mm at the least (xw 3.4, a step 0.07 mm wide under the flare; the "0.35 mm" was a stretch along
+  z beside the throat wall), and under the windway's floor, over the voicing pocket, a plate 1.09 to 0.66 mm. On `P4-bowl-80-zb4`
+  (pipe +4 deg) that plate is 0.42 mm at the exit plane and 0.18 mm at xw 3.5, thinner than one extrusion line. `s3-zB4` and
+  `s3-yH7` are built the same way; their own files were not measured. Whether to accept it is the owner's.
+- No print proposed. Left to the owner: decision 18, the first print of the bowl's stub when prints are allowed, pushing the branch.

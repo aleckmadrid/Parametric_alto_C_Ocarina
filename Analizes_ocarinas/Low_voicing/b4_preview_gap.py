@@ -4,6 +4,7 @@ more than 0.03 mm under the skin, as round_hole_gap.py counts it on a built body
 (night_grids/thumb_holes.json). Checked against built bodies before use (see the printout of a built trial).
 
     python Analizes_ocarinas/Low_voicing/b4_preview_gap.py s3-yA1 s3-yC1 ...
+    ... --ref s3-zR4    (a moved thumb hole, H7 round: the places in night_grids/thumb_holes_s3-zR4.json)
 """
 import json
 import pathlib
@@ -12,7 +13,10 @@ import sys
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-TH = json.loads((HERE / "night_grids" / "thumb_holes.json").read_text(encoding="utf-8"))
+REF = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else None
+if REF:
+    sys.argv[sys.argv.index("--ref"):sys.argv.index("--ref") + 2] = []
+TH = json.loads((HERE / "night_grids" / (f"thumb_holes_{REF}.json" if REF else "thumb_holes.json")).read_text(encoding="utf-8"))
 
 
 def gap(t):

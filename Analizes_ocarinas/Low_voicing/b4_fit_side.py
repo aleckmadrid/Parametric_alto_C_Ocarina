@@ -2,6 +2,7 @@
 gap from the LEFT thumb hole's edge (night_grids/thumb_holes.json), and the gaps it leaves to both holes (system Python).
 
     python Analizes_ocarinas/Low_voicing/b4_fit_side.py GAP a xc [a xc ...]
+    ... --ref s3-zR4    (a moved thumb hole, H7 round: the places in night_grids/thumb_holes_s3-zR4.json)
 """
 import json
 import pathlib
@@ -10,7 +11,10 @@ import sys
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
-TH = json.loads((HERE / "night_grids" / "thumb_holes.json").read_text(encoding="utf-8"))
+REF = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else None
+if REF:
+    sys.argv[sys.argv.index("--ref"):sys.argv.index("--ref") + 2] = []
+TH = json.loads((HERE / "night_grids" / (f"thumb_holes_{REF}.json" if REF else "thumb_holes.json")).read_text(encoding="utf-8"))
 th = np.linspace(0, 2 * np.pi, 20001)
 
 

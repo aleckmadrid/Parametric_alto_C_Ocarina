@@ -19,7 +19,7 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import round_b4_trials as mt  # noqa: E402
+import round_h7_trials as mt  # noqa: E402  (H7 round: a superset of round_b4_trials, adds the s3-z* trials)
 import night_dish  # noqa: E402
 from mathutils import Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402

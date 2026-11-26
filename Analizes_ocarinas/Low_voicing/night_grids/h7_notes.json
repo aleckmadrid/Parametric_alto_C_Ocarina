@@ -1,0 +1,10 @@
+{
+ "s3-zA1": "= s3-yH7 (Windows, Blender 5.1) on this Mac (Blender 5.1.2; 5.2 the same): plastic, cutter, hole, depth, gaps and checks repeat",
+ "s3-zB2": "the bowl exactly s3-yH7's; 3.5 mm of plain shell between the bowl and the moved hole",
+ "s3-zB4": "MY PICK: the bowl exactly s3-yH7's; 5.5 mm of plain shell to the hole; ergo_thumbs +5.9 mm, mid-range",
+ "s3-zB55": "the bowl exactly s3-yH7's; 7.1 mm to the hole; ergo_thumbs +4.5 (0.5 from the limit); ergo_rest_space warns (the check's section, see log)",
+ "s3-zC2": "33.2 x 24 mm, a little wider and flatter across than s3-yH7; flow at the sides 4.8 mm (3.5)",
+ "s3-zC4": "first fit (b 18.75): left gap 1.71 mm, 0.21 over 1.5; refitted as s3-zC4b",
+ "s3-zC4b": "37.9 x 24 mm, a broad oval; flow at the sides 6.0 mm; a little more ripple at the upper corners",
+ "s3-zC55": "40.9 x 24 mm, broad and flat across; right gap 5.1 mm; ergo_rest_space warns (the check's section); ergo_thumbs +4.5"
+}

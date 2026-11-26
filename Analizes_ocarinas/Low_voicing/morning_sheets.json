@@ -381,5 +381,26 @@
    "P4:s3-yH9",
    "P4:s3-yH10"
   ]
+ ],
+ "sheet_s3_round_h7_A_C.png": [
+  "H7 round: the left thumb hole moved toward the bulb, 2, 4 and 5.5 mm (an ERGONOMIC CHANGE). s3-zA1 = s3-yH7 again; then by step, B (s3-yH7's bowl unchanged) beside C (the bowl widened so its edge stays about 1.5 mm from the moved hole). s3-yH7's record: gaps 1.46 / 10.00 mm, plastic 68.927 cm3, cutter 2903.7 mm3, depth 1.32 mm, cavity 1.36 x F6",
+  [
+   "P4:s3-zA1",
+   "P4:s3-zB2",
+   "P4:s3-zC2",
+   "P4:s3-zB4",
+   "P4:s3-zC4b",
+   "P4:s3-zB55",
+   "P4:s3-zC55"
+  ]
+ ],
+ "sheet_s3_round_h7_best.png": [
+  "H7 round, the best two of B and of C (left thumb hole moved toward the bulb: an ERGONOMIC CHANGE). My pick: s3-zB4 (the owner picks). B keeps s3-yH7's bowl exactly; C widens it with the hole",
+  [
+   "P4:s3-zB4",
+   "P4:s3-zB2",
+   "P4:s3-zC2",
+   "P4:s3-zC4b"
+  ]
  ]
 }

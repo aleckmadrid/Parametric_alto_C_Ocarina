@@ -135,7 +135,7 @@ def lines(key):
         mvd = (r.get("night") or {}).get("thumbs_moved")
         if mvd:
             out.append("LEFT THUMB HOLE MOVED (ergonomic change): " + ", ".join(f"{k} {v[0]:+g} mm" for k, v in mvd.items()))
-        if str(r.get("trial", "")).startswith("s3-y"):
+        if str(r.get("trial", "")).startswith(("s3-y", "s3-z")):
             fl = nc.get("flow") or {}
             if fl:
                 out.append(f"Flow out {fl['tip']['flow_out_mm']:.1f} mm at the tip, {fl['tail']['flow_out_mm']:.1f} at the sides, {fl['back']['flow_out_mm']:.1f} at the upper edge; "
@@ -143,11 +143,13 @@ def lines(key):
             gp = B4GAPS.get(r.get("trial"))
             if gp:
                 out.append(f"Gaps to the thumb holes (measured): left {gp['L_thumb']:.1f} mm, right {gp['R_thumb']:.1f} mm")
+            if str(r.get("trial", "")).startswith("s3-z"):          # H7 round: the moved hole's place, wall, size and the soft checks
+                out.extend(h7_lines(r))
     elif nc:
         out.append(f"One cutter ({nc.get('mode', 'sweep')}): rim {nc.get('rim_y_extent_mm', [0, 0])[1] - nc.get('rim_y_extent_mm', [0, 0])[0]:.0f} mm along the body; "
                    + (f"floor {nc['floor_above_outer_face_mm'][0]:+.1f} to {nc['floor_above_outer_face_mm'][1]:+.1f} mm over the outer face" if "floor_above_outer_face_mm" in nc else ""))
     gr = GRADES.get(r.get("trial"))
-    if gr and str(r.get("trial", "")).startswith("s3-y"):
+    if gr and str(r.get("trial", "")).startswith(("s3-y", "s3-z")):
         out.append(f"Seen: {gr}")
     elif gr and str(r.get("trial", "")).startswith("s3-x"):
         out.append(f"My grade by eye against the photo: {gr}   (A reads as the photo, B one difference left, C a different form)")
@@ -158,12 +160,36 @@ def lines(key):
     if SHORT:
         # batch 2 sheets: only the lines about the dish (the body is the same in every column); long lines cut to the column
         keep = ("Voicing hash", "Wall ", "Bowl ", "Rule's window", "Hole edge", "Hole rim", "Plastic beside", "NEW WINDOW", "ROUNDER WINDOW", "LEFT THUMB", "One cutter", "My grade", "Checks",
-                "PROUD RIM", "PAD under", "ROUND WINDOW", "Flow out", "Gaps to", "Seen:")
+                "PROUD RIM", "PAD under", "ROUND WINDOW", "Flow out", "Gaps to", "Seen:", "Left thumb", "Hand and air")
         import textwrap
         n_what = 2 if len(r["what"]) > 96 else 1
         rest = [s for s in out[n_what:] if s.startswith(keep)]
         out = textwrap.wrap(r["what"], 80)[:3] + [s if len(s) <= 82 else s[:81] + "…" for s in rest]
     return out, not bad
+
+
+def h7_ref(trial):
+    """The bare body a trial's thumb holes and gaps are measured against: s3-zR<step> for a moved hole (H7 round), else s3-oS1."""
+    import re
+    m = re.match(r"s3-z[BCR](\d+)[a-z]?$", trial)
+    return f"s3-zR{m.group(1)}" if m else "s3-oS1"
+
+
+def h7_lines(r):
+    """H7 round: the left thumb hole in the voicing frame (measured on the bare body with the same move), its wall, diameter and
+    distance to the window; ergo_thumbs, the cavity mode and the capped air."""
+    import re
+    ref = h7_ref(r["trial"])
+    f = HERE / "night_grids" / ("thumb_holes.json" if ref == "s3-oS1" else f"thumb_holes_{ref}.json")
+    hl = json.loads(f.read_text(encoding="utf-8"))["L_thumb"] if f.exists() else None
+    h, th, ck = r["holes"]["L_thumb"], r["thumbs"]["L_thumb"], r["checks"]
+    out = [f"Left thumb hole: " + (f"centre xw {hl['centre_xw']:.1f}, y {hl['centre_y']:.1f}; " if hl else "")
+           + f"{h['d_mm']:.2f} mm in a {h['wall_mm']:.2f} mm wall; {th['to_window_mm']:.1f} mm from the window"]
+    m = re.search(r"L thumb ([+-][\d.]+) mm", ck["ergo_thumbs"]["message"])
+    va = re.search(r"\(([+-][\d.]+) %\)", ck["volume_capped_air"]["message"])
+    out.append(f"Hand and air: ergo_thumbs {ck['ergo_thumbs']['status']} (L thumb {m.group(1) if m else '?'} mm from L pinky, ok +4 to +10); "
+               f"cavity {r['cavity_mode']['ratio']:.2f} x F6; capped air {va.group(1) if va else '?'} %")
+    return out
 
 
 SHORT = False
@@ -332,7 +358,7 @@ def morning(only=None):
     for name, (title, keys) in json.loads(src.read_text(encoding="utf-8")).items():
         if only and name not in only:
             continue
-        if name.startswith("sheet_s3_round_b"):             # the round bowl run and B4 refined: their own rows (round_bowl, round_b4)
+        if name.startswith(("sheet_s3_round_b", "sheet_s3_round_h7")):   # the round bowl run, B4 refined, H7: their own rows (round_bowl, round_b4, round_h7)
             continue
         sheet(name, title, MORNING_SUB, keys, NIGHT_ROWS, None, head_h=200)
 
@@ -380,8 +406,31 @@ def round_b4(only=None):
         sheet(name, title, B4_SUB, keys, ROUND_ROWS, None, head_h=245)
 
 
+H7_SUB = ("P4-80, s3-yH7's body. H7 round (Round_h7_log.md): s3-zA1 = s3-yH7 again; B: bowl unchanged; C: bowl widened with the hole. "
+          "ROUND window (NEW HASH 5f3adc096c76), walls rounded above 2.5 mm (hash-blind); a moved hole is an ERGONOMIC CHANGE.")
+H7_ROWS = (NIGHT_ROWS[0], NIGHT_ROWS[2], ROUND_ROWS[0],             # the left thumb hole is in the full thumb-face view and the bulb side
+           ("rg_bulb34", "Glossy, three-quarter from the bulb side (the left thumb hole's side)", 330)) + ROUND_ROWS[2:5]
+
+
+def round_h7(only=None):
+    """The sheets of the H7 round (python sheet_series3.py --h7 [name ...]): the entries of morning_sheets.json named sheet_s3_round_h7_*,
+    with the close thumb-face view and the photo-matched rows; under each column a note (night_grids/h7_notes.json)."""
+    global SHORT
+    SHORT = True
+    notes = HERE / "night_grids" / "h7_notes.json"
+    GRADES.update(json.loads(notes.read_text(encoding="utf-8")) if notes.exists() else {})
+    src = HERE / "morning_sheets.json"
+    for name, (title, keys) in json.loads(src.read_text(encoding="utf-8")).items():
+        if not name.startswith("sheet_s3_round_h7") or (only and name not in only):
+            continue
+        sheet(name, title, H7_SUB, keys, H7_ROWS, None, head_h=290)
+
+
 if __name__ == "__main__":
     import sys
+    if "--h7" in sys.argv:
+        round_h7([a for a in sys.argv[sys.argv.index("--h7") + 1:]] or None)
+        sys.exit(0)
     if "--b4" in sys.argv:
         round_b4([a for a in sys.argv[sys.argv.index("--b4") + 1:]] or None)
         sys.exit(0)

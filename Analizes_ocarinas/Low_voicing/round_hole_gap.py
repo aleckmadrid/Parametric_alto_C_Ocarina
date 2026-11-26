@@ -7,6 +7,9 @@ body's by more than 0.03 mm (the crest's outer foot, when there is one). The gap
 hole's edge to that changed surface.
 
     python Analizes_ocarinas/Low_voicing/round_hole_gap.py s3-xG8 [...]     -> night_grids/thumb_holes.json, a printout
+    python Analizes_ocarinas/Low_voicing/round_hole_gap.py --ref s3-zR4 s3-zB4 [...]
+        a moved thumb hole (H7 round): the holes and the bare outside from the bare body with the same move
+        -> night_grids/thumb_holes_s3-zR4.json (thumb_holes.json, the template's places, is left as it is)
 """
 import json
 import pathlib
@@ -19,8 +22,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 G = HERE / "night_grids"
 
 
-def holes():
-    g = np.load(G / "wide_s3-oS1.npz")
+REF = "s3-oS1"                       # the bare round-window body
+
+
+def holes(ref=REF):
+    g = np.load(G / f"wide_{ref}.npz")
     xs, ys, Z, wall = g["xw"], g["y"], g["z"], float(g["wall"])
     YY, XX = np.meshgrid(ys, xs, indexing="ij")
     # through the thumb face: the ray reaches the deck's inside (far below) or misses; only within the body's outline
@@ -43,8 +49,8 @@ def holes():
     return out
 
 
-def gap(trial, H):
-    b = np.load(G / "wide_s3-oS1.npz")
+def gap(trial, H, ref=REF):
+    b = np.load(G / f"wide_{ref}.npz")
     t = np.load(G / f"wide_{trial}.npz")
     xs, ys = b["xw"], b["y"]
     YY, XX = np.meshgrid(ys, xs, indexing="ij")
@@ -61,10 +67,23 @@ def gap(trial, H):
     return res
 
 
+def ref_arg(argv):
+    """(reference, the other arguments) from `--ref NAME` (default s3-oS1)."""
+    if "--ref" not in argv:
+        return REF, argv
+    i = argv.index("--ref")
+    return argv[i + 1], argv[:i] + argv[i + 2:]
+
+
+def holes_file(ref=REF):
+    return G / ("thumb_holes.json" if ref == REF else f"thumb_holes_{ref}.json")
+
+
 if __name__ == "__main__":
-    H = holes()
-    (G / "thumb_holes.json").write_text(json.dumps({k: {kk: v for kk, v in h.items() if kk != "edge"} for k, h in H.items()}, indent=1), encoding="utf-8")
+    ref, names = ref_arg(sys.argv[1:])
+    H = holes(ref)
+    holes_file(ref).write_text(json.dumps({k: {kk: v for kk, v in h.items() if kk != "edge"} for k, h in H.items()}, indent=1), encoding="utf-8")
     for k, h in H.items():
         print(k, f"centre xw {h['centre_xw']:.2f}, y {h['centre_y']:.2f}, radius {h['radius']:.2f} (at the outside, in plan)")
-    for t in sys.argv[1:]:
-        print(t, "gap from the hole's edge to the dish's outer edge:", {k: (round(v, 2) if v is not None else None) for k, v in gap(t, H).items()})
+    for t in names:
+        print(t, "gap from the hole's edge to the dish's outer edge:", {k: (round(v, 2) if v is not None else None) for k, v in gap(t, H, ref).items()})
