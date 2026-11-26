@@ -1,0 +1,43 @@
+{
+ "trial": "s3-nA4",
+ "preset": "P4",
+ "group": "night",
+ "what": "[A] s3-nB1 with the window opening 1.5 mm to each side (rule 3.0): NEW HASH",
+ "overrides": {
+  "port_angle_deg": 20.0,
+  "windway_pitch_deg": 4.0,
+  "stub_pitch_deg": 4.0,
+  "neck_base_width_mm": 25.4,
+  "neck_base_depth_mm": 25.4,
+  "neck_width_exponent": 1.0,
+  "neck_side_wall_mm": 3.197,
+  "neck_floor_mm": 10.0,
+  "neck_tilt_deg": 6.0,
+  "wall_front_less_mm": 1.0,
+  "wall_back_more_mm": 2.0,
+  "night_skin": {
+   "refine": [
+    30.0,
+    24.0
+   ]
+  },
+  "night_cut": {
+   "oval": {
+    "a": 12.0,
+    "xc": 12.0,
+    "b": 17.0,
+    "depth": 1.0,
+    "round": 2.5,
+    "rim": 3.5,
+    "r_smooth": 10
+   },
+   "eps": 0.2,
+   "start": -0.4
+  },
+  "cone_widen_mm": 1.5
+ },
+ "param_overrides": {
+  "voicing_rules.windway_length_mm": 57.0
+ },
+ "build_failed": "night_cut: the oval window cutter intersects itself (9 pairs)"
+}

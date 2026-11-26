@@ -1,0 +1,40 @@
+{
+ "paraboloid, slope at the edge": {
+  "R": 6.471998277614867,
+  "xc": 6.534385270726059,
+  "z0": -0.02868682242737658,
+  "check_angle_deg": 35.5228130086433,
+  "check_residual_mm": 0.12573017718662977,
+  "width_across_mm": 17.299999999999976,
+  "length_along_mm": 15.799999999999965,
+  "depth_at_window_mm": 3.6890647864364796,
+  "depth_most_mm": 5.874565423501595
+ },
+ "paraboloid, check reads 20 deg": {
+  "R": 9.76944992438483,
+  "xc": 7.598916904722663,
+  "z0": 0.31468836158572805,
+  "z_at_upper_edge": 3.270000000000001,
+  "check_angle_deg": 19.99999999999999,
+  "check_residual_mm": 0.08329286669098918,
+  "slope_at_edge_deg": 7.528307208906424,
+  "width_across_mm": 20.50000000000002,
+  "length_along_mm": 18.049999999999986,
+  "depth_at_window_mm": 3.7018934959230534,
+  "depth_most_mm": 5.59664662986935
+ },
+ "sphere, slope at the edge": {
+  "R": 7.609999999999923,
+  "xc": 6.287226709291688,
+  "z_bottom": -0.058939155819231814,
+  "check_angle_deg": 41.85242213186601,
+  "check_residual_mm": 0.26739692028062123,
+  "width_across_mm": 14.799999999999963,
+  "length_along_mm": 14.299999999999965,
+  "depth_most_mm": 5.884828743221576
+ },
+ "paraboloid at the photo's proportions (25 mm, 2.5 mm deep)": {
+  "R": 31.25,
+  "note": "for its slope at the lip to be 20 deg its bottom must lie tan20 * R = 11.4 mm upstream of the lip, i.e. 2.5 mm beyond the window's upper edge toward the neck; it then rises only 0.10 mm from the bottom to the upper edge, so with the lip at 0.4 mm the upper edge would be at -1.57 mm, under the 3.27 mm the windway roof needs"
+ }
+}

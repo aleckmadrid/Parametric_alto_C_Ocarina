@@ -1,0 +1,53 @@
+[P4-80-s3-xG1] sizing: V0 80.00 cm3, cavity mesh target 78.113 cm3, voicing 5f3adc096c76 (teardrop 8.89 x 9.05 mm)
+D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py:555: RuntimeWarning: Mean of empty slice
+  avg = np.nanmean(np.where(np.isfinite(nb), nb, np.nan), axis=0)
+[P4-80-s3-xG1] volume solve 0: loft 78.1125 cm3 + pocket 0.1220 cm3 = 78.2345 cm3 (+0.15621 %)
+[P4-80-s3-xG1] volume solve 1: loft 77.9905 cm3 + pocket 0.1221 cm3 = 78.1126 cm3 (+0.00011 %)
+[P4-80-s3-xG1] edited shell: 84038 triangles, 136.69 cm3; neck: 4736 triangles, 25.43 cm3
+[P4-80-s3-xG1] shell round 0: the wall measured at the holes differs from the wall they were sized for by at most 2.011 mm
+[P4-80-s3-xG1] volume solve 0: loft 77.6935 cm3 + pocket 0.1223 cm3 = 77.8158 cm3 (+0.00030 %)
+[P4-80-s3-xG1] shell round 1: the wall measured at the holes differs from the wall they were sized for by at most 0.049 mm
+[P4-80-s3-xG1] volume solve 0: loft 77.6773 cm3 + pocket 0.1223 cm3 = 77.7996 cm3 (+0.00001 %)
+[P4-80-s3-xG1] shell round 2: the wall measured at the holes differs from the wall they were sized for by at most 0.003 mm
+[P4-80-s3-xG1] layout: R_index: the sideways offset was limited from -12.1 to -8.9 mm (35 % of the half section there)
+[P4-80-s3-xG1] layout: L_index: the sideways offset was limited from +11.4 to +9.3 mm (35 % of the half section there)
+[P4-80-s3-xG1] layout: the hole positions are those of the base; the diameters are sized for the wall measured at each hole of the edited shell
+[P4-80-s3-xG1] capped air (built) 80.0127 cm3 against the target 80.0000 cm3 (+0.0158 %)
+01:37.000  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\top.png'
+01:38.000  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\bottom.png'
+01:38.610  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\front.png'
+01:39.235  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\end.png'
+01:39.954  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\iso.png'
+01:40.860  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\iso_bottom.png'
+01:42.344  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\addon_renders\P4-80-s3-xG1\_voicing.png'
+01:46.032  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_thumbface.png'
+01:47.047  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_end.png'
+01:48.250  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_under.png'
+01:49.610  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_back34.png'
+01:50.594  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_player.png'
+01:51.750  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_window.png'
+01:53.688  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_inside.png'
+01:57.532  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_dishtop.png'
+01:58.735  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_dishside.png'
+01:59.735  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_dishlow.png'
+[P4-80-s3-xG1] OK; 4 warnings; 118.4 s
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit
+P4_s3-xG1_dish.png {"trial": "P4_s3-xG1", "crease_p99_deg": 11.488314789325518, "crease_p999_deg": 14.354921882083719, "crease_max_deg": 17.44362559826192, "share_over_10deg": 0.016998004582070802, "height_max_mm": 1.8580818176269531}
+00:04.110  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rv_face.png'
+00:04.860  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rv_tail34.png'
+00:05.813  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rv_bulb34.png'
+00:06.766  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rv_low.png'
+D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\round_views.py:115: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes = True
+D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\round_views.py:120: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:09.047  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rg_face.png'
+00:11.203  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rg_tail34.png'
+00:13.219  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rg_bulb34.png'
+00:15.078  render           | Saved: 'D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\images_s3\P4_s3-xG1_rg_low.png'
+[round_views] s3-xG1: 13 s (eevee)
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

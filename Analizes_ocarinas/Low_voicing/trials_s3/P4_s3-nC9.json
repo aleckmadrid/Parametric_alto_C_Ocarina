@@ -1,0 +1,41 @@
+{
+ "trial": "s3-nC9",
+ "preset": "P4",
+ "group": "night",
+ "what": "[C] s3-nC7 built again with the numbers moved a hair (rim point 0.27 mm above the skin, top 2.9 mm above the upper edge): the first build's Boolean failed",
+ "overrides": {
+  "port_angle_deg": 20.0,
+  "windway_pitch_deg": 4.0,
+  "stub_pitch_deg": 4.0,
+  "neck_base_width_mm": 25.4,
+  "neck_base_depth_mm": 25.4,
+  "neck_width_exponent": 1.0,
+  "neck_side_wall_mm": 3.197,
+  "neck_floor_mm": 10.0,
+  "neck_tilt_deg": 6.0,
+  "wall_front_less_mm": 1.0,
+  "wall_back_more_mm": 2.0,
+  "night_skin": {
+   "refine": [
+    30.0,
+    24.0
+   ]
+  },
+  "night_cut": {
+   "oval": {
+    "a": 12.45,
+    "xc": 9.55,
+    "b": 18.0,
+    "depth": 1.2,
+    "taper": 1.0,
+    "g2": true
+   },
+   "eps": 0.27,
+   "start": -2.9
+  }
+ },
+ "param_overrides": {
+  "voicing_rules.windway_length_mm": 57.0
+ },
+ "build_failed": "Boolean DIFFERENCE failed. EXACT: result not manifold (0 boundary, 1173 non-manifold, 0 inconsistent edges)"
+}

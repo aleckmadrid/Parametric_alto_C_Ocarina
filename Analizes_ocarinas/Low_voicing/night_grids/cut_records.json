@@ -1,0 +1,8102 @@
+{
+ "s3-mH1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.8
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 3.222634451584891,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 3.302634451584891,
+   "most": 4.13834196820409,
+   "tip": 3.3573719390786527
+  },
+  "ramp_rule_kept_mm": 8.125157942122923,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 48000,
+  "cutter_volume_mm3": 2146.2918098017067
+ },
+ "s3-mH2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.4
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 3.414117392728962,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 3.494117392728962,
+   "most": 4.320447511186578,
+   "tip": 3.494177261195867
+  },
+  "ramp_rule_kept_mm": 8.50103554348293,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 49280,
+  "cutter_volume_mm3": 2145.021975303734
+ },
+ "s3-mT1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 1.5,
+    "lip_out": 5.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.522634451584891,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.602634451584891,
+   "most": 3.8183990916038004,
+   "tip": 3.117962607952089
+  },
+  "ramp_rule_kept_mm": 7.467372091876884,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2143.976911841674
+ },
+ "s3-mT2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.595044698396824,
+   "tip": 2.946955927987926
+  },
+  "ramp_rule_kept_mm": 6.997525015120653,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2150.369444001814
+ },
+ "s3-mJ1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.8,
+    "drop": 1.0,
+    "drop_r": 4.0,
+    "drop_shape": "ring"
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 2.848267925297841,
+   "most": 3.4233106443192804,
+   "sides": 3.390604010813341,
+   "back": 3.3471925603327057,
+   "tip": 2.848267925297841
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.0473469842388896,
+   "tip": 2.5999999999999996
+  },
+  "ramp_rule_kept_mm": 6.04445032280017,
+  "ramp_kept_mm": 6.726560841530835,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.376560841530836
+  ],
+  "hole_extent_y_mm": [
+   -6.626910679936076,
+   6.668101758304134
+  ],
+  "bowl_depth_most_mm": 2.4738679027218247,
+  "plastic_under_bowl_least_mm": 3.1186983108255166,
+  "roof_plastic_least_mm": 1.6725002270363212,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 42880,
+  "cutter_volume_mm3": 2290.032887149393
+ },
+ "s3-mJ2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.8,
+    "drop": 1.6,
+    "drop_r": 5.0,
+    "drop_shape": "ring"
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.27361623617172,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 2.3707172433380035,
+   "most": 3.320824096957221,
+   "sides": 2.7707083736374774,
+   "back": 3.232891116175431,
+   "tip": 2.3707172433380035
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.35361623617172,
+   "most": 2.6000000000000005,
+   "tip": 2.35361623617172
+  },
+  "ramp_rule_kept_mm": 5.367516495161732,
+  "ramp_kept_mm": 5.414501126201026,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   15.064501126201026
+  ],
+  "hole_extent_y_mm": [
+   -5.942499965046185,
+   5.9643329094021516
+  ],
+  "bowl_depth_most_mm": 3.1552348163947026,
+  "plastic_under_bowl_least_mm": 2.520009708312891,
+  "roof_plastic_least_mm": 1.6357421529697938,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 40960,
+  "cutter_volume_mm3": 2444.115648721179
+ },
+ "s3-mT3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.3730637127470864,
+   "tip": 2.7759492368598804
+  },
+  "ramp_rule_kept_mm": 6.527677907691254,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2155.244023099394
+ },
+ "s3-mT4": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "lip_c": 0.3
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.595044698396824,
+   "tip": 2.946955927987926
+  },
+  "ramp_rule_kept_mm": 6.997525015120653,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2135.590634018989
+ },
+ "s3-mK1": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6658881469598836,
+   "most": 4.490298556024208,
+   "sides": 4.438961599387464,
+   "back": 4.067480620631554,
+   "tip": 3.665945907437389
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.613676916650338,
+   "tip": 2.981919270652097
+  },
+  "ramp_rule_kept_mm": 7.093588071533597,
+  "ramp_kept_mm": 8.972976150316923,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.622976150316923
+  ],
+  "hole_extent_y_mm": [
+   -7.974320000813394,
+   8.081202035785601
+  ],
+  "bowl_depth_most_mm": 1.324804063072147,
+  "plastic_under_bowl_least_mm": 4.03595248038641,
+  "roof_plastic_least_mm": 1.6921615045110119,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2278.7811035441214
+ },
+ "s3-mK2": {
+  "cfg": {
+   "bowl": {
+    "a": 14.0,
+    "xc": 9.0,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.697298729514797,
+   "most": 4.503984435321763,
+   "sides": 4.449075548923775,
+   "back": 4.050938030525943,
+   "tip": 3.697357062297155
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.6436825931289625,
+   "tip": 3.0133304339943194
+  },
+  "ramp_rule_kept_mm": 7.179891385982765,
+  "ramp_kept_mm": 9.059279441460232,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.709279441460232
+  ],
+  "hole_extent_y_mm": [
+   -7.992604432307717,
+   8.102515340366201
+  ],
+  "bowl_depth_most_mm": 1.3382483802391407,
+  "plastic_under_bowl_least_mm": 4.0173157643513635,
+  "roof_plastic_least_mm": 1.6505418818181303,
+  "rim_extent_xw_mm": [
+   -5.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2414.6940206648446
+ },
+ "s3-mS1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "rim_round": 1.2
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.595044698396824,
+   "tip": 2.946955927987926
+  },
+  "ramp_rule_kept_mm": 6.997525015120653,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 49920,
+  "cutter_volume_mm3": 2123.162765864182
+ },
+ "s3-mS2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 3.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.4427169750910247,
+   "most": 4.284728550198114,
+   "sides": 4.240054058127749,
+   "back": 4.076666211050102,
+   "tip": 3.4427169750910247
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.3864934327595346,
+   "tip": 2.758676688439687
+  },
+  "ramp_rule_kept_mm": 6.480410941282047,
+  "ramp_kept_mm": 8.359796182853865,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.009796182853865
+  ],
+  "hole_extent_y_mm": [
+   -7.698720403106191,
+   7.7843596402925
+  ],
+  "bowl_depth_most_mm": 1.5440881388254013,
+  "plastic_under_bowl_least_mm": 4.061324192392712,
+  "roof_plastic_least_mm": 1.9308092309839329,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2217.9763443200363
+ },
+ "s3-mS3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.44555567218922,
+   "most": 4.2283916059637905,
+   "sides": 4.175324277553302,
+   "back": 4.08856888100946,
+   "tip": 3.445619945554062
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.3480614203259957,
+   "tip": 2.7615932472486984
+  },
+  "ramp_rule_kept_mm": 6.488234303767888,
+  "ramp_kept_mm": 8.367622551579847,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.017622551579848
+  ],
+  "hole_extent_y_mm": [
+   -7.600115636337092,
+   7.68310074200142
+  ],
+  "bowl_depth_most_mm": 1.6259055937266025,
+  "plastic_under_bowl_least_mm": 4.0722242575553205,
+  "roof_plastic_least_mm": 1.9343915024335723,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2197.7591561249105
+ },
+ "s3-mS4": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.3,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.8285396823193873,
+   "most": 4.873597308928168,
+   "sides": 4.80743953017752,
+   "back": 4.156973708457754,
+   "tip": 3.8285396823193873
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.976889852034815,
+   "tip": 3.144499395668051
+  },
+  "ramp_rule_kept_mm": 7.540450117304827,
+  "ramp_kept_mm": 9.419835358876645,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   19.069835358876645
+  ],
+  "hole_extent_y_mm": [
+   -8.500115825816936,
+   8.630159918024457
+  ],
+  "bowl_depth_most_mm": 0.9290240295711971,
+  "plastic_under_bowl_least_mm": 4.105370208660822,
+  "roof_plastic_least_mm": 1.9409806709954243,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2095.399477539788
+ },
+ "s3-mS5": {
+  "cfg": {
+   "bowl": {
+    "a": 13.0,
+    "xc": 10.5,
+    "b": 17.5,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.590666641434654,
+   "most": 4.425588728999718,
+   "sides": 4.3744764856251495,
+   "back": 4.092724095164847,
+   "tip": 3.590666641434654
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5224792301910215,
+   "tip": 2.9066263547833158
+  },
+  "ramp_rule_kept_mm": 6.8868993087770125,
+  "ramp_kept_mm": 8.76628455034883,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.41628455034883
+  ],
+  "hole_extent_y_mm": [
+   -7.87981817315845,
+   7.97663217238774
+  ],
+  "bowl_depth_most_mm": 1.4046261826715885,
+  "plastic_under_bowl_least_mm": 4.056014824538787,
+  "roof_plastic_least_mm": 1.79215231062995,
+  "rim_extent_xw_mm": [
+   -2.5,
+   23.5
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2421.0723314022707
+ },
+ "s3-mM1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 19.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.375013042194768,
+   "sides": 4.326350572486514,
+   "back": 4.111247763902831,
+   "tip": 3.6309254500592303
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.471336956512485,
+   "tip": 2.9468851634078925
+  },
+  "ramp_rule_kept_mm": 6.9975094764071795,
+  "ramp_kept_mm": 8.876894717979,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.526894717979
+  ],
+  "hole_extent_y_mm": [
+   -7.811682007954969,
+   7.903372652453283
+  ],
+  "bowl_depth_most_mm": 1.4633618016070074,
+  "plastic_under_bowl_least_mm": 4.066425534822178,
+  "roof_plastic_least_mm": 1.8736199241180467,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -19.0,
+   19.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2479.625688238963
+ },
+ "s3-mJ3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "drop": 1.0,
+    "drop_r": 10.0,
+    "drop_shape": "ring"
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 2.848267925297841,
+   "most": 3.4233106443192804,
+   "sides": 3.390604010813341,
+   "back": 3.347115028874301,
+   "tip": 2.848267925297841
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.6000000000000005,
+   "tip": 2.5999999999999996
+  },
+  "ramp_rule_kept_mm": 6.04445032280017,
+  "ramp_kept_mm": 6.726560841530835,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.376560841530836
+  ],
+  "hole_extent_y_mm": [
+   -6.626910679936076,
+   6.668101758304134
+  ],
+  "bowl_depth_most_mm": 2.4738679027218247,
+  "plastic_under_bowl_least_mm": 3.1186983108255166,
+  "roof_plastic_least_mm": 1.6578019861315747,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2435.1631732455776
+ },
+ "s3-mG1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 7.25087645003106,
+  "edge_z_mm": {
+   "least": 4.080195375392213,
+   "most": 4.830016431925757,
+   "sides": 4.743439237851745,
+   "back": 4.385806620704447,
+   "tip": 4.080311868386342
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 4.081698393734154,
+   "tip": 3.396285349597853
+  },
+  "ramp_rule_kept_mm": 8.232073953724884,
+  "ramp_kept_mm": 10.111461708307703,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   19.761461708307703
+  ],
+  "hole_extent_y_mm": [
+   -8.371789524646777,
+   8.512908545153664
+  ],
+  "bowl_depth_most_mm": 2.0288141266389834,
+  "plastic_under_bowl_least_mm": 4.375979456356994,
+  "roof_plastic_least_mm": 2.570588976834641,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 46720,
+  "cutter_volume_mm3": 2389.803721250998
+ },
+ "s3-mU1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6309254500592303,
+   "most": 4.500305665051564,
+   "sides": 4.444671789507657,
+   "back": 4.111798957791669,
+   "tip": 3.6309825748099875
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.595044698396824,
+   "tip": 2.946955927987926
+  },
+  "ramp_rule_kept_mm": 6.997525015120653,
+  "ramp_kept_mm": 8.876913121480369,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.52691312148037
+  ],
+  "hole_extent_y_mm": [
+   -7.975409161690417,
+   8.080015132740144
+  ],
+  "bowl_depth_most_mm": 1.3289844887512983,
+  "plastic_under_bowl_least_mm": 4.08704202070383,
+  "roof_plastic_least_mm": 1.9373116909162325,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2150.104322288996
+ },
+ "s3-mU2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.576810536021366,
+   "most": 4.425145173585041,
+   "sides": 4.371725807314395,
+   "back": 4.1319881005874395,
+   "tip": 3.5768690407741808
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5233041437556833,
+   "tip": 2.8928423791059004
+  },
+  "ramp_rule_kept_mm": 6.848846070178544,
+  "ramp_kept_mm": 8.728234217328785,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.378234217328785
+  ],
+  "hole_extent_y_mm": [
+   -7.871148649940996,
+   7.977090862250153
+  ],
+  "bowl_depth_most_mm": 1.409838943453594,
+  "plastic_under_bowl_least_mm": 4.087171362939477,
+  "roof_plastic_least_mm": 2.0554953484042024,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2175.484364371791,
+  "flow": {
+   "tip": {
+    "xw": 18.378234217328785,
+    "y": 0.03428452335904848,
+    "reach_mm": 4.621747197350487,
+    "flow_out_mm": 2.5419609585427683,
+    "rim_from_mm": 4.621747197350487,
+    "rim_to_mm": 5.421747197350487
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 9.562681581583153e-16,
+    "reach_mm": 1.9999999999708962,
+    "flow_out_mm": 1.099999999983993,
+    "rim_from_mm": 1.9999999999708962,
+    "rim_to_mm": 2.799999999970896
+   },
+   "tail": {
+    "xw": 10.040317004453943,
+    "y": 7.977090862250153,
+    "reach_mm": 8.012086484464817,
+    "flow_out_mm": 4.406097152166369,
+    "rim_from_mm": 8.012086484464817,
+    "rim_to_mm": 8.812086484464817
+   },
+   "bulb": {
+    "xw": 9.932451735142097,
+    "y": -7.871148649940996,
+    "reach_mm": 8.112350756739033,
+    "flow_out_mm": 4.461258110496754,
+    "rim_from_mm": 8.112350756739033,
+    "rim_to_mm": 8.912350756739034
+   },
+   "flow_out_least_mm": 1.099999999983993,
+   "flow_out_most_mm": 4.516762422360321
+  }
+ },
+ "s3-mU3": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6118513750818932,
+   "most": 4.416950769303365,
+   "sides": 4.365088145022319,
+   "back": 4.0757740760295595,
+   "tip": 3.611909637939964
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5416354934958836,
+   "tip": 2.9278829856427184
+  },
+  "ramp_rule_kept_mm": 6.945121411893494,
+  "ramp_kept_mm": 8.824509533296476,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.474509533296477
+  ],
+  "hole_extent_y_mm": [
+   -7.8692712691616915,
+   7.977334292663987
+  ],
+  "bowl_depth_most_mm": 1.412233573924759,
+  "plastic_under_bowl_least_mm": 4.036333742179799,
+  "roof_plastic_least_mm": 1.7568535705827226,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2302.560775185698
+ },
+ "s3-mU4": {
+  "cfg": {
+   "bowl": {
+    "a": 14.0,
+    "xc": 9.0,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6436704382704015,
+   "most": 4.4305635282304126,
+   "sides": 4.375742360309404,
+   "back": 4.055647107907324,
+   "tip": 3.6437284200177564
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.570821162384923,
+   "tip": 2.959701776854588
+  },
+  "ramp_rule_kept_mm": 7.0325446987495805,
+  "ramp_kept_mm": 8.911932795056353,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.561932795056354
+  ],
+  "hole_extent_y_mm": [
+   -7.885151597703534,
+   7.996385929001248
+  ],
+  "bowl_depth_most_mm": 1.4213403383681698,
+  "plastic_under_bowl_least_mm": 4.017557528615951,
+  "roof_plastic_least_mm": 1.6754642785677352,
+  "rim_extent_xw_mm": [
+   -5.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2436.177292922221
+ },
+ "s3-mU5": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.576810536021366,
+   "most": 4.425145173585041,
+   "sides": 4.371725807314395,
+   "back": 4.1319881005874395,
+   "tip": 3.5768690407741808
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5233041437556833,
+   "tip": 2.8928423791059004
+  },
+  "ramp_rule_kept_mm": 6.848846070178544,
+  "ramp_kept_mm": 8.728234217328785,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.378234217328785
+  ],
+  "hole_extent_y_mm": [
+   -7.871148649940996,
+   7.977090862250153
+  ],
+  "bowl_depth_most_mm": 1.409838943453594,
+  "plastic_under_bowl_least_mm": 4.087171362939477,
+  "roof_plastic_least_mm": 2.0554953484042024,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2125.0721956350285
+ },
+ "s3-mU6": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 19.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.576810536021366,
+   "most": 4.307180632231756,
+   "sides": 4.260995439316953,
+   "back": 4.131283022205982,
+   "tip": 3.576810536021366
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.4078959670203206,
+   "tip": 2.8927702493700287
+  },
+  "ramp_rule_kept_mm": 6.848829972032421,
+  "ramp_kept_mm": 8.728215213604239,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.37821521360424
+  ],
+  "hole_extent_y_mm": [
+   -7.718810575441032,
+   7.811616758803747
+  ],
+  "bowl_depth_most_mm": 1.5287789354883294,
+  "plastic_under_bowl_least_mm": 4.066664327952547,
+  "roof_plastic_least_mm": 1.970776868065382,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -19.0,
+   19.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2513.198571070345
+ },
+ "s3-mU7": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.576810536021366,
+   "most": 4.425145173585041,
+   "sides": 4.371725807314395,
+   "back": 4.1319881005874395,
+   "tip": 3.5768690407741808
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.301985877876517,
+   "tip": 2.7218356839737248
+  },
+  "ramp_rule_kept_mm": 6.378998951747649,
+  "ramp_kept_mm": 8.728234217328785,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.378234217328785
+  ],
+  "hole_extent_y_mm": [
+   -7.871148649940996,
+   7.977090862250153
+  ],
+  "bowl_depth_most_mm": 1.409838943453594,
+  "plastic_under_bowl_least_mm": 4.087171362939477,
+  "roof_plastic_least_mm": 2.0554953484042024,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2180.551134527686
+ },
+ "s3-mU8": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 17.5,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6118513750818932,
+   "most": 4.347454298241063,
+   "sides": 4.299631416575179,
+   "back": 4.075617755069642,
+   "tip": 3.6118513750818932
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.473964161854466,
+   "tip": 2.927811088430556
+  },
+  "ramp_rule_kept_mm": 6.945103886109964,
+  "ramp_kept_mm": 8.824489127681781,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.47448912768178
+  ],
+  "hole_extent_y_mm": [
+   -7.778775276921596,
+   7.879577025677007
+  ],
+  "bowl_depth_most_mm": 1.487258177288207,
+  "plastic_under_bowl_least_mm": 4.031267233276661,
+  "roof_plastic_least_mm": 1.7414979242393065,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2426.66214283377
+ },
+ "s3-mU9": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 19.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.6118513750818932,
+   "most": 4.297828985203603,
+   "sides": 4.253364709894731,
+   "back": 4.075497758925255,
+   "tip": 3.6118513750818932
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.4258875067239214,
+   "tip": 2.927811088430556
+  },
+  "ramp_rule_kept_mm": 6.945103886109964,
+  "ramp_kept_mm": 8.824489127681781,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.47448912768178
+  ],
+  "hole_extent_y_mm": [
+   -7.71501532175691,
+   7.809718063259349
+  ],
+  "bowl_depth_most_mm": 1.5328201660670455,
+  "plastic_under_bowl_least_mm": 4.027777428448689,
+  "roof_plastic_least_mm": 1.730900282768492,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -19.0,
+   19.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2611.051800311298
+ },
+ "s3-mW1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "under": 3.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 2.9813672257121646,
+   "most": 3.6704759890007845,
+   "sides": 3.504501279915291,
+   "back": 3.644528625252912,
+   "tip": 2.981465440196916
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.607819364431804,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 7.092341155841444,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.742341155841444
+  ],
+  "hole_extent_y_mm": [
+   -6.750120681623115,
+   6.807054067216268
+  ],
+  "bowl_depth_most_mm": 2.3915729616397003,
+  "plastic_under_bowl_least_mm": 3.450253335314991,
+  "roof_plastic_least_mm": 1.9993390975685323,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2329.8943474009325
+ },
+ "s3-mW2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "under": 3.0,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 2.9813672257121646,
+   "most": 3.6704759890007845,
+   "sides": 3.504501279915291,
+   "back": 3.644528625252912,
+   "tip": 2.981465440196916
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.6000000000000005,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 7.092341155841444,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.742341155841444
+  ],
+  "hole_extent_y_mm": [
+   -6.750120681623115,
+   6.807054067216268
+  ],
+  "bowl_depth_most_mm": 2.3915729616397003,
+  "plastic_under_bowl_least_mm": 3.450253335314991,
+  "roof_plastic_least_mm": 1.9993390975685323,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2280.1553064622412
+ },
+ "s3-mW3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.4,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "under": 3.4
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.250721581419929,
+   "most": 3.909091776283457,
+   "sides": 3.859217640398256,
+   "back": 3.789026731017085,
+   "tip": 3.250804083654656
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.9865710041826072,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 7.832358880953864,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.482358880953864
+  ],
+  "hole_extent_y_mm": [
+   -7.186269332359626,
+   7.261956840306555
+  ],
+  "bowl_depth_most_mm": 1.9815185993241968,
+  "plastic_under_bowl_least_mm": 3.6809874514457723,
+  "roof_plastic_least_mm": 2.035394410063663,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2267.833898078156
+ },
+ "s3-mW4": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 17.5,
+    "D": 2.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "under": 3.0,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.0558577901218085,
+   "most": 3.4408822658006093,
+   "sides": 3.3924418428060052,
+   "back": 3.4009812212812354,
+   "tip": 3.055941522074863
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.6000000000000005,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 7.296966901256445,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.946966901256445
+  ],
+  "hole_extent_y_mm": [
+   -6.619122412865973,
+   6.669206588373006
+  ],
+  "bowl_depth_most_mm": 2.448486261993449,
+  "plastic_under_bowl_least_mm": 3.1895175980445374,
+  "roof_plastic_least_mm": 1.7060554820286233,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2622.0800636834188
+ },
+ "s3-mG2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 7.266467377286744,
+  "edge_z_mm": {
+   "least": 4.00600380920805,
+   "most": 4.729954056381902,
+   "sides": 4.654517169914603,
+   "back": 4.382099906752323,
+   "tip": 4.006105838483198
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.7425542783090036,
+   "tip": 3.1510726327587215
+  },
+  "ramp_rule_kept_mm": 7.558343090027263,
+  "ramp_kept_mm": 9.907577940521646,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   19.557577940521647
+  ],
+  "hole_extent_y_mm": [
+   -8.24384447616896,
+   8.38316779115121
+  ],
+  "bowl_depth_most_mm": 2.1140673920550084,
+  "plastic_under_bowl_least_mm": 4.379546211802657,
+  "roof_plastic_least_mm": 2.653274720647094,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2382.3880053209164
+ },
+ "s3-mV1": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 17.5,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.4367176454048596,
+   "most": 4.105047080153599,
+   "sides": 4.063079033467206,
+   "back": 4.058404424401783,
+   "tip": 3.4367771629709742
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.0046318324326626,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 8.343326684611812,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.993326684611812
+  ],
+  "hole_extent_y_mm": [
+   -7.4489145633858405,
+   7.524062485186874
+  ],
+  "bowl_depth_most_mm": 1.743215258864673,
+  "plastic_under_bowl_least_mm": 4.021050494737569,
+  "roof_plastic_least_mm": 1.7332176947767426,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2491.3552614247283
+ },
+ "s3-mV2": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 19.0,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.4367176454048596,
+   "most": 4.0915426900144665,
+   "sides": 4.035285340428988,
+   "back": 4.0583158918778945,
+   "tip": 3.4367176454048596
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 2.983934789491008,
+   "tip": 2.5999999999999996
+  },
+  "ramp_rule_kept_mm": 6.04445032280017,
+  "ramp_kept_mm": 8.343313160009265,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.993313160009265
+  ],
+  "hole_extent_y_mm": [
+   -7.408644644048989,
+   7.4777222955143285
+  ],
+  "bowl_depth_most_mm": 1.7755509004221022,
+  "plastic_under_bowl_least_mm": 4.017958252419571,
+  "roof_plastic_least_mm": 1.7213798381203103,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -19.0,
+   19.0
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2686.240512752645
+ },
+ "s3-mV3": {
+  "cfg": {
+   "bowl": {
+    "a": 13.25,
+    "xc": 9.75,
+    "b": 17.5,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0,
+    "keep_ramp": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.9552295399364077,
+   "most": 4.105047080153599,
+   "sides": 4.063334447900742,
+   "back": 4.072600334076406,
+   "tip": 3.9948483580257736
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.1668965420303397,
+   "tip": 3.1397979997116026
+  },
+  "ramp_rule_kept_mm": 7.527533138074569,
+  "ramp_kept_mm": 9.876764690039343,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   19.526764690039343
+  ],
+  "hole_extent_y_mm": [
+   -7.4489145633858405,
+   7.524062485186874
+  ],
+  "bowl_depth_most_mm": 1.743215258864673,
+  "plastic_under_bowl_least_mm": 4.021050494737569,
+  "roof_plastic_least_mm": 1.7332176947767426,
+  "rim_extent_xw_mm": [
+   -3.5,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2485.2947911440597
+ },
+ "s3-mV4": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 17.5,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.39159784191288,
+   "most": 4.141055199084803,
+   "sides": 4.072480232780799,
+   "back": 4.102041723547308,
+   "tip": 3.3916563973296427
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.040912082809679,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044250975986431,
+  "ramp_kept_mm": 8.219355738903579,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.86935573890358
+  ],
+  "hole_extent_y_mm": [
+   -7.45686126301201,
+   7.528904102882366
+  ],
+  "bowl_depth_most_mm": 1.7401324580728224,
+  "plastic_under_bowl_least_mm": 4.062436399095733,
+  "roof_plastic_least_mm": 1.993806973693756,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 2351.7256819619256,
+  "flow": {
+   "tip": {
+    "xw": 17.86935573890358,
+    "y": 0.03349321361965784,
+    "reach_mm": 5.130647383966789,
+    "flow_out_mm": 2.8218560611817343,
+    "rim_from_mm": 4.130647383966789,
+    "rim_to_mm": 5.730647383966788
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 9.435455347248841e-16,
+    "reach_mm": 1.9999999999708962,
+    "flow_out_mm": 1.099999999983993,
+    "rim_from_mm": 1.399999999983993,
+    "rim_to_mm": 2.5999999999708963
+   },
+   "tail": {
+    "xw": 9.829407080102861,
+    "y": 7.528904102882366,
+    "reach_mm": 9.945894839179346,
+    "flow_out_mm": 5.468610396649755,
+    "rim_from_mm": 8.945894839179346,
+    "rim_to_mm": 10.545894839179345
+   },
+   "bulb": {
+    "xw": 9.498612051028001,
+    "y": -7.45686126301201,
+    "reach_mm": 9.986892790057027,
+    "flow_out_mm": 5.491773769808047,
+    "rim_from_mm": 8.986892790057027,
+    "rim_to_mm": 10.586892790057027
+   },
+   "flow_out_least_mm": 1.099999999983993,
+   "flow_out_most_mm": 5.601344654141968
+  }
+ },
+ "s3-pA1": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.770782657530032,
+   "back": 3.3497567173053997,
+   "sides": 2.9155806165680334,
+   "lip": 0.508215183264173
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006044760012046457,
+  "bowl_depth_most_mm": 3.000400356385984,
+  "plastic_under_bowl_least_mm": 2.70851469039917,
+  "plastic_under_bowl_far_least_mm": 4.687421303293704,
+  "roof_plastic_least_mm": 1.6646049209443547,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4084.3143708816256
+ },
+ "s3-pA2": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.8,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 11.417559282295972,
+  "hole_rim_z_mm": {
+   "least": 2.171935493133213,
+   "back": 3.3006386084343147,
+   "sides": 2.390582973699821,
+   "lip": 0.49731166615196254
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.004102226101120654,
+  "bowl_depth_most_mm": 3.5992475207828027,
+  "plastic_under_bowl_least_mm": 2.1719316784359473,
+  "plastic_under_bowl_far_least_mm": 4.390553687097986,
+  "roof_plastic_least_mm": 1.6260563629051834,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4928.454662827699
+ },
+ "s3-pA3": {
+  "cfg": {
+   "prism": {
+    "a": 11.0,
+    "xc": 9.0,
+    "b": 14.0,
+    "D": 3.4,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.967542866320496,
+  "hole_rim_z_mm": {
+   "least": 2.479446473995214,
+   "back": 3.3335553994068734,
+   "sides": 2.721426066260142,
+   "lip": 0.5017168565987343
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.004767410539358807,
+  "bowl_depth_most_mm": 3.2917365399208016,
+  "plastic_under_bowl_least_mm": 2.4781441688537598,
+  "plastic_under_bowl_far_least_mm": 4.3064121789343375,
+  "roof_plastic_least_mm": 1.652535991409291,
+  "rim_extent_xw_mm": [
+   -2.0,
+   20.0
+  ],
+  "rim_extent_y_mm": [
+   -14.0,
+   14.0
+  ],
+  "cutter_triangles": 52100,
+  "cutter_volume_mm3": 4698.587270408739
+ },
+ "s3-pA4": {
+  "cfg": {
+   "prism": {
+    "a": 9.0,
+    "xc": 7.0,
+    "b": 11.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.821664443471896,
+  "hole_rim_z_mm": {
+   "least": 2.7830750754988114,
+   "back": 3.3239459496823205,
+   "sides": 2.923868638303745,
+   "lip": 0.5106305867162835
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006629703430146461,
+  "bowl_depth_most_mm": 2.9406987199089936,
+  "plastic_under_bowl_least_mm": 2.735458493232727,
+  "plastic_under_bowl_far_least_mm": 5.421548196679474,
+  "roof_plastic_least_mm": 1.6431465253460482,
+  "rim_extent_xw_mm": [
+   -2.0,
+   16.0
+  ],
+  "rim_extent_y_mm": [
+   -11.0,
+   11.0
+  ],
+  "cutter_triangles": 34728,
+  "cutter_volume_mm3": 3534.4025736987364
+ },
+ "s3-pA5": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 1.0,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.4423723655133247,
+   "back": 3.2994363842490353,
+   "sides": 2.62125275305749,
+   "lip": 0.5081200573687722
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006043967004946915,
+  "bowl_depth_most_mm": 3.328810648402691,
+  "plastic_under_bowl_least_mm": 2.3509762287139893,
+  "plastic_under_bowl_far_least_mm": 4.687421303293704,
+  "roof_plastic_least_mm": 1.622801301382728,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4087.19023844258
+ },
+ "s3-pA6": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 4.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 3.7085115384254332,
+   "back": 3.7933739818556793,
+   "sides": 4.034647999454568,
+   "lip": 0.5082181499870839
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.00604527238392516,
+  "bowl_depth_most_mm": 1.9023707791001527,
+  "plastic_under_bowl_least_mm": 3.862283659264513,
+  "plastic_under_bowl_far_least_mm": 4.687421303293704,
+  "roof_plastic_least_mm": 1.831206496904585,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4040.054689618902
+ },
+ "s3-pA7": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 5.0,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.76768016414025,
+   "back": 3.3497567173053997,
+   "sides": 2.9155806165680334,
+   "lip": 0.49227219240061515
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0029638562109092215,
+  "bowl_depth_most_mm": 3.0035028497757654,
+  "plastic_under_bowl_least_mm": 2.70851469039917,
+  "plastic_under_bowl_far_least_mm": 4.814614510255097,
+  "roof_plastic_least_mm": 1.6646049209443547,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4115.48690840535
+ },
+ "s3-pA8": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.3,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.8468707946282934,
+   "back": 3.5308868900412276,
+   "sides": 3.0932861801327594,
+   "lip": 0.5085513009750957
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0061482946666050475,
+  "bowl_depth_most_mm": 2.9243122192877222,
+  "plastic_under_bowl_least_mm": 2.830108165740967,
+  "plastic_under_bowl_far_least_mm": 4.961688946188114,
+  "roof_plastic_least_mm": 1.8304520772829256,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4027.9944819229895
+ },
+ "s3-pA9": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": false
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.7705840447118395,
+   "back": 3.3497567173053997,
+   "sides": 2.9155806165680334,
+   "lip": 0.4653772927388506
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006074246375691095,
+  "bowl_depth_most_mm": 3.000598969204176,
+  "plastic_under_bowl_least_mm": 2.70851469039917,
+  "plastic_outside_core_least_mm": 0.46885030056199684,
+  "thinner_than_rule_and_1p32_mm2": 5.8125,
+  "plastic_under_bowl_far_least_mm": 4.675910878942476,
+  "roof_plastic_least_mm": 1.6646049209443547,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4137.350037118403
+ },
+ "s3-pB1": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.8,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 11.417559282295972,
+  "hole_rim_z_mm": {
+   "least": 2.1717368803150205,
+   "back": 3.3006386084343147,
+   "sides": 2.390582973699821,
+   "lip": 0.4544737756266401
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.004131712464765291,
+  "bowl_depth_most_mm": 3.599446133600995,
+  "plastic_under_bowl_least_mm": 2.171733065617755,
+  "plastic_under_bowl_far_least_mm": 4.379043262746758,
+  "roof_plastic_least_mm": 1.6260563629051834,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4981.490329362791
+ },
+ "s3-pB2": {
+  "cfg": {
+   "prism": {
+    "a": 11.0,
+    "xc": 9.0,
+    "b": 14.0,
+    "D": 3.4,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.967542866320496,
+  "hole_rim_z_mm": {
+   "least": 2.4792478611770217,
+   "back": 3.3335553994068734,
+   "sides": 2.721426066260142,
+   "lip": 0.45887896607341183
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.004796896903003667,
+  "bowl_depth_most_mm": 3.291935152738994,
+  "plastic_under_bowl_least_mm": 2.4781441688537598,
+  "plastic_under_bowl_far_least_mm": 4.294901754583109,
+  "roof_plastic_least_mm": 1.652535991409291,
+  "rim_extent_xw_mm": [
+   -2.0,
+   20.0
+  ],
+  "rim_extent_y_mm": [
+   -14.0,
+   14.0
+  ],
+  "cutter_triangles": 52100,
+  "cutter_volume_mm3": 4753.269291436328
+ },
+ "s3-pB3": {
+  "cfg": {
+   "prism": {
+    "a": 9.0,
+    "xc": 7.0,
+    "b": 11.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.821664443471896,
+  "hole_rim_z_mm": {
+   "least": 2.7830750754988114,
+   "back": 3.3239459496823205,
+   "sides": 2.923868638303745,
+   "lip": 0.4677926961909611
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006659189793791098,
+  "bowl_depth_most_mm": 2.940897332727186,
+  "plastic_under_bowl_least_mm": 2.735458493232727,
+  "plastic_under_bowl_far_least_mm": 5.416486367838644,
+  "roof_plastic_least_mm": 1.6431465253460482,
+  "rim_extent_xw_mm": [
+   -2.0,
+   16.0
+  ],
+  "rim_extent_y_mm": [
+   -11.0,
+   11.0
+  ],
+  "cutter_triangles": 34728,
+  "cutter_volume_mm3": 3577.5690381079635
+ },
+ "s3-pB4": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 1.0,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.4421737526951324,
+   "back": 3.2994363842490353,
+   "sides": 2.62125275305749,
+   "lip": 0.4652821668434497
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006073453368591553,
+  "bowl_depth_most_mm": 3.3290092612208833,
+  "plastic_under_bowl_least_mm": 2.3509762287139893,
+  "plastic_under_bowl_far_least_mm": 4.675910878942476,
+  "roof_plastic_least_mm": 1.622801301382728,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4140.225904756436
+ },
+ "s3-pB5": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.3,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.846672181810101,
+   "back": 3.5308868900412276,
+   "sides": 3.0932861801327594,
+   "lip": 0.46571341044977327
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006177781030249685,
+  "bowl_depth_most_mm": 2.9245108321059146,
+  "plastic_under_bowl_least_mm": 2.830108165740967,
+  "plastic_under_bowl_far_least_mm": 4.950178521836886,
+  "roof_plastic_least_mm": 1.8304520772829256,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4081.030149107291
+ },
+ "s3-pB6": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 8.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.7705840447118395,
+   "back": 3.3497567173053997,
+   "sides": 2.9155806165680334,
+   "lip": 0.4653772927388506
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006074246375691095,
+  "bowl_depth_most_mm": 3.000598969204176,
+  "plastic_under_bowl_least_mm": 2.70851469039917,
+  "plastic_under_bowl_far_least_mm": 4.675910878942476,
+  "roof_plastic_least_mm": 1.6646049209443547,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4147.134113742281
+ },
+ "s3-pB7": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 5.0,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.767414007000812,
+   "back": 3.3497567173053997,
+   "sides": 2.9155806165680334,
+   "lip": 0.4490270473441118
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0029783139279520032,
+  "bowl_depth_most_mm": 3.0037690069152037,
+  "plastic_under_bowl_least_mm": 2.70851469039917,
+  "plastic_under_bowl_far_least_mm": 4.81027421548611,
+  "roof_plastic_least_mm": 1.6646049209443547,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4212.611913074169
+ },
+ "s3-pB8": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.5,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.8252170454992163,
+   "back": 3.3546570855419744,
+   "sides": 2.9600060184126624,
+   "lip": 0.4653779787972457
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006074365129339343,
+  "bowl_depth_most_mm": 2.9459659684167994,
+  "plastic_under_bowl_least_mm": 2.7899961471557617,
+  "plastic_under_bowl_far_least_mm": 4.675910878942476,
+  "roof_plastic_least_mm": 1.6680497432947834,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4135.2150715972975
+ },
+ "s3-pC1": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.7716698841142127,
+   "back": 3.3506040561111017,
+   "sides": 2.9166214779584387,
+   "lip": 0.47247741371899565
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006074246375691095,
+  "bowl_depth_most_mm": 2.999513129801803,
+  "plastic_under_bowl_least_mm": 2.709614081980588,
+  "plastic_outside_core_least_mm": 0.5008045188897976,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.676686083563998,
+  "roof_plastic_least_mm": 1.66545322370665,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4135.991578459295
+ },
+ "s3-pC2": {
+  "cfg": {
+   "prism": {
+    "a": 11.0,
+    "xc": 9.0,
+    "b": 14.0,
+    "D": 3.4,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.967542866320496,
+  "hole_rim_z_mm": {
+   "least": 2.4804909080202266,
+   "back": 3.334407401034386,
+   "sides": 2.7225625990656406,
+   "lip": 0.4668578596605928
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.004796896903003667,
+  "bowl_depth_most_mm": 3.290692105895789,
+  "plastic_under_bowl_least_mm": 2.47936741740668,
+  "plastic_outside_core_least_mm": 0.4921873735109902,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.295780782830593,
+  "roof_plastic_least_mm": 1.6533877814504385,
+  "rim_extent_xw_mm": [
+   -2.0,
+   20.0
+  ],
+  "rim_extent_y_mm": [
+   -14.0,
+   14.0
+  ],
+  "cutter_triangles": 52102,
+  "cutter_volume_mm3": 4751.079579882888
+ },
+ "s3-pC3": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 1.0,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.4434401291579793,
+   "back": 3.3002983849181695,
+   "sides": 2.6224396771668137,
+   "lip": 0.4723984527359693
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006073453368591553,
+  "bowl_depth_most_mm": 3.3277428847580364,
+  "plastic_under_bowl_least_mm": 2.352280586836716,
+  "plastic_outside_core_least_mm": 0.5006267933519386,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.676686083563998,
+  "roof_plastic_least_mm": 1.6236618067215032,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4138.865411615231
+ },
+ "s3-pC4": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 8.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.7716698841142127,
+   "back": 3.3506040561111017,
+   "sides": 2.9166214779584387,
+   "lip": 0.47247741371899565
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006074246375691095,
+  "bowl_depth_most_mm": 2.999513129801803,
+  "plastic_under_bowl_least_mm": 2.709614081980588,
+  "plastic_outside_core_least_mm": 0.5008045188897976,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.676686083563998,
+  "roof_plastic_least_mm": 1.66545322370665,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4145.773274481471
+ },
+ "s3-pC5": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 10.14799762549124,
+  "hole_rim_z_mm": {
+   "least": 2.7718684033150733,
+   "back": 3.3506040561111017,
+   "sides": 2.9166214779584387,
+   "lip": 0.5140846822918933
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.006044760012046457,
+  "bowl_depth_most_mm": 2.9993146106009423,
+  "plastic_under_bowl_least_mm": 2.709614081980588,
+  "plastic_outside_core_least_mm": 0.5172089545223127,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.688193751573376,
+  "roof_plastic_least_mm": 1.66545322370665,
+  "rim_extent_xw_mm": [
+   -2.0,
+   18.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 44586,
+  "cutter_volume_mm3": 4083.8708921199336
+ },
+ "s3-qP1": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.423942643587967,
+  "hole_rim_z_mm": {
+   "least": 2.4200342433527373,
+   "back": 3.2916493837616416,
+   "sides": 2.964621228870582,
+   "lip": 0.47963031553374147
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0075589843648729005,
+  "bowl_depth_most_mm": 2.6239581844573308,
+  "plastic_under_bowl_least_mm": 2.420026613958206,
+  "plastic_outside_core_least_mm": 0.5124602077548412,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.617336862107558,
+  "roof_plastic_least_mm": 1.6180186911194459,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.40298008984158,
+   9.40298008984158
+  ],
+  "cutter_triangles": 38376,
+  "cutter_volume_mm3": 3259.210118313726
+ },
+ "s3-qP2": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 16.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.590177403996602,
+  "hole_rim_z_mm": {
+   "least": 2.4158513168870215,
+   "back": 3.291451458310526,
+   "sides": 2.928674725556608,
+   "lip": 0.47776474412830783
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.007123563635011765,
+  "bowl_depth_most_mm": 2.6414508109379478,
+  "plastic_under_bowl_least_mm": 2.4158436874924902,
+  "plastic_outside_core_least_mm": 0.5094740166281224,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.015883321239725,
+  "roof_plastic_least_mm": 1.6178607952771498,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -9.40298008984158,
+   9.40298008984158
+  ],
+  "cutter_triangles": 44644,
+  "cutter_volume_mm3": 4181.361689103134
+ },
+ "s3-qP3": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.423942643587967,
+  "hole_rim_z_mm": {
+   "least": 2.4200342433527373,
+   "back": 3.2916493837616416,
+   "sides": 2.964621228870582,
+   "lip": 0.5214647973875474
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.007529498001228263,
+  "bowl_depth_most_mm": 2.6239581844573308,
+  "plastic_under_bowl_least_mm": 2.420026613958206,
+  "plastic_outside_core_least_mm": 0.5298872786349421,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.617336862107558,
+  "roof_plastic_least_mm": 1.6180186911194459,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.40298008984158,
+   9.40298008984158
+  ],
+  "cutter_triangles": 38376,
+  "cutter_volume_mm3": 3207.394643033928
+ },
+ "s3-oB1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 318,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.576814440963789,
+   "most": 4.420084633352234,
+   "sides": 4.367266684891675,
+   "back": 4.130738664744422,
+   "tip": 3.576814440963789
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.523397318604709,
+   "tip": 2.8927741543124514
+  },
+  "ramp_rule_kept_mm": 6.848840700773556,
+  "ramp_kept_mm": 8.72822594234537,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.37822594234537
+  ],
+  "hole_extent_y_mm": [
+   -7.798616793345731,
+   7.902341048337924
+  ],
+  "bowl_depth_most_mm": 1.4224140043468285,
+  "plastic_under_bowl_least_mm": 4.0886370021264975,
+  "roof_plastic_least_mm": 2.0483797123268075,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.335451971011751,
+  "cutter_triangles": 74412,
+  "cutter_volume_mm3": 2172.498805910946
+ },
+ "s3-oB2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 314,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.5768280679825684,
+   "most": 4.404851063108071,
+   "sides": 4.354448617545826,
+   "back": 4.130996704603987,
+   "tip": 3.5768280679825684
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.524443626801956,
+   "tip": 2.8927877813312306
+  },
+  "ramp_rule_kept_mm": 6.848878140699943,
+  "ramp_kept_mm": 8.728263382271761,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.37826338227176
+  ],
+  "hole_extent_y_mm": [
+   -7.567736822428507,
+   7.662463362748257
+  ],
+  "bowl_depth_most_mm": 1.4373406155151534,
+  "plastic_under_bowl_least_mm": 4.0836781818154195,
+  "roof_plastic_least_mm": 2.032267019849169,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.118152829912902,
+  "cutter_triangles": 73476,
+  "cutter_volume_mm3": 2162.4836918113547
+ },
+ "s3-oB3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 17.5,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 314,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.391614717477932,
+   "most": 4.132084922352806,
+   "sides": 4.0667339838058165,
+   "back": 4.101392336216706,
+   "tip": 3.391614717477932
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.0512654538548465,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.04445032280017,
+  "ramp_kept_mm": 8.219393883978741,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.86939388397874
+  ],
+  "hole_extent_y_mm": [
+   -7.175374681960092,
+   7.233865539491198
+  ],
+  "bowl_depth_most_mm": 1.7569255184078045,
+  "plastic_under_bowl_least_mm": 4.059765760419392,
+  "roof_plastic_least_mm": 1.9827054519251486,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.118152829912902,
+  "cutter_triangles": 76616,
+  "cutter_volume_mm3": 2340.848982273008
+ },
+ "s3-oP1": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 314,
+  "z_cap_mm": 9.581880300753674,
+  "hole_rim_z_mm": {
+   "least": 2.3662817532148415,
+   "back": 3.2893938924057875,
+   "sides": 2.9535606363210034,
+   "lip": 0.47911298579751943
+  },
+  "chamber_z_under_rim_mm": -0.1906603006216196,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.474615110479512
+  },
+  "pin_error_mm": 0.007628264183803024,
+  "bowl_depth_most_mm": 2.602915286028143,
+  "plastic_under_bowl_least_mm": 2.366277938517576,
+  "plastic_outside_core_least_mm": 0.6813914349464844,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.627487054959917,
+  "roof_plastic_least_mm": 1.6162183688234313,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.118152829912901,
+   9.118152829912901
+  ],
+  "cutter_triangles": 37444,
+  "cutter_volume_mm3": 3231.936542288604
+ },
+ "s3-oP2": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 6.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 318,
+  "z_cap_mm": 9.499881623676508,
+  "hole_rim_z_mm": {
+   "least": 2.41708299742428,
+   "back": 3.290417392480687,
+   "sides": 2.9533565450959247,
+   "lip": 0.47707456729858455
+  },
+  "chamber_z_under_rim_mm": -0.17831862744667548,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.007565766126884199,
+  "bowl_depth_most_mm": 2.7334505578541552,
+  "plastic_under_bowl_least_mm": 2.417079182727014,
+  "plastic_outside_core_least_mm": 0.616328160240876,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.619769664091037,
+  "roof_plastic_least_mm": 1.6163053401324832,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.33545197101175,
+   9.33545197101175
+  ],
+  "cutter_triangles": 38362,
+  "cutter_volume_mm3": 3245.664202004387
+ },
+ "s3-qA3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 19.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.502575347860741,
+  "edge_z_mm": {
+   "least": 3.6150964892912696,
+   "most": 5.000890700472518,
+   "sides": 4.926976756855903,
+   "back": 4.055114442632092,
+   "tip": 3.61517145415923
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.921716828182036,
+   "tip": 2.760138110417134
+  },
+  "ramp_rule_kept_mm": 6.484236262365444,
+  "ramp_kept_mm": 8.833471492068261,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.48347149206826
+  ],
+  "hole_extent_y_mm": [
+   -8.672741162770794,
+   8.84443354721791
+  ],
+  "bowl_depth_most_mm": 1.1252830888988266,
+  "plastic_under_bowl_least_mm": 4.043084978302933,
+  "roof_plastic_least_mm": 1.95187964779588,
+  "rim_extent_xw_mm": [
+   -2.0,
+   28.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 2327.042717635358
+ },
+ "s3-qA1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 16.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.537500363209474,
+  "edge_z_mm": {
+   "least": 3.7329729354204026,
+   "most": 5.19016492483206,
+   "sides": 5.1138893882331065,
+   "back": 4.055114442632092,
+   "tip": 3.73304905301082
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 4.125747023437808,
+   "tip": 2.8780157507113002
+  },
+  "ramp_rule_kept_mm": 6.808109369069479,
+  "ramp_kept_mm": 9.157344484907311,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.80734448490731
+  ],
+  "hole_extent_y_mm": [
+   -8.944566320586958,
+   9.141078902629282
+  ],
+  "bowl_depth_most_mm": 1.1252830888988266,
+  "plastic_under_bowl_least_mm": 4.043084978302933,
+  "roof_plastic_least_mm": 1.95187964779588,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 1948.466676310627
+ },
+ "s3-qA4": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.4,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 16.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.5377026771580695,
+  "edge_z_mm": {
+   "least": 3.6278332369910644,
+   "most": 5.068326808931305,
+   "sides": 4.989978321844107,
+   "back": 4.044167245848497,
+   "tip": 3.6279265328598074
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 4.013335912428321,
+   "tip": 2.7728931937901997
+  },
+  "ramp_rule_kept_mm": 6.519281318136789,
+  "ramp_kept_mm": 8.868516535001776,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.518516535001776
+  ],
+  "hole_extent_y_mm": [
+   -8.748035187853061,
+   8.947413936050006
+  ],
+  "bowl_depth_most_mm": 1.2558803084389076,
+  "plastic_under_bowl_least_mm": 4.031731086885315,
+  "roof_plastic_least_mm": 1.871590612157148,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 1962.8250839999125
+ },
+ "s3-qA5": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 16.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    },
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.547794137243906,
+  "edge_z_mm": {
+   "least": 3.7329729354204026,
+   "most": 5.19016492483206,
+   "sides": 5.1138893882331065,
+   "back": 4.055114442632092,
+   "tip": 3.73304905301082
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 4.125747023437808,
+   "tip": 2.8780157507113002
+  },
+  "ramp_rule_kept_mm": 6.808109369069479,
+  "ramp_kept_mm": 9.157344484907311,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.80734448490731
+  ],
+  "hole_extent_y_mm": [
+   -8.944566320586958,
+   9.141078902629282
+  ],
+  "bowl_depth_most_mm": 1.1252830888988266,
+  "plastic_under_bowl_least_mm": 4.043084978302933,
+  "roof_plastic_least_mm": 1.95187964779588,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 78080,
+  "cutter_volume_mm3": 1906.6444987587993
+ },
+ "s3-oC1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 16.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 314,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.541653748283837,
+  "edge_z_mm": {
+   "least": 3.7392749094015496,
+   "most": 5.162018250720575,
+   "sides": 5.085302841224307,
+   "back": 4.052517515629235,
+   "tip": 3.7392749094015496
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 4.12231780074012,
+   "tip": 2.8842245510873776
+  },
+  "ramp_rule_kept_mm": 6.825350858967367,
+  "ramp_kept_mm": 9.17458241093214,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.82458241093214
+  ],
+  "hole_extent_y_mm": [
+   -8.632340015776204,
+   8.811792229029402
+  ],
+  "bowl_depth_most_mm": 1.1371938780658786,
+  "plastic_under_bowl_least_mm": 4.040303825324159,
+  "roof_plastic_least_mm": 1.930564402798363,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -10.118152829912901,
+   10.118152829912901
+  ],
+  "widest_xw_mm": 4.118152829912902,
+  "cutter_triangles": 73476,
+  "cutter_volume_mm3": 1923.8165350596007
+ },
+ "s3-qA2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 16.0,
+     "tip_r": 8.0,
+     "p_up": 2.0,
+     "p_down": 1.0
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 320,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.537534585386968,
+  "edge_z_mm": {
+   "least": 3.825123557215556,
+   "most": 5.296981361089273,
+   "sides": 5.2185202560616135,
+   "back": 4.055114442632092,
+   "tip": 3.8251876511145375
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 4.226937339338769,
+   "tip": 2.9701543810749067
+  },
+  "ramp_rule_kept_mm": 7.061263609253169,
+  "ramp_kept_mm": 9.410498636455783,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   19.060498636455783
+  ],
+  "hole_extent_y_mm": [
+   -9.114986078277946,
+   9.310971045670923
+  ],
+  "bowl_depth_most_mm": 1.1153826249918817,
+  "plastic_under_bowl_least_mm": 4.043084978302933,
+  "roof_plastic_least_mm": 1.95187964779588,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "widest_xw_mm": 4.402980089841581,
+  "cutter_triangles": 74880,
+  "cutter_volume_mm3": 1939.2389355646858
+ },
+ "s3-qP4": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.423942643587967,
+  "hole_rim_z_mm": {
+   "least": 2.4200326824491833,
+   "back": 3.291648570960578,
+   "sides": 2.964598846486267,
+   "lip": 0.4796303148649668
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0075589825425661505,
+  "bowl_depth_most_mm": 2.623959018447399,
+  "plastic_under_bowl_least_mm": 2.420025053054652,
+  "plastic_outside_core_least_mm": 0.5124602077548412,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.617336862107558,
+  "roof_plastic_least_mm": 1.6180185117169228,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.40298008984158,
+   9.40298008984158
+  ],
+  "cutter_triangles": 38378,
+  "cutter_volume_mm3": 3259.9756147480366
+ },
+ "s3-qP5": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 16.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.590177403996602,
+  "hole_rim_z_mm": {
+   "least": 2.4158497301580546,
+   "back": 3.2914506545937288,
+   "sides": 2.9286515330834475,
+   "lip": 0.47776474290879034
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.007123561812705015,
+  "bowl_depth_most_mm": 2.6414509301007465,
+  "plastic_under_bowl_least_mm": 2.4158421007635233,
+  "plastic_outside_core_least_mm": 0.5094740141499141,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.015883321239725,
+  "roof_plastic_least_mm": 1.6178606173404684,
+  "rim_extent_xw_mm": [
+   -2.0,
+   25.65
+  ],
+  "rim_extent_y_mm": [
+   -9.40298008984158,
+   9.40298008984158
+  ],
+  "cutter_triangles": 44642,
+  "cutter_volume_mm3": 4182.201414725064
+ },
+ "s3-qP6": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 6.0,
+     "down": 12.0,
+     "tip_r": 5.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 320,
+  "z_cap_mm": 9.26262095112179,
+  "hole_rim_z_mm": {
+   "least": 2.368170984415664,
+   "back": 3.2913403490400213,
+   "sides": 2.8537918275124747,
+   "lip": 0.47953491207954574
+  },
+  "chamber_z_under_rim_mm": -0.19364550709724426,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.0075570105030815515,
+  "bowl_depth_most_mm": 2.7180603647941988,
+  "plastic_under_bowl_least_mm": 2.368170984415664,
+  "plastic_outside_core_least_mm": 0.5122661693995236,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.617336862107558,
+  "roof_plastic_least_mm": 1.6180078700522116,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -10.40298008984158,
+   10.40298008984158
+  ],
+  "cutter_triangles": 41832,
+  "cutter_volume_mm3": 3429.2047926721657
+ },
+ "s3-oP3": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 314,
+  "z_cap_mm": 9.581880300753674,
+  "hole_rim_z_mm": {
+   "least": 2.3662791301054904,
+   "back": 3.2893933784905074,
+   "sides": 2.953221879550672,
+   "lip": 0.4685071925427785
+  },
+  "chamber_z_under_rim_mm": -0.1906603006216196,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.474615110479512
+  },
+  "pin_error_mm": 0.00763637195655531,
+  "bowl_depth_most_mm": 2.602918145363393,
+  "plastic_under_bowl_least_mm": 2.3662753154082248,
+  "plastic_outside_core_least_mm": 0.6162723890470334,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.629645592299225,
+  "roof_plastic_least_mm": 1.6162182450532927,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.118152829912901,
+   9.118152829912901
+  ],
+  "cutter_triangles": 37444,
+  "cutter_volume_mm3": 3281.7975051910776
+ },
+ "s3-oP4": {
+  "cfg": {
+   "prism": {
+    "a": 10.0,
+    "xc": 8.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true,
+    "contour": {
+     "back": 2.0,
+     "side": 5.0,
+     "down": 12.0,
+     "tip_r": 4.0,
+     "p_up": 2.0,
+     "p_down": 1.3
+    }
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 318,
+  "z_cap_mm": 9.499881623676508,
+  "hole_rim_z_mm": {
+   "least": 2.4170806325628327,
+   "back": 3.2904168668225826,
+   "sides": 2.953316408785555,
+   "lip": 0.4626195147535593
+  },
+  "chamber_z_under_rim_mm": -0.17831862744667548,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4746151104795127
+  },
+  "pin_error_mm": 0.007577490192357095,
+  "bowl_depth_most_mm": 2.73345067699245,
+  "plastic_under_bowl_least_mm": 2.417076817865567,
+  "plastic_outside_core_least_mm": 0.5565662362481516,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.619769664091037,
+  "roof_plastic_least_mm": 1.616305287676782,
+  "rim_extent_xw_mm": [
+   -2.0,
+   21.65
+  ],
+  "rim_extent_y_mm": [
+   -9.33545197101175,
+   9.33545197101175
+  ],
+  "cutter_triangles": 38362,
+  "cutter_volume_mm3": 3297.3738269913265
+ },
+ "s3-oB4": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 314,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.5768280679825684,
+   "most": 4.404851063108071,
+   "sides": 4.354448617545826,
+   "back": 4.130996704603987,
+   "tip": 3.5768280679825684
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.310264771703546,
+   "tip": 2.721777709668396
+  },
+  "ramp_rule_kept_mm": 6.379031830306991,
+  "ramp_kept_mm": 8.728263382271761,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   18.37826338227176
+  ],
+  "hole_extent_y_mm": [
+   -7.567736822428507,
+   7.662463362748257
+  ],
+  "bowl_depth_most_mm": 1.4373406155151534,
+  "plastic_under_bowl_least_mm": 4.0836781818154195,
+  "roof_plastic_least_mm": 2.032267019849169,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.118152829912902,
+  "cutter_triangles": 73476,
+  "cutter_volume_mm3": 2167.9361643671787
+ },
+ "s3-oB5": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 17.5,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 1.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 318,
+  "z_kept_exactly_mm": 2.5199999999999996,
+  "z_cap_mm": 6.452175866607311,
+  "edge_z_mm": {
+   "least": 3.39160166257061,
+   "most": 4.138931228267029,
+   "sides": 4.070181993455285,
+   "back": 4.100662728685787,
+   "tip": 3.39160166257061
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.5999999999999996,
+   "most": 3.0430688743591694,
+   "tip": 2.5999999999999996
+  },
+  "ramp_rule_kept_mm": 6.04445032280017,
+  "ramp_kept_mm": 8.219358015915661,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.86935801591566
+  ],
+  "hole_extent_y_mm": [
+   -7.386895644458003,
+   7.458733627839248
+  ],
+  "bowl_depth_most_mm": 1.7401314119657068,
+  "plastic_under_bowl_least_mm": 4.063947053170475,
+  "roof_plastic_least_mm": 1.9844270593037523,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -17.5,
+   17.5
+  ],
+  "widest_xw_mm": 4.335451971011751,
+  "cutter_triangles": 77592,
+  "cutter_volume_mm3": 2349.205275763674
+ },
+ "s3-oS3": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.4852972924243653,
+   "most": 4.472488463437184,
+   "sides": 4.398096162314455,
+   "back": 4.19972907819697,
+   "tip": 3.485360059561207
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5870246043733105,
+   "tip": 2.801330705628191
+  },
+  "ramp_rule_kept_mm": 6.597414508913669,
+  "ramp_kept_mm": 8.47679892610347,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.36679892610347
+  ],
+  "hole_extent_y_mm": [
+   -8.01036294415391,
+   8.120376904485386
+  ],
+  "bowl_depth_most_mm": 1.412386361508533,
+  "plastic_under_bowl_least_mm": 4.187088143375808,
+  "roof_plastic_least_mm": 2.301384347103703,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 59436,
+  "cutter_volume_mm3": 2165.363189224538,
+  "flow": {
+   "tip": {
+    "xw": 17.36679892610347,
+    "y": 0.03692724701662822,
+    "reach_mm": 5.633194561931305,
+    "flow_out_mm": 3.098257009062218,
+    "rim_from_mm": 5.633194561931305,
+    "rim_to_mm": 6.4331945619313045
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 9.949749527283245e-16,
+    "reach_mm": 1.9999999999708962,
+    "flow_out_mm": 1.099999999983993,
+    "rim_from_mm": 1.9999999999708962,
+    "rim_to_mm": 2.799999999970896
+   },
+   "tail": {
+    "xw": 9.208577492702412,
+    "y": 8.120376904485386,
+    "reach_mm": 7.794004082650645,
+    "flow_out_mm": 4.285023166267249,
+    "rim_from_mm": 7.794004082650645,
+    "rim_to_mm": 8.594004082650645
+   },
+   "bulb": {
+    "xw": 9.109916648047225,
+    "y": -8.01036294415391,
+    "reach_mm": 7.890393883775687,
+    "flow_out_mm": 4.337830886450392,
+    "rim_from_mm": 7.890393883775687,
+    "rim_to_mm": 8.690393883775688
+   },
+   "flow_out_least_mm": 1.099999999983993,
+   "flow_out_most_mm": 4.552702367396283
+  }
+ },
+ "s3-xB1": {
+  "cfg": {
+   "bowl": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.8,
+    "lip_out": 2.5,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 3.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 3.0590165880495697,
+  "z_cap_mm": 6.404475232683811,
+  "edge_z_mm": {
+   "least": 3.4126327027101064,
+   "most": 4.768364093625129,
+   "sides": 4.675715483686041,
+   "back": 4.211482895596692,
+   "tip": 3.412719570891931
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 3.1390165880495697,
+   "most": 4.4205854854000375,
+   "tip": 3.139107864909673
+  },
+  "ramp_rule_kept_mm": 7.525464052381679,
+  "ramp_kept_mm": 8.277217721470752,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.167217721470752
+  ],
+  "hole_extent_y_mm": [
+   -8.387701289520287,
+   8.536297231988254
+  ],
+  "bowl_depth_most_mm": 1.4390753522970394,
+  "plastic_under_bowl_least_mm": 4.20649201770214,
+  "roof_plastic_least_mm": 2.4015254143351243,
+  "rim_extent_xw_mm": [
+   -2.0,
+   24.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 64516,
+  "cutter_volume_mm3": 2149.840852095785,
+  "flow": {
+   "tip": {
+    "xw": 17.167217721470752,
+    "y": 0.03644661940425768,
+    "reach_mm": 6.832676704372716,
+    "flow_out_mm": 2.5,
+    "rim_from_mm": 3.832676704372716,
+    "rim_to_mm": 8.632676704372717
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 9.986306236121547e-16,
+    "reach_mm": 1.999999999994543,
+    "flow_out_mm": 1.0999999999969987,
+    "rim_from_mm": 1.3999999999969988,
+    "rim_to_mm": 3.799999999994543
+   },
+   "tail": {
+    "xw": 9.093782105961322,
+    "y": 8.536297231988254,
+    "reach_mm": 4.323186946627175,
+    "flow_out_mm": 2.377746618269667,
+    "rim_from_mm": 2.677746618269667,
+    "rim_to_mm": 6.123186946627174
+   },
+   "bulb": {
+    "xw": 8.972193295237659,
+    "y": -8.387701289520287,
+    "reach_mm": 4.453170953736844,
+    "flow_out_mm": 2.4475451922421,
+    "rim_from_mm": 2.7475451922420997,
+    "rim_to_mm": 6.253170953736844
+   },
+   "flow_out_least_mm": 1.0999999999969987,
+   "flow_out_most_mm": 2.5
+  }
+ },
+ "s3-xB2": {
+  "cfg": {
+   "bowl": {
+    "a": 12.0,
+    "xc": 10.0,
+    "b": 13.5,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 0.6,
+    "lip_out": 1.5,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 4.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 3.299688680662264,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.5849007666576647,
+   "most": 4.648632005928083,
+   "sides": 4.576874279827105,
+   "back": 4.191475974356601,
+   "tip": 3.5849882089998566
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 3.379688680662264,
+   "most": 4.377025479658911,
+   "tip": 3.3797794716696234
+  },
+  "ramp_rule_kept_mm": 8.186714135881715,
+  "ramp_kept_mm": 8.750529271872796,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.640529271872797
+  ],
+  "hole_extent_y_mm": [
+   -8.262463120971804,
+   8.399161146076098
+  ],
+  "bowl_depth_most_mm": 1.1971256063297373,
+  "plastic_under_bowl_least_mm": 4.186835243293951,
+  "roof_plastic_least_mm": 2.3602697610083188,
+  "rim_extent_xw_mm": [
+   -2.0,
+   22.0
+  ],
+  "rim_extent_y_mm": [
+   -13.5,
+   13.5
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 65532,
+  "cutter_volume_mm3": 2091.983401012631
+ },
+ "s3-xB3": {
+  "cfg": {
+   "bowl": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 15.0,
+    "D": 2.0,
+    "p": 2.0,
+    "q": 1.5,
+    "lip": 1.2,
+    "lip_out": 4.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 2.944271814527832,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.4346959865186357,
+   "most": 4.731786069202849,
+   "sides": 4.609266559478046,
+   "back": 4.340782149330547,
+   "tip": 3.4347956456709645
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 3.024271814527832,
+   "most": 4.25057189440908,
+   "tip": 3.024378067535212
+  },
+  "ramp_rule_kept_mm": 7.210241624962258,
+  "ramp_kept_mm": 8.337872181244851,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.22787218124485
+  ],
+  "hole_extent_y_mm": [
+   -8.272057625839203,
+   8.411470960628703
+  ],
+  "bowl_depth_most_mm": 1.4061205679084336,
+  "plastic_under_bowl_least_mm": 4.298331178290105,
+  "roof_plastic_least_mm": 2.334021035605311,
+  "rim_extent_xw_mm": [
+   -2.0,
+   24.0
+  ],
+  "rim_extent_y_mm": [
+   -15.0,
+   15.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 64008,
+  "cutter_volume_mm3": 2246.568649712523
+ },
+ "s3-xC1": {
+  "cfg": {
+   "prism": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.5,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "sig": 2.5,
+    "roof": 1.6,
+    "labium_floor": true
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "prism_bowl",
+  "solver": "MANIFOLD",
+  "ring_points": 254,
+  "z_cap_mm": 8.59542993847176,
+  "hole_rim_z_mm": {
+   "least": 3.198066249088776,
+   "back": 3.6027004118422856,
+   "sides": 3.38108598428601,
+   "lip": 0.45143718696190416
+  },
+  "chamber_z_under_rim_mm": -0.15762467817826706,
+  "wall_at_window_rule_mm": 4.0,
+  "rule_flare_starts_mm": {
+   "labium_half": 0.4,
+   "windway_half": 2.4216001904339772
+  },
+  "pin_error_mm": 0.005838246126611102,
+  "bowl_depth_most_mm": 2.5627827499346614,
+  "plastic_under_bowl_least_mm": 3.1980548049969793,
+  "plastic_outside_core_least_mm": 0.5339323798397915,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.226658884299511,
+  "roof_plastic_least_mm": 1.9369095139973793,
+  "rim_extent_xw_mm": [
+   -2.0,
+   24.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "cutter_triangles": 56164,
+  "cutter_volume_mm3": 4267.070058338175
+ },
+ "s3-xC3": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "pow",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.84912490040111,
+   "back": 3.4236709791091395,
+   "sides": 2.921912397060032,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7794570595908583,
+  "depth_at_window_sides_mm": 2.5765037699791056,
+  "plastic_under_bowl_least_mm": 2.84912490040111,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.696903939628866,
+  "roof_plastic_least_mm": 1.7672749611598815,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2685.102193334588
+ },
+ "s3-xF1": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.84912490040111,
+   "back": 3.4521817473551932,
+   "sides": 2.921912397060032,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7794570595908583,
+  "depth_at_window_sides_mm": 2.5765037699791056,
+  "plastic_under_bowl_least_mm": 2.84912490040111,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.696903939628866,
+  "roof_plastic_least_mm": 1.8704994487879607,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2658.5590025601905
+ },
+ "s3-xF2": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.8990965653085308,
+   "back": 3.5949990192526338,
+   "sides": 2.9366335186505,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7794570595908583,
+  "depth_at_window_sides_mm": 2.561782648388638,
+  "plastic_under_bowl_least_mm": 2.8677803402518967,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.696903939628866,
+  "roof_plastic_least_mm": 1.997914528494411,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2621.901816327951
+ },
+ "s3-xC4": {
+  "cfg": {
+   "rays": {
+    "a": 10.5,
+    "xc": 8.5,
+    "b": 12.5,
+    "D": 2.6,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.5186180200432515,
+  "hole_rim_z_mm": {
+   "least": 3.0718727024645602,
+   "back": 3.505402022879268,
+   "sides": 3.219778894298582,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.412266048903975,
+  "depth_at_window_sides_mm": 2.278637272740556,
+  "plastic_under_bowl_least_mm": 3.0718727024645602,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.994910680483732,
+  "roof_plastic_least_mm": 1.9245651569003814,
+  "rim_extent_xw_mm": [
+   -2.000000000000007,
+   19.00000000000001
+  ],
+  "rim_extent_y_mm": [
+   -12.4999962853462,
+   12.4999962853462
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 1958.95277828523
+ },
+ "s3-xC5": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 8.0,
+    "sig_y": 5.0,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.84912490040111,
+   "back": 3.4521817473551932,
+   "sides": 2.914862042456666,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.782114487061767,
+  "depth_at_window_sides_mm": 2.583554124582472,
+  "plastic_under_bowl_least_mm": 2.84912490040111,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.623786438777717,
+  "roof_plastic_least_mm": 1.8704994487879607,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2728.4757462597486
+ },
+ "s3-xC6": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 3.353169473566567,
+   "back": 3.6173019639005046,
+   "sides": 3.550935256240607,
+   "lip": 0.4303308528555168
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.0837507461848173,
+  "depth_at_window_sides_mm": 1.9474809107985303,
+  "plastic_under_bowl_least_mm": 3.353161844172036,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.093868466220649,
+  "roof_plastic_least_mm": 2.020945288558991,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2553.145682785208
+ },
+ "s3-xF3": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.8990965653085308,
+   "back": 3.5949990192526338,
+   "sides": 2.9366335186505,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7794570595908583,
+  "depth_at_window_sides_mm": 2.561782648388638,
+  "plastic_under_bowl_least_mm": 2.8677803402518967,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.696903939628866,
+  "roof_plastic_least_mm": 1.997914528494411,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2621.7065917064397
+ },
+ "s3-xC7": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.2,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "tilt": 0.25
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.5652498608610816,
+   "back": 3.7385112591369567,
+   "sides": 2.7647720051993003,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 1.1102230246251565e-16,
+  "bowl_depth_most_mm": 3.195599138162356,
+  "depth_at_window_sides_mm": 2.733644161839837,
+  "plastic_under_bowl_least_mm": 2.5652384167692848,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.26961226057586,
+  "roof_plastic_least_mm": 2.060767454303671,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2696.054590220468
+ },
+ "s3-xC8": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 1.5,
+    "s_dn": 7.0,
+    "sig_y": 4.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.8990965653085308,
+   "back": 3.5949990192526338,
+   "sides": 2.971085940802826,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.848495859448959,
+  "depth_at_window_sides_mm": 2.5273302262363115,
+  "plastic_under_bowl_least_mm": 2.8677803402518967,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.364362321648152,
+  "roof_plastic_least_mm": 1.997914528494411,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2654.005961411791
+ },
+ "s3-xE1": {
+  "cfg": {
+   "rays": {
+    "a": 7.0,
+    "xc": 4.445,
+    "b": 7.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "pow",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "skin_only": true,
+    "n_bowl": 10
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 30,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 3.1704077679270917,
+   "back": 3.9349925310892346,
+   "sides": 3.216740602760537,
+   "lip": 3.1838377786969763
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.450962509833265,
+  "bowl_depth_most_mm": 0.029740542988867524,
+  "depth_at_window_sides_mm": -0.07304792592290886,
+  "plastic_under_bowl_least_mm": 3.1594891908608878,
+  "plastic_outside_core_least_mm": 2.0723403348209084,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": null,
+  "roof_plastic_least_mm": 1.9809970250626816,
+  "rim_extent_xw_mm": [
+   -2.555000000000004,
+   11.445000000000004
+  ],
+  "rim_extent_y_mm": [
+   -6.9998835294969854,
+   6.9998835294969854
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 15240,
+  "cutter_volume_mm3": 1220.0159049966503
+ },
+ "s3-xG1": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.6588597908590375,
+  "hole_rim_z_mm": {
+   "least": 2.899533054244835,
+   "back": 3.59500334657765,
+   "sides": 2.9369809677468073,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.779312875327637,
+  "depth_at_window_sides_mm": 2.5614351992923305,
+  "plastic_under_bowl_least_mm": 2.8681393704770572,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.700455434562715,
+  "roof_plastic_least_mm": 1.997914655175704,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2695.086294286946
+ },
+ "s3-xH1": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.8,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.504851295760612,
+  "hole_rim_z_mm": {
+   "least": 2.3295399741105114,
+   "back": 3.4662864572250967,
+   "sides": 2.3517069047741503,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 1.1102230246251565e-16,
+  "bowl_depth_most_mm": 3.4289284163578007,
+  "depth_at_window_sides_mm": 3.1467092622649875,
+  "plastic_under_bowl_least_mm": 2.329543788807777,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.340996559881393,
+  "roof_plastic_least_mm": 1.8816513242166404,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2715.6414439694504
+ },
+ "s3-xG2": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.6588597908590375,
+  "hole_rim_z_mm": {
+   "least": 2.899533054244835,
+   "back": 3.59500334657765,
+   "sides": 2.9369809677468073,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.779312875327637,
+  "depth_at_window_sides_mm": 2.5614351992923305,
+  "plastic_under_bowl_least_mm": 2.8681393704770572,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.700455434562715,
+  "roof_plastic_least_mm": 1.997914655175704,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 2695.086294286946
+ },
+ "s3-xF4": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.505494099439351,
+  "hole_rim_z_mm": {
+   "least": 2.680785362343479,
+   "back": 3.561640561365713,
+   "sides": 2.7216079835446383,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0800636366799585,
+  "depth_at_window_sides_mm": 2.7735044355837797,
+  "plastic_under_bowl_least_mm": 2.680773918251682,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.659351471832345,
+  "roof_plastic_least_mm": 1.9724804429609635,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2636.9780478454154
+ },
+ "s3-xI1": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.550416223064816,
+   "sides": 2.676372907413361,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0852569877185707,
+  "depth_at_window_sides_mm": 2.818739511715057,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.4493764905350135,
+  "roof_plastic_least_mm": 1.9724804429609635,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2216.4844205520453
+ },
+ "s3-xI2": {
+  "cfg": {
+   "rays": {
+    "a": 13.75,
+    "xc": 10.25,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.493444580941486,
+  "hole_rim_z_mm": {
+   "least": 2.4980654746599282,
+   "back": 3.390826762364411,
+   "sides": 2.620377553008883,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.084385571560964,
+  "depth_at_window_sides_mm": 2.874734866119535,
+  "plastic_under_bowl_least_mm": 2.4838714911719757,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.659351471832345,
+  "roof_plastic_least_mm": 1.6716034554818238,
+  "rim_extent_xw_mm": [
+   -3.5000000000000027,
+   24.00000000000001
+  ],
+  "rim_extent_y_mm": [
+   -12.99972205657579,
+   12.999722056575791
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2767.9346377773604
+ },
+ "s3-xF5": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.505494099439351,
+  "hole_rim_z_mm": {
+   "least": 2.680785362343479,
+   "back": 3.561640561365713,
+   "sides": 2.7216079835446383,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0800636366799585,
+  "depth_at_window_sides_mm": 2.7735044355837797,
+  "plastic_under_bowl_least_mm": 2.680773918251682,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.659351471832345,
+  "roof_plastic_least_mm": 1.9724804429609635,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   23.999999999999986
+  ],
+  "rim_extent_y_mm": [
+   -12.999957399976584,
+   12.999957399976584
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2636.9699565164065
+ },
+ "s3-xG3": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.656381162363096,
+  "hole_rim_z_mm": {
+   "least": 2.6635801502444063,
+   "back": 3.5504198079639813,
+   "sides": 2.6765757945677247,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.085185260373172,
+  "depth_at_window_sides_mm": 2.8185366245606933,
+  "plastic_under_bowl_least_mm": 2.640975263978589,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.460934154858524,
+  "roof_plastic_least_mm": 1.9724804921945154,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2295.2578198020738
+ },
+ "s3-xH2": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 7.192699427768307,
+  "hole_rim_z_mm": {
+   "least": 2.6836595887111354,
+   "back": 3.552441021656329,
+   "sides": 2.6921067211733183,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0771593827531705,
+  "depth_at_window_sides_mm": 2.8030383829748526,
+  "plastic_under_bowl_least_mm": 2.659047527522101,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.616540051579988,
+  "roof_plastic_least_mm": 1.9732245646564013,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2576.4320053060083
+ },
+ "s3-xJ1": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "smin",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "k_rim": 1.0
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.398963115187963,
+   "sides": 2.66697186753524,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0852569877185707,
+  "depth_at_window_sides_mm": 2.828140551593178,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.290050657790667,
+  "roof_plastic_least_mm": 1.7678203237344583,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2293.1626468744066
+ },
+ "s3-xJ2": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "loft",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "hole_z": 2.6,
+    "hole_slope": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6536423705605903,
+   "back": 3.553094642898038,
+   "sides": 2.627833882271171,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.1072066284628472,
+  "depth_at_window_sides_mm": 2.867278536857247,
+  "plastic_under_bowl_least_mm": 2.6536309264687934,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.969132871208765,
+  "roof_plastic_least_mm": 1.8690012801548392,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2172.0301459650796
+ },
+ "s3-xE2": {
+  "cfg": {
+   "rays": {
+    "a": 9.0,
+    "xc": 7.0,
+    "b": 9.0,
+    "D": 1.0,
+    "p": 2.0,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 254,
+  "rings": 80,
+  "z_cap_mm": 6.616168145719837,
+  "hole_rim_z_mm": {
+   "least": 2.617608626009263,
+   "back": 3.596682493665608,
+   "sides": 2.8622587528517367,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 1.1102230246251565e-16,
+  "bowl_depth_most_mm": 0.5143455671059716,
+  "depth_at_window_sides_mm": 0.2814339239858912,
+  "plastic_under_bowl_least_mm": 2.617597181917466,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": null,
+  "roof_plastic_least_mm": 2.019084167853253,
+  "rim_extent_xw_mm": [
+   -2.0000000000000044,
+   16.000000000000004
+  ],
+  "rim_extent_y_mm": [
+   -8.999309988628301,
+   8.999309988628301
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 40640,
+  "cutter_volume_mm3": 1760.3621581821528
+ },
+ "s3-xB4": {
+  "cfg": {
+   "bowl": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.5,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 5.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.3366458651144053,
+   "most": 4.940751547878607,
+   "sides": 4.8182314224167735,
+   "back": 4.320897460956236,
+   "tip": 3.336781375994905
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.9342542333723105,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044254343075957,
+  "ramp_kept_mm": 8.068576002605326,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.958576002605326
+  ],
+  "hole_extent_y_mm": [
+   -8.554423631396682,
+   8.739924301550063
+  ],
+  "bowl_depth_most_mm": 1.5545339558567361,
+  "plastic_under_bowl_least_mm": 4.31772978397671,
+  "roof_plastic_least_mm": 2.405540204020087,
+  "rim_extent_xw_mm": [
+   -2.0,
+   24.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 61976,
+  "cutter_volume_mm3": 2426.57614969352
+ },
+ "s3-xC9": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": true,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.550416223064816,
+   "sides": 2.678507604453895,
+   "lip": 0.4632321191641284
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0850089155425393,
+  "depth_at_window_sides_mm": 2.816604814674523,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.5088283072595365,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.4493764905350135,
+  "roof_plastic_least_mm": 1.9724804429609635,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2161.7729502809566
+ },
+ "s3-xI3": {
+  "cfg": {
+   "rays": {
+    "a": 11.0,
+    "xc": 9.0,
+    "b": 11.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.6183975313642,
+  "hole_rim_z_mm": {
+   "least": 2.849251653828143,
+   "back": 3.5806240297547363,
+   "sides": 2.903079478220868,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9115973451952946,
+  "depth_at_window_sides_mm": 2.59203294090755,
+  "plastic_under_bowl_least_mm": 2.8473873085257804,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.899329634612979,
+  "roof_plastic_least_mm": 1.9724804429609653,
+  "rim_extent_xw_mm": [
+   -1.9999999999999867,
+   19.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -10.999895840647529,
+   10.999895840647529
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 1930.6050809171109
+ },
+ "s3-xI4": {
+  "cfg": {
+   "rays": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 15.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.559633098424926,
+   "back": 3.5376758200179976,
+   "sides": 2.5608465814692725,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.1977292249233464,
+  "depth_at_window_sides_mm": 2.9342658376591455,
+  "plastic_under_bowl_least_mm": 2.535858487532474,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.659351471832345,
+  "roof_plastic_least_mm": 1.9724804429609608,
+  "rim_extent_xw_mm": [
+   -1.9999999999999973,
+   23.999999999999993
+  ],
+  "rim_extent_y_mm": [
+   -14.99993084598352,
+   14.99993084598352
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2896.33845876232
+ },
+ "s3-xH4": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 4.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 3.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.2492310478851865,
+   "back": 3.4617830291968406,
+   "sides": 2.2877888448637766,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 1.1102230246251565e-16,
+  "bowl_depth_most_mm": 3.511617951138251,
+  "depth_at_window_sides_mm": 3.2073235742646413,
+  "plastic_under_bowl_least_mm": 2.2492196037933896,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.298026494484789,
+  "roof_plastic_least_mm": 1.895965134027802,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2266.5558894548963
+ },
+ "s3-xF6": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 3.5,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.4673945005414577,
+   "sides": 2.66697186753524,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0852569877185707,
+  "depth_at_window_sides_mm": 2.828140551593178,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.295280516352326,
+  "roof_plastic_least_mm": 1.9126273605465616,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2243.5641813292737
+ },
+ "s3-xJ3": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "smin",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "k_rim": 1.5
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.3989495580638196,
+   "sides": 2.66697186753524,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0852569877185707,
+  "depth_at_window_sides_mm": 2.828140551593178,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.256762809074797,
+  "roof_plastic_least_mm": 1.7475573180969772,
+  "rim_extent_xw_mm": [
+   -3.4562169014362283,
+   24.740523010593776
+  ],
+  "rim_extent_y_mm": [
+   -15.936894509652106,
+   15.9368945096521
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 3144.462260500913
+ },
+ "s3-xG5": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.656381162363096,
+  "hole_rim_z_mm": {
+   "least": 2.9908367987551383,
+   "back": 3.6447115245487125,
+   "sides": 3.000952488543791,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7280027012492187,
+  "depth_at_window_sides_mm": 2.494159930584627,
+  "plastic_under_bowl_least_mm": 2.971002568989615,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.553484379057693,
+  "roof_plastic_least_mm": 2.042845370731446,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2260.947473776743
+ },
+ "s3-xF7": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.6,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.0,
+    "near_r": 9.0,
+    "hole_round": 0.6,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.45,
+    "core_out": 0.95,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.489047097510299,
+  "hole_rim_z_mm": {
+   "least": 2.6633043153407514,
+   "back": 3.550416223064816,
+   "sides": 2.676372907413361,
+   "lip": 0.44178301409891446
+  },
+  "hole_round_mm": 0.6,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 3.0852569877185707,
+  "depth_at_window_sides_mm": 2.818739511715057,
+  "plastic_under_bowl_least_mm": 2.6407294575936007,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.4493764905350135,
+  "roof_plastic_least_mm": 1.9724804429609635,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2217.4395501895847
+ },
+ "s3-xK1": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 19.19,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 4.84
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.7205424708286916,
+   "back": 3.8045797138701527,
+   "sides": 2.858959568504143,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9637840387998136,
+  "depth_at_window_sides_mm": 2.636152850624275,
+  "plastic_under_bowl_least_mm": 2.7176668052205484,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.121359930972623,
+  "roof_plastic_least_mm": 1.806965512779914,
+  "rim_extent_xw_mm": [
+   -2.0000020347572063,
+   20.99996706536126
+  ],
+  "rim_extent_y_mm": [
+   -14.34999253307969,
+   24.02860703959745
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2985.0940373537437
+ },
+ "s3-xK2": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 19.19,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 4.84
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.7205703528580996,
+   "back": 3.8047222321736096,
+   "sides": 2.859485737329583,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9637838012795807,
+  "depth_at_window_sides_mm": 2.635626681798835,
+  "plastic_under_bowl_least_mm": 2.717695402140973,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.121361117260093,
+  "roof_plastic_least_mm": 1.8103409059705236,
+  "rim_extent_xw_mm": [
+   -2.0000020347572063,
+   20.99996706536126
+  ],
+  "rim_extent_y_mm": [
+   -14.34999253307969,
+   24.02860703959745
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2945.285370988811
+ },
+ "s3-xK3": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 19.76,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 4.89
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.7181450940793344,
+   "back": 3.793803823557418,
+   "sides": 2.8411699636541092,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9681734088431444,
+  "depth_at_window_sides_mm": 2.653942455474309,
+  "plastic_under_bowl_least_mm": 2.715702674188959,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.103940791441132,
+  "roof_plastic_least_mm": 1.8103108020553984,
+  "rim_extent_xw_mm": [
+   -1.999976949182666,
+   21.000001012636066
+  ],
+  "rim_extent_y_mm": [
+   -14.869919077170634,
+   24.649794659385705
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 3030.637699795565
+ },
+ "s3-xK4": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 18.63,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 4.79
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.722996567221915,
+   "back": 3.8162058069567224,
+   "sides": 2.880159567552761,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9590718704825254,
+  "depth_at_window_sides_mm": 2.614952851575657,
+  "plastic_under_bowl_least_mm": 2.7198618581243945,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.14169603531102,
+  "roof_plastic_least_mm": 1.8103760869090375,
+  "rim_extent_xw_mm": [
+   -1.999947479108875,
+   20.999846258712427
+  ],
+  "rim_extent_y_mm": [
+   -13.839985839877205,
+   23.419984120465138
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2862.2482504493605
+ },
+ "s3-xK5": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 14.3,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.527037959876395,
+  "hole_rim_z_mm": {
+   "least": 2.914879795920959,
+   "back": 3.6295068008355442,
+   "sides": 2.9215359741849345,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.7910333477877574,
+  "depth_at_window_sides_mm": 2.5735764449434835,
+  "plastic_under_bowl_least_mm": 2.901212991985446,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.519462914315762,
+  "roof_plastic_least_mm": 2.0270889677242603,
+  "rim_extent_xw_mm": [
+   -2.000000000000015,
+   21.000000000000004
+  ],
+  "rim_extent_y_mm": [
+   -14.299969485568173,
+   14.299969485568173
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2353.016902616263
+ },
+ "s3-xK6": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 19.76,
+    "D": 3.0,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 3.0,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 4.89
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 3.0763019331389785,
+   "back": 3.845371796559187,
+   "sides": 3.104037912163402,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.677960945484549,
+  "depth_at_window_sides_mm": 2.391074506965016,
+  "plastic_under_bowl_least_mm": 3.0752480101862707,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.166523669681322,
+  "roof_plastic_least_mm": 1.8112278196358775,
+  "rim_extent_xw_mm": [
+   -1.999976949182666,
+   21.000001012636066
+  ],
+  "rim_extent_y_mm": [
+   -14.869919077170634,
+   24.649794659385705
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2991.102630071578
+ },
+ "s3-xK7": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 20.92,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1,
+    "shift": 5.01
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.399160946561775,
+  "hole_rim_z_mm": {
+   "least": 2.7137529676428986,
+   "back": 3.775213565009131,
+   "sides": 2.8108429129582357,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.9761494301751723,
+  "depth_at_window_sides_mm": 2.6842695061701822,
+  "plastic_under_bowl_least_mm": 2.7120676536950965,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 4.0752775852938505,
+  "roof_plastic_least_mm": 1.806965512779914,
+  "rim_extent_xw_mm": [
+   -1.9999898466243424,
+   20.99980136266058
+  ],
+  "rim_extent_y_mm": [
+   -15.909246143251426,
+   25.9287037327428
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 3245.105945179997
+ },
+ "s3-yA1": {
+  "cfg": {
+   "bowl": {
+    "a": 13.0,
+    "xc": 11.0,
+    "b": 13.0,
+    "D": 2.2,
+    "p": 2.0,
+    "q": 1.5,
+    "lip": 2.5,
+    "lip_out": 9.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5,
+    "rim_round": 5.0
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.3366458651144053,
+   "most": 4.940751547878607,
+   "sides": 4.8182314224167735,
+   "back": 4.320897460956236,
+   "tip": 3.336781375994905
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.9342542333723105,
+   "tip": 2.6
+  },
+  "ramp_rule_kept_mm": 6.044254343075957,
+  "ramp_kept_mm": 8.068576002605326,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   16.958576002605326
+  ],
+  "hole_extent_y_mm": [
+   -8.554423631396682,
+   8.739924301550063
+  ],
+  "bowl_depth_most_mm": 1.5545339558567361,
+  "plastic_under_bowl_least_mm": 4.31772978397671,
+  "roof_plastic_least_mm": 2.405540204020087,
+  "rim_extent_xw_mm": [
+   -2.0,
+   24.0
+  ],
+  "rim_extent_y_mm": [
+   -13.0,
+   13.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 61976,
+  "cutter_volume_mm3": 2426.57614969352,
+  "flow": {
+   "tip": {
+    "xw": 16.958576002605326,
+    "y": 0.03595245614894547,
+    "reach_mm": 7.041317923798488,
+    "flow_out_mm": 3.872640330735237,
+    "rim_from_mm": 4.172640330735237,
+    "rim_to_mm": 10.041317923798488
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 1.0425011275573536e-15,
+    "reach_mm": 1.999999999994543,
+    "flow_out_mm": 1.0999999999969987,
+    "rim_from_mm": 1.3999999999969988,
+    "rim_to_mm": 4.999999999994543
+   },
+   "tail": {
+    "xw": 8.554864408747191,
+    "y": 8.739924301550063,
+    "reach_mm": 4.02805564596747,
+    "flow_out_mm": 2.2148134204803975,
+    "rim_from_mm": 2.5148134204803974,
+    "rim_to_mm": 7.02805564596747
+   },
+   "bulb": {
+    "xw": 8.644617333952834,
+    "y": -8.554423631396682,
+    "reach_mm": 4.230417880955429,
+    "flow_out_mm": 2.3263018497153336,
+    "rim_from_mm": 2.6263018497153334,
+    "rim_to_mm": 7.230417880955429
+   },
+   "flow_out_least_mm": 1.0999999999969987,
+   "flow_out_most_mm": 3.872681491140124
+  }
+ },
+ "s3-xA1": {
+  "cfg": {
+   "bowl": {
+    "a": 12.5,
+    "xc": 10.5,
+    "b": 16.0,
+    "D": 1.8,
+    "p": 2.0,
+    "q": 1.0,
+    "lip": 2.0,
+    "lip_out": 7.0,
+    "even": true,
+    "m_l": 48,
+    "m_b": 30,
+    "m_f": 8,
+    "roof_mode": "soft",
+    "sig": 2.5
+   },
+   "eps": 0.3,
+   "subdivide": 0.25
+  },
+  "mode": "bowl",
+  "ring_points": 254,
+  "z_kept_exactly_mm": 2.52,
+  "z_cap_mm": 6.399160946561775,
+  "edge_z_mm": {
+   "least": 3.4852972924243653,
+   "most": 4.472488463437184,
+   "sides": 4.398096162314455,
+   "back": 4.19972907819697,
+   "tip": 3.485360059561207
+  },
+  "wall_at_window_rule_mm": 4.0,
+  "roundover_start_z_mm": {
+   "least": 2.6,
+   "most": 3.5870246043733105,
+   "tip": 2.801330705628191
+  },
+  "ramp_rule_kept_mm": 6.597414508913669,
+  "ramp_kept_mm": 8.47679892610347,
+  "ramp_rule_mm": 9.89091871003664,
+  "hole_extent_xw_mm": [
+   0.0,
+   17.36679892610347
+  ],
+  "hole_extent_y_mm": [
+   -8.01036294415391,
+   8.120376904485386
+  ],
+  "bowl_depth_most_mm": 1.412386361508533,
+  "plastic_under_bowl_least_mm": 4.187088143375808,
+  "roof_plastic_least_mm": 2.301384347103703,
+  "rim_extent_xw_mm": [
+   -2.0,
+   23.0
+  ],
+  "rim_extent_y_mm": [
+   -16.0,
+   16.0
+  ],
+  "widest_xw_mm": 4.41890101521466,
+  "cutter_triangles": 59436,
+  "cutter_volume_mm3": 2165.363189224538,
+  "flow": {
+   "tip": {
+    "xw": 17.36679892610347,
+    "y": 0.03692724701662822,
+    "reach_mm": 5.633194561931305,
+    "flow_out_mm": 3.098257009062218,
+    "rim_from_mm": 5.633194561931305,
+    "rim_to_mm": 6.4331945619313045
+   },
+   "back": {
+    "xw": 0.0,
+    "y": 9.949749527283245e-16,
+    "reach_mm": 1.9999999999708962,
+    "flow_out_mm": 1.099999999983993,
+    "rim_from_mm": 1.9999999999708962,
+    "rim_to_mm": 2.799999999970896
+   },
+   "tail": {
+    "xw": 9.208577492702412,
+    "y": 8.120376904485386,
+    "reach_mm": 7.794004082650645,
+    "flow_out_mm": 4.285023166267249,
+    "rim_from_mm": 7.794004082650645,
+    "rim_to_mm": 8.594004082650645
+   },
+   "bulb": {
+    "xw": 9.109916648047225,
+    "y": -8.01036294415391,
+    "reach_mm": 7.890393883775687,
+    "flow_out_mm": 4.337830886450392,
+    "rim_from_mm": 7.890393883775687,
+    "rim_to_mm": 8.690393883775688
+   },
+   "flow_out_least_mm": 1.099999999983993,
+   "flow_out_most_mm": 4.552702367396283
+  }
+ },
+ "s3-nB23": {
+  "cfg": {
+   "oval": {
+    "a": 11.0,
+    "xc": 11.0,
+    "b": 19.0,
+    "depth": 1.5,
+    "taper": 1.0,
+    "g2": true,
+    "g2_smooth": 12,
+    "shift": 3.0
+   },
+   "eps": 0.2,
+   "start": -0.4
+  },
+  "mode": "oval",
+  "rings_kept": 9,
+  "z_cap_mm": 6.452175866607311,
+  "z_top_addon_mm": 6.452175866607311,
+  "reach_min_mm": 0.0,
+  "reach_max_mm": 14.605908317780063,
+  "floor_above_outer_face_mm": [
+   0.09999999999999964,
+   0.5594630904836135
+  ],
+  "rim_above_outer_face_mm": [
+   0.09999999999999964,
+   1.3215732693672182
+  ],
+  "rim_xw_extent_mm": [
+   -0.003963652815522245,
+   22.488399747552705
+  ],
+  "rim_y_extent_mm": [
+   -15.989659266349715,
+   21.97886863389135
+  ],
+  "cutter_triangles": 18696,
+  "cutter_volume_mm3": 2033.617305126242
+ },
+ "s3-xG8": {
+  "cfg": {
+   "rays": {
+    "a": 11.5,
+    "xc": 9.5,
+    "b": 13.0,
+    "D": 3.2,
+    "p": 1.6,
+    "q": 1.0,
+    "prof": "shoulder",
+    "rim_w": 5.0,
+    "under": 4.0,
+    "under_near": 2.6,
+    "near_r": 9.0,
+    "hole_round": 0.4,
+    "s_end": 4.5,
+    "s_up": 3.0,
+    "s_dn": 5.0,
+    "sig_y": 3.5,
+    "v_tip": false,
+    "labium_floor": true,
+    "sig": 2.5,
+    "sig_rim": 0.4,
+    "roof": 1.6,
+    "c_out": 0.03,
+    "ext": 3.0,
+    "core_in": 0.3,
+    "core_out": 0.85,
+    "n_bowl": 110,
+    "seg": 0.1
+   },
+   "eps": 0.3
+  },
+  "mode": "rays",
+  "ring_points": 484,
+  "rings": 130,
+  "z_cap_mm": 6.614891440879124,
+  "hole_rim_z_mm": {
+   "least": 2.9919427684364788,
+   "back": 3.6449189550828227,
+   "sides": 3.0016265379836087,
+   "lip": 0.44986346378891806
+  },
+  "hole_round_mm": 0.4,
+  "wall_at_window_rule_mm": 4.0,
+  "pin_error_mm": 2.220446049250313e-16,
+  "bowl_depth_most_mm": 2.727843074626044,
+  "depth_at_window_sides_mm": 2.4934858811448097,
+  "plastic_under_bowl_least_mm": 2.971981979859014,
+  "plastic_outside_core_least_mm": 0.4874225519612294,
+  "thinner_than_rule_and_1p32_mm2": 0.0,
+  "plastic_under_bowl_far_least_mm": 5.5512384358275275,
+  "roof_plastic_least_mm": 2.043180466953121,
+  "rim_extent_xw_mm": [
+   -1.999999999999992,
+   20.999999999999996
+  ],
+  "rim_extent_y_mm": [
+   -12.999679213468648,
+   12.999679213468644
+  ],
+  "window_centre_xw_mm": 4.444999999999999,
+  "cutter_triangles": 125840,
+  "cutter_volume_mm3": 2235.541990437781
+ }
+}

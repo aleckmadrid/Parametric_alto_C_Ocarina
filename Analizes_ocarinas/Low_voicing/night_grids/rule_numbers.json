@@ -1,0 +1,396 @@
+{
+ "s3-xI1": {
+  "window": {
+   "kind": "round window, soft length, tip radius 1.0",
+   "length_mm": 8.89,
+   "width_mm": 9.048,
+   "area_mm2": 62.83231814871053,
+   "voicing_hash": "5f3adc096c76",
+   "walls": "straight (a prism of the outline), not the rule's flared cut",
+   "hole_round_mm": 0.4,
+   "hole_round_in_lip_zone_mm": 0.03
+  },
+  "in_the_voicing_frame": {
+   "outline": {
+    "shape": "ellipse",
+    "along_jet_from_mm": -2.0,
+    "along_jet_to_mm": 21.0,
+    "across_half_mm": 13.0,
+    "top_above_upper_edge_mm": 2.0,
+    "beyond_lip_mm": 12.11,
+    "window_centre_share_from_neck_end": 0.28021739130434786
+   },
+   "depth_profile": {
+    "prof": "shoulder",
+    "D_mm": 3.6,
+    "p": 1.6,
+    "rolled_rim_mm": 5.0,
+    "k_rim_mm": null,
+    "hole_z_mm": null,
+    "hole_slope": null,
+    "measured_from": "the outside smoothed 2.5 mm (rays from the window's centre, rho 0 there, 1 at the rim)"
+   },
+   "ramp": {
+    "angle_deg": 19.999972497056905,
+    "edge_mm": 0.4000072501687443,
+    "held_on_middle_line_from_lip_mm": [
+     0.0,
+     4.5
+    ],
+    "across": "level across (v_tip False); plane within 0.3 mm of the middle line, the labium floor in full from 0.85 mm",
+    "bell_across_mm": 3.5,
+    "fade_upstream_mm": 3.0,
+    "fade_downstream_mm": 5.0,
+    "labium_floor": "never thinner than both the rule's own labium and 1.4 mm beside the core"
+   },
+   "floors": {
+    "beside_window_mm": 2.0,
+    "within_mm_of_window": 9.0,
+    "elsewhere_mm": 4.0,
+    "over_windway_roof_mm": 1.6
+   },
+   "hole_rim_z_mm": {
+    "least": 2.6633043153407514,
+    "back": 3.5504162230648175,
+    "sides": 2.676372907413361,
+    "lip": 0.44986346378891806
+   },
+   "plastic_beside_window_mm": 2.6407294575936007
+  },
+  "follows_the_body": {
+   "rim_and_shoulder": "ends on the outside (smoothed 0.4 mm) with no jump of slope; beyond it the cutter rises 0.03 d^2",
+   "base_surface": "the outside smoothed 2.5 mm: the bowl's depth is counted from it, so the outer half of the bowl follows the body",
+   "skin_at_rim_mm": {
+    "neck_end": 4.000003814697266,
+    "far_end": 3.7051658630371094,
+    "sides": 5.217189788818359
+   }
+  },
+  "stations_z_mm": {
+   "along_middle_line": {
+    "-1.5": 4.000003814697266,
+    "+9.4": 0.5856361389160156,
+    "+10.9": 1.1315841674804688,
+    "+12.9": 1.8595237731933594,
+    "+15.0": 2.77642822265625,
+    "+17.0": 3.5754623413085938,
+    "+19.0": 3.9851760864257812
+   },
+   "across_at_window_centre": {
+    "5.0": 2.767803192138672,
+    "6.0": 3.0463218688964844,
+    "8.0": 3.8417091369628906,
+    "10.0": 5.056659698486328,
+    "12.0": 5.255615234375
+   },
+   "bare_body_across_at_window_centre": {
+    "5.0": 2.2985076904296875,
+    "6.0": 3.691486358642578,
+    "8.0": 4.90765380859375,
+    "10.0": 5.3536224365234375,
+    "12.0": 5.255615234375
+   }
+  },
+  "checks_failed": []
+ },
+ "s3-xG8": {
+  "window": {
+   "kind": "round window, soft length, tip radius 1.0",
+   "length_mm": 8.89,
+   "width_mm": 9.048,
+   "area_mm2": 62.83231804368428,
+   "voicing_hash": "5f3adc096c76",
+   "walls": "straight (a prism of the outline), not the rule's flared cut",
+   "hole_round_mm": 0.4,
+   "hole_round_in_lip_zone_mm": 0.03
+  },
+  "in_the_voicing_frame": {
+   "outline": {
+    "shape": "ellipse",
+    "along_jet_from_mm": -2.0,
+    "along_jet_to_mm": 21.0,
+    "across_half_mm": 13.0,
+    "top_above_upper_edge_mm": 2.0,
+    "beyond_lip_mm": 12.11,
+    "window_centre_share_from_neck_end": 0.28021739130434786
+   },
+   "depth_profile": {
+    "prof": "shoulder",
+    "D_mm": 3.2,
+    "p": 1.6,
+    "rolled_rim_mm": 5.0,
+    "k_rim_mm": null,
+    "hole_z_mm": null,
+    "hole_slope": null,
+    "measured_from": "the outside smoothed 2.5 mm (rays from the window's centre, rho 0 there, 1 at the rim)"
+   },
+   "ramp": {
+    "angle_deg": 19.999995202788856,
+    "edge_mm": 0.3980598382388844,
+    "held_on_middle_line_from_lip_mm": [
+     0.0,
+     4.5
+    ],
+    "across": "level across (v_tip False); plane within 0.3 mm of the middle line, the labium floor in full from 0.85 mm",
+    "bell_across_mm": 3.5,
+    "fade_upstream_mm": 3.0,
+    "fade_downstream_mm": 5.0,
+    "labium_floor": "never thinner than both the rule's own labium and 1.4 mm beside the core"
+   },
+   "floors": {
+    "beside_window_mm": 2.6,
+    "within_mm_of_window": 9.0,
+    "elsewhere_mm": 4.0,
+    "over_windway_roof_mm": 1.6
+   },
+   "hole_rim_z_mm": {
+    "least": 2.9919427684364788,
+    "back": 3.6449189550828236,
+    "sides": 3.0016265379836087,
+    "lip": 0.44986346378891806
+   },
+   "plastic_beside_window_mm": 2.971981979859014
+  },
+  "follows_the_body": {
+   "rim_and_shoulder": "ends on the outside (smoothed 0.4 mm) with no jump of slope; beyond it the cutter rises 0.03 d^2",
+   "base_surface": "the outside smoothed 2.5 mm: the bowl's depth is counted from it, so the outer half of the bowl follows the body",
+   "skin_at_rim_mm": {
+    "neck_end": 4.000003814697266,
+    "far_end": 3.8152542114257812,
+    "sides": 5.3952789306640625
+   },
+   "crest": {
+    "h": 0.35,
+    "w": 4.5,
+    "off": 1.0,
+    "neck_fade": 1.0
+   }
+  },
+  "stations_z_mm": {
+   "along_middle_line": {
+    "-1.5": 4.000003814697266,
+    "+9.4": 0.5856285095214844,
+    "+10.9": 1.1315841674804688,
+    "+12.9": 1.8595237731933594,
+    "+15.0": 2.816936492919922,
+    "+17.0": 3.7045326232910156,
+    "+19.0": 4.0264434814453125
+   },
+   "across_at_window_centre": {
+    "5.0": 3.0943374633789062,
+    "6.0": 3.328716278076172,
+    "8.0": 4.026004791259766,
+    "10.0": 5.095256805419922,
+    "12.0": 5.3907318115234375
+   },
+   "bare_body_across_at_window_centre": {
+    "5.0": 2.2985076904296875,
+    "6.0": 3.691486358642578,
+    "8.0": 4.90765380859375,
+    "10.0": 5.3536224365234375,
+    "12.0": 5.255615234375
+   }
+  },
+  "checks_failed": []
+ },
+ "s3-xG5": {
+  "window": {
+   "kind": "round window, soft length, tip radius 1.0",
+   "length_mm": 8.89,
+   "width_mm": 9.048,
+   "area_mm2": 62.83231772563208,
+   "voicing_hash": "5f3adc096c76",
+   "walls": "straight (a prism of the outline), not the rule's flared cut",
+   "hole_round_mm": 0.4,
+   "hole_round_in_lip_zone_mm": 0.03
+  },
+  "in_the_voicing_frame": {
+   "outline": {
+    "shape": "ellipse",
+    "along_jet_from_mm": -2.0,
+    "along_jet_to_mm": 21.0,
+    "across_half_mm": 13.0,
+    "top_above_upper_edge_mm": 2.0,
+    "beyond_lip_mm": 12.11,
+    "window_centre_share_from_neck_end": 0.28021739130434786
+   },
+   "depth_profile": {
+    "prof": "shoulder",
+    "D_mm": 3.2,
+    "p": 1.6,
+    "rolled_rim_mm": 5.0,
+    "k_rim_mm": null,
+    "hole_z_mm": null,
+    "hole_slope": null,
+    "measured_from": "the outside smoothed 2.5 mm (rays from the window's centre, rho 0 there, 1 at the rim)"
+   },
+   "ramp": {
+    "angle_deg": 19.999995202788856,
+    "edge_mm": 0.3980579308902516,
+    "held_on_middle_line_from_lip_mm": [
+     0.0,
+     4.5
+    ],
+    "across": "level across (v_tip False); plane within 0.3 mm of the middle line, the labium floor in full from 0.85 mm",
+    "bell_across_mm": 3.5,
+    "fade_upstream_mm": 3.0,
+    "fade_downstream_mm": 5.0,
+    "labium_floor": "never thinner than both the rule's own labium and 1.4 mm beside the core"
+   },
+   "floors": {
+    "beside_window_mm": 2.6,
+    "within_mm_of_window": 9.0,
+    "elsewhere_mm": 4.0,
+    "over_windway_roof_mm": 1.6
+   },
+   "hole_rim_z_mm": {
+    "least": 2.9908367987551383,
+    "back": 3.644711524548714,
+    "sides": 3.000952488543791,
+    "lip": 0.44986346378891806
+   },
+   "plastic_beside_window_mm": 2.971002568989615
+  },
+  "follows_the_body": {
+   "rim_and_shoulder": "ends on the outside (smoothed 0.4 mm) with no jump of slope; beyond it the cutter rises 0.03 d^2",
+   "base_surface": "the outside smoothed 2.5 mm: the bowl's depth is counted from it, so the outer half of the bowl follows the body",
+   "skin_at_rim_mm": {
+    "neck_end": 4.0,
+    "far_end": 3.806854248046875,
+    "sides": 5.356292724609375
+   },
+   "crest": {
+    "h": 0.5,
+    "w": 4.0,
+    "off": 1.0,
+    "neck_fade": 0.6
+   }
+  },
+  "stations_z_mm": {
+   "along_middle_line": {
+    "-1.5": 4.000003814697266,
+    "+9.4": 0.5856285095214844,
+    "+10.9": 1.1315841674804688,
+    "+12.9": 1.8595237731933594,
+    "+15.0": 2.81707763671875,
+    "+17.0": 3.706676483154297,
+    "+19.0": 4.0271148681640625
+   },
+   "across_at_window_centre": {
+    "5.0": 3.093433380126953,
+    "6.0": 3.3267974853515625,
+    "8.0": 4.021575927734375,
+    "10.0": 5.0935516357421875,
+    "12.0": 5.354038238525391
+   },
+   "bare_body_across_at_window_centre": {
+    "5.0": 2.2985076904296875,
+    "6.0": 3.691486358642578,
+    "8.0": 4.90765380859375,
+    "10.0": 5.3536224365234375,
+    "12.0": 5.255615234375
+   }
+  },
+  "checks_failed": []
+ },
+ "s3-xG3": {
+  "window": {
+   "kind": "round window, soft length, tip radius 1.0",
+   "length_mm": 8.89,
+   "width_mm": 9.048,
+   "area_mm2": 62.832318113483865,
+   "voicing_hash": "5f3adc096c76",
+   "walls": "straight (a prism of the outline), not the rule's flared cut",
+   "hole_round_mm": 0.4,
+   "hole_round_in_lip_zone_mm": 0.03
+  },
+  "in_the_voicing_frame": {
+   "outline": {
+    "shape": "ellipse",
+    "along_jet_from_mm": -2.0,
+    "along_jet_to_mm": 21.0,
+    "across_half_mm": 13.0,
+    "top_above_upper_edge_mm": 2.0,
+    "beyond_lip_mm": 12.11,
+    "window_centre_share_from_neck_end": 0.28021739130434786
+   },
+   "depth_profile": {
+    "prof": "shoulder",
+    "D_mm": 3.6,
+    "p": 1.6,
+    "rolled_rim_mm": 5.0,
+    "k_rim_mm": null,
+    "hole_z_mm": null,
+    "hole_slope": null,
+    "measured_from": "the outside smoothed 2.5 mm (rays from the window's centre, rho 0 there, 1 at the rim)"
+   },
+   "ramp": {
+    "angle_deg": 19.999995202788856,
+    "edge_mm": 0.3980579308902516,
+    "held_on_middle_line_from_lip_mm": [
+     0.0,
+     4.5
+    ],
+    "across": "level across (v_tip False); plane within 0.3 mm of the middle line, the labium floor in full from 0.85 mm",
+    "bell_across_mm": 3.5,
+    "fade_upstream_mm": 3.0,
+    "fade_downstream_mm": 5.0,
+    "labium_floor": "never thinner than both the rule's own labium and 1.4 mm beside the core"
+   },
+   "floors": {
+    "beside_window_mm": 2.0,
+    "within_mm_of_window": 9.0,
+    "elsewhere_mm": 4.0,
+    "over_windway_roof_mm": 1.6
+   },
+   "hole_rim_z_mm": {
+    "least": 2.6635801502444063,
+    "back": 3.5504198079639826,
+    "sides": 2.6765757945677247,
+    "lip": 0.44986346378891806
+   },
+   "plastic_beside_window_mm": 2.640975263978589
+  },
+  "follows_the_body": {
+   "rim_and_shoulder": "ends on the outside (smoothed 0.4 mm) with no jump of slope; beyond it the cutter rises 0.03 d^2",
+   "base_surface": "the outside smoothed 2.5 mm: the bowl's depth is counted from it, so the outer half of the bowl follows the body",
+   "skin_at_rim_mm": {
+    "neck_end": 4.000003814697266,
+    "far_end": 3.806854248046875,
+    "sides": 5.356292724609375
+   },
+   "crest": {
+    "h": 0.5,
+    "w": 4.0,
+    "off": 1.0,
+    "neck_fade": 0.6
+   }
+  },
+  "stations_z_mm": {
+   "along_middle_line": {
+    "-1.5": 4.000011444091797,
+    "+9.4": 0.5856285095214844,
+    "+10.9": 1.1315841674804688,
+    "+12.9": 1.8595237731933594,
+    "+15.0": 2.7773666381835938,
+    "+17.0": 3.5870819091796875,
+    "+19.0": 3.9892044067382812
+   },
+   "across_at_window_centre": {
+    "5.0": 2.768218994140625,
+    "6.0": 3.0476417541503906,
+    "8.0": 3.8470115661621094,
+    "10.0": 5.058696746826172,
+    "12.0": 5.354030609130859
+   },
+   "bare_body_across_at_window_centre": {
+    "5.0": 2.2985076904296875,
+    "6.0": 3.691486358642578,
+    "8.0": 4.90765380859375,
+    "10.0": 5.3536224365234375,
+    "12.0": 5.255615234375
+   }
+  },
+  "checks_failed": []
+ }
+}

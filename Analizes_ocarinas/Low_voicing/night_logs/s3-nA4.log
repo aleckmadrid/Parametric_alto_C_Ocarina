@@ -1,0 +1,30 @@
+[P4-80-s3-nA4] sizing: V0 80.00 cm3, cavity mesh target 78.113 cm3, voicing aab07f733b07 (teardrop 9.65 x 8.81 mm)
+Traceback (most recent call last):
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\series3_trials.py", line 355, in main
+    row = lv.one(pid, name, P)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_trials.py", line 222, in one
+    row = _plain_one(pid, name, P0)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\low_voicing_trials.py", line 215, in one
+    body = api.build_checked_body(preset, V0, str(ROOT / "addon_out" / bid), params=P, renders=True, root=ROOT, body_id=bid)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\api.py", line 60, in build_checked_body
+    body = body_mod.build_body(preset, v0_cm3, params=P, export_dir=str(out_dir), run_checks=False, **kwargs)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\uneven_wall.py", line 176, in build_body
+    return plain(preset, v0_cm3, *args, **kw)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\body.py", line 185, in build_body
+    solved = solve_cavity(preset, v, target_cm3, log)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\inner_walls.py", line 458, in solve_cavity
+    return plain(preset, v, target_cm3, log, pocket_guess_mm3)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\body.py", line 384, in solve_cavity
+    vs = voicing_geo.build(v, cav.math.port_frame(), cavity_height=cavity_height_fn(cav, v), **voicing_geo.options_from(preset))
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 441, in build
+    vs.window = extend_window(vs, v, cfg, _SKIN["mesh"])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 228, in extend_window
+    return _oval_cut(vs, v, cfg, ov, rings, J, Rw, D0, u, skin_z, x_min, (o, fx, fy, fz), L, wall, ts)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 406, in _oval_cut
+    raise meshutil.GeometryError(f"night_cut: the oval window cutter intersects itself ({bad} pairs)")
+ocarina_addon.meshutil.GeometryError: night_cut: the oval window cutter intersects itself (9 pairs)
+[P4:s3-nA4] BUILD FAILED: night_cut: the oval window cutter intersects itself (9 pairs)
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

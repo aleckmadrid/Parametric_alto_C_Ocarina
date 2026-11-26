@@ -1,0 +1,36 @@
+[P4-80-s3-nC7] sizing: V0 80.00 cm3, cavity mesh target 78.113 cm3, voicing bc6b77560773 (teardrop 9.65 x 8.81 mm)
+[P4-80-s3-nC7] volume solve 0: loft 78.1125 cm3 + pocket 0.1538 cm3 = 78.2663 cm3 (+0.19695 %)
+[P4-80-s3-nC7] volume solve 1: loft 77.9587 cm3 + pocket 0.1540 cm3 = 78.1127 cm3 (+0.00020 %)
+[P4-80-s3-nC7] edited shell: 83978 triangles, 136.43 cm3; neck: 4736 triangles, 25.71 cm3
+[P4-80-s3-nC7] shell round 0: the wall measured at the holes differs from the wall they were sized for by at most 2.011 mm
+[P4-80-s3-nC7] volume solve 0: loft 77.6694 cm3 + pocket 0.1542 cm3 = 77.8237 cm3 (+0.00035 %)
+[P4-80-s3-nC7] shell round 1: the wall measured at the holes differs from the wall they were sized for by at most 0.048 mm
+[P4-80-s3-nC7] volume solve 0: loft 77.6540 cm3 + pocket 0.1543 cm3 = 77.8082 cm3 (+0.00002 %)
+[P4-80-s3-nC7] shell round 2: the wall measured at the holes differs from the wall they were sized for by at most 0.003 mm
+[P4-80-s3-nC7] layout: R_index: the sideways offset was limited from -12.1 to -8.9 mm (35 % of the half section there)
+[P4-80-s3-nC7] layout: L_index: the sideways offset was limited from +11.4 to +9.3 mm (35 % of the half section there)
+[P4-80-s3-nC7] layout: the hole positions are those of the base; the diameters are sized for the wall measured at each hole of the edited shell
+Traceback (most recent call last):
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\series3_trials.py", line 355, in main
+    row = lv.one(pid, name, P)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_trials.py", line 281, in one
+    row = _plain_one(pid, name, P0)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\low_voicing_trials.py", line 215, in one
+    body = api.build_checked_body(preset, V0, str(ROOT / "addon_out" / bid), params=P, renders=True, root=ROOT, body_id=bid)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\api.py", line 60, in build_checked_body
+    body = body_mod.build_body(preset, v0_cm3, params=P, export_dir=str(out_dir), run_checks=False, **kwargs)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\uneven_wall.py", line 176, in build_body
+    return plain(preset, v0_cm3, *args, **kw)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\body.py", line 311, in build_body
+    solid = blog.apply("window throat + labium ramp", solid, vs.window, "DIFFERENCE", expected_delta_mm3=-exp_window,
+                       tol_rel=0.03, tol_abs_mm3=3.0)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\meshutil.py", line 520, in apply
+    V, F, solver = boolean(solid, tool, operation)
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\meshutil.py", line 466, in boolean
+    raise GeometryError(f"Boolean {operation} failed. {last}")
+ocarina_addon.meshutil.GeometryError: Boolean DIFFERENCE failed. EXACT: result not manifold (0 boundary, 1179 non-manifold, 0 inconsistent edges)
+[P4:s3-nC7] BUILD FAILED: Boolean DIFFERENCE failed. EXACT: result not manifold (0 boundary, 1179 non-manifold, 0 inconsistent edges)
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit

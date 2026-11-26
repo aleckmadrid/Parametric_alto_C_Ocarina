@@ -1,0 +1,385 @@
+{
+ "sheet_s3_morning_best.png": [
+  "Batch 2, the best six beside the night's s3-nB23. All one bowl with a closed rim; s3-mW2 is a NAMED TEST of 3 mm under the dish; s3-mU6 moves the left thumb hole; s3-mG2 is 7 mm (fails volume_capped_air, as every 7 mm body)",
+  [
+   "P4:s3-nB23",
+   "P4:s3-mU2",
+   "P4:s3-mU7",
+   "P4:s3-mV4",
+   "P4:s3-mU6",
+   "P4:s3-mW2",
+   "P4:s3-mG2"
+  ]
+ ],
+ "sheet_s3_morning_1_crisp_or_flow.png": [
+  "Batch 2, round 1: the night's s3-nE10 with the flanks subdivided (mR1), then one bowl with a crisp hole edge (mH1, mH2) or the wall flowing in (mT1 to mT4)",
+  [
+   "P4:s3-mR1",
+   "P4:s3-mH1",
+   "P4:s3-mH2",
+   "P4:s3-mT1",
+   "P4:s3-mT2",
+   "P4:s3-mT3",
+   "P4:s3-mT4"
+  ]
+ ],
+ "sheet_s3_morning_2_dense.png": [
+  "Batch 2: the round-over sampled 14 times (mT2) or 48 times evenly (mU1); the smooth top (mU2); the longer flow (mU7); rim rounded (mU5); together (mV4); the rule's cut kept to the outer face (mV3)",
+  [
+   "P4:s3-mT2",
+   "P4:s3-mU1",
+   "P4:s3-mU2",
+   "P4:s3-mU7",
+   "P4:s3-mU5",
+   "P4:s3-mV4",
+   "P4:s3-mV3"
+  ]
+ ],
+ "sheet_s3_morning_3_top.png": [
+  "Batch 2: how far above the window's upper edge (2, 3.5, 5 mm); a hard floor over the windway (mK1, mK2) and the smooth one (mU2 to mU4, mV1)",
+  [
+   "P4:s3-mT2",
+   "P4:s3-mK1",
+   "P4:s3-mK2",
+   "P4:s3-mU2",
+   "P4:s3-mU3",
+   "P4:s3-mU4",
+   "P4:s3-mV1"
+  ]
+ ],
+ "sheet_s3_morning_4_shape.png": [
+  "Batch 2: the bowl's shape: rim rounded (mS1), flatter floor (mS2), deeper (mS3), shallower (mS4), larger (mS5), 35 mm with the top 3.5 mm up (mU8)",
+  [
+   "P4:s3-mT2",
+   "P4:s3-mS1",
+   "P4:s3-mS2",
+   "P4:s3-mS3",
+   "P4:s3-mS4",
+   "P4:s3-mS5",
+   "P4:s3-mU8"
+  ]
+ ],
+ "sheet_s3_morning_5_thumb_and_7mm.png": [
+  "Batch 2: 38 mm centred on the window with the LEFT THUMB HOLE MOVED 3 mm (mM1, mU6, mU9, mV2), and the 7 mm thumb face as one bowl (mG1, mG2: fail volume_capped_air because of the 7 mm wall)",
+  [
+   "P4:s3-mM1",
+   "P4:s3-mU6",
+   "P4:s3-mU9",
+   "P4:s3-mV2",
+   "P4:s3-mG1",
+   "P4:s3-mG2"
+  ]
+ ],
+ "sheet_s3_morning_6_lower_wall.png": [
+  "Batch 2, NAMED TESTS of a lower wall at the window (mJ1 to mJ3: lowered near the window) and of 3 to 3.4 mm under the dish (mW1 to mW4: the whole bowl deeper)",
+  [
+   "P4:s3-mJ1",
+   "P4:s3-mJ2",
+   "P4:s3-mJ3",
+   "P4:s3-mW1",
+   "P4:s3-mW2",
+   "P4:s3-mW3",
+   "P4:s3-mW4"
+  ]
+ ],
+ "sheet_s3_prism_best.png": [
+  "Batch 3: the window a straight prism, the smoothing a second solid carrying the rule's ramp. s3-pC1 to pC4: ramp level across with the labium floor (a short V at the tip); s3-pC5: the rule's V kept (the only labium shape that is the rule's); s3-pA9: level, NO floor (thinner than the rule beside the tip, not recommended). NEW WINDOW SHAPE in all; NAMED TEST: 2 mm beside the window",
+  [
+   "P4:s3-mU2",
+   "P4:s3-pC1",
+   "P4:s3-pC2",
+   "P4:s3-pC3",
+   "P4:s3-pC4",
+   "P4:s3-pC5",
+   "P4:s3-pA9"
+  ]
+ ],
+ "sheet_s3_prism_1_v_or_level.png": [
+  "Batch 3: the ramp with the rule's V at the pointed tip (s3-pA*: a strip shows below the window) or level across (s3-pA9, s3-pB*), and the rule's 4 mm beside a straight window (s3-pA6: fails the outside keep-out)",
+  [
+   "P4:s3-pA1",
+   "P4:s3-pA9",
+   "P4:s3-pA3",
+   "P4:s3-pB2",
+   "P4:s3-pA6",
+   "P4:s3-pA7",
+   "P4:s3-pB7"
+  ]
+ ],
+ "sheet_s3_prism_2_size_depth.png": [
+  "Batch 3 (ramp level across, built WITHOUT the labium floor: 3.6 to 12.9 mm2 beside the tip thinner than the rule and under 1.32 mm; not recommended): size and depth, the hole's rim, the bowl's rim, the plastic beside the window",
+  [
+   "P4:s3-pB3",
+   "P4:s3-pA9",
+   "P4:s3-pB2",
+   "P4:s3-pB1",
+   "P4:s3-pB4",
+   "P4:s3-pB5",
+   "P4:s3-pB8"
+  ]
+ ],
+ "sheet_s3_round_windows.png": [
+  "Batch 4: ROUNDER WINDOWS from the kernel's own teardrop family (tip radius 2.5 and 3.7 mm instead of the rule's 1.0; same area 62.83 mm2 and cut-up 9.65 mm; NEW VOICING HASHES 507db1c43af9 and 06d0e8a38945, unprinted). Bare (oR1, oR2), then with the morning's one-cutter bowls",
+  [
+   "P4:s3-oR1",
+   "P4:s3-oR2",
+   "P4:s3-oB1",
+   "P4:s3-oB5",
+   "P4:s3-oB2",
+   "P4:s3-oB4",
+   "P4:s3-oB3"
+  ]
+ ],
+ "sheet_s3_contour_prism.png": [
+  "Batch 4: the hollow shaped to the teardrop on the prism base (the window a straight hole, as in the owner's photos); NEW WINDOW SHAPE (hash blind), NAMED TEST: 2 mm beside the window; qP3 keeps the rule's V",
+  [
+   "P4:s3-pC1",
+   "P4:s3-qP1",
+   "P4:s3-qP4",
+   "P4:s3-qP2",
+   "P4:s3-qP5",
+   "P4:s3-qP6",
+   "P4:s3-qP3"
+  ]
+ ],
+ "sheet_s3_round_prism.png": [
+  "Batch 4: the rounder windows on the prism base with the teardrop hollow: keeping the rule's ramp (oP1, oP2) leaves a channel; the level ramp with the labium floor (oP3, oP4)",
+  [
+   "P4:s3-oP1",
+   "P4:s3-oP3",
+   "P4:s3-oP2",
+   "P4:s3-oP4",
+   "P4:s3-oC1"
+  ]
+ ],
+ "sheet_s3_contour_best.png": [
+  "Batch 4: the hollow shaped to the teardrop (as the owner's photos: the window a straight hole at its upper end, the hollow narrowing down the jet), and the rounder windows. Prism base: NEW WINDOW SHAPE (hash blind), NAMED TEST 2 mm beside the window. oB2: egg window with the morning's one-cutter bowl. Round windows: NEW VOICING HASH",
+  [
+   "P4:s3-qP4",
+   "P4:s3-qP6",
+   "P4:s3-qP5",
+   "P4:s3-oP4",
+   "P4:s3-oP3",
+   "P4:s3-oB2",
+   "P4:s3-oB5"
+  ]
+ ],
+ "sheet_s3_round_soft.png": [
+  "Batch 5: the ROUND window. Roundness comes from the length, not the tip radius: at the SOFT length 8.89 mm (an existing rating) the window is 8.89 x 9.05 mm at the same area 62.83 mm2. NEW VOICING HASH (shorter cut-up), unprinted. Bare (oS1, oS2), with the bowl of s3-mU2 (oS3 tip radius 1.0, oS4 tip radius 4.2), against the egg at the medium length (oB2) and the teardrop (mU2)",
+  [
+   "P4:s3-mU2",
+   "P4:s3-oB2",
+   "P4:s3-oS1",
+   "P4:s3-oS3",
+   "P4:s3-oS4",
+   "P4:s3-oS2"
+  ]
+ ],
+ "sheet_s3_round_bowl_A_B.png": [
+  "Round bowl run, families A and B: s3-oS3 built again (xA1, the reference in every sheet), and the one cutter retuned to the photo: round outlines, short round-overs, rolled rims. The rule's flare is a funnel in every one: B ends.",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xB1",
+   "P4:s3-xB2",
+   "P4:s3-xB3",
+   "P4:s3-xB4"
+  ]
+ ],
+ "sheet_s3_round_bowl_C.png": [
+  "Round bowl run, family C: a straight window and a second solid. xC1, xC2: the prism mode's height-field solid (its grid shows at the rim); xC3 on: the new ray cutter. NEW WINDOW SHAPE and NAMED TEST (2 mm beside the window) in all",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xC1",
+   "P4:s3-xC2",
+   "P4:s3-xC3",
+   "P4:s3-xC4",
+   "P4:s3-xC5",
+   "P4:s3-xC6"
+  ]
+ ],
+ "sheet_s3_round_bowl_C2.png": [
+  "Round bowl run, family C on the ray cutter: shallower (xC6), tilted (xC7), a wider ramp correction (xC8), the rule's V kept (xC9: a channel). NEW WINDOW SHAPE, NAMED TEST",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xF3",
+   "P4:s3-xC6",
+   "P4:s3-xC7",
+   "P4:s3-xC8",
+   "P4:s3-xC9"
+  ]
+ ],
+ "sheet_s3_round_bowl_F.png": [
+  "Round bowl run, family F: the rolled rim, a quintic shoulder that ends level with the outside: none (xC3), 3 mm (xF1), 5 mm (xF2, xF3 with the core blended), deeper and denser (xF5), 3.5 mm on the 23 x 26 bowl (xF6: fails topology). NEW WINDOW SHAPE, NAMED TEST",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xC3",
+   "P4:s3-xF1",
+   "P4:s3-xF2",
+   "P4:s3-xF3",
+   "P4:s3-xF5",
+   "P4:s3-xF6"
+  ]
+ ],
+ "sheet_s3_round_bowl_G.png": [
+  "Round bowl run, family G: a rim that stands proud, a crest in the thickness field, full away from the neck: 0.5 mm on the 26 mm bowl (xG2), on the 23 x 26 bowl (xG3), 0.8 mm (xG4); xI1 is the same bowl without a crest. NEW WINDOW SHAPE, NAMED TEST",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xI1",
+   "P4:s3-xG2",
+   "P4:s3-xG3",
+   "P4:s3-xG4"
+  ]
+ ],
+ "sheet_s3_round_bowl_E_H.png": [
+  "Round bowl run, families E and H: the bowl pressed into the wall (xE1: fails the labium checks, the voicing's block stands in the wall; xE2: a second ring) and depth: 3.8 mm (xH1), a local pad under the rim (xH2), the 7 mm face (xH3: fails 2 checks), 3 mm under the bowl (xH4: NAMED TEST)",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xE1",
+   "P4:s3-xE2",
+   "P4:s3-xH1",
+   "P4:s3-xH2",
+   "P4:s3-xH3",
+   "P4:s3-xH4"
+  ]
+ ],
+ "sheet_s3_round_bowl_I_J.png": [
+  "Round bowl run, families I and J: the top 3.5 mm up (xI2), 22 x 22 (xI3), 26 x 30 (xI4), the right thumb hole moved to the rim (xI5: ERGONOMIC CHANGE, fails volume_capped_air); the rim from one number (xJ3, a smooth minimum) and a loft of one profile per ray (xJ2)",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xI2",
+   "P4:s3-xI3",
+   "P4:s3-xI4",
+   "P4:s3-xI5",
+   "P4:s3-xJ2",
+   "P4:s3-xJ3"
+  ]
+ ],
+ "sheet_s3_round_bowl_G2.png": [
+  "Round bowl run, family G, round 7: around xG3: a shallower hole (xG5: 2.6 mm beside the window, 3.2 deep), a lighter crest fading further (xG6), the crest's top on the rim (xG7), both together (xG8); xF7: the hole's round 0.6 mm. NEW WINDOW SHAPE, NAMED TEST",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xG3",
+   "P4:s3-xG5",
+   "P4:s3-xG6",
+   "P4:s3-xG7",
+   "P4:s3-xG8",
+   "P4:s3-xF7"
+  ]
+ ],
+ "sheet_s3_round_bowl_best.png": [
+  "Round bowl run, the best six beside s3-oS3 (xA1): the round window as a straight hole in one round bowl cut by the ray cutter, a 5 mm rolled shoulder, 23 x 26 mm, the far rim a little proud (G). None reaches the photo in full (grade A): a short tick below the hole (the labium's V), a steeper far slope, faint ring facets and a short streak at the hole's widest points remain. NEW WINDOW SHAPE and NAMED TEST (2 to 2.6 mm beside the window) in all six",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xG8",
+   "P4:s3-xG5",
+   "P4:s3-xG3",
+   "P4:s3-xG7",
+   "P4:s3-xI1",
+   "P4:s3-xF5"
+  ]
+ ],
+ "sheet_s3_round_bowl_K.png": [
+  "Round bowl run, family K (the owner: \"the outer dish keep it 1mm or 2 mm away from the thumb holes\"): xG8 (1.0 mm from the left hole, 9.4 from the right) beside dishes 1.6 to 1.8 mm from BOTH holes (xK3, xK6: a broad oval 23 x 39.5 mm, 5 mm toward the tail; xK7 the plain rim, 23 x 41.8 mm) and from the LEFT hole only (xK5, centred, 23 x 28.6 mm). NEW WINDOW SHAPE, NAMED TEST",
+  [
+   "P4:s3-xA1",
+   "P4:s3-xG8",
+   "P4:s3-xK5",
+   "P4:s3-xK3",
+   "P4:s3-xK6",
+   "P4:s3-xK7",
+   "P4:s3-xK2"
+  ]
+ ],
+ "sheet_s3_round_b4_A_B.png": [
+  "B4 refined, stages A and B (the same shape, cleaner): s3-yA1 = s3-xB4 again; yB4 the upper edge followed (the raised lip goes); yB14 the wall's direction smoothed (the corner streaks); yB10 the flow smoothed at the tip; yB5 a finer skin; yB6 rays along the hole's normals; yB17 more rays; yB8 keep_ramp (worse)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yB4",
+   "P4:s3-yB14",
+   "P4:s3-yB10",
+   "P4:s3-yB5",
+   "P4:s3-yB6",
+   "P4:s3-yB17",
+   "P4:s3-yB8"
+  ]
+ ],
+ "sheet_s3_round_b4_C.png": [
+  "B4 refined, stage C (the owner: \"the outer dish keep it 1mm or 2 mm await from the thumb holes\"; centred, sides by the left hole, slightly shorter): sides 1.6 mm from the left hole, far rim at xw 24 (yC1), 22 (yC2), 21 (yC6, the shortest that builds); yC5 off the main line (both holes, shifted)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yC1",
+   "P4:s3-yC2",
+   "P4:s3-yC6",
+   "P4:s3-yC5"
+  ]
+ ],
+ "sheet_s3_round_b4_D.png": [
+  "B4 refined, stage D (the rim's roll): rim rounded 3 / 7 mm (yD1, yD2), q 1.2 / 2.0 (yD3, yD4), the QUINTIC SHOULDER ending on the outline (yD5), 1.5 mm past it (yD7), 3 mm past it (yD6)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yD1",
+   "P4:s3-yD2",
+   "P4:s3-yD3",
+   "P4:s3-yD4",
+   "P4:s3-yD5",
+   "P4:s3-yD7",
+   "P4:s3-yD6"
+  ]
+ ],
+ "sheet_s3_round_b4_E.png": [
+  "B4 refined, stage E (depth, 4 mm under the bowl kept): set 2.6 / 3.0 mm deep (yE1, yE2), flatter floor p 2.5 / 3.0 (yE3, yE4), a local pad (yE5, FAILS topology), NAMED TEST 3.4 mm under (yE6)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yE1",
+   "P4:s3-yE2",
+   "P4:s3-yE3",
+   "P4:s3-yE4",
+   "P4:s3-yE5",
+   "P4:s3-yE6"
+  ]
+ ],
+ "sheet_s3_round_b4_F.png": [
+  "B4 refined, stage F (the flow): s3-xB3 (a short flow, last run) beside the flow started 2.0 / 3.0 / 3.4 mm down the wall (yF1-yF3) and allowed 65 % of the room (yF6); lip_out 7 and 11 are inert on this outline (not built)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-xB3",
+   "P4:s3-yF1",
+   "P4:s3-yF2",
+   "P4:s3-yF3",
+   "P4:s3-yF6"
+  ]
+ ],
+ "sheet_s3_round_b4_G.png": [
+  "B4 refined, stage G (a proud far rim): s3-xG8's crest outside the rim (yG1) and on the rim (yG2)",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yG1",
+   "P4:s3-yG2"
+  ]
+ ],
+ "sheet_s3_round_b4_H.png": [
+  "B4 refined, stage H (together: top_follow, t1_fd, flow smoothed at the tip, the quintic shoulder run on 1.5 mm, sides 1.5 mm from the left thumb hole): far rim at xw 24 / 22 / 21 (yH1, yH2, yH3), on yH2: the longer flow (yH4), a proud far rim (yH5), deeper (yH6), rays along the hole's normals (yH7), the rolled band at the rim (yH8); yH9 = yH8 and yH10 = yH1 with the rays along the normals",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yH1",
+   "P4:s3-yH2",
+   "P4:s3-yH3",
+   "P4:s3-yH4",
+   "P4:s3-yH5",
+   "P4:s3-yH6",
+   "P4:s3-yH7",
+   "P4:s3-yH8",
+   "P4:s3-yH9",
+   "P4:s3-yH10"
+  ]
+ ],
+ "sheet_s3_round_b4_best.png": [
+  "B4 refined, the best three beside s3-xB4 (s3-yA1): yH7 (far rim xw 22, no rim line), yH9 (the same with a rolled band at the rim), yH10 (far rim xw 24, no rim line). All: the upper edge followed, the corners cleaned (t1_fd and rays along the hole's normals), the quintic shoulder, sides 1.5 to 1.6 mm from the left thumb hole, the rule's window and 4 mm under the bowl",
+  [
+   "P4:s3-yA1",
+   "P4:s3-yH7",
+   "P4:s3-yH9",
+   "P4:s3-yH10"
+  ]
+ ]
+}

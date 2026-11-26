@@ -1,0 +1,34 @@
+[P4-80-s3-qA3] sizing: V0 80.00 cm3, cavity mesh target 78.113 cm3, voicing bc6b77560773 (teardrop 9.65 x 8.81 mm)
+D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py:555: RuntimeWarning: Mean of empty slice
+  avg = np.nanmean(np.where(np.isfinite(nb), nb, np.nan), axis=0)
+Traceback (most recent call last):
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\series3_trials.py", line 355, in main
+    row = lv.one(pid, name, P)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_trials.py", line 303, in one
+    row = _plain_one(pid, name, P0)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\low_voicing_trials.py", line 215, in one
+    body = api.build_checked_body(preset, V0, str(ROOT / "addon_out" / bid), params=P, renders=True, root=ROOT, body_id=bid)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\api.py", line 60, in build_checked_body
+    body = body_mod.build_body(preset, v0_cm3, params=P, export_dir=str(out_dir), run_checks=False, **kwargs)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\uneven_wall.py", line 176, in build_body
+    return plain(preset, v0_cm3, *args, **kw)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\body.py", line 185, in build_body
+    solved = solve_cavity(preset, v, target_cm3, log)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\inner_walls.py", line 458, in solve_cavity
+    return plain(preset, v, target_cm3, log, pocket_guess_mm3)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\ocarina_addon\body.py", line 384, in solve_cavity
+    vs = voicing_geo.build(v, cav.math.port_frame(), cavity_height=cavity_height_fn(cav, v), **voicing_geo.options_from(preset))
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 1156, in build
+    vs.window = extend_window(vs, v, cfg, _SKIN["mesh"])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 196, in extend_window
+    return _bowl_cut(vs, v, cfg, cfg["bowl"], rings, (o, fx, fy, fz), L, wall, float(np.sign(fy[0]) or 1.0), skin)
+  File "D:\Users\alexv\Documents\GitHub\Parametric_alto_C_Ocarina\.claude\worktrees\ocarina-low-voicing-dish-009b14\Analizes_ocarinas\Low_voicing\night_dish.py", line 774, in _bowl_cut
+    raise meshutil.GeometryError(f"bowl: the hole's edge comes within {float(reach.min()):.2f} mm of the bowl's outline "
+                                 f"(points {int((reach < lip_out + 0.6).sum())}); make the bowl larger or move it")
+ocarina_addon.meshutil.GeometryError: bowl: the hole's edge comes within 0.00 mm of the bowl's outline (points 116); make the bowl larger or move it
+[P4:s3-qA3] BUILD FAILED: bowl: the hole's edge comes within 0.00 mm of the bowl's outline (points 116); make the bowl larger or move it
+Blender 5.1.2 (hash ec6e62d40fa9 built 2026-05-19 01:37:34)
+
+Blender quit
+P4_s3-qA3_dish.png {"trial": "P4_s3-qA3", "crease_p99_deg": 40.02839898325375, "crease_p999_deg": 50.745160566842515, "crease_max_deg": 55.88805103865186, "share_over_10deg": 0.02433956007516304, "height_max_mm": 1.6376533508300781}
