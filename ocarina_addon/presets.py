@@ -122,7 +122,8 @@ def options_from(preset) -> dict:
     return {key: float(preset[key]) for key in UNHASHED_KEYS if preset.get(key) is not None}
 
 
-SHELL_KEYS = ("wall_front_less_mm", "wall_back_more_mm", "wall_refine_mm")       # the shell around the window too
+# the shell around the window too; the left thumb pocket rises under the round bowl, which keeps its plastic over the chamber
+SHELL_KEYS = ("wall_front_less_mm", "wall_back_more_mm", "wall_refine_mm", "thumb_patch_wall_mm", "thumb_patch_radius_mm")
 NOT_LAYOUT_KEYS = ("id", "name", "note", "base", "rating", "windway_length_mm", "window_shape", "window_length_mm",
                    "window_throat_mm", "cone_widen_share")
 

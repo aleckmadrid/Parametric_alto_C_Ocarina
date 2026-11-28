@@ -12,6 +12,18 @@
 # and the option keys of the add-on (all off by default):
 #   wall_front_less_mm, wall_back_more_mm, wall_refine_mm   the uneven wall (shell_edit.py): thinner on the finger deck,
 #                                                           thicker on the thumb face, the skin refined near the window
+#   thumb_patch_wall_mm, thumb_patch_radius_mm              thin patches around the thumb holes, made on the INSIDE: the chamber is
+#                                                           pushed out so that this wall is left within the radius (default: the
+#                                                           hole's radius + 1.5 mm) of each thumb hole's centre, back to the loft
+#                                                           over 4 mm (body.py); the
+#                                                           outside is not touched and the loft gives the pockets' air back (V0)
+#   thumb_patch_balance = 1                                 with the patches: the loft keeps the shell's scale and the air is taken
+#                                                           back by thickening the wall inside, clear of every hole and the window
+#   thumb_partitions = 1, thumb_partition_mm,               with the patches: the partial partitions of US 7,799,980 B1 / the Spencer
+#   thumb_partition_fillet_mm                               photos take the air back instead: a wall across the thumb-face half between
+#                                                           each thumb hole and the window (a 3 mm round crest on 6 mm concave flanks,
+#                                                           carved round the labium's keep-out and the thumb holes), height solved
+#                                                           for V0 (partitions.py)
 #   neck_tilt_deg                                           the neck's outside turned toward the thumb face (not hashed)
 #   window_cut = "bowl", bowl_*                             the round bowl around the window (bowl_cut.py; in the hash)
 #   thumb_offsets_mm = { L_thumb = [ds, dw] }               a thumb hole moved in the template's deck coordinates (mm;

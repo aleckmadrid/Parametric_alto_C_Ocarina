@@ -156,7 +156,8 @@ class BodyCase(unittest.TestCase):
                 self.assertAlmostEqual(a, b, places=3, msg=f"{r['name']}: the hole moved against the committed layout")
 
     def test_pictures(self):
-        for name in ("top.png", "bottom.png", "sheet_views.png", "sheet_sections.png", "voicing.png"):
+        for name in ("top.png", "bottom.png", "sheet_views.png", "sheet_sections.png", "voicing.png", "cut_thumb_half.png",
+                     "cut_deck_half.png"):
             self.assertGreater((self.out / "renders" / name).stat().st_size, 2000, name)
 
     def test_report_text(self):

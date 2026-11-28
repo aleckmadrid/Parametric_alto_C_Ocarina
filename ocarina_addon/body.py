@@ -24,7 +24,7 @@ import json
 import math
 import os
 import types
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -53,6 +53,19 @@ SHELL_RINGS, SHELL_SPOKES = 4, 16   # rays per hole: rings of equal area over th
 # of Bambu Studio and OrcaSlicer for a 0.4 mm nozzle that is 0.42 (outer wall) + 2 x 0.45 (inner walls) = 1.32 mm.
 # PrusaSlicer's 0.20 mm profiles use 0.45 mm for every wall: 1.35 mm, the figure the notes use for the voicing block.
 SHELL_MIN_WALL_MM = 1.32       # an edited shell may not leave less plastic than this over the chamber
+# Thumb patches (thumb_patch_wall_mm, an option of the shell-edit build; owner, 2026-11-28: "the thumb wall sweep should be
+# on the inside"): the chamber is pushed out around each thumb hole, the outside stays as it is.
+THUMB_PATCH_RIM_MM = 1.5       # the patch wall holds this far beyond each thumb hole's edge (owner, 2026-11-28: the pockets no
+                               # larger than the hole needs); thumb_patch_radius_mm, when set, gives one radius for both instead
+THUMB_PATCH_FADE_MM = 4.0      # beyond that the chamber returns to the loft over this width (smoothstep)
+POCKET_REFINE_ROUNDS = 2       # the chamber's triangles round each thumb pocket are split in four this many times before the
+                               # pocket is pushed out (1.4 mm triangles left 10-46 deg creases on the 4 mm fade; 0.35 mm do not)
+# With thumb_patch_balance the loft keeps the scale the shell was made on, and the pockets' air is taken back by
+# thickening the wall from the inside where no hole and not the window is: the "balance walls" (PROVISIONAL margins).
+BALANCE_HOLE_CLEAR_MM = 3.0    # no balance wall within a hole's surround (its radius + this; a thumb: its whole pocket)
+BALANCE_WINDOW_CLEAR_MM = 30.0 # nor within this of the window's centre (the bowl reads the chamber under it; the keep-out)
+BALANCE_END_CLEAR_MM = 12.0    # nor within this of the loft's two ends: it closes to a point there and an inward push folds it
+BALANCE_FADE_MM = 5.0          # the balance wall starts over this width beyond each clear zone (smoothstep)
 SHELL_WALL_WARN_MM = 1.0       # PROVISIONAL: a hole whose wall is this far from the rule's wall is outside what the test prints measure
 SHELL_RIM_WARN_MM = 0.5        # PROVISIONAL: relief across the rim of a hole above this may keep a finger from sealing it
 SHELL_SELF_INTERSECTION_MAX_TRIANGLES = 600_000   # the self-intersection test of a user mesh is skipped above this size
@@ -173,9 +186,10 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                                                      info=info["calibration_info"])
         hole_key = "fitted"
     uneven = None
-    if outer is None and (preset.get("wall_front_less_mm") or preset.get("wall_back_more_mm")):
+    if outer is None and (preset.get("wall_front_less_mm") or preset.get("wall_back_more_mm") or preset.get("thumb_patch_wall_mm")):
         # the uneven wall (an option of the shell-edit build): the add-on makes the shell itself, thinner on the finger
-        # deck and thicker on the thumb face, and finishes it as an edited shell (each hole sized for its own wall)
+        # deck and thicker on the thumb face (thin again at the thumb patches), and finishes it as an edited shell (each
+        # hole sized for its own wall)
         from . import shell_edit
         outer, uneven = shell_edit.uneven_outer(preset, v0_cm3, rating=rating, wall_at_window_mm=wall_at_window_mm, params=P,
                                                 hole_key=hole_key, body_id=body_id, sizing_fn=sizing_fn)
@@ -208,13 +222,54 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
 
     # ---- 2 cavity: solve the loft volume so that loft + pocket = target
     blog = meshutil.BooleanLog()
-    solved = solve_cavity(preset, v, target_cm3, log)
+    walls = shell = user_layout = user_envelope = shape = cut = None
+    balance = False
+    patch_mm = preset.get("thumb_patch_wall_mm")
+    if outer is not None:
+        user_envelope = join_user_shell(outer, blog, log)
+    if patch_mm is not None:
+        # the thumb patches, on the inside: the pockets are part of the chamber's air, so the volume solve gives it back
+        patch_mm, patch_r = float(patch_mm), preset.get("thumb_patch_radius_mm")
+        patch_r = float(patch_r) if patch_r is not None else None
+        if user_envelope is None or patch_mm < SHELL_MIN_WALL_MM or (patch_r is not None and patch_r <= 0.0):
+            raise ValueError(f"thumb_patch_wall_mm needs the shell-edit build, at least {SHELL_MIN_WALL_MM:g} mm, and a positive "
+                             "thumb_patch_radius_mm")
+        patch_tree, patch_rows = meshutil.bvh(*user_envelope), cut_rows(sz, hole_key)
+        walls_in = bool(preset.get("thumb_partitions"))
+        balance, patch_rec = bool(preset.get("thumb_patch_balance")) and not walls_in, {}
+
+        def patch_holes(c):
+            return holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else patch_rows,
+                                            slide_max_mm=slide_max).holes
+
+        def shape(c, vs_, target):
+            holes = patch_holes(c)
+            c = refine_near_thumbs(c, holes, patch_r)
+            V = thumb_pockets(c, holes, patch_tree, patch_mm, patch_r)[0]
+            patch_rec["radius_mm"] = {h.name: pocket_radius(h, patch_r) for h in holes if h.deck == "bottom"}
+            if balance:
+                V, patch_rec["balance"] = balance_walls(c, V, vs_, v, holes, target,
+                                                        {n: r + THUMB_PATCH_FADE_MM for n, r in patch_rec["radius_mm"].items()})
+            return replace(c, V=V)
+
+        if walls_in:
+            from . import partitions
+
+            def cut(c, vs_, air_, target):
+                air_, patch_rec["partitions"] = partitions.cut_to_target(
+                    air_, patch_holes(c), vs_.frame[0], -np.asarray(vs_.frame[3], float), float(v.keepout_inside_mm), target * 1000.0,
+                    float(preset.get("thumb_partition_mm") or partitions.THICKNESS_MM),
+                    float(preset.get("thumb_partition_fillet_mm") or partitions.FILLET_MM),
+                    float(preset.get("thumb_partition_base_mm") or partitions.THICKNESS_BASE_MM))
+                return air_
+    # with the balance walls or the partitions the loft keeps the base's scale: the loft the shell was made on
+    hold = (solve_cavity(preset, v, target_cm3, log).cav.target_volume_cm3
+            if shape is not None and (balance or cut is not None) else None)
+    solved = solve_cavity(preset, v, target_cm3, log, shape=shape, loft_cm3=hold, cut=cut)
 
     # ---- the shell-edit build: the user's shell and neck are the envelope. The wall at each hole is measured on it,
     #      the holes are sized for those walls, and the chamber is solved again until the two agree.
-    walls = shell = user_layout = user_envelope = None
     if outer is not None:
-        user_envelope = join_user_shell(outer, blog, log)
         check_chamber_inside(solved.cav, user_envelope)    # first: a shell that left the chamber is the cause of every later fault
         base_rows = cut_rows(sz, hole_key)                 # the holes of the base: they decide the hole positions
         base_target_cm3, base_sz = target_cm3, sz
@@ -226,10 +281,15 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                     raise meshutil.GeometryError("the voicing changed with the walls at the holes: it must not")
                 if abs(sz.cavity_volume_for_mesh_cm3 / target_cm3 - 1.0) > 1e-9:
                     target_cm3 = sz.cavity_volume_for_mesh_cm3
-                    solved = solve_cavity(preset, v, target_cm3, log, pocket_guess_mm3=solved.pocket_mm3)
+                    solved = solve_cavity(preset, v, target_cm3, log, pocket_guess_mm3=solved.pocket_mm3, shape=shape, loft_cm3=hold,
+                                          cut=cut)
             user_layout = holes_layout.with_rows(      # positions: the caller's rows (a printed layout) or the base's
                 holes_layout.make_layout(solved.cav.math, preset, layout_rows if layout_rows is not None else base_rows,
                                          slide_max_mm=slide_max), cut_rows(sz, hole_key))
+            if shape is not None:
+                patch_depth = {h.name: _pocket_depth(patch_tree, np.asarray(h.centre, float), np.asarray(h.axis, float), patch_mm)
+                               for h in user_layout.holes if h.deck == "bottom"}
+                onto_pockets(user_layout.holes, patch_depth)
             over = shell_over_holes(solved.cav, user_layout.holes, user_envelope, wall)
             for h in user_layout.holes:
                 over[h.name]["wall_sized_mm"] = k.voicing.rounded_rim_wall_mm(over[h.name]["wall_mean_mm"], h.d_mm, rim_r)
@@ -395,6 +455,13 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
         body.info["bowl_cut"] = bowl
     if uneven is not None:
         body.info["uneven_wall"] = uneven
+    if shape is not None:
+        body.info["thumb_patches"] = dict(wall_mm=patch_mm, radius_mm=patch_rec["radius_mm"], radius_rule=patch_r is None,
+                                          fade_mm=THUMB_PATCH_FADE_MM, depth_mm=patch_depth,
+                                          pocket_cm3=(meshutil.volume(cav.V, cav.F) / 1000.0 - cav.volume_cm3),
+                                          loft_cm3=cav.volume_cm3, loft_scale=cav.scale, loft_length_mm=cav.length_mm,
+                                          loft_held=hold is not None, balance=patch_rec.get("balance"),
+                                          partitions=patch_rec.get("partitions"))
     if preset.get("window_throat_mm") is not None:
         body.info["window_throat_mm"] = float(preset["window_throat_mm"])
     if preset.get("thumb_offsets_mm"):
@@ -438,15 +505,26 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     return body
 
 
-def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess_mm3: float = 0.0):
+def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess_mm3: float = 0.0, shape=None,
+                 loft_cm3: float | None = None, cut=None):
     """Step 2: the cavity loft and the voicing solids, with the loft scaled so that (loft joined with the voicing
     pocket) holds target_cm3. pocket_guess_mm3 is a first guess of the pocket's own volume (a second solve of the
-    same body starts from the pocket of the first)."""
-    loft_target = target_cm3 - pocket_guess_mm3 / 1000.0
+    same body starts from the pocket of the first). shape: a function (cav, voicing solids, target_cm3) -> cav that
+    changes the loft's mesh after the voicing is built (the thumb pockets); its air counts in the "pocket" and the
+    loft's scale gives it back. loft_cm3: hold the loft at this volume instead; shape (the balance walls) or cut must
+    then reach the target itself. cut: a function (cav, voicing solids, air (V, F), target_cm3) -> air that takes solids
+    out of the joined air (the partitions)."""
+    loft_target = loft_cm3 if loft_cm3 is not None else target_cm3 - pocket_guess_mm3 / 1000.0
     for it in range(5):
         cav = cavity_mod.build_cavity(preset, loft_target, keep_object=False)
         vs = voicing_geo.build(v, cav.math.port_frame(), cavity_height=cavity_height_fn(cav, v), **voicing_geo.options_from(preset))
+        if shape is not None:
+            cav = shape(cav, vs, target_cm3)
         aV, aF, solver = meshutil.boolean((cav.V, cav.F), vs.pocket, "UNION")
+        if meshutil.volume(aV, aF) - meshutil.volume(cav.V, cav.F) <= 0:     # against the loft as shaped (pockets, walls)
+            raise meshutil.GeometryError("the voicing pocket added no air: the inner plane is inside the cavity")
+        if cut is not None:
+            aV, aF = cut(cav, vs, (aV, aF), target_cm3)
         air_mm3 = meshutil.volume(aV, aF)
         pocket_mm3 = air_mm3 - cav.volume_cm3 * 1000.0
         err = air_mm3 / (target_cm3 * 1000.0) - 1.0
@@ -454,14 +532,14 @@ def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess
             f"({100 * err:+.5f} %)")
         if abs(err) < VOLUME_SOLVE_TOL:
             break
+        if loft_cm3 is not None:
+            raise meshutil.GeometryError(f"the walls did not bring the chamber to its target ({100 * err:+.5f} %)")
         loft_target = target_cm3 - pocket_mm3 / 1000.0
     else:
         raise meshutil.GeometryError("the cavity volume solve did not converge")
     rep = meshutil.manifold_report(aV, aF)
     if not rep["manifold"] or rep["shells"] != 1:
         raise meshutil.GeometryError("cavity joined with the pocket is not one closed shell")
-    if pocket_mm3 <= 0:
-        raise meshutil.GeometryError("the voicing pocket added no air: the inner plane is inside the cavity")
     return types.SimpleNamespace(cav=cav, vs=vs, air=(aV, aF), air_mm3=air_mm3, pocket_mm3=pocket_mm3, solver=solver,
                                  triangles=rep["triangles"])
 
@@ -544,6 +622,93 @@ def check_chamber_inside(cav, envelope, step: int = 5) -> None:
         raise meshutil.GeometryError(
             f"the chamber comes through the shell near ({where[0]:.0f}, {where[1]:.0f}, {where[2]:.0f}) mm ({worst:.2f} mm of plastic "
             f"there): the shell was carved or moved too far inward. Add material there")
+
+
+def _pocket_depth(env_tree, p, n, patch_mm: float) -> float:
+    """How far the chamber must move out at p (along n) to leave patch_mm of plastic to the envelope."""
+    hit = meshutil.ray_hits(env_tree, p + n * 1e-3, n, 60.0, limit=1)
+    return max(hit[0][0] + 1e-3 - patch_mm, 0.0) if hit else 0.0
+
+
+def refine_near_thumbs(cav, holes, radius_mm=None):
+    """The loft with its triangles split in four POCKET_REFINE_ROUNDS times wherever a thumb pocket will reach (the
+    same red-green split as the skin's refinement round the window): the pushed pocket is smooth, not faceted."""
+    from .shell_edit import _edge_split
+    V, F = np.asarray(cav.V, float), np.asarray(cav.F, np.int64)
+    n = meshutil.vertex_normals(V, F)
+    for _ in range(POCKET_REFINE_ROUNDS):
+        near = np.zeros(len(V), bool)
+        for h in holes:
+            if h.deck == "bottom":
+                near |= np.linalg.norm(V - np.asarray(h.centre, float), axis=1) < pocket_radius(h, radius_mm) + THUMB_PATCH_FADE_MM + 1.5
+        V, F, n = _edge_split(V, F, n, near[F].any(axis=1))
+    return replace(cav, V=V, F=F)
+
+
+def pocket_radius(h, radius_mm=None) -> float:
+    """How far from a thumb hole's centre its pocket keeps the patch wall: radius_mm, or the hole's radius and
+    THUMB_PATCH_RIM_MM (the hole as the layout rows give it: the rule's wall, larger than the patch's hole)."""
+    return float(radius_mm) if radius_mm is not None else 0.5 * h.d_mm + THUMB_PATCH_RIM_MM
+
+
+def thumb_pockets(cav, holes, env_tree, patch_mm: float, radius_mm=None):
+    """The thumb patches made on the inside: the loft's points pushed out along their normals so that patch_mm of
+    plastic is left to the envelope within pocket_radius of each thumb hole's centre, back to the loft over
+    THUMB_PATCH_FADE_MM (smoothstep). Points whose normal turns from the hole's axis (the far side) stay.
+    Returns the pushed vertices and the depth of the pocket at each thumb hole's centre."""
+    V = np.asarray(cav.V, float)
+    N = meshutil.vertex_normals(V, cav.F)
+    push, depth = np.zeros(len(V)), {}
+    for h in holes:
+        if h.deck != "bottom":
+            continue
+        c, ax = np.asarray(h.centre, float), np.asarray(h.axis, float)
+        d, rad = np.linalg.norm(V - c, axis=1), pocket_radius(h, radius_mm)
+        for i in np.nonzero((d < rad + THUMB_PATCH_FADE_MM) & (N @ ax > 0.0))[0]:
+            t = min(1.0, (rad + THUMB_PATCH_FADE_MM - d[i]) / THUMB_PATCH_FADE_MM)
+            push[i] = max(push[i], _pocket_depth(env_tree, V[i], N[i], patch_mm) * t * t * (3.0 - 2.0 * t))
+        depth[h.name] = _pocket_depth(env_tree, c, ax, patch_mm)
+    return V + push[:, None] * N, depth
+
+
+def balance_walls(cav, V, vs, v, holes, target_cm3: float, thumb_clear_mm):
+    """The balance walls: the loft's points V (with the thumb pockets) moved inward, by one thickness d faded in at the
+    edges, wherever they keep clear of every hole's surround and of the window, so that the chamber joined with the
+    voicing pocket holds target_cm3 with the loft at its scale. Returns the vertices and a record (d, area, volume)."""
+    F = cav.F
+    L0 = np.asarray(cav.V, float)
+    N = meshutil.vertex_normals(L0, F)
+    o, fx = np.asarray(vs.frame[0], float), np.asarray(vs.frame[1], float)
+    clear = [(o - 0.5 * float(v.window_length_mm) * fx, BALANCE_WINDOW_CLEAR_MM),
+             (L0[L0[:, 0].argmin()], BALANCE_END_CLEAR_MM), (L0[L0[:, 0].argmax()], BALANCE_END_CLEAR_MM)]
+    clear += [(np.asarray(h.centre, float), (thumb_clear_mm[h.name] if isinstance(thumb_clear_mm, dict) else thumb_clear_mm)
+               if h.deck == "bottom" else 0.5 * h.d_mm + BALANCE_HOLE_CLEAR_MM)
+              for h in holes]
+    wt = np.ones(len(L0))
+    for c, r in clear:
+        t = np.clip((np.linalg.norm(L0 - c, axis=1) - r) / BALANCE_FADE_MM, 0.0, 1.0)
+        wt *= t * t * (3.0 - 2.0 * t)
+    tri = L0[F]
+    va = np.zeros(len(L0))
+    np.add.at(va, F.ravel(), np.repeat(0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1) / 3.0, 3))
+    area = float((wt * va).sum())
+    aV, aF, _ = meshutil.boolean((V, F), vs.pocket, "UNION")      # the voicing pocket's air: the walls keep clear of it
+    goal = target_cm3 * 1000.0 - (meshutil.volume(aV, aF) - meshutil.volume(V, F))
+    d, Vb = 0.0, V
+    for _ in range(6):                                            # the volume is nearly linear in d: Newton with the area
+        Vb = V - (d * wt)[:, None] * N
+        err = meshutil.volume(Vb, F) - goal
+        if abs(err) < 0.05:
+            break
+        d += err / area
+    return Vb, dict(mm=float(d), area_mm2=area, cm3=float((meshutil.volume(V, F) - meshutil.volume(Vb, F)) / 1000.0))
+
+
+def onto_pockets(holes, depth) -> None:
+    """Move each thumb hole's centre out to the floor of its pocket: the hole starts where the chamber now is."""
+    for h in holes:
+        if h.name in depth:
+            h.centre = tuple(np.asarray(h.centre, float) + depth[h.name] * np.asarray(h.axis, float))
 
 
 def shell_over_holes(cav, holes, envelope, wall: float) -> dict:

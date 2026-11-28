@@ -393,3 +393,70 @@ class TestShellEditTooFar(unittest.TestCase):
         # the value is where the plastic begins: the pipe cutter reaches about 1 mm past the end of the pipe, no further
         self.assertGreater(c["value"], 0.5)
         self.assertLess(c["value"], 2.5)
+
+
+class TestThumbPatch(unittest.TestCase):
+    """Thumb patches on the inside (thumb_patch_wall_mm): the chamber pushed out around the thumb holes until the patch
+    wall is left, the loft elsewhere and the outside untouched."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.preset = presets.get_preset("P4-bowl")
+        cls.base = shell_edit.base_parts(cls.preset, V0, params=P, verbose=False)
+        (skin, _), _ = shell_edit._uneven_of(cls.preset, cls.base, P)        # 6 mm on the thumb face
+        cls.tree = meshutil.bvh(*skin)
+        cls.thumbs = [h for h in cls.base.layout.holes if h.deck == "bottom"]
+        cls.V, cls.depth = body_mod.thumb_pockets(cls.base.cavity, cls.base.layout.holes, cls.tree, 2.0, 10.0)
+
+    def test_the_patch_wall_at_the_thumbs_and_the_loft_elsewhere(self):
+        L, F = np.asarray(self.base.cavity.V, float), self.base.cavity.F
+        N = meshutil.vertex_normals(L, F)
+        d = np.min([np.linalg.norm(L - np.asarray(h.centre, float), axis=1) for h in self.thumbs], axis=0)
+        moved = np.linalg.norm(self.V - L, axis=1)
+        self.assertEqual(len(self.thumbs), 2)
+        self.assertTrue(np.all(moved[d > 10.0 + body_mod.THUMB_PATCH_FADE_MM + 1e-6] == 0.0))
+        for i in np.nonzero(d < 9.0)[0][::5]:                               # what is left to the outside
+            hit = meshutil.ray_hits(self.tree, self.V[i] + N[i] * 1e-3, N[i], 60.0, limit=1)
+            self.assertAlmostEqual(hit[0][0] + 1e-3, 2.0, delta=1e-3)
+        for h in self.thumbs:
+            self.assertAlmostEqual(self.depth[h.name], 4.0, delta=0.1)       # 6 mm thumb face, 2 mm patch
+        self.assertGreater(meshutil.volume(self.V, F), meshutil.volume(L, F))   # the pockets are air the loft must give back
+
+    def test_the_balance_walls_take_the_air_back_clear_of_holes_and_window(self):
+        L, F, vs, v = np.asarray(self.base.cavity.V, float), self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        plain = meshutil.boolean((L, F), vs.pocket, "UNION")
+        target = meshutil.volume(plain[0], plain[1]) / 1000.0              # what the plain loft holds
+        Vb, rec = body_mod.balance_walls(self.base.cavity, self.V, vs, v, self.base.layout.holes, target,
+                                         10.0 + body_mod.THUMB_PATCH_FADE_MM)
+        air = meshutil.boolean((Vb, F), vs.pocket, "UNION")
+        self.assertAlmostEqual(meshutil.volume(air[0], air[1]) / 1000.0, target, delta=1e-4)
+        self.assertAlmostEqual(rec["cm3"], (meshutil.volume(self.V, F) - meshutil.volume(L, F)) / 1000.0, delta=1e-3)
+        self.assertGreater(rec["mm"], 0.0)
+        o, fx = np.asarray(vs.frame[0], float), np.asarray(vs.frame[1], float)
+        keep = np.linalg.norm(L - (o - 0.5 * v.window_length_mm * fx), axis=1) < body_mod.BALANCE_WINDOW_CLEAR_MM
+        for h in self.base.layout.holes:
+            r = 10.0 + body_mod.THUMB_PATCH_FADE_MM if h.deck == "bottom" else 0.5 * h.d_mm + body_mod.BALANCE_HOLE_CLEAR_MM
+            keep |= np.linalg.norm(L - np.asarray(h.centre, float), axis=1) < r
+        self.assertTrue(np.array_equal(Vb[keep], self.V[keep]))            # the hole walls and the window are untouched
+
+    def test_the_partitions_take_the_air_back_clear_of_the_labium(self):
+        from ocarina_addon import partitions
+        L, F, vs, v = np.asarray(self.base.cavity.V, float), self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        plain = meshutil.boolean((L, F), vs.pocket, "UNION")
+        pocketed = meshutil.boolean((self.V, F), vs.pocket, "UNION")
+        target = meshutil.volume(plain[0], plain[1])                        # the walls must take back what the pockets added
+        air, rec = partitions.cut_to_target(pocketed[:2], self.base.layout.holes, vs.frame[0], -np.asarray(vs.frame[3], float),
+                                            v.keepout_inside_mm, target)
+        self.assertAlmostEqual(meshutil.volume(*air), target, delta=partitions.VOLUME_TOL_MM3)
+        rep = meshutil.manifold_report(*air)
+        self.assertTrue(rep["manifold"] and rep["shells"] == 1)
+        self.assertEqual(sorted(rec["walls"]), ["L_thumb", "R_thumb"])
+        for w in rec["walls"].values():
+            self.assertGreaterEqual(w["to_labium_mm"], v.keepout_inside_mm)
+            self.assertTrue(0.2 < w["blocked_share"] < 0.7)                # a partial wall: air passes over it
+        self.assertGreater(rec["removed_cm3"], 3.0)
+
+    def test_the_limit(self):
+        with self.assertRaises(ValueError):                                 # under the 1.32 mm shell minimum
+            api.build_body(dict(self.preset, thumb_patch_wall_mm=1.0), V0, params=P, run_checks=False, cavity_mode_step=False,
+                           verbose=False)

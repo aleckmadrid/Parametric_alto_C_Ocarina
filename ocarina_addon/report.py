@@ -505,6 +505,35 @@ def option_lines(body) -> list:
                    f"{uw['wall_most_mm']:.2f} mm on the thumb face (wall_front_less_mm {uw['front_less_mm']:g}, wall_back_more_mm "
                    f"{uw['back_more_mm']:g}" + (f", refined within {', '.join(f'{r:g}' for r in uw['refine_mm'])} mm of the window" if uw["refine_mm"] else "")
                    + f"); shell {uw['shell_cm3']:.2f} cm³ solid ({uw['plain_shell_cm3']:.2f} cm³ with the rule's wall).")
+    tp = body.info.get("thumb_patches")
+    if tp:
+        depths = ", ".join(f"{n} {d:.2f} mm" for n, d in tp["depth_mm"].items())
+        pt = tp.get("partitions")
+        if pt:
+            walls_txt = "; ".join(f"beside {n} at x {w['x_mm']:+.1f} mm, top {w['top_z_mm']:.1f} mm (floor {w['floor_z_mm']:.1f}, roof "
+                                  f"{w['roof_z_mm']:.1f}), flanks {w.get('flank_mm', 0):.1f} mm, {100 * w['blocked_share']:.0f} % of the section, {w['to_labium_mm']:.1f} mm "
+                                  f"from the labium" for n, w in pt["walls"].items())
+            out.append(f"- **Partitions (thumb_partitions, after US 7,799,980 B1 and the Spencer workshop photos):** two walls across "
+                       f"the thumb-face half where the pockets meet: a round crest {pt['thickness_mm']:g} mm thick at the top and "
+                       f"{pt.get('base_mm', pt['thickness_mm']):g} mm at the floor, on concave flanks "
+                       f"(radius 0.65 x the wall's height, at most {pt['fillet_mm']:g} mm) sweeping into the floor and up the side "
+                       f"walls, a round bowl rising from each thumb hole's rim and one from the labium's keep-out to the crest, "
+                       f"blended smoothly; their height solved at {100 * pt['beta']:.1f} % of the chamber's height so that "
+                       f"they take back {pt['removed_cm3']:.3f} cm³ (the pockets' air); the share of the section is the wall with "
+                       f"its flanks on its centre plane: {walls_txt}.")
+        out.append(f"- **Thumb patches inside (an option of the shell-edit build):** the chamber pushed out around each thumb hole so that "
+                   f"{tp['wall_mm']:g} mm of plastic is left within "
+                   + (", ".join(f"{n} {r:.1f}" for n, r in tp["radius_mm"].items()) + " mm of the hole's centre"
+                      + (" (the hole's radius and 1.5 mm)" if tp.get("radius_rule") else "") if isinstance(tp["radius_mm"], dict)
+                      else f"{tp['radius_mm']:g} mm of the hole's centre")
+                   + f", fading back over "
+                   f"{tp['fade_mm']:g} mm; the outside is not touched (thumb_patch_wall_mm, thumb_patch_radius_mm). The chamber's change "
+                   f"{tp['pocket_cm3']:+.3f} cm³, pockets deepest at the holes ({depths}); "
+                   + (f"balance walls (thumb_patch_balance) {tp['balance']['mm']:.3f} mm thicker from the inside over "
+                      f"{tp['balance']['area_mm2'] / 100.0:.1f} cm² clear of the holes and the window ({tp['balance']['cm3']:.3f} cm³), "
+                      f"the loft held at the shell's scale" if tp.get("balance") else
+                      "the partitions took that air back, the loft held at the shell's scale" if pt else "the loft gave that air back")
+                   + f", so the capped air stays V0 (loft scale {tp['loft_scale']:.5f}, internal length {tp['loft_length_mm']:.2f} mm).")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")

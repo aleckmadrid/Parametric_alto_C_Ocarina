@@ -38,7 +38,7 @@ python kernel/alto_c_study.py
 
 ## Add-on (Blender 5.1)
 
-The current work plan is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md).
+The current work plan is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md).
 
 ### Edited specimens and annotated inspection
 
