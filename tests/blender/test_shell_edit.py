@@ -204,6 +204,8 @@ class TestShellEditSculpt(unittest.TestCase):
         vol = self.m["volume"]
         self.assertLess(abs(vol["capped_air_measured_cm3"] / V0 - 1.0), 0.005)
         self.assertLess(abs(vol["capped_air_built_cm3"] / V0 - 1.0), 0.005)
+        # the STL measure and the air mesh hold the same air (the cap box once charged P4's thumb hole: -0.13 %)
+        self.assertLess(abs(vol["capped_air_measured_cm3"] / vol["capped_air_built_cm3"] - 1.0), 5e-4)
         self.assertLess(vol["cavity_mesh_cm3"], self.se["chamber_base_cm3"] - 0.1)
         self.assertAlmostEqual(self.se["chamber_base_cm3"], self.base.sizing.cavity_volume_for_mesh_cm3, places=9)
         self.assertLess(self.body.cavity.length_mm, self.base.cavity.length_mm)
@@ -460,3 +462,23 @@ class TestThumbPatch(unittest.TestCase):
         with self.assertRaises(ValueError):                                 # under the 1.32 mm shell minimum
             api.build_body(dict(self.preset, thumb_patch_wall_mm=1.0), V0, params=P, run_checks=False, cavity_mode_step=False,
                            verbose=False)
+
+
+class TestShellOverHolesFold(unittest.TestCase):
+    """The plain skin (the chamber moved out along vertex normals) folds over an inside corner tighter than the wall;
+    the wall at a hole is measured to the skin, not to the fold (P4-bowl-sculpt at 65 cm3 read 2.89 mm for 2.0)."""
+
+    def test_the_wall_is_measured_past_the_fold(self):
+        import types
+        wall, s2 = 4.0, 4.0 * np.sqrt(2.0)
+        c = np.array([0.0, np.sqrt(2.0)])                                   # a groove: 45 degree flanks on a 1 mm arc
+        arc = [c + (np.cos(t), np.sin(t)) for t in np.radians(np.linspace(315.0, 225.0, 9))]
+        groove = [(-10, -40), (10, -40), (10, 10), (5, 5)] + arc + [(-5, 5), (-10, 10)]
+        outside = [(-10, -40), (10, -40), (10, 10 + s2), (5, 5 + s2), (0, s2), (-5, 5 + s2), (-10, 10 + s2)]   # its true offset
+
+        def prism(profile):
+            return meshutil.prism_from_rings([[(x, y, z) for x, y in profile] for z in np.linspace(-30.0, 30.0, 13)])
+        cav = types.SimpleNamespace(**dict(zip("VF", prism(groove))))
+        hole = types.SimpleNamespace(name="h", centre=(0.0, 0.0, 0.0), axis=(0.0, 1.0, 0.0), d_mm=3.0)
+        self.assertGreater(meshutil.self_intersections(*body_mod.plain_skin(cav, wall)), 0)        # the skin does fold
+        self.assertAlmostEqual(body_mod.shell_over_holes(cav, [hole], prism(outside), wall)["h"]["wall_mean_mm"], wall, delta=0.05)

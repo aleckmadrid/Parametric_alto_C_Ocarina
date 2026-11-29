@@ -2,7 +2,7 @@
 
 Handover of the thumb-wall experiment of 2026-11-28 on the rough-sculpt neck body (`P4-bowl` with the neck overrides of doc 11). Everything here is an option of the shell-edit build, off by default. Nothing has been printed.
 
-**State (end of 2026-11-28):** the working body is the variant `P4-bowl-sculpt`, largest volume 75 cm³: the sculpt neck, 2 mm thumb pockets with partition walls, holes and neck scaled from the 80 cm³ design, hands placed after the Spencer OoT (sections 9 and 9.1). `P4-bowl-sculpt-75` and `-70` pass every hard check. **Section 10 is the handover: what is pending, in order.** Sections 1 to 8 describe the 80 cm³ experiment it grew from (`P4-bowl-80-sculpt-neck-pw20`), whose numbers still stand for that body. Nothing of today's later work is committed.
+**State (end of 2026-11-28):** the working body is the variant `P4-bowl-sculpt`, largest volume 75 cm³: the sculpt neck, 2 mm thumb pockets with partition walls, holes and neck scaled from the 80 cm³ design, hands placed after the Spencer OoT (sections 9 and 9.1). `P4-bowl-sculpt-75` and `-70` have no unexpected failure; at 75 cm³ `hole_limits[nominal]` fails as expected (the right thumb hole, 12.62 mm at k 1.0; section 8, decision 1). **Section 10 is the handover: what is pending. Section 11 is the phased plan that orders it.** Sections 1 to 8 describe the 80 cm³ experiment it grew from (`P4-bowl-80-sculpt-neck-pw20`), whose numbers still stand for that body. Nothing of today's later work is committed.
 
 ## 1. What the owner asked for
 
@@ -205,9 +205,9 @@ The prompt's own limits still hold: the plate under the windway's exit corners n
 
 ### 10.2 Technical checks pending
 
-1. **Capped-air cap box** (open point 5): still counts air under the left thumb hole as window throat. It is the reason the left thumb cannot follow its hand, and it will limit the scoop. Fixing it comes before both.
+1. **Capped-air cap box** (open point 5): **fixed in phase 0** (section 11). The STL measure is +0.012 % on `P4-bowl-sculpt-75`.
 2. **Right thumb hole at k 1.0:** 12.63 mm at 75 cm³, over the 12 mm pad limit (section 8, decision 1). Still the owner's decision; an oval hole or a measured k decides it.
-3. **65 cm³ does not build** (a hole Boolean; section 9, open 3). Not traced, and not tried since the reference moved to 80 cm³ and the hands moved.
+3. **65 cm³ builds** since phase 0: a fold of the plain skin had sized the right thumb hole for 2.89 mm of wall instead of 2.0 (section 11, phase 0 result).
 4. **The index holes lean 39° and 43°** toward the hand on the flanks (limit 45°). No margin for a further move across.
 5. **Left thumb 1.3 mm from the left pinky along the hand** (the check asks 4 to 10). A soft warning that today's two choices (hand toward the tail, thumb held) created.
 6. **Cavity mode:** 1.34 × F6 at 75 cm³ on the 1.5 mm grid, 1.33 on the 2 mm grid. A desk check with closed holes; no FEM.
@@ -217,7 +217,7 @@ The prompt's own limits still hold: the plate under the windway's exit corners n
 10. **The panel:** its default is still P4-bowl at 80 cm³, and the neck width and depth fields mean "at the reference volume" for this variant without saying so.
 11. **Tests:** plain 151, kernel 166 and Blender 92 pass with this code. The installed-extension suite passes too (4 tests).
 12. **The back-face audit** of section 5 was made on the 80 cm³ bodies. It has not been repeated on `P4-bowl-sculpt-75`; the scripts are in `tools/thumb_audit/` with the old body's paths in them.
-13. **Housekeeping:** nothing of sections 9 to 10 is committed. Untracked in the tree: the abandoned steps' builds (`-bp`, `-bw`, `-ip`, `-tp`), the 70 and 75 cm³ millimetre-template bodies, and the test body `P4-bowl-sculpt-75-spencer-hands`.
+13. **Housekeeping:** section 9 is committed (56eda4c9); sections 10 and 11 and the phase 0 work are not. Untracked in the tree: the abandoned steps' builds (`-bp`, `-bw`, `-ip`, `-tp`), the 70 and 75 cm³ millimetre-template bodies, and the test body `P4-bowl-sculpt-75-spencer-hands`.
 
 ### 10.3 Visual checks pending
 
@@ -233,3 +233,167 @@ Not looked at, on either body:
 6. **The 70 cm³ body:** only its outside views were sent, not looked at.
 7. **The faint rough patch** at the right wall's top (open point 6), on the new bodies.
 8. **A grip mock-up.** Every hand number here is a desk number; the hand span is under its limit on both bodies.
+
+## 11. Phased plan
+
+Built from the findings of sections 5 to 10. Each phase names what it rests on, what it does, when it is done, and what the owner has to decide. A phase does not start before the one it depends on is closed, because each later phase moves the thing the earlier one measures. The order is a recommendation; the decisions are the owner's.
+
+| Phase | What | Depends on | Ends with |
+|---|---|---|---|
+| 0 | Make the measurements trustworthy | – | a capped-air check that does not charge the left thumb hole |
+| 1 | Register the sculpt | – | fitted centres, residual under 1 mm |
+| 2 | Decide the neck's station and the hands on it | 0, 1 | one layout, built at 75 and 70 cm³ |
+| 3 | Grip mock-up | 2 | the layout frozen, or sent back to phase 2 |
+| 4 | The scoop around the window (the voicing step) | 2, better 3 | a new voicing hash, recorded |
+| 5 | Integrate and verify | 4 | a reviewed variant, ready to slice |
+| 6 | Print test | 5 | measured k, pitch, pressure range |
+| 7 | Act on the measurements | 6 | the kernel corrected, the thumb hole and the volume decided |
+
+Phases 0 and 1 do not depend on each other and can run side by side.
+
+### Phase 0: make the measurements trustworthy
+
+**Why first.** Three findings of today were caused by a check, not by the body: the capped-air cap box (open point 5), the rest space reading zero (fixed), and the two tubes the layout did not see (fixed). The cap box is the one left, and phases 2 and 4 both push the left thumb hole and the scoop toward it.
+
+1. Fix `body.cap_boxes` (box k1) so that air under the left thumb hole is not counted as window throat. Evidence: `tools/thumb_audit/capbox_probe.py`; the shortfall is 0.15 cm³ on the as-built body and grows as the thumb nears the window (−0.15 % at 27 mm from the aperture, −0.34 % at 24, −0.55 % at 20).
+2. Rebuild `P4-bowl-sculpt-75` and read `volume_capped_air` again. Expect the STL measure to come up toward the air mesh's +0.01 %.
+3. Trace the 65 cm³ failure (a hole Boolean, section 9 open 3), or record 70 cm³ as the smallest volume of the variant with a `v0_min_cm3` that refuses below it.
+4. Say "at the reference volume" on the panel's neck width and depth fields.
+
+**Done when:** capped air on `P4-bowl-sculpt-75` is within 0.2 % with the thumb where it is, the Blender suite passes, and 65 cm³ either builds or is refused with a message.
+
+**Owner decides:** nothing.
+
+**Result (2026-11-28, closed):**
+
+1. **Cap box** (`body.measure_capped_air_cm3`): k1 stays a box, but the air inside it that the voicing did not cut (the window and the windway) is counted again. Inside k1 the measure is now "envelope minus plastic, window, windway and k2", which is what the air mesh holds there. The STL measure and the air mesh now agree to 0.002 %:
+
+   | | STL measure before | after | air mesh |
+   |---|---|---|---|
+   | `P4-bowl-sculpt-75` | 74.744 cm³ (−0.34 %) | 75.009 cm³ (+0.012 %) | 75.008 cm³ (+0.010 %) |
+   | `P4-bowl-sculpt-70` | 69.748 cm³ (−0.36 %) | 70.009 cm³ (+0.013 %) | 70.007 cm³ (+0.011 %) |
+   | `P4-bowl-sculpt-65` | did not build | 65.008 cm³ (+0.013 %) | 65.007 cm³ (+0.011 %) |
+
+   The left thumb is no longer charged, so phase 2 can let it follow its hand. The bodies of the abandoned steps that failed capped air (`-bp`, `-ip`, `-off26-*`, down to −0.81 %) were reported with the old measure.
+2. **65 cm³ builds.** The cause was not the hole Boolean. The plain skin (the chamber moved out 4 mm along its vertex normals, the surface an edited shell is measured against) folds over the right thumb pocket at 65 cm³: 2,592 self-intersections, and on one side of the hole the rays met the fold's two sheets 0.3 to 2.3 mm from the pocket floor before the skin at about 3.8 mm. `shell_over_holes` took the first hit, read the wall as 2.89 mm instead of 2.0, and **sized the hole for that wall**. The Boolean check caught it because the cut removed only the plastic that was there (166 mm³ against 238). It now takes the last skin crossing up to `wall` beyond the edited shell. A ray with no fold has one crossing there, so the 75 and 70 cm³ hole numbers are unchanged to the last digit. `P4-bowl-sculpt-65` passes every hard check, with 4 soft warnings: finger pitch, hand span (47.0 / 47.5 mm), `ergo_thumbs`, `shell_hole_walls`. The right pinky's rim touches the neck (`hole_to_voicing`: 0.00 mm of neck plastic beside it; it passes). No `v0_min_cm3` is set.
+3. **Panel:** under the neck fields, a proportional preset shows "Neck width and depth: at the reference volume, 80 cm³"; the fields' tooltips say the same.
+4. **Tests:** two added to the Blender suite. `TestShellOverHolesFold` builds a groove whose skin folds and checks the wall reads 4.0 mm (the old rule reads 5.99). `TestShellEditSculpt` now asks the STL measure and the air mesh to agree within 0.05 % (the committed plain P4 body at 80 cm³ shows −0.13 %; whether the sculpted test bodies failed this before the fix was not run). Plain 151, kernel 166 and extension 4 pass. The plain suite needs Blender's Python (`/Applications/Blender.app/Contents/Resources/5.2/python/bin/python3.13`): no other Python on this machine has numpy.
+
+### Phase 1: register the sculpt
+
+**Why.** Every sculpt number used so far for the thumbs and the aperture is a pick by eye, ±2.7 mm after scaling (doc 11, step 1). Phase 2 compares built thumb centres with them to within 1.5 mm.
+
+1. Record the sculpt STL's path and checksum beside the reference TOML.
+2. Fit each thumb centre and the aperture centre to its pocket rim; replace the picks; record the residuals.
+3. Read the baseline's centres from the build record, not from a render.
+4. Regenerate the table "Measured differences" of doc 11.
+
+**Done when:** residuals are under 1 mm and the table is regenerated from the TOML.
+
+**Owner decides:** nothing.
+
+### Phase 2: the neck's station and the hands on it
+
+**Why now.** The scoop (phase 4) is sized against the body's section at the neck and has to clear both thumb holes, so the neck and the hands must stand still first. The offset log (`prompts/sculpt-offset-iterations.md`) favoured `port_u` 0.26 with the hands following 75 %, but it was made on the 80 cm³ body with the template's hands, before the Spencer placement.
+
+1. Build `P4-bowl-sculpt` at 75 cm³ with `port_u` 0.35 (now), 0.31 and 0.26, the hands following 100 % and 75 %. Keep the Spencer shift and turn; they are relative to the layout centre and move with it.
+2. On each: the land past both pinky holes, the left pinky's lean, the hand span, `ergo_thumbs`, the left thumb's distance to the window and its uncut rim, capped air.
+3. Place the left thumb again. Today it was held back (−7.3) only because of the cap box; with phase 0 done, let it follow its hand until `ergo_thumbs` passes (4 to 10 mm from the left pinky) and it keeps 10 mm to the window.
+4. Recheck the neck with `tools/neck_view_metrics.py` against the sculpt's shares (offset +4 %, width 0.40 / 0.52 / 0.64, depth 0.28 / 0.36 / 0.43). The neck is scaled now and has not been measured since.
+5. Look at the right index hole beside the neck's root, and at the index holes' lean (39° and 43° of 45°). If a station move pushes either over, lower `side_limit` from 0.6 before anything else.
+6. Rebuild the chosen layout at 70 cm³.
+
+**Done when:** one layout has no unexpected failure at 75 and 70 cm³, with its soft warnings listed and compared with today's three. `hole_limits[nominal]` stays an expected failure at 75 cm³ (the right thumb hole at k 1.0) through the grip mock-up; phase 7 settles it (section 8, decision 1).
+
+**Owner decides:**
+
+- the station: 0.35, or toward the bulb as on the sculpt (0.26 costs land at the bulb end);
+- the lean of the neck along the body: leave it at about +4°, or ask for a new control (it turns the pipe, so it is a new voicing and belongs before phase 4);
+- whether the proportional layout stays below 75 cm³, against the decision of 2026-11-15 to keep the finger pitch (section 9, open 1).
+
+### Phase 3: grip mock-up
+
+**Why here.** Doc 04 (D10) freezes the hole positions after the first print, and every hand number so far is a desk number. The hand span is under its limit on both bodies, the rows are 27 mm apart after a reference photographed rolled, and the index holes sit on the flanks. A mock-up is cheap and needs no acoustics.
+
+1. Print the phase 2 body at 75 cm³ as it is (any orientation, draft quality; the voicing does not have to work).
+2. Hold it: reach of both hands, the thumbs on their holes, the pinkies' rest, the index fingers on the flank holes, the subholes under the same fingers.
+3. Note what is uncomfortable, in millimetres and direction.
+
+**Done when:** the owner accepts the layout, or names the moves. Moves go back to phase 2, step 1.
+
+**Owner decides:** the layout is frozen.
+
+### Phase 4: the scoop around the window (the voicing step)
+
+**Why after the hands.** Every `bowl_*` value is in the voicing hash. A scoop tuned before the neck and thumbs stand still is tuned twice, and each time is a new voicing with no η_w.
+
+1. **Decide how the scoop follows the volume.** Today it keeps its millimetres (29.06 × 24.00 mm, 2.2 mm deep) while the window narrows from 9.05 mm at 80 cm³ to 8.48 at 75 and 7.94 at 70. Three choices: keep the millimetres; scale with the body (× 0.979 at 75 cm³, × 0.956 at 70); or follow the window (× 0.937 and × 0.877), which needs a new rule, because `presets.at_volume` knows only the body's scale. To scale with the body:
+   - `at_volume` scales only the values a preset carries, and the bowl's are the kernel's defaults (`voicing.BOWL_BUILD`). Naming them in `presets.PROPORTIONAL_KEYS` alone changes nothing, and nothing says so. Write the 80 cm³ values into `P4-bowl-sculpt` first, then add the keys.
+   - The keys: the outline and the depth (`bowl_half_length_mm`, `bowl_centre_xw_mm`, `bowl_half_width_mm`, `bowl_depth_mm`) and, to keep the look of the section, the rim and the run-out (`bowl_rim_round_mm`, `bowl_rim_out_mm`, `bowl_flow_out_mm`). The rest stay: the least plastic (`bowl_under_mm`, `bowl_roof_mm`) and the heights on the window's wall (`bowl_flow_mm`, `bowl_flow_floor_mm`) are millimetres, as the walls are; the exponents, the cap, the smoothing and the grid are not lengths of the scoop.
+   - Read the scoop's size and the hash back at 75 and 70 cm³. The hash changes at every volume but the reference.
+2. **Bring the work order up to date** (`prompts/sculpt-scoop-iterations.md`): the start build is the phase 2 body at 75 cm³; the window reads back 8.89 × 8.48 mm; the trial sizes times 0.979 (half length 7.9, centre 7.0, half width 12.5, measured depth 2.25 mm).
+3. **Look first** (its step 1): the start build's thumb face beside `addon_renders/rough-sculpt-reference/sculpt-thumb-face-grid.png`. If it already reads like the sculpt's, stop: no new voicing is needed.
+4. **Iterate** as the work order says, one change per build, at most eight builds a round: length and centre, width, depth, then rim and floor only if the section still looks wrong.
+5. **Hold its limits:** `bowl_local_plastic` with no wide thin-plate probe; the plate under the windway's exit corners no thinner than the start build's (the baseline leaves 0.18 to 0.42 mm); `windway_floor_lip`, `voicing_keepouts` and `pocket_blend` pass; both thumb rims uncut and 10 mm from the window. If the scoop reaches a thumb, shrink the scoop on that side before moving the thumb.
+6. Rebuild at 70 cm³.
+
+**Done when:** rim-to-rim length, width and measured depth are within 1 mm, 1 mm and 0.3 mm of the targets, or the owner accepts the look short of them; no unexpected failure; the new hash is recorded and calibration matching reports no constants for it.
+
+**Owner decides:** whether the scoop scales (step 1); the look, at the end of each round.
+
+### Phase 5: integrate and verify
+
+1. **Comparable builds** at 75 cm³, saved with reports and matched views: the variant before phase 2, after phase 2, after phase 4. The control for the print is the same body without pockets and walls (6 mm thumb face).
+2. **Back-face audit** on the final body (`tools/thumb_audit/`, with the body's id and paths updated): the skin, the bowl, the wall never thinner than the patch.
+3. **Inside:** the cut-aways and `section_thumbs.png`; the partition walls' distance to the labium (keep-out 10 mm); the faint rough patch of open point 6.
+4. **Printability** (open point 8, section 8 decision 4): print orientation, the overhang of the wall crests and tops, supports inside the chamber. This blocks the print and has not been looked at.
+5. **The remaining visual list of section 10.3**, on both volumes.
+6. **The add-on:** preview, validate and export from the panel; the edited-shell finish; a fresh specimen folder. Make `P4-bowl-sculpt` at 75 cm³ the panel's default if it is the working body.
+7. **Stage and headless commands:** apply `presets.at_volume` there, or keep the variant out of them (section 9, open 4).
+8. **All four suites**, and the cavity mode on both grids (1.34 and 1.33 × F6 today, pass at 1.30).
+
+**Done when:** no unexpected failure on either volume, every item of 10.2 and 10.3 is closed or written down as accepted, and the owner has seen the matched views.
+
+**Owner decides:** the print orientation; whether a third body is printed (section 8, decision 2). It is also the print's only measure of k_hole that leans neither on the walls nor on a convention (phase 6, step 1).
+
+### Phase 6: print test
+
+**What it has to answer,** from the findings:
+
+| Question | Why it is open | Read from |
+|---|---|---|
+| What is k_hole? | prior 1.0 (ECAN3 fit 0.90 to 1.05), theory 0.785 to 0.85. The right thumb hole is under 12 mm at 75 cm³ only if k is about 0.93 or lower. | pitch of every note against the kernel |
+| What do the partition walls do? | the kernel cannot see them; the patent study expects 10 to 15 % of the thumb holes' effect, so D6, E6 and F6 flat | D6, E6, F6 against the control |
+| Do 2 mm chimneys behave as modelled? | no print has measured a wall more than 1 mm from the 4 mm rule | the thumb notes, on the body without walls if it is printed |
+| What is η_w for this voicing? | none is known for any of these hashes | A4 against the kernel |
+| Do the thumbs seal? | 2 mm skin, smaller holes, pockets behind them | pressure range of D6 to F6 |
+
+1. Bodies: the phase 5 body at 75 cm³ and its control. A third, pockets without walls, separates the walls from the short chimneys; it needs phase 0 to pass capped air. **The third body is also what measures k_hole.** The fitter's profile estimate needs one hole at two sizes (`kernel/fitter.py`, `_profile_k`). The walled body and its control differ at the two thumb holes only (on the 80 cm³ pair: thumbs 6.0 against 2.0 mm of chimney, the ten finger holes within 0.07 mm), and those are the holes the walls act on. With two bodies the walls' effect is read as k_hole, or the fit falls back on the convention estimate (the position factors average 1), which cannot tell k_hole from a common shift of the holes.
+2. Print at the k 0.8 diameters, as every first print (doc 04).
+3. Measure as section 7 says: pitch against prediction, the pressure range each note holds, the spectrum, the thumb pads.
+4. Write the pass line down **before** printing (section 8, decision 3). A proposal: D6 to F6 no more than 30 cents flatter on the walled body than on the control; every note holds over the control's pressure range.
+
+**Done when:** the measurement files are filled and the fitter has run on them.
+
+**Owner decides:** the pass line; the third body.
+
+### Phase 7: act on the measurements
+
+1. **k_hole measured.** First read which estimate the fit report gives (`k_hole_source`) and its interval. The 0.93 line below is acted on only when the estimate is the profile one and 0.93 lies outside its interval. A convention estimate, or an interval that holds 0.93, leaves the ceiling and the thumb hole's shape open: print the third body of phase 6, and try the oval while tuning in the meantime. At or below about 0.93 the right thumb hole stays under 12 mm at 75 cm³ and the ceiling can be looked at again (0.86 to 0.89 would have allowed 80 cm³). Above it: file the hole lengthwise into an oval 12 mm wide while tuning, which tests the oval before any code is written for it; if the oval does not seal, the ceiling goes to about 70 cm³ (11.89 mm at k 1.0).
+2. **The walls' effect measured.** Put it into the kernel as a position factor for the thumb holes, or lower the walls (they also set the cavity-mode margin).
+3. **η_w** for the voicing hash goes into the calibration; the body is sized again from it.
+4. **Round 2.** Corrected diameters at the frozen positions (D10).
+
+**Owner decides:** the volume ceiling, the thumb hole's shape, the pad limit for thumbs.
+
+### What can go wrong, and where it shows first
+
+| Risk | Shows in | What then |
+|---|---|---|
+| The cap box cannot be fixed cleanly | phase 0 | keep the left thumb held back and accept the `ergo_thumbs` warning; the scoop's width toward the bulb is then limited |
+| The station move costs too much land at the bulb | phase 2 | stay at 0.35; the neck then sits further from the bulb than on the sculpt, as today |
+| The hands do not fit real hands | phase 3 | back to the millimetre template at 75 cm³ (spans 50.1 / 50.3 mm) with the Spencer turn only |
+| The scoop thins the plate at the exit corners | phase 4 | reduce the depth before the outline (doc 11, step 3) |
+| The thumb notes are far flat | phase 6 | lower walls or none, with the even balance walls or the loft scale giving the air back (section 2), after phase 0 |
+| k_hole is near 1.0 | phase 6 | oval right thumb hole, or 70 cm³ |
+| The fit cannot tell k_hole from the walls (two bodies, or an interval that holds 0.93) | phase 6 | the ceiling stays at 75 cm³ and the hole's shape open until the third body is printed |

@@ -44,7 +44,7 @@
   {
    "name": "cavity_mode_computed",
    "status": "pass",
-   "value": 1.3394191280525005,
+   "value": 1.3394191280524996,
    "limit": 1.3,
    "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-75_air_capped.stl; holes and window closed): 1871 Hz = 1.34 \u00d7 F6 on a 1.5 mm grid of 22237 cells (2 mm grid: 1853 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test",
    "expected": false
@@ -60,9 +60,9 @@
   {
    "name": "volume_capped_air",
    "status": "pass",
-   "value": -0.3410931056693989,
+   "value": 0.01215578928579486,
    "limit": 0.5,
-   "message": "capped air measured on the final mesh 74.7442 cm\u00b3 (-0.3411 %), air mesh 75.0078 cm\u00b3 (+0.0103 %), against V0 75.0000 cm\u00b3 (limit 0.5 %)",
+   "message": "capped air measured on the final mesh 75.0091 cm\u00b3 (+0.0122 %), air mesh 75.0078 cm\u00b3 (+0.0103 %), against V0 75.0000 cm\u00b3 (limit 0.5 %)",
    "expected": false
   },
   {
@@ -368,7 +368,7 @@
    "v0_kernel_cm3": 75.0,
    "volume_factor": 1.0,
    "capped_air_built_cm3": 75.00775132132762,
-   "capped_air_measured_cm3": 74.74418017074795,
+   "capped_air_measured_cm3": 75.00911684196434,
    "capped_air_measure_step_mm": 0.25,
    "body_plastic_cm3": 62.31396949247584,
    "air_fem_cm3": 75.23639424472351
@@ -45621,8 +45621,8 @@
      "grid_mm": 1.5,
      "cells": 22237,
      "voxel_cm3": 75.049875,
-     "f1_hz": 1871.0518929492437,
-     "f2_hz": 3197.4116950387197
+     "f1_hz": 1871.0518929492423,
+     "f2_hz": 3197.4116950387183
     },
     {
      "grid_mm": 2.0,
@@ -45636,11 +45636,11 @@
    "grid_mm": 1.5,
    "cells": 22237,
    "voxel_cm3": 75.049875,
-   "f1_hz": 1871.0518929492437,
-   "f2_hz": 3197.4116950387197,
+   "f1_hz": 1871.0518929492423,
+   "f2_hz": 3197.4116950387183,
    "f_top_hz": 1396.9129257320155,
-   "ratio": 1.3394191280525005,
-   "seconds": 2.1310689449310303,
+   "ratio": 1.3394191280524996,
+   "seconds": 2.251899003982544,
    "solver": "numpy 2.5.5, scipy 1.18.1, python 3.12.16",
    "computed": true,
    "python": "/Volumes/Projects_SS/Parametric_alto_C_Ocarina/.venv/bin/python",

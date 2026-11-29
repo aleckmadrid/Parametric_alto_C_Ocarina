@@ -219,10 +219,12 @@ class OcaSettings(bpy.types.PropertyGroup):
     # hash do not change. A preset without a neck ignores them.
     neck_base_width_mm: FloatProperty(name="Neck base width (mm)", default=0.0, min=0.0, max=80.0,
                                       description="Width of the neck where it meets the body. 0: the preset's. At or below "
-                                                  "the mouth end's width the neck is a tube; larger makes a cone")
+                                                  "the mouth end's width the neck is a tube; larger makes a cone. On a proportional "
+                                                  "preset: at its reference volume, scaled with the body")
     neck_base_depth_mm: FloatProperty(name="Neck base depth (mm)", default=0.0, min=0.0, max=60.0,
                                       description="Depth of the neck, front to back, where it meets the body. 0: the preset's. "
-                                                  "At or below the mouth end's depth the neck is a tube; larger makes a cone")
+                                                  "At or below the mouth end's depth the neck is a tube; larger makes a cone. On a "
+                                                  "proportional preset: at its reference volume, scaled with the body")
     neck_flare: FloatProperty(name="Neck flare", default=0.0, min=0.0, max=4.0,
                               description="How the neck grows toward the body. 0: the preset's. 1: a straight cone. "
                                           "Larger: a tube near the mouth that flares at the base")
@@ -369,6 +371,10 @@ class OCA_PT_review(bpy.types.Panel):
             col.label(text=f"Rating of the preset: {_preset_rating(s.preset)}")
         for name in ("neck_base_width_mm", "neck_base_depth_mm", "neck_flare"):
             col.prop(s, name)
+        from . import presets
+        ref = presets.get_preset(s.preset).get("proportional_ref_cm3")
+        if ref:      # presets.at_volume scales the panel's neck values with the body
+            col.label(text=f"Neck width and depth: at the reference volume, {float(ref):g} cm³", icon="INFO")
         col.separator()
         row = col.row(align=True)
         for action in ("PREVIEW", "VALIDATE", "EXPORT"):

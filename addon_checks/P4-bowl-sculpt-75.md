@@ -2,7 +2,7 @@
 
 Written by `tools/geometry_check.py -- body P4-bowl-sculpt 75`. Every measured number comes from the STL file `addon_out/P4-bowl-sculpt-75/P4-bowl-sculpt-75.stl`, read back from disk (318148 triangles).
 
-Result: **no unexpected failure**; expected by the notes: hole_limits[nominal] (fail); 3 warnings (soft checks, never failures): shell_hole_walls, ergo_hand_span, ergo_thumbs. Build and check time 155 s.
+Result: **no unexpected failure**; expected by the notes: hole_limits[nominal] (fail); 3 warnings (soft checks, never failures): shell_hole_walls, ergo_hand_span, ergo_thumbs. Build and check time 173 s.
 
 - Preset P4-bowl-sculpt, V0 75.00 cm³, voice rating soft, holes cut at the `print` diameters.
 - Voicing hash `2e9692673a50`: teardrop window 8.89 × 8.48 mm, 57.17 mm², windway exit 1.20 × 8.48 mm, W/h 7.41.
@@ -29,7 +29,7 @@ Result: **no unexpected failure**; expected by the notes: hole_limits[nominal] (
 | `hole_limits[nominal]` | FAIL (expected) | R_thumb 12.62 mm above the 12 mm pad limit |
 | `cavity_mode_computed` | pass | first cavity mode of the capped air mesh (P4-bowl-sculpt-75_air_capped.stl; holes and window closed): 1871 Hz = 1.34 × F6 on a 1.5 mm grid of 22237 cells (2 mm grid: 1853 Hz). Rule: pass at 1.3 × F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test |
 | `volume_cavity_mesh` | pass | cavity mesh (loft 73.240 + voicing pocket 0.894) = 74.1340 cm³ against the kernel's 74.1344 cm³: -0.0006 % (limit 0.5 %) |
-| `volume_capped_air` | pass | capped air measured on the final mesh 74.7442 cm³ (-0.3411 %), air mesh 75.0078 cm³ (+0.0103 %), against V0 75.0000 cm³ (limit 0.5 %) |
+| `volume_capped_air` | pass | capped air measured on the final mesh 75.0091 cm³ (+0.0122 %), air mesh 75.0078 cm³ (+0.0103 %), against V0 75.0000 cm³ (limit 0.5 %) |
 | `booleans` | pass | 20 Booleans, all manifold, each volume change as expected (largest deviation 11.17 % of the expected change) |
 | `topology` | pass | manifold True, shells 1, boundary edges 0, non-manifold edges 0, zero-length edges 0, degenerate triangles 0, self-intersections 0, genus 13 (expected 13: 12 holes, the window and the windway) |
 | `voicing_hash` | pass | hash 2e9692673a50; recomputed from the record: 2e9692673a50 |
@@ -114,7 +114,7 @@ Layout record: kind `template`; sub1 slides 8.81 mm from L_ring (preset 8.80845 
 ## Volumes
 
 - Cavity mesh: loft 73.2404 cm³ + voicing pocket 0.8936 cm³ = 74.1340 cm³; kernel target 74.1344 cm³.
-- Capped air: 74.7442 cm³ measured on the STL by column integration (0.25 mm grid), 75.0078 cm³ as the air mesh; target 75.0000 cm³ (kernel V0 75.0000 cm³, volume factor 1). Kernel bookkeeping: 0.954 cm³ of air in the holes, 0.088 cm³ of tube wall.
+- Capped air: 75.0091 cm³ measured on the STL by column integration (0.25 mm grid), 75.0078 cm³ as the air mesh; target 75.0000 cm³ (kernel V0 75.0000 cm³, volume factor 1). Kernel bookkeeping: 0.954 cm³ of air in the holes, 0.088 cm³ of tube wall.
 - Plastic volume of the body 62.31 cm³. Air with the window throat (FEM export) 75.2364 cm³.
 - Exported air files: capped 75.0078 cm³ (manifold True, shells 1); with throat 75.2364 cm³ (manifold True).
 - Cavity-mode desk check: first mode 1871 Hz, second 3197 Hz, top note 1396.9 Hz, speed of sound 347.3 m/s; voxel volume 75.05 cm³ on the 1.5 mm grid; numpy 2.5.5, scipy 1.18.1, python 3.12.16.

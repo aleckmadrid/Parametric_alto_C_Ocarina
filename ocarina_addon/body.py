@@ -754,7 +754,11 @@ def shell_over_holes(cav, holes, envelope, wall: float) -> dict:
             raise meshutil.GeometryError(f"hole {h.name}: the shell does not cover the hole (rays along its axis find no surface)")
 
         def both(q):
-            return first(env_tree, q), first(skin_tree, q)
+            # The plain skin is an offset along vertex normals: over a tight inside corner (a thumb pocket at 65 cm3) it
+            # folds, and a ray meets the fold's two sheets before the skin. Folds come in pairs, the skin itself lies
+            # within `wall` beyond the edited shell, so the last crossing up to there is the skin.
+            e, s = first(env_tree, q), first(skin_tree, q)
+            return e, max([s] + [t for t, _, _ in meshutil.ray_hits(skin_tree, q, n, e + wall)])
 
         axis_e, _ = both(p)
         disc, rim = [], []
@@ -873,8 +877,12 @@ def measure_capped_air_cm3(envelope, solid, vs, v, step: float = 0.25) -> float:
     V = envelope[0]
     lo, hi = V.min(axis=0) - 1.0, V.max(axis=0) + 1.0
     I = np.eye(3)
-    vol = meshutil.column_volume([envelope], [solid] + cap_boxes(vs, v), (0.0, 0.0, 0.0), I[0], I[1], I[2],
-                                 (lo[0], hi[0], lo[1], hi[1]), step)
+    k1, k2 = cap_boxes(vs, v)
+    args = ((0.0, 0.0, 0.0), I[0], I[1], I[2], (lo[0], hi[0], lo[1], hi[1]), step)
+    vol = meshutil.column_volume([envelope], [solid, k1, k2], *args)
+    # k1 is a box, wider than the window's cut: it also holds air the voicing did not cut (a thumb hole or thumb pocket
+    # beside the window). That air is capped air, as in the air mesh, so it is given back.
+    vol += meshutil.column_volume([envelope, k1], [solid, vs.window, vs.windway, k2], *args)
     return vol / 1000.0
 
 
