@@ -171,6 +171,7 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     P = params if params is not None else kernel_bridge.load_params()
     if isinstance(preset, str):
         preset = presets_mod.get_preset(preset)
+    preset = presets_mod.at_volume(preset, v0_cm3)      # a proportional preset: its lengths scaled to this volume
     P = presets_mod.params_for(preset, P)               # a variant may set the pipe's length (presets/variants.toml)
     rating = rating or preset.get("rating")
     pid = preset.get("id", "custom")
@@ -283,9 +284,13 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                     target_cm3 = sz.cavity_volume_for_mesh_cm3
                     solved = solve_cavity(preset, v, target_cm3, log, pocket_guess_mm3=solved.pocket_mm3, shape=shape, loft_cm3=hold,
                                           cut=cut)
-            user_layout = holes_layout.with_rows(      # positions: the caller's rows (a printed layout) or the base's
-                holes_layout.make_layout(solved.cav.math, preset, layout_rows if layout_rows is not None else base_rows,
-                                         slide_max_mm=slide_max), cut_rows(sz, hole_key))
+            # positions: the caller's rows (a printed layout) or the base's. The base's rows carry the inward tubes of
+            # this round's sizing: a hole that needs a tube only on the thinner deck must keep the tubes' distance too.
+            tubes = {r.name: r.tube_mm for r in cut_rows(sz, hole_key)}
+            position_rows = layout_rows if layout_rows is not None else [
+                types.SimpleNamespace(name=r.name, d_mm=r.d_mm, wall_mm=r.wall_mm, tube_mm=max(r.tube_mm, tubes[r.name])) for r in base_rows]
+            user_layout = holes_layout.with_rows(
+                holes_layout.make_layout(solved.cav.math, preset, position_rows, slide_max_mm=slide_max), cut_rows(sz, hole_key))
             if shape is not None:
                 patch_depth = {h.name: _pocket_depth(patch_tree, np.asarray(h.centre, float), np.asarray(h.axis, float), patch_mm)
                                for h in user_layout.holes if h.deck == "bottom"}

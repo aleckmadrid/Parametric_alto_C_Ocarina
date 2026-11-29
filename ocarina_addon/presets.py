@@ -67,6 +67,41 @@ def get_preset(name: str, path=None) -> dict:
     return variants[name]
 
 
+# The proportional build (an option, owner 2026-11-28: "relative proportions rather than hard spacing"; off by default).
+# A preset with proportional_ref_cm3 gives its lengths for the body of that air volume; at any other volume that body
+# is scaled: these lengths, and the hand template (layout_scale, holes_layout), times (V0 / ref) ** (1/3), the chamber's
+# own scale. What stays in millimetres: the walls of the shell, the window and the pipe's section (the kernel's), the
+# hole diameters, the edge gap between holes. v0_max_cm3 refuses a larger body.
+PROPORTIONAL_KEYS = ("layout_centre_from_port_mm", "sub1_slide_mm", "sub2_slide_mm", "hand_overlap_mm", "thumb_offsets_mm", "hand_shift_mm",
+                     "windway_length_mm", "neck_base_width_mm", "neck_base_depth_mm", "neck_side_wall_mm", "neck_cover_mm",
+                     "neck_cover_exit_mm", "neck_floor_mm", "neck_corner_cover_mm")
+
+
+def at_volume(preset: dict, v0_cm3: float) -> dict:
+    """The preset as it is built at v0_cm3: `preset` itself unless it has proportional_ref_cm3 or v0_max_cm3. The
+    result has no proportional_ref_cm3 (its lengths are final, so a second call changes nothing) and has layout_scale.
+    shortcut: build_body, shell_edit.base_parts and api.build_checked_body call it; the stage and headless commands
+    read a preset's rule values and calibration context unscaled, upgrade them before a stage uses a proportional preset."""
+    top = preset.get("v0_max_cm3")
+    if top is not None and float(v0_cm3) > float(top) + 1e-9:
+        raise ValueError(f"preset {preset.get('id', 'custom')}: {float(v0_cm3):g} cm3 is above its largest volume, "
+                         f"{float(top):g} cm3 (v0_max_cm3)")
+    ref = preset.get("proportional_ref_cm3")
+    if not ref:
+        return preset
+    s = (float(v0_cm3) / float(ref)) ** (1.0 / 3.0)
+    out = {k: v for k, v in preset.items() if k != "proportional_ref_cm3"}
+    out["layout_scale"] = s * float(preset.get("layout_scale", 1.0))
+    out["proportional_from_cm3"] = float(ref)                # for the record only
+    for key in PROPORTIONAL_KEYS:
+        value = preset.get(key)
+        if isinstance(value, dict):                          # thumb_offsets_mm = {hole: [ds, dw]}
+            out[key] = {n: [s * float(x) for x in d] for n, d in value.items()}
+        elif value is not None:
+            out[key] = s * float(value)
+    return out
+
+
 def params_for(preset: dict, params: dict) -> dict:
     """The parameters with the rule values a variant sets replaced (VARIANT_RULE_KEYS); `params` itself when it sets
     none. Such a value is in the voicing hash, so the variant's hash names it."""
@@ -125,7 +160,7 @@ def options_from(preset) -> dict:
 # the shell around the window too; the left thumb pocket rises under the round bowl, which keeps its plastic over the chamber
 SHELL_KEYS = ("wall_front_less_mm", "wall_back_more_mm", "wall_refine_mm", "thumb_patch_wall_mm", "thumb_patch_radius_mm")
 NOT_LAYOUT_KEYS = ("id", "name", "note", "base", "rating", "windway_length_mm", "window_shape", "window_length_mm",
-                   "window_throat_mm", "cone_widen_share")
+                   "window_throat_mm", "cone_widen_share", "v0_max_cm3")
 
 
 def _signature(values: dict) -> str:

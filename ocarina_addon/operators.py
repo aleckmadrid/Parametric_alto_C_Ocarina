@@ -10,6 +10,8 @@ PRESET_ITEMS = [("P0", "P0 control egg", "Ellipsoid 2.2 : 1.5 : 1"), ("P1", "P1 
                 ("P2", "P2 tailed gourd", ""), ("P3", "P3 traditional transverse", "Stashed: in no stage list"),
                 ("P4", "P4 seed", "Smooth, slender seed (docs/08)"),
                 ("P4-bowl", "P4 low voicing bowl", "Soft voicing, uneven wall, selected thumb offset"),
+                ("P4-bowl-sculpt", "P4 bowl, sculpt neck (proportional)",
+                 "Sculpt neck, 2 mm thumb pockets and partition walls; holes and neck scale with the volume, up to 75 cm³"),
                 ("P4-bowl-e889", "P4 bowl, ellipse 8.89 mm", "Elliptical aperture of the same area and length; geometry only"),
                 ("P4-bowl-e1022", "P4 bowl, ellipse 10.22 mm", "Elliptical aperture of the same area, 15 % longer; geometry only")]
 RATING_ITEMS = [("preset", "Preset default", "Use the preset’s voice rating"), ("soft", "Soft", "Window length 8.89 mm"), ("medium", "Medium", "Window length 9.65 mm"),

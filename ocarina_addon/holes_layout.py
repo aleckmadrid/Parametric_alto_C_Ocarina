@@ -44,6 +44,8 @@ MAX_MOVE_MM = 2.0           # a centre may move this far along its row to keep t
 MAX_TILT_DEG = 60.0         # a subhole must sit where the deck normal is within this angle of vertical
 SIDE_LIMIT = 0.35           # finger and thumb holes: largest sideways offset, as a part of the half section
 SUBHOLE_SLIDE_MAX_MM = 11.0  # a slide may grow to this to keep the edge gap (top of the ergo_subholes range)
+TUBE_GAP_MM = 2.0            # two inward tubes keep this much air between their walls (checks_geo.TUBE_CLEAR_TUBE_MM)
+TUBE_WALL_MM = 1.2           # wall of an inward tube ([hole_rules] tube_wall_mm)
 # subhole: (parent, slide mm). Preset keys <sub>_parent and <sub>_slide_mm override them.
 SUBHOLE_DEFAULTS = {"sub1": ("L_ring", 10.0), "sub2": ("R_middle", 7.5)}
 
@@ -136,16 +138,16 @@ def _tilt_deg(axis, deck: str) -> float:
     return math.degrees(math.acos(max(-1.0, min(1.0, z))))
 
 
-def _side_limit(cav, theta_c, deck, s):
+def _side_limit(cav, theta_c, deck, s, limit=SIDE_LIMIT):
     theta, _ = _locate(cav, theta_c, deck, s, 0.0)
-    return SIDE_LIMIT * 0.5 * abs(cav.section_arc(theta, 0.0, math.pi))
+    return limit * 0.5 * abs(cav.section_arc(theta, 0.0, math.pi))
 
 
-def _place(cav, theta_c, name, s, w):
+def _place(cav, theta_c, name, s, w, limit=SIDE_LIMIT):
     """(theta, phi, w used) of a finger or thumb hole: the sideways offset is limited to SIDE_LIMIT."""
     deck = _deck_of(name)
     try:
-        w_lim = _side_limit(cav, theta_c, deck, s)
+        w_lim = _side_limit(cav, theta_c, deck, s, limit)
     except ValueError as exc:
         raise ValueError(f"hole {name}: {exc}. The deck is too short for this layout: raise the preset value "
                          f"hand_overlap_mm or move layout_centre_from_port_mm") from None
@@ -154,13 +156,14 @@ def _place(cav, theta_c, name, s, w):
     return theta, phi, w_used
 
 
-def _template_nominal(overlap_mm: float = 0.0) -> dict:
+def _template_nominal(overlap_mm: float = 0.0, scale: float = 1.0) -> dict:
     """Template positions (s, w) in mm about the layout centre, for the finger and thumb holes.
 
     overlap_mm slides each hand along its own pinky -> index line toward the other hand (its thumb hole
-    goes with it). The distances inside one hand do not change.
+    goes with it). The distances inside one hand do not change. scale: the whole template times this (the
+    proportional build, preset value layout_scale); overlap_mm is taken as given.
     """
-    out = {n: (x - MIRACLE_CENTRE_X, MIRACLE_REF_Y - y) for n, (x, y) in MIRACLE.items()}
+    out = {n: (scale * (x - MIRACLE_CENTRE_X), scale * (MIRACLE_REF_Y - y)) for n, (x, y) in MIRACLE.items()}
     if overlap_mm:
         for hand in ("L", "R"):
             (s0, w0), (s1, w1) = out[f"{hand}_pinky"], out[f"{hand}_index"]
@@ -251,13 +254,39 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         nominal = {n: (P0_RELATIVE[n][0] * L, P0_RELATIVE[n][1] * L) for n in names}
         placed_by_rule = []
     elif kind == "template":
-        centre_from_port = float(preset.get("layout_centre_from_port_mm", 16.0))
+        # layout_scale (the proportional build, presets.at_volume): the template times this. The preset's own lengths
+        # arrive scaled already; a length the preset does not give is the default times the scale.
+        scale = float(preset.get("layout_scale", 1.0))
+        centre_from_port = float(preset.get("layout_centre_from_port_mm", 16.0 * scale))
         theta_c = cav.theta_at_meridian_arc(cav.port_theta, centre_from_port, 0.5 * math.pi)
         overlap = float(preset.get("hand_overlap_mm", 0.0))
-        nominal = _template_nominal(overlap)
+        nominal = _template_nominal(overlap, scale)
+        if scale != 1.0:
+            messages.append(f"PROPORTIONAL LAYOUT (an ergonomic change): the hand template and its offsets are {scale:.4f} x "
+                            f"the millimetre template (preset value layout_scale: the body of "
+                            f"{float(preset.get('proportional_from_cm3', 0.0)):g} cm3 scaled to this volume)")
         if overlap:
             messages.append(f"each hand was slid {overlap:g} mm along its own line toward the other hand (preset value "
                             f"hand_overlap_mm); the finger pitch is unchanged")
+        # a hand moved or turned as a whole (an option, 2026-11-28: a trial after the Spencer OoT's hand placement).
+        # hand_shift_mm = {L or R: [ds, dw]}: the hand's finger holes moved in the template's deck coordinates (s toward
+        # the tail, w toward the far side); its thumb hole follows along the body (ds) only. hand_turn_deg = {L or R:
+        # degrees}: the finger holes turned about the middle of the hand's pinky -> index line, + = the tail end of the
+        # line away from the player. The distances inside the hand do not change.
+        turn, shift = preset.get("hand_turn_deg") or {}, preset.get("hand_shift_mm") or {}
+        for hand, fingers in (("L", ergonomics.LEFT), ("R", ergonomics.RIGHT)):
+            a, (ds, dw) = math.radians(float(turn.get(hand, 0.0))), [float(x) for x in shift.get(hand, (0.0, 0.0))]
+            if not (a or ds or dw):
+                continue
+            (s0, w0), (s1, w1) = nominal[f"{hand}_pinky"], nominal[f"{hand}_index"]
+            cs, cw = 0.5 * (s0 + s1), 0.5 * (w0 + w1)
+            for n in fingers:
+                s, w = nominal[n][0] - cs, nominal[n][1] - cw
+                nominal[n] = (cs + s * math.cos(a) - w * math.sin(a) + ds, cw + s * math.sin(a) + w * math.cos(a) + dw)
+            nominal[f"{hand}_thumb"] = (nominal[f"{hand}_thumb"][0] + ds, nominal[f"{hand}_thumb"][1])
+            messages.append(f"MOVED HAND (an ergonomic change): the {'left' if hand == 'L' else 'right'} hand's holes moved {ds:+.2f} mm "
+                            f"along the body (+ toward the tail) and {dw:+.2f} mm across (+ toward the far side), and turned "
+                            f"{math.degrees(a):+.1f} deg (preset values hand_shift_mm, hand_turn_deg)")
         for n, (ds, dw) in (preset.get("thumb_offsets_mm") or {}).items():
             # an option (2026-11-26, low-voicing experiment's night_thumbs): a thumb hole moved in the template's own deck
             # coordinates, s along the hand axis (+ toward the tail), w across it. AN ERGONOMIC CHANGE, said in the report.
@@ -271,7 +300,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
             parent = str(preset.get(f"{sub}_parent", SUBHOLE_DEFAULTS[sub][0]))
             if parent not in ergonomics.FINGERS:
                 raise ValueError(f"{sub}_parent = {parent!r} is not a finger hole")
-            asked = float(preset.get(f"{sub}_slide_mm", SUBHOLE_DEFAULTS[sub][1]))
+            asked = float(preset.get(f"{sub}_slide_mm", SUBHOLE_DEFAULTS[sub][1] * scale))
             if asked > slide_max_mm:
                 raise ValueError(f"{sub}_slide_mm = {asked:g} is above the largest slide, {slide_max_mm:g} mm")
             sub_rule[sub] = dict(parent=parent, hand=parent[0], slide_nominal_mm=asked)
@@ -280,6 +309,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         raise ValueError(f"unknown layout kind {kind!r}")
 
     pos = {n: nominal[n] for n in names if n not in placed_by_rule}
+    side_limit = float(preset.get("side_limit", SIDE_LIMIT))       # a trial may widen it (the Spencer's rows sit on the flanks)
 
     def make(n, theta, phi, s, w, s0, w0):
         r = rows[n]
@@ -297,7 +327,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         by = {}
         clamps.clear()
         for n in pos:
-            theta, phi, w_used = _place(cav, theta_c, n, *pos[n])
+            theta, phi, w_used = _place(cav, theta_c, n, *pos[n], side_limit)
             if abs(w_used - pos[n][1]) > 0.05:
                 clamps[n] = (pos[n][1], w_used)
             by[n] = make(n, theta, phi, pos[n][0], w_used, *nominal[n])
@@ -325,6 +355,24 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
             return True
         return False
 
+    def tube_gap(a, b):
+        # shortcut: the nearest of five points along each tube's axis, not the exact distance of the two segments;
+        # upgrade if tubes longer than a few millimetres ever cross
+        pts = [[tuple(c - t * h.tube_mm * ax for c, ax in zip(h.centre, h.axis)) for t in (0.0, 0.25, 0.5, 0.75, 1.0)] for h in (a, b)]
+        return min(cavity_math._dist(p, q) for p in pts[0] for q in pts[1]) - 0.5 * (a.d_mm + b.d_mm) - 2.0 * TUBE_WALL_MM
+
+    def short_of(holes):
+        """(name a, name b, how much further apart they must be): pairs under the edge gap, and pairs of inward tubes
+        nearer than TUBE_GAP_MM (the check inward_tubes)."""
+        by, out = {h.name: h for h in holes}, []
+        for a, b, gap in gaps_of(holes):
+            need = min_gap_mm - gap
+            if by[a].tube_mm > 0 and by[b].tube_mm > 0:
+                need = max(need, TUBE_GAP_MM - tube_gap(by[a], by[b]))
+            if need > 1e-6:
+                out.append((a, b, need))
+        return out
+
     holes = build(slide)
     nominal_centres = {h.name: h.centre for h in holes}          # before any move, for the record of moves
     for h in holes:
@@ -332,13 +380,13 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
             h.s_nominal_mm, h.w_nominal_mm = h.s_mm, h.w_mm
     sub_nominal_sw = {h.name: (h.s_mm, h.w_mm) for h in holes if h.name in placed_by_rule}
     for _ in range(40):                                   # relax: push violating pairs apart
-        bad = [g for g in gaps_of(holes) if g[2] < min_gap_mm - 1e-6]
+        bad = short_of(holes)
         if not bad:
             break
         by = {h.name: h for h in holes}
         moved_any = False
-        for a, b, gap in bad:
-            deficit = min_gap_mm - gap + 0.05
+        for a, b, need in bad:
+            deficit = need + 0.05
             subs = [n for n in (a, b) if n in placed_by_rule]
             if len(subs) == 1:
                 sub, other = subs[0], (b if subs[0] == a else a)
@@ -364,7 +412,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
                 continue
             sign = 1.0 if pos[a][0] >= pos[b][0] else -1.0
             for n, sg in ((a, sign), (b, -sign)):
-                moved_any |= move_along_row(n, sg, 0.5 * (min_gap_mm - gap) + 0.05)
+                moved_any |= move_along_row(n, sg, 0.5 * need + 0.05)
         holes = build(slide)
         if not moved_any:
             break
@@ -380,16 +428,21 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         subholes[sub] = dict(parent=rule["parent"], slide_mm=used, slide_nominal_mm=rule["slide_nominal_mm"])
         if used > rule["slide_nominal_mm"] + 1e-6:
             messages.append(f"{sub}: the slide from {rule['parent']} was lengthened from {rule['slide_nominal_mm']:g} to "
-                            f"{used:.2f} mm to keep the {min_gap_mm:g} mm edge gap (largest slide {slide_max_mm:g} mm)")
+                            f"{used:.2f} mm to keep the {min_gap_mm:g} mm edge gap, or {TUBE_GAP_MM:g} mm between two inward "
+                            f"tubes (largest slide {slide_max_mm:g} mm)")
         if h.tilt_deg > MAX_TILT_DEG:
             messages.append(f"{sub}: the deck leans {h.tilt_deg:.0f}° where the subhole sits (limit {MAX_TILT_DEG:g}°); "
                             f"the slide was not shortened")
     for n, (asked, used) in clamps.items():
         messages.append(f"{n}: the sideways offset was limited from {asked:+.1f} to {used:+.1f} mm "
-                        f"({100 * SIDE_LIMIT:.0f} % of the half section there)")
+                        f"({100 * side_limit:.0f} % of the half section there)")
     gaps = gaps_of(holes)
     for a, b, gap in gaps:
         if gap < min_gap_mm - 1e-6:
             messages.append(f"edge gap {a} to {b} is {gap:.2f} mm, under {min_gap_mm:.1f} mm, after the allowed moves")
+    for a, b, need in short_of(holes):
+        if by[a].tube_mm > 0 and by[b].tube_mm > 0 and tube_gap(by[a], by[b]) < TUBE_GAP_MM - 1e-6:
+            messages.append(f"the inward tubes of {a} and {b} are {tube_gap(by[a], by[b]):.2f} mm apart, under "
+                            f"{TUBE_GAP_MM:g} mm, after the allowed moves")
     return Layout(kind=kind, holes=holes, overlap_mm=overlap, subholes=subholes,
                   clamps=[(n, a, u) for n, (a, u) in clamps.items()], gaps=gaps, messages=messages)

@@ -788,13 +788,17 @@ def measure_wall(body, V, F, tree) -> dict:
 def _reach(S, sign: float, gap_mm: float = 1.0) -> float:
     """How far the solid reaches from u = 0 in the direction `sign` along the u axis of a section (segments
     S in plane coordinates). The segments of a closed section cover its whole extent, so the reach is the end
-    of the run of covered u that starts at 0; a break longer than gap_mm ends the run."""
+    of the run of covered u that starts at 0; a break longer than gap_mm ends the run. Where nothing covers u = 0
+    (a thumb hole right under the pinky hole: the section passes through both), the run starts at the first
+    cover within start_mm, about a hole's width."""
     u = np.sort(S[..., 0] * sign, axis=1)
     order = np.argsort(u[:, 0])
-    reach = 0.0
+    reach, start_mm = 0.0, 8.0
     for lo, hi in u[order]:
         if hi < 0.0:
             continue
+        if reach == 0.0 and gap_mm < lo <= start_mm:
+            reach = lo
         if lo > reach + gap_mm:
             break
         reach = max(reach, hi)

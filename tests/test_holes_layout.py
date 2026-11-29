@@ -244,5 +244,64 @@ class TestRelativeAndOthers(unittest.TestCase):
         self.assertEqual(again.gaps[0][2] < hl.MIN_GAP_MM, bool([m for m in again.messages if m.startswith("edge gap")]))
 
 
+class TestProportionalAndTubes(unittest.TestCase):
+    """Owner, 2026-11-28: a proportional preset is one body scaled (presets.at_volume, layout_scale)."""
+
+    def lay(self, v0):
+        preset = presets.at_volume(presets.get_preset("P4-bowl-sculpt"), v0)
+        cav, sz = cavity_of(preset, v0)
+        return hl.make_layout(cav, preset, sz.holes.solutions["print"]), preset
+
+    def test_at_volume_scales_the_lengths_once_and_refuses_a_larger_body(self):
+        raw = presets.get_preset("P4-bowl-sculpt")
+        plain = presets.get_preset("P4")
+        self.assertIs(presets.at_volume(plain, 70.0), plain)                      # no option: the preset itself
+        q, s = presets.at_volume(raw, 70.0), (70.0 / raw["proportional_ref_cm3"]) ** (1.0 / 3.0)
+        self.assertAlmostEqual(q["layout_scale"], s)
+        for key in ("windway_length_mm", "neck_base_width_mm", "sub2_slide_mm", "layout_centre_from_port_mm"):
+            self.assertAlmostEqual(q[key], s * raw[key])
+        self.assertAlmostEqual(q["thumb_offsets_mm"]["L_thumb"][0], s * raw["thumb_offsets_mm"]["L_thumb"][0])
+        self.assertEqual(q["neck_width_exponent"], raw["neck_width_exponent"])     # a ratio, not a length
+        self.assertEqual(q["thumb_patch_wall_mm"], raw["thumb_patch_wall_mm"])     # a printed wall stays in millimetres
+        self.assertIs(presets.at_volume(q, 70.0), q)                               # final: nothing is scaled twice
+        with self.assertRaises(ValueError):
+            presets.at_volume(raw, 76.0)                                            # v0_max_cm3
+
+    def test_the_hands_scale_with_the_body(self):
+        (a, _), (b, pb) = self.lay(75.0), self.lay(70.0)
+        s = (70.0 / 75.0) ** (1.0 / 3.0)
+        A, B = a.by_name(), b.by_name()
+        for m, n in (("L_pinky", "L_ring"), ("L_middle", "L_index"), ("R_index", "R_pinky"), ("L_pinky", "R_pinky"), ("L_thumb", "R_thumb")):
+            self.assertAlmostEqual(math.dist(B[m].centre, B[n].centre) / math.dist(A[m].centre, A[n].centre), s, delta=0.004, msg=(m, n))
+        self.assertTrue([msg for msg in b.messages if msg.startswith("PROPORTIONAL LAYOUT")], b.messages)
+
+    def test_a_hand_is_moved_and_turned_as_a_whole(self):
+        plain, cav, sz = layout_of("P4")
+        moved = hl.make_layout(cav, dict(presets.get_preset("P4"), hand_turn_deg={"L": 4.0}, hand_shift_mm={"L": [3.0, 1.0]},
+                                         side_limit=0.6), sz.holes.solutions["print"])
+        A, B = plain.by_name(), moved.by_name()
+        self.assertGreater(B["L_pinky"].s_nominal_mm, A["L_pinky"].s_nominal_mm + 2.0)
+        self.assertAlmostEqual(B["L_thumb"].s_nominal_mm - A["L_thumb"].s_nominal_mm, 3.0)        # the thumb follows along the body
+        self.assertEqual(B["L_thumb"].w_nominal_mm, A["L_thumb"].w_nominal_mm)
+        for m, n in (("L_pinky", "L_ring"), ("L_pinky", "L_index")):                                # the hand keeps its distances
+            self.assertAlmostEqual(math.dist((B[m].s_nominal_mm, B[m].w_nominal_mm), (B[n].s_nominal_mm, B[n].w_nominal_mm)),
+                                   math.dist((A[m].s_nominal_mm, A[m].w_nominal_mm), (A[n].s_nominal_mm, A[n].w_nominal_mm)))
+        self.assertEqual(B["R_ring"].centre, A["R_ring"].centre)                                    # the other hand stays
+        self.assertTrue([msg for msg in moved.messages if msg.startswith("MOVED HAND")])
+
+    def test_two_inward_tubes_keep_their_distance(self):
+        lay, cav, sz = layout_of("P4")
+        rows = [types.SimpleNamespace(name=r.name, d_mm=r.d_mm, wall_mm=r.wall_mm, tube_mm=4.0 if r.name in ("sub2", "R_middle") else r.tube_mm)
+                for r in sz.holes.solutions["print"]]
+        before = lay.subholes["sub2"]["slide_mm"]
+        tubed = hl.make_layout(cav, presets.get_preset("P4"), rows)
+        by = tubed.by_name()
+        a, b = by["sub2"], by["R_middle"]
+        ends = [tuple(c - 4.0 * x for c, x in zip(h.centre, h.axis)) for h in (a, b)]
+        self.assertGreaterEqual(math.dist(*ends) - 0.5 * (a.d_mm + b.d_mm) - 2.0 * hl.TUBE_WALL_MM, hl.TUBE_GAP_MM - 1e-6)
+        self.assertGreater(tubed.subholes["sub2"]["slide_mm"], before)             # the slide grew; nothing else moved
+        self.assertEqual(by["R_middle"].centre, lay.by_name()["R_middle"].centre)
+
+
 if __name__ == "__main__":
     unittest.main()

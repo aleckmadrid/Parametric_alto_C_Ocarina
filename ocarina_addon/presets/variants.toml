@@ -79,3 +79,46 @@ window_length_mm = 8.89
 base = "P4-bowl"
 window_shape = "ellipse"
 window_length_mm = 10.22
+
+# The rough-sculpt neck on P4-bowl with the 2 mm thumb pockets and partition walls (docs/11, docs/12: the body
+# P4-bowl-80-sculpt-neck-pw20, until now built from command-line overrides), as a PROPORTIONAL body (owner, 2026-11-28:
+# "relative proportions rather than hard spacing", "the new max would be kept at 75 cm3 for now").
+#   proportional_ref_cm3   the lengths of this variant are those of the body at this air volume, 80 cm3: the body the
+#                          owner reviewed in the renders ("the more extensively tested visually"). At another volume the
+#                          hand template, its offsets, the subhole slides and the neck (pipe length, base, walls) are
+#                          that body's times (V0 / ref) ** (1/3) (presets.at_volume): 0.979 at 75 cm3, 0.956 at 70 cm3.
+#                          Only the 80 cm3 body would have the Miracle finger spacing in millimetres; every body that
+#                          can be built has less.
+#   v0_max_cm3             a larger volume is refused: at k_hole 1.0 the right thumb hole is 12.6 mm at 75 cm3 already
+#                          (pad limit 12 mm, docs/12 section 8). The reference body itself is therefore not built.
+# Unprinted, no eta_w; the voicing hash changes with the volume (the window and the pipe's length follow it).
+[P4-bowl-sculpt]
+base = "P4-bowl"
+proportional_ref_cm3 = 80.0
+v0_max_cm3 = 75.0
+# The neck as set on the 80 cm3 body (docs/11); the 75 cm3 body has it x 0.979 (pipe 48.9 mm).
+windway_length_mm = 50.0
+neck_side_wall_mm = 2.5
+neck_base_width_mm = 38.0
+neck_width_exponent = 1.5
+neck_cover_mm = 3.3
+neck_floor_mm = 3.3
+neck_base_depth_mm = 26.0
+neck_depth_exponent = 1.5
+# The left subhole nearer its parent (owner, 2026-11-28: "reduce the distance of the sub holes"): 9.0 mm from L_ring at
+# 80 cm3 (P4: 10), 8.8 mm at 75 cm3. 8.6 mm is the least that keeps the 3.4 mm edge gap at the k_hole 1.0 diameters
+# at 75 cm3. The right subhole stays at 7.5 mm asked: the layout already lengthens it to 7.8-8.0 mm, the least that
+# keeps 2 mm between its inward tube and R_middle's.
+sub1_slide_mm = 9.0
+neck_tilt_deg = 0.0
+thumb_patch_wall_mm = 2.0
+thumb_partitions = 1
+# The hands placed and turned after the Spencer OoT (owner, 2026-11-28; Analizes_ocarinas/Spencer_OoT_12h/hand_overlay.py
+# and images/14_hand_overlay.svg): its holes scaled to our body length, each hand fitted on the angle and the middle of
+# its pinky -> index line. The rows sit further apart, so the sideways limit is 60 % of the half section (35 % elsewhere);
+# both hands reach it. The left thumb hole does NOT follow its hand's 3.3 mm toward the tail: it stays where the owner
+# put it on 2026-11-26 (4 mm toward the bulb from the template), clear of the window: -4.0 - 3.3 = -7.3.
+hand_turn_deg = { L = 3.4, R = -0.7 }
+hand_shift_mm = { L = [3.3, 2.6], R = [-1.1, -3.7] }
+side_limit = 0.6
+thumb_offsets_mm = { L_thumb = [-7.3, 0.0] }

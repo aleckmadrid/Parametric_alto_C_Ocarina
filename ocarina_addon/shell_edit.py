@@ -94,7 +94,7 @@ def base_parts(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     P = params if params is not None else kernel_bridge.load_params()
     if isinstance(preset, str):
         preset = presets_mod.get_preset(preset)
-    preset = dict(preset)
+    preset = dict(presets_mod.at_volume(preset, v0_cm3))
     P = presets_mod.params_for(preset, P)
     rating = rating or preset.get("rating")
     pid = preset.get("id", "custom")
