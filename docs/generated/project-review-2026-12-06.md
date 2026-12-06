@@ -301,3 +301,7 @@ All 205 markdown files were searched by three agents and the main claims checked
 - Removed: 78 build reports in `addon_checks/` with their render folders, that no test or code read. 40 were built with the removed "neck" stub or "cone" cut, 20 were the neck trials of 25 November (`-nk-`, `-tb-`), 13 were P4-bowl 80 cm³ offset, windway and thumb-wall trials, 5 were shell-edit trial reports. 41 reports remain.
 - Updated: README (stale commands, stage 1 block, zip version, a status of 2026-12-06, the cone neck route); history notes in `prompts/bowl-handover.md` and `prompts/sculpt-scoop-iterations.md`; the notes in docs 11 and 12 corrected.
 - Still outdated, not touched: `prompts/addon-v1-notes.md` (stops at 26 November, describes Stage 1 as live, lists about 20 of the removed reports); docs 02, 04 (line 92, `--wall 3`), 09 and 10 (cites two tools that were never written); `Decisions_2026-11-18/decisions.md` (decisions 2, 3 and 6 reversed by rule version 3); `Neck_volume.md` and `Window_cutout.md` outside their live sections; `neck_trials.py` and `throwback_trials.py`, which set the removed "neck" style.
+
+## 11. Hand-over and conventions
+
+`prompts/handover.md` is the new hand-over: state, next steps for the program and for the print tests, and the one list of open decisions (it replaces the lists named in O3). `prompts/addon-v1-notes.md` is frozen as history. `CLAUDE.md` records the environment, where things go and the conventions. The README points to both.

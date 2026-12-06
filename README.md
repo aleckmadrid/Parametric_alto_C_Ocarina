@@ -4,7 +4,7 @@ A 3D-printed, parametrically tuned 12-hole alto C ocarina (A4..F6). It is built 
 
 ## Start here
 
-1. [prompts/addon-v1-notes.md](prompts/addon-v1-notes.md): the hand-over between sessions. Status, next step, the kernel and add-on APIs, and the single list of pending owner decisions. It stops at 2026-11-26; the state after that is in the [project review of 2026-12-06](docs/generated/project-review-2026-12-06.md).
+1. [prompts/handover.md](prompts/handover.md): the hand-over between sessions. The current state, the next steps in the program and in the print testing phase, and the single list of open owner decisions. The conventions and the project structure are in [CLAUDE.md](CLAUDE.md) (the same text is in [AGENTS.md](AGENTS.md) for other tools). The history up to 2026-11-26 (checkpoints C0 to C6, the kernel and add-on APIs) is in [prompts/addon-v1-notes.md](prompts/addon-v1-notes.md).
 2. [docs/02-unified-plan.md](docs/02-unified-plan.md): scope, architecture, phases and gates.
 3. [docs/03-parametric-findings.md](docs/03-parametric-findings.md): equations, derived identities, the computed baseline design, and design rules R1–R14.
 4. [docs/04-testing-phase.md](docs/04-testing-phase.md): the test plan (volume ladder 65 / 80 / 95 cm³, shape test, voicing stubs) with the filament budget.
@@ -38,7 +38,7 @@ python kernel/alto_c_study.py
 
 ## Add-on (Blender 5.1)
 
-The design in work since 2026-12-05 is a cone neck with a collar on `P4-bowl-sculpt-grip` at 75 cm³. It is not a preset yet: `tools/prototype_cone_neck.py` builds it (`blender -b --factory-startup --python tools/prototype_cone_neck.py -- --variant lean`) with `ocarina_addon/cone_neck.py`, and the [project review](docs/generated/project-review-2026-12-06.md) records its state and open items. The plan before it is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md). The Phase 2 grip mock-up uses `P4-bowl-sculpt-grip` at 75 cm³. The [station comparison and 70 cm³ verification](docs/12-thumb-pockets-and-partitions.md#phase-2-the-necks-station-and-the-hands-on-it) record the selected layout.
+The design in work since 2026-12-05 is a cone neck with a collar on `P4-bowl-sculpt-grip` at 75 cm³. It is not a preset yet: `tools/prototype_cone_neck.py` builds it (`blender -b --factory-startup --python tools/prototype_cone_neck.py -- --variant lean`) with `ocarina_addon/cone_neck.py`, and the [hand-over](prompts/handover.md) records its state and next steps. The plan before it is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md). The Phase 2 grip mock-up uses `P4-bowl-sculpt-grip` at 75 cm³. The [station comparison and 70 cm³ verification](docs/12-thumb-pockets-and-partitions.md#phase-2-the-necks-station-and-the-hands-on-it) record the selected layout.
 
 ### Edited specimens and annotated inspection
 
@@ -225,7 +225,7 @@ The installed copy in the test profile does not see the repository's `.venv`, so
 
 ## Status (2026-12-06)
 
-Nothing has been printed or measured. The work is on the cone neck with a collar (see "Add-on" above); Stage 1 is retired, and the stages left are 2 and 3. Open items and the last test results are in the [project review](docs/generated/project-review-2026-12-06.md). The paragraphs below are the earlier status and are kept as history: where they speak of Stage 1, the stubs, the 3 mm wall or the standing neck, those are gone.
+Nothing has been printed or measured. The work is on the cone neck with a collar (see "Add-on" above); Stage 1 is retired, and the stages left are 2 and 3. The next steps, for the program and for the print tests, and the open decisions are in the [hand-over](prompts/handover.md); the evidence is in the [project review](docs/generated/project-review-2026-12-06.md). The paragraphs below are the earlier status and are kept as history: where they speak of Stage 1, the stubs, the 3 mm wall or the standing neck, those are gone.
 
 ### Earlier status (2026-11-18)
 

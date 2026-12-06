@@ -1,5 +1,7 @@
 # Add-on v1 build notes
 
+> Note, 2026-12-06: frozen as history. This file stops at 2026-11-26. The current hand-over, with the next steps and the one list of open decisions, is [handover.md](handover.md). Stage 1, the stubs, the 3 mm window wall, `window_throat_mm`, the "cone" window cut and the "neck" stub style named below were removed on 2026-12-06, and about 20 of the trial reports listed below were deleted.
+
 Working notes for the add-on build. This file is the hand-over between sessions. Read it first, then `git log` on the working branch.
 
 **Branches (2026-11-17).** **`main` is the current line.** On 2026-11-17 the ECAN3 track (`ecan3-experimental`, PR #1) and then the working branch `claude/optimistic-edison-iibsy5` (all of `addon-v1` C0–C4, the ladder change, the source review and the labium default) were merged into `main`, by owner decision: the rebuilt logic and assumptions replace the earlier, incomplete analysis. `addon-v1` and `ecan3-experimental` are historical; do not start new work from them. Start new work from `main`. The old session prompts in `prompts/` still say `addon-v1`.
