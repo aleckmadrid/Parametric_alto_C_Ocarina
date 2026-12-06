@@ -1,5 +1,7 @@
 # Prompt: move the neck along the body, with the thumb holes and the voicing
 
+> Note, 2026-12-06: the rough-sculpt neck is retired. The untracked `*-sculpt-neck-*` reports and renders and `tools/register_sculpt.py` this page cites were deleted; read those references as history.
+
 Written 2026-11-28. Paste everything below the line into a session started in the repository root. Run it again for each round; the log at the end of this file carries the state between rounds.
 
 ---

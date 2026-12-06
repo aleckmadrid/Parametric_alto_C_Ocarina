@@ -240,3 +240,56 @@ On both builds the collar's lower rim dips over the window, which it does not on
 | `wh_ratio` 6.3 (band 7 to 10) | The rule is window length / exit height: 7.56 / 1.2. Any window shorter than 8.4 mm fails it. | Make the short variant 8.40 mm (−5.5 % instead of −15 %), or drop it. Lowering the exit to 1.08 mm would change the jet of this one variant. |
 | Mouth face 1.155 mm (limit 1.2) | The pipe is 9.63 mm wide (8.48 on the teardrop); the mouth face is an ellipse 2.5 mm wider than the pipe, and a wider, flatter pipe brings its corners nearer that ellipse. | Size the mouth face from the pipe's corners instead of a fixed 2.5 mm, or a narrower window. |
 | `voicing_keepouts`: 4500 points inside the flare | A strip of surface stands up to 0.09 mm above the outer face just inside the window's outline at the exit (xw +0.06). Cause not traced further. | Likely gone with a narrower window; to be checked on the 8.40 mm variant. |
+
+## 8. Both remedies applied and verified
+
+The owner chose the 24 mm bowl as the default and the edge-smoothing remedy. Both are in commit `43616386`.
+
+- `tools/prototype_cone_neck.py`: `BOWL` is now 15.65 / 11.98 / 10.63 (the oval is 1.4 mm longer toward the neck, to xw 22.61).
+- `ocarina_addon/bowl_cut.py`: `NORMAL_SMOOTH` is 14 (was 6).
+
+| Body | Voicing hash | Capped air | Failures |
+|---|---|---|---|
+| Lean, 24 mm bowl | `ee4d2058d0a3` | 75.005 cm³ | `hole_limits[print]` only (accepted) |
+| Lean, 10.22 mm ellipse, 24 mm bowl | `7ec94000976d` | 75.005 cm³ | `hole_limits[print]` only (accepted) |
+
+The lean body's hash equals the 24 mm trial of section 6, so the smoothing change did not alter it. Tests after both changes: kernel, plain (2 skipped), Blender (96 run, 1 skipped) and extension suites all pass, the same counts as before.
+
+Still true: the prototype script exits 1 on every build because of the accepted print-floor failure.
+
+## 9. Worktrees, branches, stashes and untracked files
+
+### Done
+
+- Pushed to origin: `prototype/cone-neck-yaw` (at `43616386`) and `claude/ocarina-low-voicing-dish-009b14` (at `0a95ba0c`, the only copy of the low-voicing records until then).
+- Removed all three worktrees under `.claude/worktrees/` (9.5 GB). Lost with them, by the owner's choice: 112 untracked pictures in `images_s3`, the `photo_round` folder and script, and the reports `P4-bowl-80-ph1` to `ph6`.
+- Deleted five local branches, each contained in a branch that remains: `low-voicing-experiment`, `claude/round-bowl-addon`, `ecan3-experimental`, `claude/thumb-pockets-partitions`, `prototype/neck-collar-seat`. Their copies on origin, where they exist, were not touched.
+
+Local branches now: `main`, `prototype/cone-neck-yaw`, `claude/ocarina-low-voicing-dish-009b14`.
+
+### Stashes (not touched)
+
+| Stash | Finding | Recommendation |
+|---|---|---|
+| `stash@{1}`, 2026-11-17, 40 files | Superseded. Its `voicing_geo.py` is byte-for-byte the file of commit `7ee23f2b` of the next day. The lines that `HEAD` lacks are code removed since (the "cone" cut, the "neck" stub). | Drop |
+| `stash@{0}`, 2026-11-26 | Holds `prompts/low-voicing-oval-calibration-handover.md` (527 lines), on no branch. Its phases A to C were carried out (`prompts/addon-v1-notes.md` line 1029 cites the file; commits `bd74b279` and `abe0cf10`; `tests/test_calibrated_variant.py` has "the handover reproduction" test). Phases D to F (local geometry checks, shape controls, breath modelling) and section 15 "Remaining playability issue" were not checked against the code. The other file in the stash is an empty text document. | Restore the file into `prompts/` and commit it, because a tracked note cites it; then drop the stash |
+
+### Untracked files in the main folder (not touched)
+
+All of these are older than today. Every group but two is cited by a tracked document or tool, so the citations are dead links for anyone who clones the repository.
+
+| Group | Files | Size | Cited by | Recommendation |
+|---|---|---|---|---|
+| `*-sculpt-neck-*` reports and renders (rough-sculpt trials) | 499 | 124 MB | docs 11 and 12, `variants.toml`, `prompts/sculpt-offset-iterations.md`, `tools/thumb_audit/` | Owner decides: the rough sculpt is retired, so either delete them and mark the citations as history, or commit them as the record |
+| `P4-bowl-sculpt-75-phase2-*` reports | 10 | 5 MB | doc 12 | Commit (small, the thumb-pocket evidence) |
+| `P4-bowl-sculpt-75-spencer-hands` | 29 | 7 MB | doc 12 | Commit |
+| `P4-bowl-sculpt-grip-70` and `-75` reports and renders | 64 | 17 MB | doc 12, `prompts/bowl-handover.md`, both neck prototype scripts | Commit: this is the base body of the current design |
+| `bowl-review` shoulder and soft-rim reports, `addon_renders/bowl-review/` | 8 | 3 MB | `prompts/bowl-handover.md`, `tools/prototype_neck_collar.py` | Commit |
+| `glossy_*.png`, `neck_side_start_vs_deep_U.png`, `sections_P_top_T_bottom.png` | 9 | 11 MB | `prompts/bowl-handover.md`, `prompts/sculpt-scoop-iterations.md` | Commit |
+| `tools/scoop_ruler.py`, `tools/scoop_scratch/` | 6 | 0.7 MB | `prompts/bowl-handover.md` | Commit |
+| `tools/register_sculpt.py` | 1 | — | doc 11 | Goes the way of the sculpt-neck group |
+| `tools/prototype_flush_neck.py`, `tools/prototype_neck_depth.py` | 2 | — | nothing | Delete: superseded by the cone neck, and nothing imports them |
+
+### Applied the same day
+
+Both stashes dropped after restoring `prompts/low-voicing-oval-calibration-handover.md`. The rough-sculpt trial files, `tools/register_sculpt.py` and the two superseded neck prototypes were deleted; docs 11 and 12 and `prompts/sculpt-offset-iterations.md` carry a dated note. Every other group in the table above was committed. `tools/thumb_audit/backface_audit.py` and `backface_locate.py` still read `addon_out/P4-bowl-80-sculpt-neck/`, a build that no longer exists.

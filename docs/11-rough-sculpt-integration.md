@@ -1,5 +1,7 @@
 # Bringing the rough sculpt into P4-bowl
 
+> Note, 2026-12-06: the rough-sculpt neck is retired. The untracked `*-sculpt-neck-*` reports and renders and `tools/register_sculpt.py` this page cites were deleted; read those references as history.
+
 Build an experimental 80 cm³ variant, provisionally named `P4-bowl-sculpt`, derived from the selected P4-bowl. The sculpt supplies the neck's outside, the thumb positions and the scoop's outline. The P4 body, the windway, the window and the labium stay as they are. The existing instrument design supplies the acoustic targets. A printed specimen supplies any future calibration.
 
 Revised 2026-11-28 after measuring the sculpt mesh itself. The earlier draft worked from one projection; the numbers below replace its picks where they differ.

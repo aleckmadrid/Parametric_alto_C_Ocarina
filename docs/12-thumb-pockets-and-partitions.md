@@ -1,5 +1,7 @@
 # Thinner thumb walls: inside pockets and partition walls
 
+> Note, 2026-12-06: the rough-sculpt neck is retired. The untracked `*-sculpt-neck-*` reports and renders and `tools/register_sculpt.py` this page cites were deleted; read those references as history.
+
 Handover of the thumb-wall experiment of 2026-11-28 on the rough-sculpt neck body (`P4-bowl` with the neck overrides of doc 11). Everything here is an option of the shell-edit build, off by default. Nothing has been printed.
 
 **Current handover.** Phases 1 and 2 are complete. The 75 cm³ grip mock-up uses `P4-bowl-sculpt-grip`, also verified at 70 cm³. [Phase 2](#phase-2-the-necks-station-and-the-hands-on-it) records the station trials, the owner’s choice, the thumb offsets and the remaining warnings. Sections 9 and 10 describe its parent `P4-bowl-sculpt` before these changes. The next physical check is [Phase 3](#phase-3-grip-mock-up).
