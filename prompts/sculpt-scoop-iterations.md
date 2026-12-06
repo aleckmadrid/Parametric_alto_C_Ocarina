@@ -1,5 +1,7 @@
 # Prompt: shape the scoop around the window after the neck is decided
 
+> Note, 2026-12-06: history. The neck this prompt waits for became the cone neck with a collar, and the scoop became the owner's oval bowl. The current state is in `docs/generated/project-review-2026-12-06.md`.
+
 Written 2026-11-28, brought up to date after Phase 2 (`docs/12-thumb-pockets-and-partitions.md`), then revised the same day after both meshes were measured with one ruler and the cutter's own limits were read (section "What the review found"). The neck's station is decided: `port_u = 0.31`, both hands following in full, the preset `P4-bowl-sculpt-grip`. Paste everything below the line into a session started in the repository root. The log at the end of this file carries the state between rounds.
 
 ---

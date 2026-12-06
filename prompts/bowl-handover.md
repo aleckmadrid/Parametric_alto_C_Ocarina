@@ -1,5 +1,7 @@
 # Handover: the bowl (scoop) around the window
 
+> Note, 2026-12-06: history. This work is committed on `prototype/cone-neck-yaw`; the branch and the worktree named below no longer exist, so the two glossy scripts in `tools/scoop_scratch/` no longer run. The open question (Deep V or Deep U) was overtaken by the owner's oval bowl, now 24 mm long. The current state is in `docs/generated/project-review-2026-12-06.md`.
+
 State on 2026-11-29. Branch `claude/thumb-pockets-partitions`, **nothing committed** (dirty tree). The full log, with every build and number, is [sculpt-scoop-iterations.md](sculpt-scoop-iterations.md); this page is the short version.
 
 The [follow-up bowl review](#follow-up-bowl-review) compares the later prototypes with Deep V and the Desktop STL.

@@ -293,3 +293,11 @@ All of these are older than today. Every group but two is cited by a tracked doc
 ### Applied the same day
 
 Both stashes dropped after restoring `prompts/low-voicing-oval-calibration-handover.md`. The rough-sculpt trial files, `tools/register_sculpt.py` and the two superseded neck prototypes were deleted; docs 11 and 12 and `prompts/sculpt-offset-iterations.md` carry a dated note. Every other group in the table above was committed. `tools/thumb_audit/backface_audit.py` and `backface_locate.py` still read `addon_out/P4-bowl-80-sculpt-neck/`, a build that no longer exists.
+
+## 10. Markdown audit
+
+All 205 markdown files were searched by three agents and the main claims checked by hand.
+
+- Removed: 78 build reports in `addon_checks/` with their render folders, that no test or code read. 40 were built with the removed "neck" stub or "cone" cut, 20 were the neck trials of 25 November (`-nk-`, `-tb-`), 13 were P4-bowl 80 cm³ offset, windway and thumb-wall trials, 5 were shell-edit trial reports. 41 reports remain.
+- Updated: README (stale commands, stage 1 block, zip version, a status of 2026-12-06, the cone neck route); history notes in `prompts/bowl-handover.md` and `prompts/sculpt-scoop-iterations.md`; the notes in docs 11 and 12 corrected.
+- Still outdated, not touched: `prompts/addon-v1-notes.md` (stops at 26 November, describes Stage 1 as live, lists about 20 of the removed reports); docs 02, 04 (line 92, `--wall 3`), 09 and 10 (cites two tools that were never written); `Decisions_2026-11-18/decisions.md` (decisions 2, 3 and 6 reversed by rule version 3); `Neck_volume.md` and `Window_cutout.md` outside their live sections; `neck_trials.py` and `throwback_trials.py`, which set the removed "neck" style.

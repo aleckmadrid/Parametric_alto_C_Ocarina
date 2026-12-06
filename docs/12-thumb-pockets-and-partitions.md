@@ -1,6 +1,6 @@
 # Thinner thumb walls: inside pockets and partition walls
 
-> Note, 2026-12-06: the rough-sculpt neck is retired. The untracked `*-sculpt-neck-*` reports and renders and `tools/register_sculpt.py` this page cites were deleted; read those references as history.
+> Note, 2026-12-06: the rough-sculpt neck is retired. Of the files this page cites, `tools/register_sculpt.py` and every `*-sculpt-neck-*` trial report and render were deleted, except `P4-bowl-80-sculpt-neck` and `P4-bowl-80-sculpt-neck-pw20`, which remain. Read the other references as history.
 
 Handover of the thumb-wall experiment of 2026-11-28 on the rough-sculpt neck body (`P4-bowl` with the neck overrides of doc 11). Everything here is an option of the shell-edit build, off by default. Nothing has been printed.
 

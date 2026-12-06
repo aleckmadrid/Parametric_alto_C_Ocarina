@@ -54,7 +54,7 @@ New in this document: the measured holes of the Spencer and the Songbird put thr
 
 Two readings are possible, and only the owner can say which he meant:
 
-- *Lowered against the neck.* Then the add-on should build a neck that stands off the body and a pipe that is lowered inside it, with the jet still entering at something like 10–16°. In the add-on's settings that is a positive `windway_pitch_deg` with a larger `stub_pitch_deg`. The bodies `P4-80-p10` and `P4-80-p10s7` were steps in that direction; they failed only the outside 45° keep-out.
+- *Lowered against the neck.* Then the add-on should build a neck that stands off the body and a pipe that is lowered inside it, with the jet still entering at something like 10–16°. In the add-on's settings that is a positive `windway_pitch_deg` with a larger `stub_pitch_deg`. The bodies `P4-80-p10` and `P4-80-p10s7` (reports removed on 2026-12-06) were steps in that direction; they failed only the outside 45° keep-out.
 - *Lowered against the labium.* Then the present −2.5° is what was asked, and it is an untested geometry with no reference behind it.
 
 **What does hold.**
