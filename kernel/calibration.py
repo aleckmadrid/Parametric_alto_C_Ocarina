@@ -291,7 +291,6 @@ def size_body_from_calibration(cal: Calibration, v0_cm3: float, rating: str | No
               fitted on another or unverified layout are not used (psi = 1). Unidentified edited shells require explicit
               transfer for eta_w even with matching signatures or legacy constants; an identified edit ("edited:") matches
               an equal signature, never legacy constants. info["eta_w_match"] and info["psi_match"] say which.
-    throat_mm (in kw, for size_body) is refused: the fitter's eta_w belongs to the window's wall as its throat.
     """
     P = params if params is not None else config.load_params()
     if voicing is not None:
@@ -302,9 +301,6 @@ def size_body_from_calibration(cal: Calibration, v0_cm3: float, rating: str | No
         vo0 = voicing_mod.make_voicing(voicing_v0_cm3 if voicing_v0_cm3 is not None else v0_cm3, rating,
                                        wall_at_window_mm, labium_offset_mm, params=P)
     ctx = dict(context or {})
-    if kw.get("throat_mm") is not None and cal.model.get("window_throat", "wall") != "effective":
-        raise ValueError("these constants were fitted with the window's wall as its throat (window_throat = wall): "
-                         "refit them before sizing with an effective throat (window_throat_mm)")
     eta, eta_match = cal.eta_w_match(vo0.version_hash, ctx.get("voicing_context"), allow_transfer)
     source = "fallback" if eta_match == "fallback" else "measured"
     names = [h["name"] for h in P["fingering"]["holes"]]

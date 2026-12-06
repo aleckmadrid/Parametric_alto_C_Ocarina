@@ -450,11 +450,18 @@ def measure_holes(body, V, F, tree) -> list:
             row["tube_to_labium_mm"] = float(np.linalg.norm(lab - (p - n * t)) - (0.5 * h.d_mm + tube_wall))
         out.append(row)
     # edge gaps from the measured bores (at the cavity surface: the axes spread outward, so this is the smallest)
+    # a subhole and its parent with a gap of their own (preset subhole_gap_mm): that gap is kept apart, as "pair_gap_mm"
     for i, a in enumerate(out):
-        a["nearest_gap_mm"], a["nearest_hole"] = float("inf"), ""
+        a["nearest_gap_mm"], a["nearest_hole"], a["nearest_ruled_gap_mm"], a["nearest_ruled_hole"] = float("inf"), "", float("inf"), ""
     for i, a in enumerate(out):
         for b in out[i + 1:]:
             gap = float(np.linalg.norm(np.array(a["centre"]) - np.array(b["centre"])) - 0.5 * (a["d_measured_mm"] + b["d_measured_mm"]))
+            if body.layout.is_subhole_pair(a["name"], b["name"]):
+                a["pair_gap_mm"] = b["pair_gap_mm"] = gap
+            else:
+                for r, other in ((a, b), (b, a)):
+                    if gap < r["nearest_ruled_gap_mm"]:
+                        r["nearest_ruled_gap_mm"], r["nearest_ruled_hole"] = gap, other["name"]
             if gap < a["nearest_gap_mm"]:
                 a["nearest_gap_mm"], a["nearest_hole"] = gap, b["name"]
             if gap < b["nearest_gap_mm"]:
@@ -464,7 +471,7 @@ def measure_holes(body, V, F, tree) -> list:
     for i, a in enumerate(tubes):
         a["tube_to_tube_mm"] = float("inf")
         for b in tubes:
-            if a is b:
+            if a is b or body.layout.is_subhole_pair(a["name"], b["name"]):      # that pair's tubes may merge
                 continue
             d = _segment_distance(np.array(a["centre"]), np.array(a["centre"]) - np.array(a["axis"]) * a["tube_kernel_mm"],
                                   np.array(b["centre"]), np.array(b["centre"]) - np.array(b["axis"]) * b["tube_kernel_mm"])
@@ -1143,9 +1150,14 @@ def _hole_checks(body, m, params, H, v) -> list:
     C.append(_check("hole_axes", worst_a["axis_vs_cavity_normal_deg"] <= TOL_AXIS_DEG, worst_a["axis_vs_cavity_normal_deg"], TOL_AXIS_DEG,
                     f"largest angle between a hole axis and the cavity mesh normal: {worst_a['axis_vs_cavity_normal_deg']:.2f}° ({worst_a['name']}); "
                     f"limit {TOL_AXIS_DEG}°"))
-    gmin = min(H, key=lambda r: r["nearest_gap_mm"])
-    C.append(_check("hole_spacing", gmin["nearest_gap_mm"] >= MIN_GAP_MM - 1e-6, gmin["nearest_gap_mm"], MIN_GAP_MM,
-                    f"smallest edge gap {gmin['nearest_gap_mm']:.2f} mm ({gmin['name']} to {gmin['nearest_hole']}); at least {MIN_GAP_MM} mm"))
+    gmin = min(H, key=lambda r: r["nearest_ruled_gap_mm"])
+    paired = [r for r in H if "pair_gap_mm" in r and r["name"] in body.layout.subholes]
+    sub_gap = body.layout.subhole_gap_mm
+    C.append(_check("hole_spacing", gmin["nearest_ruled_gap_mm"] >= MIN_GAP_MM - 1e-6 and all(r["pair_gap_mm"] >= sub_gap - 1e-6 for r in paired),
+                    gmin["nearest_ruled_gap_mm"], MIN_GAP_MM,
+                    f"smallest edge gap {gmin['nearest_ruled_gap_mm']:.2f} mm ({gmin['name']} to {gmin['nearest_ruled_hole']}); at least {MIN_GAP_MM} mm"
+                    + "".join(f"; {r['name']} to its parent {body.layout.subholes[r['name']]['parent']} {r['pair_gap_mm']:.2f} mm, at least "
+                              f"{sub_gap:g} mm (preset subhole_gap_mm: closer than any reference instrument)" for r in paired)))
     moved = max(H, key=lambda r: r["moved_mm"])
     lay = body.layout
     C.append(_check("hole_layout", moved["moved_mm"] <= 2.0 + 1e-6, moved["moved_mm"], 2.0,

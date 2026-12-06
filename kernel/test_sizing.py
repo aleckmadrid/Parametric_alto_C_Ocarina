@@ -31,9 +31,6 @@ DOC04 = {
 }
 DOC04_AREA = {65.0: 47, 80.0: 63, 88.0: 72, 95.0: 81}
 # Ladder change: the ladder is 65 / 80 / 95 cm3 with P0-88 as the prediction body (110 and 125 cm3 dropped).
-# Window wall option (doc 04): the same steps with a 3.0 mm wall at the window. Width and area of the window only;
-# the holes do not depend on the window wall.
-DOC04_WALL3 = {65.0: (6.0, 40), 80.0: (7.9, 54), 88.0: (8.8, 63), 95.0: (9.5, 71)}
 
 
 class TestDoc04Table(unittest.TestCase):
@@ -56,20 +53,6 @@ class TestDoc04Table(unittest.TestCase):
             # doc 04 rounds the area from the rounded width; the exact area differs by under 1 mm2
             self.assertAlmostEqual(v.window_area_mm2, DOC04_AREA[v0], delta=1.0)
 
-    def test_window_wall_option_3mm(self):
-        for v0, (w, area) in DOC04_WALL3.items():
-            b3, b4 = sizing.size_body(v0, wall_at_window_mm=3.0), sizing.size_body(v0)
-            v = b3.voicing
-            self.assertAlmostEqual(v.wall_at_window_mm, 3.0)
-            self.assertAlmostEqual(v.window_width_mm, w, delta=0.05, msg=f"3 mm window width at {v0}")
-            self.assertAlmostEqual(v.window_area_mm2, area, delta=1.0, msg=f"3 mm window area at {v0}")
-            self.assertLessEqual(v.window_width_mm, v.window_length_mm, f"3 mm window wider than long at {v0}")
-            self.assertNotEqual(v.version_hash, b4.voicing.version_hash)
-            for h3, h4 in zip(b3.holes.solutions["print"], b4.holes.solutions["print"]):
-                self.assertAlmostEqual(h3.d_mm, h4.d_mm, delta=1e-9, msg=h3.name)
-        with self.assertRaises(ValueError):
-            sizing.size_body(80.0, wall_at_window_mm=2.0)
-
     def test_k_split_numbers_quoted_in_doc04(self):
         # At 80 cm3: moving k_hole 0.8 -> 1.0 grows holes by +0.1 mm (subholes) to +1.7 mm (E6 thumb);
         # holes sized at 0.8 that behave like 1.0 play -16 cents at B4 down to -109 cents at F6.
@@ -87,20 +70,6 @@ class TestDoc04Table(unittest.TestCase):
         self.assertAlmostEqual(err[1], -16.0, delta=1.0)
         self.assertAlmostEqual(err[-1], -109.0, delta=1.0)
 
-    def test_a_throat_shorter_than_the_wall(self):
-        """Round bowl, step 3: the window's conductance with an effective throat (voicing.effective_wall_mm) instead
-        of the wall. The window stays the 80 cm3 one (same hash); V0 is solved again so that A4 is on pitch."""
-        plain = sizing.size_body(80.0)
-        same = sizing.size_body(80.0, throat_mm=plain.voicing.wall_at_window_mm)
-        self.assertAlmostEqual(same.v0_cm3, 80.0, delta=1e-9)
-        self.assertEqual([round(h.d_mm, 9) for h in same.holes.solutions["print"]], [round(h.d_mm, 9) for h in plain.holes.solutions["print"]])
-        short = sizing.size_body(80.0, throat_mm=2.4)
-        self.assertEqual(short.voicing.version_hash, plain.voicing.version_hash)
-        self.assertEqual(short.voicing.window_area_mm2, plain.voicing.window_area_mm2)
-        self.assertAlmostEqual(short.v0_cm3, sizing.voicing_mod.v0_for_throat(plain.voicing, 2.4), delta=1e-9)
-        self.assertGreater(short.v0_cm3, 85.0)
-        self.assertGreater(short.X_w_mm, plain.X_w_mm)
-        self.assertAlmostEqual(short.a4_error_cents, 0.0, delta=1e-6)
 
     def test_a_wall_per_hole(self):
         """A shell that the user has edited is not 4 mm thick at every hole (shell-edit prototype). The kernel

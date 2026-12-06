@@ -4,7 +4,6 @@ Run it with Blender 5.1 in background mode, from the repository root:
 
     blender -b --factory-startup --python tools/geometry_check.py -- cavities [--renders]
     blender -b --factory-startup --python tools/geometry_check.py -- body P1 80 [--renders]
-    blender -b --factory-startup --python tools/geometry_check.py -- body P0 95 3 [--renders]   (3 mm window wall)
     blender -b --factory-startup --python tools/geometry_check.py -- bodies [--renders]      (the printed set)
     blender -b --factory-startup --python tools/geometry_check.py -- bodies range [--renders] (plus P0-110, P0-125)
 

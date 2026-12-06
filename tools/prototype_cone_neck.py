@@ -1,0 +1,245 @@
+"""The low-poly cone neck, its collar as a separate piece, and the owner's oval bowl (demos of 2026-12-05).
+
+blender -b --factory-startup --python-exit-code 1 --python tools/prototype_cone_neck.py -- --variant lean --renders
+
+The neck is a truncated cone of a few rings (32 points each, creased, a subdivision modifier), built around the pipe:
+the base ring sits in the body at the windway exit, the top is the mouth end with a chamfer. The mouth end is
+brought toward the bulb end in two ways at once (the variant "lean"; the variant "shift", the second way alone by
+12 mm, was dropped by the owner on 2026-12-06):
+
+    yaw     the whole voicing turns about the window's normal (preset value port_yaw_deg), the neck with it
+    shift   the window, the straight pipe and both thumb holes move toward the bulb end (port_u, thumb_offsets_mm);
+            the finger holes stay on the body (layout_centre_from_port_mm)
+
+The collar is the neck thickened between two heights. It is a separate printed piece that slides down the cone and
+is glued, so it is not part of the body: the neck alone encloses the pipe. Its lower rim is fitted to the body, or
+flat with --collar-plain.
+
+The .blend keeps the shell, the neck and the collar as separate objects (nothing is joined) and is saved in the
+owner's viewing frame: neck up (+Z), face holes to the front (-Y).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from ocarina_addon.cone_neck import (OVERSHOOT_MM, COLLAR_HEIGHT_MM, COLLAR_START_MM, COLLAR_THICKNESS_MM, NECK_BEVEL_MM, POINTS, SUBSURF_LEVELS,
+                                    TOP_COVER_MM, TOP_SIDE_WALL_MM, Cone, bowl_keep_out, bevel_cut_edge, collar_piece, collar_rings, cone_rings, frustum_object)
+from ocarina_addon import api, body as body_mod, bowl_cut, checks_geo, export, kernel_bridge, meshutil, presets, report, shell_edit, voicing_geo
+from tools.prototype_neck_collar import BODY_COLOR, COLLAR_COLOR, base_preset
+
+BASE_ID = "P4-bowl-sculpt-grip-75-cone-neck"
+# yaw: port_yaw_deg (from 10 the bowl cutter of the old 30 x 24 mm bowl folded on the neck). shift: the window toward the
+# bulb end, mm. base: the base ring, width x depth. base_shift: the base ring toward the tail, across the pipe.
+VARIANTS = {
+    "lean": dict(yaw=7.0, shift=4.0, base=(41.0, 24.9), base_shift=0.0),      # the owner's moved neck of 2026-12-06 (38 x 25.7 mm there: this keeps the roof plate over the pipe)
+}
+# The owner's oval (Torus.001 of the Desktop demo): only its outline counts, projected straight back onto the thumb face
+# (owner, 2026-12-05); its depth does not. Projected it is 31.3 mm across and runs from xw 1.27 to 20.14 along the jet.
+# The window's own hole runs from the exit (xw 0) to xw 19.83 at the outside and the cutter needs 1.33 mm of bowl around
+# it, so the oval is the nearest that builds: the owner's width, xw -1.35 to 21.21 (1.07 mm past the owner's lower edge,
+# 2.62 mm past the upper one, onto the neck's foot). These are fields of the voicing record: the hash changes with them.
+# Owner, 2026-12-06: 1.4 mm longer toward the neck (xw -1.35 to 22.61), chosen from the renders.
+BOWL = dict(bowl_half_width_mm=15.65, bowl_half_length_mm=11.98, bowl_centre_xw_mm=10.63)
+CHAMBER_LENGTH_75_MM = 129.33  # shortcut: the chamber's length at 75 cm3, read off a build (mm of shift -> port_u); compute it if the volume varies
+# The subholes as near their parents as a 2.5 mm edge gap allows (owner, 2026-12-05). The slides are asked just under
+# what that gap needs at 75 cm3 (7.57 and 5.72 mm) and the layout lengthens them to it; a slide asked far too short
+# counts as a move of the hole and fails hole_layout (more than 2 mm).
+SUBHOLE_SLIDES = dict(sub1_slide_mm=7.4, sub2_slide_mm=5.7, subhole_gap_mm=2.5)
+# The holes that have a subhole, and their subholes, are sized by diameter alone: no tube inward (owner, 2026-12-05).
+NO_TUBES = dict(no_tube_holes=["L_ring", "sub1", "R_middle", "sub2"])
+TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+
+
+def preset_of(variant: dict, bowl: dict | None = None, ellipse_mm: float | None = None):
+    preset = dict(base_preset(), port_yaw_deg=variant["yaw"], windway_overshoot_mm=OVERSHOOT_MM, **SUBHOLE_SLIDES, **NO_TUBES, **(BOWL if bowl is None else bowl))
+    shift = float(variant["shift"])
+    if shift:
+        scale = float(presets.at_volume(preset, 75.0).get("layout_scale", 1.0))     # preset lengths are scaled to the volume
+        preset["port_u"] = preset["port_u"] - shift / CHAMBER_LENGTH_75_MM
+        preset["layout_centre_from_port_mm"] = preset["layout_centre_from_port_mm"] + shift / scale
+        thumbs = float(variant.get("thumbs", shift))                               # the thumb holes go with the window
+        preset["thumb_offsets_mm"] = {k: [a - thumbs / scale, b] for k, (a, b) in preset["thumb_offsets_mm"].items()}
+    if ellipse_mm is not None:      # the aperture an ellipse of the same area, this long along the jet (variants P4-bowl-e*)
+        preset.update(window_shape="ellipse", window_length_mm=float(ellipse_mm))
+    return preset
+
+
+def plastic_around_pipe(solid, base, placing, upto_mm=2.0):
+    """Least distance from the pipe's wall to the outside of `solid`, from 3 mm inside the mouth end to upto_mm before the exit."""
+    v = base.sizing.voicing
+    L, frame = placing
+    a, zc, tree = 0.5 * v.window_width_mm, voicing_geo.windway_centre_z(v), meshutil.bvh(*solid)
+    least, at = np.inf, 0.0
+    for xw in np.arange(-v.windway_length_mm + 3.0, -upto_mm, 0.5):      # not the flat mouth end itself: see mouth_face_plastic
+        hh = voicing_geo.windway_half_height(v, xw)
+        P = np.array([[xw - L, y, z] for y in (-a, 0.0, a) for z in (zc - hh, zc + hh)] + [[xw - L, -a, zc], [xw - L, a, zc]])
+        for p in meshutil.frame_points(P, *frame):
+            if not meshutil.inside(tree, p):
+                return 0.0, float(xw)
+            d = tree.find_nearest(Vector(p))[3]
+            if d < least:
+                least, at = float(d), float(xw)
+    return least, at
+
+
+def mouth_face_plastic(base):
+    """Least plastic between the pipe's opening and the rim of the flat mouth face (the ring left by the chamfer)."""
+    v = base.sizing.voicing
+    a, hh = 0.5 * v.window_width_mm, voicing_geo.windway_half_height(v, -v.windway_length_mm)
+    phi = np.linspace(0.0, 2.0 * np.pi, 4000)
+    rim = np.column_stack([(a + TOP_SIDE_WALL_MM) * np.cos(phi), (hh + TOP_COVER_MM) * np.sin(phi)])
+    return float(min(np.linalg.norm(rim - np.array(c), axis=1).min() for c in ((a, hh), (a, 0.0), (0.0, hh))))
+
+
+def save_blend(path, base, shell, window, finished, cone, collar, piece, layout, soft=()):
+    for ob in list(bpy.data.objects):
+        bpy.data.objects.remove(ob, do_unlink=True)
+    scene = bpy.context.scene
+
+    def collection(name, hidden=False):
+        col = bpy.data.collections.new(name)
+        scene.collection.children.link(col)
+        bpy.context.view_layer.layer_collection.children[col.name].hide_viewport = hidden
+        return col
+
+    def add(name, mesh, col, wire=False, color=None):
+        ob = meshutil.object_from_arrays(name, *mesh, collection=col)
+        ob.display_type = "WIRE" if wire else "TEXTURED"
+        ob.hide_render = wire
+        if color:
+            ob.color = color
+        return ob
+
+    edit = collection("Edit these (kept separate)")
+    add("Shell", shell, edit, color=BODY_COLOR).data.shade_smooth()
+    frustum_object("Cone neck", cone.neck(), edit, cone.placing)[0].color = BODY_COLOR
+    if collar is not None:
+        frustum_object("Collar", collar, edit, cone.placing, soft)[0].color = COLLAR_COLOR
+    cutters = collection("Voicing cutters")
+    add("Windway", base.voicing.windway, cutters, wire=True)
+    add("Window and labium", window, cutters, wire=True)
+    add("Chamber", base.air, cutters, wire=True)
+    holes = collection("Finger holes (locked)")
+    segments = int(kernel_bridge.load_params()["constraints"].get("mesh_hole_segments", body_mod.HOLE_SEGMENTS_DEFAULT))
+    for h in layout.holes:                            # the finished body's holes when it was built (it sizes and spaces them again)
+        guide = meshutil.cylinder(h.centre, h.axis, 0.5 * h.d_mm, -max(h.tube_mm, 0.5), h.wall_mm + 1.0, segments, area_true=True)
+        add(f"Hole {h.name}", guide, holes, wire=True).hide_select = True
+    reference = collection("Finished parts (reference, hidden)", hidden=True)
+    if finished is not None:
+        add("Finished body", finished, reference, color=BODY_COLOR).data.shade_smooth()
+    if piece is not None:
+        add("Collar piece (print)", piece, reference, color=COLLAR_COLOR)
+    for ob in bpy.data.objects:                       # the owner's viewing frame, baked: every object keeps rotation 0,
+        if ob.matrix_world == Matrix.Identity(4):     # but the cones, whose own axes are the cone's (tilt = the object's rotation)
+            ob.data.transform(TO_OWNER_VIEW)
+            ob.data.update()
+        else:
+            ob.matrix_world = TO_OWNER_VIEW @ ob.matrix_world
+    scene.unit_settings.system = "METRIC"
+    scene.unit_settings.scale_length = 0.001
+    scene.unit_settings.length_unit = "MILLIMETERS"
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(path))
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--variant", choices=sorted(VARIANTS), default="lean")
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--yaw", type=float, default=None, help="replace the variant's port_yaw_deg")
+    parser.add_argument("--shift", type=float, default=None, help="replace the variant's shift of the window toward the bulb end, mm")
+    parser.add_argument("--thumbs", type=float, default=None, help="replace how far the thumb holes go with the window, mm")
+    parser.add_argument("--ellipse-mm", type=float, default=None, help="the aperture an ellipse of the same area, this long along the jet (7.56, 8.89, 10.22)")
+    parser.add_argument("--bowl-centre", type=float, default=None, help="replace bowl_centre_xw_mm (a trial)")
+    parser.add_argument("--bowl-half-length", type=float, default=None, help="replace bowl_half_length_mm (a trial)")
+    parser.add_argument("--collar-start", type=float, default=COLLAR_START_MM, help="mm along the neck from its base ring")
+    parser.add_argument("--collar-height", type=float, default=COLLAR_HEIGHT_MM, help="mm from the start to the upper rim; 0: no collar")
+    parser.add_argument("--collar-thickness", type=float, default=COLLAR_THICKNESS_MM, help="the collar's wall, mm")
+    parser.add_argument("--collar-rim", choices=("cut", "above", "trim", "blend"), default="above", help="a fitted collar's lower rim (see cone_neck.collar_rings)")
+    parser.add_argument("--collar-plain", action="store_true", help="a flat lower rim: do not fit it to the body")
+    parser.add_argument("--renders", action="store_true")
+    parser.add_argument("--no-body", action="store_true", help="only the .blend: do not build and check the body")
+    args = parser.parse_args(argv)
+    variant = dict(VARIANTS[args.variant])
+    variant.update({k: x for k, x in (("yaw", args.yaw), ("shift", args.shift), ("thumbs", args.thumbs)) if x is not None})
+    body_id = f"{BASE_ID}-{args.variant}" + ("" if args.ellipse_mm is None else f"-e{round(100 * args.ellipse_mm)}")
+    out = (args.out or ROOT / "addon_out" / body_id).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    params = kernel_bridge.load_params()
+    preset = preset_of(variant, dict(BOWL, **{k: x for k, x in (("bowl_centre_xw_mm", args.bowl_centre), ("bowl_half_length_mm", args.bowl_half_length)) if x is not None}), args.ellipse_mm)
+    base = shell_edit.base_parts(preset, 75.0, params=params, body_id=body_id, verbose=False)
+    (shell, _), _ = shell_edit._uneven_of(preset, base, params)
+    v = base.sizing.voicing
+    cone = Cone(*cone_rings(base, variant["base"], variant["base_shift"]))
+
+    scratch = bpy.data.collections.new("scratch")
+    bpy.context.scene.collection.children.link(scratch)       # in the scene: the reading at the finish levels needs the depsgraph
+    _, neck = frustum_object("neck", cone.neck(), scratch, cone.placing)
+    envelope = body_mod.join_user_shell((shell, neck), meshutil.BooleanLog())       # the collar is not part of the body
+    least, at = plastic_around_pipe(envelope, base, (v.window_length_mm, base.voicing.windway_frame()))
+    face = mouth_face_plastic(base)
+    inside = cone.leaves_body(shell)
+    by = {h.name: h for h in base.layout.holes}
+    o, fx, fy = (np.asarray(x, float) for x in base.voicing.frame[:3])
+    result = dict(
+        body_id=body_id, variant=variant, voicing_hash=v.version_hash, bowl={k: preset[k] for k in BOWL},
+        cone=dict(points=POINTS, subsurf_levels=SUBSURF_LEVELS, length_mm=cone.length, bevel_mm=NECK_BEVEL_MM,
+                  mouth_face_mm=[2 * (cone.rings[1][1] - NECK_BEVEL_MM), 2 * (cone.rings[1][2] - NECK_BEVEL_MM)],
+                  base_mm=[2 * cone.rings[0][1], 2 * cone.rings[0][2]],
+                  top_centre_from_base_centre_xyz_mm=(cone.at(cone.length).mean(axis=0) - cone.at(0.0).mean(axis=0)).tolist(),
+                  inside_body_along_neck_mm=[float(inside.min()), float(inside.max())]),
+        plastic_around_pipe=dict(least_mm=least, at_mm_from_exit=-at, mouth_face_least_mm=face, limit_mm=voicing_geo.NECK_MIN_WALL_MM),
+        thumbs_from_window={n: dict(across_mm=float((np.asarray(by[n].centre) - o) @ fy), d_mm=by[n].d_mm,
+                                    edge_to_bowl_outline_mm=float(abs((np.asarray(by[n].centre) - o) @ fy) - 0.5 * by[n].d_mm - preset["bowl_half_width_mm"]))
+                            for n in ("L_thumb", "R_thumb")},
+    )
+    print("CONE", json.dumps(result, indent=1), flush=True)
+
+    window, finished, body, collar, piece = base.voicing.window, None, None, None, None
+    if v.window_cut == "bowl":
+        window = bowl_cut.cutter(base.voicing, v, envelope, base.air)[:2]
+    if args.collar_height > 0:
+        collar, result["collar"] = collar_rings(cone, inside, args.collar_start, args.collar_height, not args.collar_plain, args.collar_thickness,
+                                                keep_out=bowl_keep_out(base), rim="cut" if args.collar_rim == "trim" else args.collar_rim, shell=shell)
+        outside = frustum_object("collar", collar, scratch, cone.placing, result["collar"]["soft_rings"])[1]
+        piece, result["collar"]["piece"] = collar_piece(outside, neck, shell, None if v.window_cut == "bowl" else window)
+        if args.collar_rim == "trim":
+            piece, result["collar"]["piece"] = bevel_cut_edge(piece, shell, outside, result["collar"]["bevel_mm"])
+        export.write_stl(out / f"{body_id}_collar.stl", *piece)
+    if not args.no_body:
+        body = api.build_checked_body(preset, 75.0, out, params=params, root=ROOT, body_id=body_id, outer=(shell, neck))
+        finished = export.read_stl(body.files["stl"])
+        result["body_unexpected_failures"] = [c["name"] for c in checks_geo.unexpected_failures(body)]
+        result["voicing_hash_built"] = body.voicing_hash
+        built = {h.name: h for h in body.layout.holes}
+        result["subholes_built"] = {s: dict(parent=r["parent"], slide_mm=r["slide_mm"], d_mm=built[s].d_mm, parent_d_mm=built[r["parent"]].d_mm,
+                                            edge_gap_mm=r["slide_mm"] - 0.5 * built[s].d_mm - 0.5 * built[r["parent"]].d_mm,
+                                            span_over_both_mm=r["slide_mm"] + 0.5 * built[s].d_mm + 0.5 * built[r["parent"]].d_mm)
+                                    for s, r in body.layout.subholes.items()}
+        report.write_body_report(body, out, written_by="Built with tools/prototype_cone_neck.py.", json_default=body_mod._json_default)
+    (out / "cone-neck-checks.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    if args.renders and finished is not None:
+        from ocarina_addon import render
+
+        parts = [(*finished, BODY_COLOR)] + ([(*piece, COLLAR_COLOR)] if piece is not None else [])
+        render.render_views(parts, str(out), views=("bottom", "iso_bottom", "top"), size_px=1100)
+    save_blend(out / f"{body_id}.blend", base, shell, window, finished, cone, collar, piece, body.layout if body is not None else base.layout,
+               result.get("collar", {}).get("soft_rings", ()))
+    bad_piece = piece is not None and not (result["collar"]["piece"]["closed"] and result["collar"]["piece"]["pieces"] == 1)
+    return int(min(least, face) < voicing_geo.NECK_MIN_WALL_MM or bool(result.get("body_unexpected_failures")) or bad_piece)
+
+
+if __name__ == "__main__":
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if main(argv):
+        raise RuntimeError("The cone neck prototype failed a check. See cone-neck-checks.json.")

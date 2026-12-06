@@ -372,12 +372,12 @@ class TestOptionsOff(unittest.TestCase):
 
 
 class TestEllipseAperture(unittest.TestCase):
-    """P4-bowl with a true elliptical aperture (docs/10, step 3): the cut window is the kernel's outline. Geometry only."""
+    """The grip body at 75 cm3 with a true elliptical aperture (docs/10, step 3): the cut window is the kernel's outline. Geometry only."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="oca-ellipse-"))
-        cls.body = api.build_checked_body("P4-bowl-e1022", 80.0, str(cls.tmp), params=P, cavity_mode_step=False, verbose=False)
+        cls.body = api.build_checked_body("P4-bowl-e1022", 75.0, str(cls.tmp), params=P, cavity_mode_step=False, verbose=False)
 
     @classmethod
     def tearDownClass(cls):

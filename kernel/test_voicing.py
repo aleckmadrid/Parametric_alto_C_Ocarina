@@ -331,7 +331,6 @@ class TestHash(unittest.TestCase):
                 "v0": vo.make_voicing(v0 + 1),
                 "rating": vo.make_voicing(v0, "loud"),
                 "rating soft": vo.make_voicing(v0, "soft"),
-                "wall": vo.make_voicing(v0, wall_at_window_mm=3.0),
                 "labium 0": vo.make_voicing(v0, labium_offset_mm=0.0),
                 "labium -0.35": vo.make_voicing(v0, labium_offset_mm=-0.35),
                 "eta_w": vo.make_voicing(v0, eta_w=0.8),
@@ -347,7 +346,7 @@ class TestHash(unittest.TestCase):
                  "windway_taper_ratio": 1.4, "labium_ramp_angle_deg": 22.0, "labium_edge_thickness_mm": 0.5,
                  "keepout_inside_mm": 12.0, "keepout_outside_flare_deg": 40.0, "rule_version": 4,
                  # the build (2026-11-18)
-                 "window_cut": "cone", "cut_widen_mm": 4.0, "shelf_angle_deg": 50.0, "windway_pitch_deg": 2.5,
+                 "window_cut": "fan", "cut_widen_mm": 4.0, "shelf_angle_deg": 50.0, "windway_pitch_deg": 2.5,
                  "pocket_blend_radius_mm": 0.0, "stub_style": "box", "stub_pitch_deg": 10.0}
         for v0 in (80, 125):
             base = vo.make_voicing(v0).version_hash
@@ -408,12 +407,12 @@ class TestHash(unittest.TestCase):
         self.assertEqual(vo.voicing_hash(d), plain.version_hash)
         # every build field alone changes the hash
         seen = {v.version_hash, plain.version_hash}
-        for key, value in (("window_cut", "cone"), ("cut_widen_mm", 4.0), ("shelf_angle_deg", 50.0), ("windway_pitch_deg", 2.5),
+        for key, value in (("window_cut", "bowl"), ("cut_widen_mm", 4.0), ("shelf_angle_deg", 50.0), ("windway_pitch_deg", 2.5),
                            ("pocket_blend_radius_mm", 0.0), ("stub_pitch_deg", 10.0)):
             h = vo.make_voicing(80, build={key: value}).version_hash
             self.assertNotIn(h, seen, key)
             seen.add(h)
-        for style in ("box", "neck"):
+        for style in ("box",):
             h = vo.make_voicing(80, build={"stub_style": style}).version_hash
             self.assertNotIn(h, seen, style)
             seen.add(h)
@@ -429,7 +428,7 @@ class TestHash(unittest.TestCase):
     def test_a_build_that_cannot_be_built_is_refused(self):
         for bad in ({"window_cut": "star"}, {"stub_style": "horn"}, {"window_cut": "fan", "shelf_angle_deg": 30.0},   # a fan cut has no shelf
                     {"windway_pitch_deg": 16.0},                                                 # above the flank of the neck (8 degrees)
-                    {"stub_style": "neck", "windway_pitch_deg": 9.0},                             # the same for the bell neck
+                    {"stub_style": "neck"},                                                      # the bell neck of rule version 2, removed
                     {"cut_widen_mm": -1.0}, {"shelf_angle_deg": 85.0}, {"tilt": 3.0}):
             with self.assertRaises(ValueError, msg=str(bad)):
                 vo.make_voicing(80, build=bad)

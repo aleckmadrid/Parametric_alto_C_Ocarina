@@ -103,7 +103,7 @@ class BodyResult:
 
 def default_body_id(preset_id: str, v0_cm3: float, wall_at_window_mm: float | None = None,
                     default_wall_mm: float = 4.0) -> str:
-    """P0-80, or P0-95-w3 for a body built with the 3 mm window wall option."""
+    """P0-80, or P0-95-w3.5 for a body built with another wall at the window than the default."""
     base = f"{preset_id}-{v0_cm3:g}"
     if wall_at_window_mm is not None and abs(float(wall_at_window_mm) - default_wall_mm) > 1e-9:
         base += f"-w{float(wall_at_window_mm):g}"
@@ -142,13 +142,13 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                  the preset. The wall at each hole is measured on the given shell and the holes are sized for it; the
                  chamber is solved again so that the capped air stays V0. See shell_edit.py for the two steps.
 
-    wall_at_window_mm  wall at the window: 4.0 (default) or 3.0 ([voicing_rules] window_wall_options_mm).
+    wall_at_window_mm  wall at the window: 4.0, one of [voicing_rules] window_wall_options_mm.
                  The 3 mm wall gives a narrower window at the same V0. The wall at the holes is not changed.
     hole_key     which kernel hole set is cut: "print" (k_hole 0.8, the first prints) or "nominal" (k_hole 1.0).
     sizing_fn    a function (L_int_mm or None[, walls]) -> sizing record, used instead of kernel sizing.size_body. It then
                  decides the window wall too (wall_at_window_mm is only used by the default sizing). Stage 3
                  passes one that sizes from fitted constants (hole_key is then "fitted"); a stub passes one that
-                 returns a stub.StubSizing. It is called before the cavity exists, and again with the internal
+                 returns a stub sizing record (the Stage 1 recipes were retired on 2026-12-06). It is called before the cavity exists, and again with the internal
                  length of the built cavity (None for the P0 egg, which keeps the kernel's own length). With an
                  uneven or edited shell it also gets `walls` (hole name -> mm, measured at each hole; None on the first
                  call) and must size the holes for them. A record sized from fitted constants must already carry the
@@ -204,7 +204,7 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     if sizing_fn is None:
         def sizing_fn(L_int_mm, walls=None):
             return k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P, L_int_mm=L_int_mm,
-                                      wall_at_holes_mm=walls, throat_mm=preset.get("window_throat_mm"))
+                                      wall_at_holes_mm=walls)
     # A variant build may replace build fields of the voicing (window cut, pitch, neck ...). The replacement goes into
     # the record, so the hash that is stored, checked and written to the measurement template names what was built.
     plain_sizing_fn = sizing_fn
@@ -467,8 +467,6 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                                           loft_cm3=cav.volume_cm3, loft_scale=cav.scale, loft_length_mm=cav.length_mm,
                                           loft_held=hold is not None, balance=patch_rec.get("balance"),
                                           partitions=patch_rec.get("partitions"))
-    if preset.get("window_throat_mm") is not None:
-        body.info["window_throat_mm"] = float(preset["window_throat_mm"])
     if preset.get("thumb_offsets_mm"):
         body.info["thumb_offsets_mm"] = {n: [float(x) for x in d] for n, d in preset["thumb_offsets_mm"].items()}
     if shell is not None:

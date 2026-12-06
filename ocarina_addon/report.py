@@ -458,17 +458,6 @@ def stage_report(stage) -> str:
     out += [""] + (lines or ["None."])
 
     out += _doc04_table(stage)
-    if stage.number == 1 and built:
-        out += ["", "## Sizes against doc 04", "",
-                "The stub table of [docs/04](../docs/04-testing-phase.md), Stage 1, with the generated numbers.", "",
-                "| Stub | Window (generated) | Windway exit | Labium offset | Voicing hash | Same hash as | Stub volume on the STL | Predicted pitch | Tests | Build |",
-                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-        hashes = stub_body_hashes(stage.params)
-        for it in built:
-            sz, v = it.body.sizing, it.body.sizing.voicing
-            out.append(f"| {it.body_id} | {_window_text(v)} | {v.windway_exit_height_mm:.2f} × {v.windway_width_mm:.2f} mm | {_offset_text(v.labium_offset_mm)} mm | "
-                       f"`{v.version_hash}` | {hashes.get(v.version_hash, 'no body')} | {it.body.measurements['volume']['capped_air_measured_cm3']:.3f} cm³ | "
-                       f"{sz.predicted_pitch_hz:.0f} Hz | {sz.purpose} | {'plain' if v.is_plain_build else 'of the rules'} |")
     out += ["", "## Per body", ""]
     for it in stage.items:
         if it.body is None:
@@ -496,9 +485,6 @@ def option_lines(body) -> list:
                        f"{t['rim_z_mm']:.2f} mm); the rule's ellipse cut alone {t['rule_cut_t_eff_outer_face_mm']:.3f} mm; the kernel takes "
                        f"the wall, {t['wall_mm']:g} mm. The kernel's V0 for this window with each: {t['v0_for_t_eff_outer_face_cm3']:.2f}, "
                        f"{t['v0_for_t_eff_rim_cm3']:.2f}, {t['v0_for_rule_cut_t_eff_outer_face_cm3']:.2f} and {t['v0_for_wall_cm3']:.2f} cm³.")
-    if body.info.get("window_throat_mm") is not None:
-        out.append(f"- **Sized with the window's throat {body.info['window_throat_mm']:g} mm** (preset value `window_throat_mm`) instead of "
-                   "the wall: the window is the rule's, V0 solved again so that A4 is on pitch with that conductance.")
     uw = body.info.get("uneven_wall")
     if uw:
         out.append(f"- **Uneven wall (an option of the shell-edit build):** {uw['wall_least_mm']:.2f} mm on the finger deck to "
@@ -544,18 +530,14 @@ def build_text(v) -> str:
     """The build of a voicing (the record's build fields) as one sentence."""
     if getattr(v, "is_plain_build", True):
         return "Build: plain (fan cut, level windway, box stub, no pocket blend). The build is not in this hash."
-    cut = {"fan": "fan cut", "cone": f"cone cut, {v.cut_widen_mm:g} mm per side", "ellipse": f"ellipse cut, {v.cut_widen_mm:g} mm per side",
+    cut = {"fan": "fan cut", "ellipse": f"ellipse cut, {v.cut_widen_mm:g} mm per side",
            "bowl": (f"ellipse cut, {v.cut_widen_mm:g} mm per side, opened into a round bowl {2 * v.bowl_half_width_mm:.2f} x "
                     f"{2 * v.bowl_half_length_mm:.2f} mm (xw {v.bowl_centre_xw_mm - v.bowl_half_length_mm:g} to "
                     f"{v.bowl_centre_xw_mm + v.bowl_half_length_mm:g}), set {v.bowl_depth_mm:g} mm deep")}[v.window_cut]
     if v.window_cut != "fan":
         cut += f", shelf {v.shelf_angle_deg:g}°"
     pitch = "level windway" if not v.windway_pitch_deg else f"windway {v.windway_pitch_deg:+g}° against the body"
-    if v.stub_style == "neck":
-        stub = f"neck standing {v.stub_pitch_deg:g}° off the body" if v.stub_pitch_deg else "neck along the body"
-        if abs(v.stub_pitch_deg - v.windway_pitch_deg) > 1e-9:
-            stub += f", the pipe lowered {v.stub_pitch_deg - v.windway_pitch_deg:g}° inside it"
-    elif v.stub_style == "cone":
+    if v.stub_style == "cone":
         stub = "cone neck, its outer flank " + ("along the pipe" if abs(v.stub_pitch_deg - v.windway_pitch_deg) < 1e-9 else
                                                 f"{v.stub_pitch_deg:g}° off the window face, the pipe lowered "
                                                 f"{v.stub_pitch_deg - v.windway_pitch_deg:g}° inside it")
@@ -569,12 +551,6 @@ def _offset_text(x: float) -> str:
     """A labium offset with one decimal, or two when it needs them (the -0.35 mm coupon): -0.2, +0.0, -0.35."""
     s = f"{x:+.2f}"
     return s[:-1] if s.endswith("0") else s
-
-
-def stub_body_hashes(params) -> dict:
-    """voicing hash -> the body that carries the same voicing (P0 ladder), for the stub table."""
-    k = kernel_bridge_kernel()
-    return {k.voicing.make_voicing(v0, params=params).version_hash: f"the {v0:g} cm³ bodies" for v0 in (65.0, 80.0, 88.0, 95.0)}
 
 
 def stage_density() -> float:

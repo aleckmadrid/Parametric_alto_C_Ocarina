@@ -182,11 +182,6 @@ class TestCalibrationContext(unittest.TestCase):
         self.assertNotEqual(edited["layout"], self.ctx["layout"])
         self.assertEqual(self.size(self.preset, edited_shell=True)["eta_w_match"], "fallback")
 
-    def test_an_effective_throat_is_refused_with_wall_constants(self):
-        with self.assertRaisesRegex(ValueError, "wall as its throat"):
-            self.size(dict(self.preset, window_throat_mm=2.403))
-        self.assertEqual(presets.calibration_context(dict(self.preset, window_throat_mm=2.403))["window_throat"], "effective")
-
     def test_two_unidentified_edits_cannot_match_exactly(self):
         edited = presets.calibration_context(self.preset, edited_shell=True)
         cal = self.cal_measured_here()
@@ -240,19 +235,19 @@ class TestHeadlessRating(unittest.TestCase):
 
 
 class TestEllipseVariants(unittest.TestCase):
-    """The ellipse variants of P4-bowl (docs/10, step 3): voicings of their own, on P4-bowl's layout."""
+    """The ellipse variants of the grip body (docs/10, step 3; on the 75 cm3 body since 2026-12-06): voicings of their own, on its layout."""
 
     def test_the_selected_baseline_is_untouched(self):
         self.assertEqual(presets.resolve_voicing(presets.get_preset("P4-bowl"), 80.0, kernel_bridge.load_params()).version_hash, "bcdd90905c01")
 
     def test_each_ellipse_is_a_voicing_of_its_own_on_the_same_layout(self):
         P = kernel_bridge.load_params()
-        base = presets.get_preset("P4-bowl")
-        v0 = presets.resolve_voicing(base, 80.0, P)
+        base = presets.get_preset("P4-bowl-sculpt-grip")
+        v0 = presets.resolve_voicing(base, 75.0, P)
         seen = {v0.version_hash}
         for name, length in (("P4-bowl-e756", 7.56), ("P4-bowl-e889", 8.89), ("P4-bowl-e1022", 10.22)):
             preset = presets.get_preset(name)
-            v = presets.resolve_voicing(preset, 80.0, P)
+            v = presets.resolve_voicing(preset, 75.0, P)
             self.assertEqual((v.shape, v.window_length_mm, v.window_cut), ("ellipse", length, "bowl"))
             self.assertAlmostEqual(v.window_area_mm2, v0.window_area_mm2, places=9)
             self.assertNotIn(v.version_hash, seen)

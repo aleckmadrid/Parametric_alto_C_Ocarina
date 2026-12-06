@@ -106,12 +106,14 @@ def params_for(preset: dict, params: dict) -> dict:
     """The parameters with the rule values a variant sets replaced (VARIANT_RULE_KEYS); `params` itself when it sets
     none. Such a value is in the voicing hash, so the variant's hash names it."""
     over = {k: preset[k] for k in VARIANT_RULE_KEYS if preset.get(k) is not None}
-    if not over:
-        return params
-    return dict(params, voicing_rules=dict(params["voicing_rules"], **{k: x if isinstance(x, str) else float(x) for k, x in over.items()}))
+    if over:
+        params = dict(params, voicing_rules=dict(params["voicing_rules"], **{k: x if isinstance(x, str) else float(x) for k, x in over.items()}))
+    if preset.get("no_tube_holes"):     # holes sized by their diameter alone, never with an inward tube (kernel holes.plan_tubes)
+        params = dict(params, hole_rules=dict(params["hole_rules"], no_tube_holes=list(preset["no_tube_holes"])))
+    return params
 
 
-CONE_WIDEN_DEFAULT_MM = 2.5    # "cone" cut: how far each side of the window opens at the outer face
+CONE_WIDEN_DEFAULT_MM = 2.5    # "ellipse" cut: how far each side of the window opens at the outer face
 
 # The build of the voicing is part of the kernel's record since 2026-11-18 (kernel/voicing.py, BUILD_FIELDS), and of
 # its hash. A preset key on the left overrides the record field on the right for one variant build; body.build_body
@@ -126,9 +128,37 @@ RECORD_KEYS = {"window_cut": "window_cut", "cone_widen_mm": "cut_widen_mm", "she
 # Voicing settings that are NOT in the record or in the hash (the old note "no preset uses them" no longer holds: the
 # variant P4-bowl sets the neck's and pocket_back_margin_mm). They shape the air and plastic next to the window, so a
 # fitted eta_w is matched on them too (calibration_context).
-UNHASHED_KEYS = ("block_front_mm", "shelf_land_mm", "neck_base_width_mm", "neck_base_depth_mm", "neck_side_wall_mm",
+UNHASHED_KEYS = ("windway_overshoot_mm", "block_front_mm", "shelf_land_mm", "neck_base_width_mm", "neck_base_depth_mm", "neck_side_wall_mm",
                  "cone_flare_exponent", "neck_cover_mm", "neck_cover_exit_mm", "neck_depth_exponent", "neck_width_exponent",
-                 "neck_floor_mm", "neck_corner_cover_mm", "neck_tilt_deg", "pocket_back_margin_mm")
+                 "neck_floor_mm", "neck_corner_cover_mm", "neck_tilt_deg", "pocket_back_margin_mm",
+                 "cone_widen_exit_mm")
+
+
+# Keys that no preset file sets and only the code reads; a build override may still name one.
+CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen_share", "hole_rim_round_mm", "layout_scale", "stub_volume_cm3",
+                  "thumb_partition_mm", "thumb_partition_base_mm", "thumb_partition_fillet_mm",
+                  "thumb_patch_balance", "thumb_patch_radius_mm")
+
+
+def known_keys(path=None) -> set:
+    """Every key a preset, a variant or a build override may carry."""
+    presets = load_presets(path)
+    out = set(CODE_ONLY_KEYS) | set(RECORD_KEYS) | set(UNHASHED_KEYS) | set(PROPORTIONAL_KEYS) | set(VARIANT_RULE_KEYS)
+    for source in (presets, load_variants(presets=presets) if path is None else {}):
+        for value in source.values():
+            out |= set(value)
+    return out
+
+
+def check_override_keys(keys, path=None) -> None:
+    """Raise for an override key nothing knows (tools/geometry_check_variant.py). Overriding a preset is a plain dict
+    update, so a misspelt key is dropped in silence: the body is built with the preset's own value under a new id,
+    with the preset's voicing hash, and reads like a trial that changed nothing."""
+    known = known_keys(path)
+    unknown = sorted(k for k in keys if k not in known)
+    if unknown:
+        raise ValueError(f"unknown preset key{'s' if len(unknown) > 1 else ''} {', '.join(unknown)}: an override that "
+                         f"nothing reads changes nothing. Known keys: {', '.join(sorted(known))}")
 
 
 def record_overrides(preset, v) -> dict:
@@ -136,7 +166,7 @@ def record_overrides(preset, v) -> dict:
 
     An override replaces the named field and nothing else, with two exceptions that keep a variant buildable:
     cone_widen_share (the sideways opening as a share of the window width) becomes cut_widen_mm and wins over
-    cone_widen_mm; and a change of the cut to "fan" drops the shelf, to "cone" or "ellipse" on a plain record gives
+    cone_widen_mm; and a change of the cut to "fan" drops the shelf, to "ellipse" on a plain record gives
     the default opening."""
     out = {}
     for key, name in RECORD_KEYS.items():
@@ -160,7 +190,7 @@ def options_from(preset) -> dict:
 # the shell around the window too; the left thumb pocket rises under the round bowl, which keeps its plastic over the chamber
 SHELL_KEYS = ("wall_front_less_mm", "wall_back_more_mm", "wall_refine_mm", "thumb_patch_wall_mm", "thumb_patch_radius_mm")
 NOT_LAYOUT_KEYS = ("id", "name", "note", "base", "rating", "windway_length_mm", "window_shape", "window_length_mm",
-                   "window_throat_mm", "cone_widen_share", "v0_max_cm3")
+                   "cone_widen_share", "v0_max_cm3")
 
 
 def _signature(values: dict) -> str:
@@ -176,7 +206,7 @@ def calibration_context(preset: dict, edited_shell: bool = False, identity: dict
                      eta_w is matched on it as well as on the voicing hash.
     layout           every other preset value (cavity stations, port, hole layout, thumb offsets, walls, hole rims) and the
                      edited flag: the position factors of a shape are matched on it.
-    window_throat    the model's convention for the window: "wall" (the rule) or "effective" (window_throat_mm).
+    window_throat    the model's convention for the window: "wall", the only one (the wall is the throat).
 
     An edited shell (edited_shell) is identified by `identity` (shell_edit.calibration_identity: per region, None where
     its outside is the plain build's, else a fingerprint of the edited outside there). A region left as the plain build
@@ -195,7 +225,7 @@ def calibration_context(preset: dict, edited_shell: bool = False, identity: dict
             return _signature(dict(values, edited_shell=False))
         return "edited:" + _signature(dict(values, edited_shell=True, outside=identity[region]))
     return dict(voicing_context=sign(voicing, "voicing"), layout=sign(layout, "layout"),
-                window_throat="wall" if preset.get("window_throat_mm") is None else "effective")
+                window_throat="wall")
 
 
 def resolve_voicing(preset: dict, v0_cm3: float, params: dict, rating: str | None = None,
@@ -234,8 +264,7 @@ def calibrated_sizing_fn(cal, preset: dict, v0_cm3: float, params: dict, *, rati
     (hole name -> mm, the walls measured at the holes of an uneven or edited shell) go to the hole sizing on every call.
     The position factors are those of the preset's own id: a variant whose thumb hole moved does not take its base's.
     The build's calibration_context goes with every lookup (edited_shell: the shell was edited by hand; identity: what
-    shell_edit.calibration_identity measured on it), and so does the
-    preset's window_throat_mm, which the kernel refuses for constants fitted with the wall as the throat.
+    shell_edit.calibration_identity measured on it).
     `info`, a dict, receives the kernel's calibration info; kw go to size_body_from_calibration."""
     from . import kernel_bridge
     k = kernel_bridge.kernel()
@@ -245,8 +274,7 @@ def calibrated_sizing_fn(cal, preset: dict, v0_cm3: float, params: dict, *, rati
 
     def sizing_fn(L_int_mm, walls=None):
         sz, i = k.calibration.size_body_from_calibration(cal, float(v0_cm3), voicing=v, shape=preset.get("id", "custom"),
-                                                         L_int_mm=L_int_mm, params=P, wall_at_holes_mm=walls, context=context,
-                                                         throat_mm=preset.get("window_throat_mm"), **kw)
+                                                         L_int_mm=L_int_mm, params=P, wall_at_holes_mm=walls, context=context, **kw)
         if info is not None:
             info.update(i)
         return sz

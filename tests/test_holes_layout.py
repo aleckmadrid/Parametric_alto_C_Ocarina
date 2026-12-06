@@ -289,6 +289,22 @@ class TestProportionalAndTubes(unittest.TestCase):
         self.assertEqual(B["R_ring"].centre, A["R_ring"].centre)                                    # the other hand stays
         self.assertTrue([msg for msg in moved.messages if msg.startswith("MOVED HAND")])
 
+    def test_subhole_gap_brings_a_subhole_to_its_parent_and_nothing_else(self):
+        lay, cav, sz = layout_of("P4")
+        rows = sz.holes.solutions["print"]
+        near = hl.make_layout(cav, dict(presets.get_preset("P4"), sub1_slide_mm=4.0, sub2_slide_mm=4.0, subhole_gap_mm=2.5), rows)
+        by = near.by_name()
+        for sub, rule in near.subholes.items():
+            gap = rule["slide_mm"] - 0.5 * (by[sub].d_mm + by[rule["parent"]].d_mm)
+            self.assertAlmostEqual(gap, 2.5, delta=0.06, msg=sub)
+            self.assertTrue(near.is_subhole_pair(sub, rule["parent"]))
+        for a, b, gap in near.gaps:                                     # every other pair keeps the rule
+            if not near.is_subhole_pair(a, b):
+                self.assertGreaterEqual(gap, hl.MIN_GAP_MM - 1e-6, f"{a} {b}")
+        self.assertFalse(lay.is_subhole_pair("sub1", "L_ring"))           # off unless the preset asks
+        with self.assertRaises(ValueError):
+            hl.make_layout(cav, dict(presets.get_preset("P4"), subhole_gap_mm=0.5), rows)
+
     def test_two_inward_tubes_keep_their_distance(self):
         lay, cav, sz = layout_of("P4")
         rows = [types.SimpleNamespace(name=r.name, d_mm=r.d_mm, wall_mm=r.wall_mm, tube_mm=4.0 if r.name in ("sub2", "R_middle") else r.tube_mm)

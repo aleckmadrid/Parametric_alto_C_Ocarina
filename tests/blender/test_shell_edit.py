@@ -482,3 +482,36 @@ class TestShellOverHolesFold(unittest.TestCase):
         hole = types.SimpleNamespace(name="h", centre=(0.0, 0.0, 0.0), axis=(0.0, 1.0, 0.0), d_mm=3.0)
         self.assertGreater(meshutil.self_intersections(*body_mod.plain_skin(cav, wall)), 0)        # the skin does fold
         self.assertAlmostEqual(body_mod.shell_over_holes(cav, [hole], prism(outside), wall)["h"]["wall_mean_mm"], wall, delta=0.05)
+
+
+class TestShellEditConeNeck(unittest.TestCase):
+    """The low-poly cone neck and its collar (cone_neck.py) as the base's neck: leaned, never edited."""
+
+    @classmethod
+    def setUpClass(cls):
+        trial.reset_scene()
+        cls.plain_hash = shell_edit.base_parts(PRESET, V0, params=P, verbose=False).state["voicing_hash"]
+        cls.base = shell_edit.build_base(PRESET, V0, params=P, verbose=False,
+                                         cone_neck=dict(lean_deg=9.0, collar=dict(height_mm=15.0, thickness_mm=2.0)))
+        cls.objects = {k: bpy.data.objects[n] for k, n in cls.base.object_names.items()}
+        cls.body = finish(cls.objects["shell"])
+
+    def test_the_neck_and_the_collar_are_separate_editable_cones(self):
+        for key in ("neck", "collar"):
+            ob = self.objects[key]
+            self.assertEqual([m.type for m in ob.modifiers], ["SUBSURF"])
+            self.assertEqual(len(ob.data.vertices) % 32, 0)
+            self.assertEqual(shell_edit.find_shell(ob), self.objects["shell"])
+
+    def test_the_lean_keeps_the_voicing(self):
+        self.assertEqual(self.base.state["preset"]["port_yaw_deg"], 9.0)
+        self.assertEqual(self.body.voicing_hash, self.plain_hash)
+
+    def test_it_finishes_and_the_collar_is_a_part_of_its_own(self):
+        self.assertEqual(unexpected(self.body), [])
+        collar = self.body.info["collar"]
+        self.assertTrue(collar["closed"])
+        self.assertEqual(collar["pieces"], 1)
+        self.assertGreater(collar["volume_cm3"], 0.5)
+        piece = bpy.data.objects[self.body.object_names["collar"]]
+        self.assertAlmostEqual(meshutil.volume(*meshutil.evaluated_arrays(piece)[:2]) / 1000.0, collar["volume_cm3"], places=3)

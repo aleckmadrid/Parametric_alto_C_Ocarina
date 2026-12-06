@@ -116,10 +116,9 @@ rule_version            = 3
 rating_window_mm        = { soft = 8.89, medium = 9.65, loud = 10.41 }   # Heuer #3 C fired band
 default_rating          = "medium"
 default_wall_at_window_mm = 4.0
-# Wall at the window: one of these (doc 04, "Window wall option"). 4.0 mm is the default of the test bodies.
-# 3.0 mm makes the window narrower at the same V0, so it stays a teardrop up to 96.9 cm3 (88.6 cm3 at 4.0 mm).
-# The wall is hashed, so each wall gets its own voicing hash and its own eta_w.
-window_wall_options_mm  = [3.0, 4.0]
+# Wall at the window: one of these. The 3.0 mm option was removed on 2026-12-06 (owner): the +8 deg pipe does not fit
+# under it and it was never built. The wall is hashed, so each wall has its own voicing hash and its own eta_w.
+window_wall_options_mm  = [4.0]
 eta_w_prior             = 0.90             # window efficiency used to solve the window area (CALIBRATE)
 teardrop_tip_radius_mm  = 1.0              # small-end radius at the labium. Owner decision 2026-11-17: keep 1.0 mm (matches Heuer's Video #8 model; docs/01 section 5.5)
 # The window is a teardrop at every volume (owner decision 1, C2b). Up to the volume where the broad end is a
@@ -160,7 +159,7 @@ shelf_angle_deg         = 0.0              # the wall above the windway exit is 
 pocket_blend_radius_mm  = 12.0             # the pocket ceiling falls away behind the labium on this radius until it meets the chamber wall (smooth cavity; 0 = a step)
 # The mouthpiece is the "cone" neck (owner, 2026-11-19, trial tb-d1): its outer flank lies a thin roof over the pipe
 # (2.2 mm at the mouth end, 1.7 mm at the exit) and its deck side is straight, as on the "Deluxe" reference.
-# ("neck" = the bell of rule version 2, whose roof line stood 15 deg off the body; "box" = plain.)
+# ("box" = plain. The bell neck of rule version 2 was removed on 2026-12-06.)
 stub_style              = "cone"
 # With the cone neck stub_pitch_deg = windway_pitch_deg: the flank follows the pipe.
 stub_pitch_deg          = 8.0

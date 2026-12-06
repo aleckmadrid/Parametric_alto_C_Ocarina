@@ -2,7 +2,7 @@
 
 Handover of the thumb-wall experiment of 2026-11-28 on the rough-sculpt neck body (`P4-bowl` with the neck overrides of doc 11). Everything here is an option of the shell-edit build, off by default. Nothing has been printed.
 
-**State (end of 2026-11-28):** the working body is the variant `P4-bowl-sculpt`, largest volume 75 cm³: the sculpt neck, 2 mm thumb pockets with partition walls, holes and neck scaled from the 80 cm³ design, hands placed after the Spencer OoT (sections 9 and 9.1). `P4-bowl-sculpt-75` and `-70` have no unexpected failure; at 75 cm³ `hole_limits[nominal]` fails as expected (the right thumb hole, 12.62 mm at k 1.0; section 8, decision 1). **Section 10 is the handover: what is pending. Section 11 is the phased plan that orders it.** Sections 1 to 8 describe the 80 cm³ experiment it grew from (`P4-bowl-80-sculpt-neck-pw20`), whose numbers still stand for that body. Nothing of today's later work is committed.
+**Current handover.** Phases 1 and 2 are complete. The 75 cm³ grip mock-up uses `P4-bowl-sculpt-grip`, also verified at 70 cm³. [Phase 2](#phase-2-the-necks-station-and-the-hands-on-it) records the station trials, the owner’s choice, the thumb offsets and the remaining warnings. Sections 9 and 10 describe its parent `P4-bowl-sculpt` before these changes. The next physical check is [Phase 3](#phase-3-grip-mock-up).
 
 ## 1. What the owner asked for
 
@@ -187,7 +187,7 @@ Open: the left thumb is now 1.3 mm from the left pinky along the hand (the check
 
 | Step of [doc 11](11-rough-sculpt-integration.md) | State |
 |---|---|
-| 1. Register the sculpt (fit the thumb and aperture centres to the pocket rims, residual under 1 mm) | **Not done.** The sculpt's centres are still picks, ±2.7 mm. |
+| 1. Register the sculpt (fit the thumb and aperture centres to the pocket rims, residual under 1 mm) | **Complete.** Fitted rim centres and baseline coordinates are recorded in doc 11. |
 | 2. Shape the neck | **Done** at 80 cm³; now scaled with the volume (section 9). Not rechecked: see 10.3. |
 | Neck station and thumbs ([prompts/sculpt-offset-iterations.md](../prompts/sculpt-offset-iterations.md)) | **Two rounds logged, no decision.** The log's reading favours `off26-s75-lt43m6` (`port_u` 0.26, layout centre 22.97, L thumb [-4.3, -6]). The variant still has `port_u` 0.35. |
 | Neck lean along the body | **No control exists.** +4° against the sculpt's +8.6°. Needs the pipe turned: a new control and a new voicing. |
@@ -292,6 +292,8 @@ Phases 0 and 1 do not depend on each other and can run side by side.
 
 **Owner decides:** nothing.
 
+**Result.** The SHA-256, 180-ray circle fits, projection and baseline coordinates are in [geometry-reference.toml](../addon_renders/rough-sculpt-reference/geometry-reference.toml). The aperture, left thumb and right thumb have RMS residuals of 0.116, 0.177 and 0.192 mm. The largest residual after scaling is 0.44 mm. [Doc 11](11-rough-sculpt-integration.md#measured-differences) gives the regenerated comparison and reproduction command.
+
 ### Phase 2: the neck's station and the hands on it
 
 **Why now.** The scoop (phase 4) is sized against the body's section at the neck and has to clear both thumb holes, so the neck and the hands must stand still first. The offset log (`prompts/sculpt-offset-iterations.md`) favoured `port_u` 0.26 with the hands following 75 %, but it was made on the 80 cm³ body with the template's hands, before the Spencer placement.
@@ -310,6 +312,38 @@ Phases 0 and 1 do not depend on each other and can run side by side.
 - the station: 0.35, or toward the bulb as on the sculpt (0.26 costs land at the bulb end);
 - the lean of the neck along the body: leave it at about +4°, or ask for a new control (it turns the pipe, so it is a new voicing and belongs before phase 4);
 - whether the proportional layout stays below 75 cm³, against the decision of 2026-11-15 to keep the finger pitch (section 9, open 1).
+
+**Station trials at 75 cm³.** The owner selected `port_u = 0.31` and prioritized grip and window clearance over the left thumb's sculpt coordinate. The Spencer hand shifts, turns and proportional spacing carry through. At 0.35 the two follow percentages coincide because the neck has not moved. At 0.31 and 0.26 the 75 % cases use template centres of 21.32 and 22.97 mm at the 80 cm³ reference, respectively, versus 20 mm for full follow.
+
+| Port / hand follow | Pinky land, bulb / tail (mm) | Left pinky lean (°) | Span L / R (mm) | Thumb along hand L / R (mm) | Left rim to window / intact sealing land (mm) | Index lean L / R (°) | Capped air vs target |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [0.35 / both](../addon_checks/P4-bowl-sculpt-75-phase2-35-f100.md) | 18.3 / 16.2 | 9.3 | 49.3 / 49.8 | +4.41 / −5.41 | 15.56 / 3.0 | 38.5 / 42.7 | +0.013 % |
+| [0.31 / 100 %](../addon_checks/P4-bowl-sculpt-75-phase2-31-f100.md) | 12.8 / 20.7 | 15.8 | 49.3 / 50.0 | +4.15 / −5.51 | 15.54 / 3.0 | 36.9 / 40.0 | +0.013 % |
+| [0.31 / 75 %](../addon_checks/P4-bowl-sculpt-75-phase2-31-f75-grip.md) | 14.0 / 19.8 | 13.9 | 49.3 / 50.0 | +4.40 / −7.91 | 18.57 / 3.0 | 37.2 / 40.5 | +0.013 % |
+| [0.26 / 100 %](../addon_checks/P4-bowl-sculpt-75-phase2-26-f100.md) | 7.7 / 24.4 | 27.5 | 49.0 / 50.2 | +3.47 / −5.64 | 15.89 / 3.0 | 36.0 / 38.2 | +0.015 % |
+| [0.26 / 75 %](../addon_checks/P4-bowl-sculpt-75-phase2-26-f75-grip.md) | 10.3 / 22.6 | 20.8 | 49.2 / 50.1 | +4.50 / −7.61 | 25.17 / 3.0 | 36.4 / 39.0 | +0.016 % |
+
+All full-follow trials used the left thumb offset `[-4, 0]` and the inherited right position. At 75 % follow the same offsets left only 4.9 mm (0.31) and 3.3 mm (0.26) for a 6 mm partition base and its margins. Those attempts stopped before STL export. The table gives the completed retries with adjusted thumbs. The partial-follow left thumb missed the fitted target by 12.5 mm and 20.6 mm respectively. At 0.31, full follow supplied 2.8 mm of pinky land above the minimum and kept the left thumb closer to the sculpt. Every completed trial kept both index leans under 45° with `side_limit = 0.6`.
+
+**Selected preset and verification.** `P4-bowl-sculpt-grip` inherits the sculpt neck, proportional spacing, Spencer hand placement, partitions and 2 mm thumb pockets. Both hands follow the station move in full. At the reference volume its left thumb offset is `[-4.2, +1.2]` mm and its right offset is `[-1.55, −0.45]` mm. The left adjustment provides partition clearance at 70 cm³ while satisfying the grip rule at both sizes. The right adjustment follows the fitted reference. The parent preset remains available for the Phase 5 comparison.
+
+| Final-mesh measurement | [75 cm³](../addon_checks/P4-bowl-sculpt-grip-75.md) | [70 cm³](../addon_checks/P4-bowl-sculpt-grip-70.md) |
+|---|---:|---:|
+| Pinky land, bulb / tail | 12.8 / 20.7 mm | 12.7 / 20.4 mm |
+| Left pinky lean toward bulb | 15.8° | 15.7° |
+| Hand span L / R | 49.3 / 50.0 mm | 48.2 / 48.9 mm |
+| Left thumb along hand from left pinky (4–10 mm) | +4.35 mm | +4.24 mm |
+| Right thumb along hand from right middle (−8 to +3 mm) | −7.13 mm | −6.96 mm |
+| Left rim to window / intact sealing land | 16.31 / 3.00 mm | 16.46 / 3.00 mm |
+| Index lean toward hand L / R (limit 45°) | 36.9° / 40.0° | 36.9° / 40.0° |
+| Capped air from STL / built air mesh | 75.0094 / 75.0079 cm³ | 70.0089 / 70.0071 cm³ |
+| Closed-hole cavity mode at 1.5 mm grid | 1.35 × F6 | 1.38 × F6 |
+
+**Thumb comparison.** In the Phase 1 aperture frame, multiply the mesh coordinates by 1.089 and then by `(V0/80)^(1/3)` for the chosen proportional body. At 75 cm³ the built left centre is (−8.54, −22.46) mm against (−2.09, −28.17) mm on the reference. The difference is **8.62 mm**, and at 70 cm³ it is **8.47 mm**. The owner accepted this departure from the 1.5 mm sculpt target to prioritize grip and clearance. The right thumb is within 0.01 mm of the fitted projection at 75 cm³ and 0.11 mm at 70 cm³. These are comparisons of model coordinates; the reference fit residuals are larger than the smaller differences.
+
+**Neck and index review.** `tools/neck_view_metrics.py` measures a station of 0.30 on both STLs for the preset setting 0.31. At 75 / 70 cm³ the measured lean is +1.7° / +1.9°, offset +1 % at both, and mouth distance 1.58 / 1.57 body sections. Width shares at the three sampling stations are 0.37 / 0.44 / 0.53 (75) and 0.36 / 0.43 / 0.52 (70), against 0.40 / 0.52 / 0.64 on the sculpt. Depth shares are 0.26 / 0.30 / 0.36 on both, against 0.28 / 0.36 / 0.43. The neck remains slimmer toward its root. The selected layout retains the existing neck shape and lean control settings. In the [75 cm³ top view](../addon_renders/P4-bowl-sculpt-grip-75/top.png) and [70 cm³ top view](../addon_renders/P4-bowl-sculpt-grip-70/top.png) the right index opening sits on the flank beside the neck root. The whole 3 mm sealing band passed at both sizes and the measured neck intrusion there was below 0.001 mm.
+
+**Outcome.** Both sizes have zero unexpected failures. At 75 cm³ the warnings fall from three to two: hand span and uncalibrated chimney lengths remain. The nominal right thumb is 12.63 mm against the 12 mm limit, the accepted exception through the grip mock-up. At 70 cm³ the warnings fall from four to three: finger pitch, hand span and chimney lengths. The thumb placement check passes on both. Build either body with `blender -b --factory-startup --python tools/geometry_check.py -- body P4-bowl-sculpt-grip 75 --renders`, substituting 70 for the smaller body.
 
 ### Phase 3: grip mock-up
 
@@ -331,9 +365,9 @@ Phases 0 and 1 do not depend on each other and can run side by side.
    - `at_volume` scales only the values a preset carries, and the bowl's are the kernel's defaults (`voicing.BOWL_BUILD`). Naming them in `presets.PROPORTIONAL_KEYS` alone changes nothing, and nothing says so. Write the 80 cm³ values into `P4-bowl-sculpt` first, then add the keys.
    - The keys: the outline and the depth (`bowl_half_length_mm`, `bowl_centre_xw_mm`, `bowl_half_width_mm`, `bowl_depth_mm`) and, to keep the look of the section, the rim and the run-out (`bowl_rim_round_mm`, `bowl_rim_out_mm`, `bowl_flow_out_mm`). The rest stay: the least plastic (`bowl_under_mm`, `bowl_roof_mm`) and the heights on the window's wall (`bowl_flow_mm`, `bowl_flow_floor_mm`) are millimetres, as the walls are; the exponents, the cap, the smoothing and the grid are not lengths of the scoop.
    - Read the scoop's size and the hash back at 75 and 70 cm³. The hash changes at every volume but the reference.
-2. **Bring the work order up to date** (`prompts/sculpt-scoop-iterations.md`): the start build is the phase 2 body at 75 cm³; the window reads back 8.89 × 8.48 mm; the trial sizes times 0.979 (half length 7.9, centre 7.0, half width 12.5, measured depth 2.25 mm).
+2. **The work order is up to date** (`prompts/sculpt-scoop-iterations.md`, revised 2026-11-28): the start build is `P4-bowl-sculpt-grip` at 75 cm³, the window reads back 8.89 × 8.48 mm, and the targets are the shares times 0.979 (25.0 mm across, 2.25 mm deep, 15.9 mm along). Its review of the same day measured both meshes crest to crest and read the cutter's limits: the earlier trial outline (half length 7.9, centre 7.0) is refused by `bowl_cut.py`, the length along the jet is set by the window and its ramp (about 19.5 mm at the least), and depth past the present plastic needs `bowl_under_mm` lowered, which is the owner's call. It also names the normalisation to settle at step 0, against the × 1.089 scoop rows of doc 11. After the first builds the owner asked for the scoop wide toward the sides, as on the blue ceramic and the sculpt, and smooth in section: the width is now read against the thumb spacing (30.6 mm by 20.4 mm on this body), and the candidates are builds J and M of that log.
 3. **Look first** (its step 1): the start build's thumb face beside `addon_renders/rough-sculpt-reference/sculpt-thumb-face-grid.png`. If it already reads like the sculpt's, stop: no new voicing is needed.
-4. **Iterate** as the work order says, one change per build, at most eight builds a round: length and centre, width, depth, then rim and floor only if the section still looks wrong.
+4. **Iterate** as the work order says, one change per build, at most eight builds a round: width, then the depth the present plastic allows, then the far end; depth under thinner plastic only after the owner names it; the rim only if a section still looks wrong.
 5. **Hold its limits:** `bowl_local_plastic` with no wide thin-plate probe; the plate under the windway's exit corners no thinner than the start build's (the baseline leaves 0.18 to 0.42 mm); `windway_floor_lip`, `voicing_keepouts` and `pocket_blend` pass; both thumb rims uncut and 10 mm from the window. If the scoop reaches a thumb, shrink the scoop on that side before moving the thumb.
 6. Rebuild at 70 cm³.
 

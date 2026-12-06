@@ -47,6 +47,14 @@ class TestPresets(unittest.TestCase):
         self.assertEqual((p4["port_u"], p4["layout_centre_from_port_mm"], p4["hand_overlap_mm"]), (0.35, 20.0, 0.0))
         self.assertEqual((p4["exponent"], p4["bend_deg"]), (2.0, 0.0))
 
+    def test_a_misspelt_build_override_is_refused(self):
+        # tools/geometry_check_variant.py updates the preset dict, so an unknown key would be dropped in silence.
+        presets.check_override_keys({"bowl_half_length_mm": 7.9, "port_u": 0.31, "thumb_offsets_mm": {"L_thumb": [-4, 0]}})
+        for keys in ({"bowl_half_lenght_mm": 7.9}, {"port_u": 0.31, "bowl_depth": 2.5}):
+            with self.assertRaises(ValueError) as caught:
+                presets.check_override_keys(keys)
+            self.assertIn("changes nothing", str(caught.exception))
+
     def test_unknown_preset(self):
         with self.assertRaises(ValueError) as cm:
             presets.get_preset("P9")

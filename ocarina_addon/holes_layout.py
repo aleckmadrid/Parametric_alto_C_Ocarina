@@ -46,6 +46,9 @@ SIDE_LIMIT = 0.35           # finger and thumb holes: largest sideways offset, a
 SUBHOLE_SLIDE_MAX_MM = 11.0  # a slide may grow to this to keep the edge gap (top of the ergo_subholes range)
 TUBE_GAP_MM = 2.0            # two inward tubes keep this much air between their walls (checks_geo.TUBE_CLEAR_TUBE_MM)
 TUBE_WALL_MM = 1.2           # wall of an inward tube ([hole_rules] tube_wall_mm)
+# Preset key subhole_gap_mm (owner, 2026-12-05; off by default): the edge gap between a subhole and its own parent, in
+# place of MIN_GAP_MM, so that one finger slides over both. Their inward tubes may then touch or merge: TUBE_GAP_MM is
+# not asked of that pair. No reference instrument is tighter than 3.4 mm.
 # subhole: (parent, slide mm). Preset keys <sub>_parent and <sub>_slide_mm override them.
 SUBHOLE_DEFAULTS = {"sub1": ("L_ring", 10.0), "sub2": ("R_middle", 7.5)}
 
@@ -110,6 +113,7 @@ class Layout:
     subholes: dict = field(default_factory=dict)      # template only: {name: dict(parent, slide_mm, slide_nominal_mm)}
     clamps: list = field(default_factory=list)        # (name, w asked, w used): sideways offsets that were limited
     gaps: list = field(default_factory=list)          # (name a, name b, gap mm), smallest first
+    subhole_gap_mm: float | None = None      # the edge gap asked between a subhole and its parent (None: the rule's)
     messages: list = field(default_factory=list)
 
     def by_name(self) -> dict:
@@ -118,6 +122,10 @@ class Layout:
     @property
     def min_gap_mm(self) -> float:
         return self.gaps[0][2] if self.gaps else float("inf")
+
+    def is_subhole_pair(self, a: str, b: str) -> bool:
+        """a and b are a subhole and its parent, and the preset set their own gap (subhole_gap_mm)."""
+        return self.subhole_gap_mm is not None and any({a, b} == {s, r["parent"]} for s, r in self.subholes.items())
 
 
 def _deck_of(name: str) -> str:
@@ -231,10 +239,12 @@ def with_rows(layout: "Layout", hole_rows, min_gap_mm: float = MIN_GAP_MM) -> "L
                    for i, a in enumerate(holes) for b in holes[i + 1:]), key=lambda t: t[2])
     messages = [m for m in layout.messages if not m.startswith("edge gap ")]
     messages.append("the hole positions are those of the round-1 layout; only the diameters changed (doc 04 D10)")
-    messages += [f"edge gap {a} to {b} is {gap:.2f} mm, under {min_gap_mm:.1f} mm, with the new diameters at the round-1 positions"
-                 for a, b, gap in gaps if gap < min_gap_mm - 1e-6]
+    for a, b, gap in gaps:
+        least = layout.subhole_gap_mm if layout.is_subhole_pair(a, b) else min_gap_mm
+        if gap < least - 1e-6:
+            messages.append(f"edge gap {a} to {b} is {gap:.2f} mm, under {least:.1f} mm, with the new diameters at the round-1 positions")
     return Layout(kind=layout.kind, holes=holes, overlap_mm=layout.overlap_mm, subholes=layout.subholes,
-                  clamps=layout.clamps, gaps=gaps, messages=messages)
+                  clamps=layout.clamps, gaps=gaps, messages=messages, subhole_gap_mm=layout.subhole_gap_mm)
 
 
 def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: float = MIN_GAP_MM,
@@ -244,6 +254,12 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
     rows = {h.name: h for h in hole_rows}
     kind = preset.get("layout", "template")
     messages, clamps, sub_rule, slide, overlap = [], {}, {}, {}, 0.0
+    sub_gap = None if preset.get("subhole_gap_mm") is None else float(preset["subhole_gap_mm"])
+    if sub_gap is not None and not TUBE_WALL_MM <= sub_gap <= min_gap_mm:
+        raise ValueError(f"subhole_gap_mm = {sub_gap:g}: between {TUBE_WALL_MM:g} (one tube wall) and {min_gap_mm:g} mm (the rule)")
+
+    def least_gap(a, b):                                  # the edge gap asked of this pair
+        return sub_gap if sub_gap is not None and any({a, b} == {s, r["parent"]} for s, r in sub_rule.items()) else min_gap_mm
     if kind == "none" or not names:                      # a voicing stub: no holes
         return Layout(kind="none", holes=[])
     if kind == "relative":
@@ -366,8 +382,8 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         nearer than TUBE_GAP_MM (the check inward_tubes)."""
         by, out = {h.name: h for h in holes}, []
         for a, b, gap in gaps_of(holes):
-            need = min_gap_mm - gap
-            if by[a].tube_mm > 0 and by[b].tube_mm > 0:
+            need = least_gap(a, b) - gap
+            if by[a].tube_mm > 0 and by[b].tube_mm > 0 and least_gap(a, b) == min_gap_mm:
                 need = max(need, TUBE_GAP_MM - tube_gap(by[a], by[b]))
             if need > 1e-6:
                 out.append((a, b, need))
@@ -428,7 +444,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
         subholes[sub] = dict(parent=rule["parent"], slide_mm=used, slide_nominal_mm=rule["slide_nominal_mm"])
         if used > rule["slide_nominal_mm"] + 1e-6:
             messages.append(f"{sub}: the slide from {rule['parent']} was lengthened from {rule['slide_nominal_mm']:g} to "
-                            f"{used:.2f} mm to keep the {min_gap_mm:g} mm edge gap, or {TUBE_GAP_MM:g} mm between two inward "
+                            f"{used:.2f} mm to keep the {least_gap(sub, rule['parent']):g} mm edge gap, or {TUBE_GAP_MM:g} mm between two inward "
                             f"tubes (largest slide {slide_max_mm:g} mm)")
         if h.tilt_deg > MAX_TILT_DEG:
             messages.append(f"{sub}: the deck leans {h.tilt_deg:.0f}° where the subhole sits (limit {MAX_TILT_DEG:g}°); "
@@ -438,11 +454,11 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
                         f"({100 * side_limit:.0f} % of the half section there)")
     gaps = gaps_of(holes)
     for a, b, gap in gaps:
-        if gap < min_gap_mm - 1e-6:
-            messages.append(f"edge gap {a} to {b} is {gap:.2f} mm, under {min_gap_mm:.1f} mm, after the allowed moves")
+        if gap < least_gap(a, b) - 1e-6:
+            messages.append(f"edge gap {a} to {b} is {gap:.2f} mm, under {least_gap(a, b):.1f} mm, after the allowed moves")
     for a, b, need in short_of(holes):
         if by[a].tube_mm > 0 and by[b].tube_mm > 0 and tube_gap(by[a], by[b]) < TUBE_GAP_MM - 1e-6:
             messages.append(f"the inward tubes of {a} and {b} are {tube_gap(by[a], by[b]):.2f} mm apart, under "
                             f"{TUBE_GAP_MM:g} mm, after the allowed moves")
     return Layout(kind=kind, holes=holes, overlap_mm=overlap, subholes=subholes,
-                  clamps=[(n, a, u) for n, (a, u) in clamps.items()], gaps=gaps, messages=messages)
+                  clamps=[(n, a, u) for n, (a, u) in clamps.items()], gaps=gaps, messages=messages, subhole_gap_mm=sub_gap)

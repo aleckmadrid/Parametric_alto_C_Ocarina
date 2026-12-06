@@ -72,6 +72,8 @@ Lengths at 95 cm³ in the shape table scale from the 80 cm³ lengths as V0^(1/3)
 
 ### Window wall option (3 mm)
 
+> **Removed on 2026-12-06 (owner).** The 3 mm wall was never built correctly and its stub was dropped; the add-on and the kernel now offer the 4 mm wall only. This section is history.
+
 The window area is solved from V0 through η_w·G_w, and G_w = A / (t + k·d_eq). A thinner wall gives more conductance per mm², so the same V0 needs a smaller window. The holes do not change: they depend on η_w·G_w, which V0 and A4 fix.
 
 | V0 | Window, 4 mm wall (default) | Window, 3 mm wall (option) | Window area / V0^(2/3), 3 mm |
@@ -116,6 +118,8 @@ At 80 cm³, moving k_hole from 0.8 to 1.0 grows each hole by +0.1 mm (subholes) 
 For the window, k and η_w are not separable: the voicing stub measures their product. Changing `k_window` would not change the volume target as long as η_w is refitted under the same convention, so it stays fixed at 0.80.
 
 ## Stage 1 · Voicing stubs (about 200 g)
+
+> **Retired on 2026-12-06 (owner).** The stubs carried the voicing of the rules (medium, +8°, no bowl), which no body under work has. The `stage1` command, the stub recipes and their reports were removed; `tools/stub_eta_w.py` and the kernel's stub measurement file stay for a stub made later. This section is history.
 
 A stub is a small chamber (about 25 cm³) with the generated voicing and no holes. Its pitch, at a known volume, gives η_w·G_w directly. It also shows whether the voicing speaks and overblows cleanly.
 

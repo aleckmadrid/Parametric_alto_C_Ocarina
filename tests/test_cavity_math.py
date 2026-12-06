@@ -122,6 +122,18 @@ class TestPortAndFrames(unittest.TestCase):
         self.assertGreater(x[1], 0.0)        # the jet leaves the player's side (toward +Y, away from the player)
         self.assertLess(x[2], 0.0)           # and runs toward the bottom of the body
 
+    def test_port_yaw_turns_the_jet_about_the_normal(self):
+        preset = presets.get_preset("P4")
+        x0, y0, z0 = cm.Cavity.from_preset(preset).port_frame()
+        x, y, z = cm.Cavity.from_preset(dict(preset, port_yaw_deg=9.0)).port_frame()
+        dot = lambda a, b: sum(p * q for p, q in zip(a, b))
+        self.assertEqual(z, z0)
+        self.assertAlmostEqual(dot(x, x0), math.cos(math.radians(9.0)), places=12)
+        self.assertAlmostEqual(dot(x, y0), math.sin(math.radians(9.0)), places=12)     # the mouth end (-x) swings toward -y
+        for a, b, want in ((x, x, 1.0), (y, y, 1.0), (x, y, 0.0), (x, z, 0.0), (y, z, 0.0)):
+            self.assertAlmostEqual(dot(a, b), want, places=12)
+        self.assertAlmostEqual(dot(cm._cross(z, x), y), 1.0, places=12)                # still right-handed
+
     def test_bent_spine_moves_both_ends_away_from_the_player(self):
         cav = cm.Cavity.from_preset(presets.get_preset("P3"))
         mid = cav.spine_raw(0.5)[0]

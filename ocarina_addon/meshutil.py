@@ -57,12 +57,21 @@ def object_from_arrays(name: str, V, F, collection=None):
     return obj
 
 
-def evaluated_arrays(obj):
-    """(V, F) of an object with its modifiers applied, in world coordinates."""
+FINISH_SUBSURF_LEVELS = 4   # a low-poly cage is a modelling step: finished parts are subdivided until no facet shows on a print
+
+
+def evaluated_arrays(obj, min_subsurf: int = 0):
+    """(V, F) of an object with its modifiers applied, in world coordinates. min_subsurf: its subdivision modifiers
+    count at least this many levels for this reading (the object keeps its own, lighter, for editing)."""
+    kept = [(m, m.levels) for m in obj.modifiers if m.type == "SUBSURF" and m.levels < min_subsurf]
+    for m, _ in kept:
+        m.levels = min_subsurf
     dg = bpy.context.evaluated_depsgraph_get()
     dg.update()
     ev = obj.evaluated_get(dg)
     mesh = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
+    for m, levels in kept:
+        m.levels = levels
     V, F = arrays_from_mesh(mesh)
     M = np.array(obj.matrix_world, dtype=np.float64)
     V = V @ M[:3, :3].T + M[:3, 3]

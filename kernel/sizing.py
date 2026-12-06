@@ -87,7 +87,7 @@ def size_body(v0_cm3: float | None = None, rating: str | None = None, wall_at_wi
               voicing: voicing_mod.Voicing | None = None, eta_w: float | None = None, shape: str | None = None,
               ks: dict | None = None, floor_key: str | None = None, psi=None, tubes_mm=None,
               volume_factor: float = 1.0, hole_offset_mm: float = 0.0, L_int_mm: float | None = None,
-              internal_temp_c: float | None = None, wall_at_holes_mm=None, throat_mm: float | None = None) -> BodySizing:
+              internal_temp_c: float | None = None, wall_at_holes_mm=None) -> BodySizing:
     """Size one body.
 
     Normal use: size_body(v0_cm3, rating). The window area is solved from V0 with the eta_w prior.
@@ -114,9 +114,6 @@ def size_body(v0_cm3: float | None = None, rating: str | None = None, wall_at_wi
     """
     P = params if params is not None else config.load_params()
     D, R, H = P["design"], P["voicing_rules"], P["hole_rules"]
-    # throat_mm (an option, 2026-11-26): the window's conductance taken with this effective throat
-    # (voicing.effective_wall_mm, for walls that flare into a bowl) instead of the wall. The window stays the one the
-    # rule gives at v0_cm3 (or the given voicing), so V0 is solved again: A4 on pitch with that conductance.
     if ks is None:
         ks = {"print": H["print_k_hole"], "nominal": H["nominal_k_hole"]}
     T = internal_temp_c if internal_temp_c is not None else D["design_air_temp_c"]
@@ -133,8 +130,8 @@ def size_body(v0_cm3: float | None = None, rating: str | None = None, wall_at_wi
                                       shape=shape, params=P, internal_temp_c=T)
     else:
         vo = voicing
-    X_w = eta * (vo.G_w() if throat_mm is None else ok.conductance(vo.window_area_m2, float(throat_mm) * MM, ok.K_WINDOW))
-    if v0_cm3 is None or throat_mm is not None:
+    X_w = eta * vo.G_w()
+    if v0_cm3 is None:
         V0 = ok.volume_for(X_w, f0, c)
     else:
         V0 = v0_cm3 * CM3
@@ -143,7 +140,8 @@ def size_body(v0_cm3: float | None = None, rating: str | None = None, wall_at_wi
     specs = holes_mod.hole_specs_from_params(P, wall_at_holes_mm)
     sizing = holes_mod.size_holes(
         f_targets, X_w, V0, specs, ks, c, floor_key=floor_key, psi=psi, tubes_mm=tubes_mm,
-        tube_step_mm=H["tube_step_mm"], tube_max_mm=H["tube_max_mm"], tube_wall_mm=H["tube_wall_mm"])
+        tube_step_mm=H["tube_step_mm"], tube_max_mm=H["tube_max_mm"], tube_wall_mm=H["tube_wall_mm"],
+        no_tube=tuple(H.get("no_tube_holes", ())))
 
     first = sizing.solutions[sizing.floor_key]
     sumG = sum(h.G_mm for h in first) * MM
@@ -282,7 +280,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Print the sizing of generated test bodies (pre-calibration).")
     ap.add_argument("--v0", type=float, nargs="*", help="target V0 in cm³ (default: the doc 04 steps 65, 80, 88, 95)")
     ap.add_argument("--rating", default=None, choices=["soft", "medium", "loud"], help="voice rating (default medium)")
-    ap.add_argument("--wall", type=float, default=None, help="wall at the window in mm: 4.0 (default) or 3.0")
+    ap.add_argument("--wall", type=float, default=None, help="wall at the window in mm: 4.0 (the only option of the rules)")
     ap.add_argument("--labium-offset", type=float, default=None,
                     help="labium offset in mm: -0.2 (default), or the coupons 0 and -0.35; negative = edge below the jet centre")
     ap.add_argument("--eta-w", type=float, default=None, help="window efficiency (default: prior 0.90)")

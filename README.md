@@ -38,7 +38,7 @@ python kernel/alto_c_study.py
 
 ## Add-on (Blender 5.1)
 
-The current work plan is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md).
+The current work plan is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md). The Phase 2 grip mock-up uses `P4-bowl-sculpt-grip` at 75 cm³. The [station comparison and 70 cm³ verification](docs/12-thumb-pockets-and-partitions.md#phase-2-the-necks-station-and-the-hands-on-it) record the selected layout.
 
 ### Edited specimens and annotated inspection
 
@@ -89,6 +89,8 @@ The P4-bowl edit base still has the prototype's even wall, so finishing that bas
 
 Run each command from the repository root. Each one builds every body of its stage, even when one body fails. The commands are written for the Windows command prompt and for Git Bash; in PowerShell put `& ` before the quoted Blender path.
 
+> **2026-12-06:** Stage 1 (the voicing stubs and the `stage1` command), the 3 mm wall at the window, the "cone" window cut, the effective-throat option and the rule-version-2 neck style were removed. The Stage 1 text below is history.
+
 Stage 1, the six voicing stubs (V-a, V-af, V-b, V-d and the optional V-a0, V-a35; about 3 minutes; the 3 mm wall stub V-a3 was dropped on 2026-11-26). V-af is V-a with the plain build (fan cut, level windway, box stub); the pair measures what the build of the bodies is worth:
 
 ```bash
@@ -131,7 +133,7 @@ After printing: fill the measurement files, then fit the bodies with `python ker
 
 `tools/geometry_check_variant.py -- P3 80 ov6 hand_overlap_mm=6` builds a body with preset values overridden, under its own name. The presets are in `ocarina_addon/presets/cavity_presets.toml`; the limits of the hand-layout checks are in the `[ergonomics]` table of `params/alto_c_12hole.toml`.
 
-### The shell-edit build (prototype, branch `shell-edit-prototype`)
+### The shell-edit build (prototype)
 
 The add-on makes the solid outer shell and the solid neck, you edit them, and the add-on cuts the instrument out of them. In Blender, with the extension installed:
 
@@ -177,7 +179,7 @@ This writes `dist/parametric_ocarina-<version>.zip` with the add-on, the kernel 
 
 ### Tests
 
-All four suites with one command (about 12 minutes on the branch `shell-edit-prototype`, where the Blender suite also covers the shell-edit build; about 5 minutes without it):
+All four suites with one command (about 12 minutes, of which the shell-edit part of the Blender suite is about 7):
 
 ```bash
 python tools/run_tests.py

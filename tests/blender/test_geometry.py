@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ocarina_addon import api, checks_geo, export, kernel_bridge, meshutil, presets, report, stages, stub  # noqa: E402
+from ocarina_addon import api, checks_geo, export, kernel_bridge, meshutil, presets, report, stages  # noqa: E402
 from tools import geometry_check  # noqa: E402
 
 K = kernel_bridge.kernel()
@@ -291,66 +291,8 @@ class TestStages(unittest.TestCase):
                          ["P0-65", "P0-80", "P0-95", "P1-80", "P2-80", "P4-80", "P0-80-b", "P0-80-c"])
         self.assertNotIn("P3", [b[0] for b in stages.STAGE2_BODIES])            # stashed since 2026-11-17 (docs/08)
         self.assertNotIn("P3", [b[0] for b in stages.STAGE3_BODIES])
-        self.assertEqual(stages.STAGE1_STUBS, ["V-a", "V-af", "V-b", "V-d", "V-a0", "V-a35"])
-        self.assertEqual([s for s in stages.STAGE1_STUBS if stub.RECIPES[s][6] == "plain"], ["V-af", "V-b"])   # the plain builds
         self.assertEqual([(p, v) for p, v, printed in stages.STAGE3_BODIES if not printed], [("P0", 88.0)])
         self.assertEqual(len(stages.STAGE3_BODIES), 7)
-
-    def test_stage1_builds_every_stub_even_when_one_fails(self):
-        """V-a is made to fail; V-b (the forced rounded rectangle) must still be built, and the stage must fail."""
-        real = api.build_checked_body
-
-        def flaky(preset, v0, out_dir, **kwargs):
-            if kwargs.get("body_id") == "V-a":
-                raise RuntimeError("made to fail by the test")
-            return real(preset, v0, out_dir, **kwargs)
-
-        out = TMP / "stage1"
-        api.build_checked_body = flaky
-        try:
-            st = stages.run_stage1(out, renders=False, params=P, root=TMP, only=["V-a", "V-b"])
-        finally:
-            api.build_checked_body = real
-        by = {it.body_id: it for it in st.items}
-        self.assertEqual(sorted(by), ["V-a", "V-b"])
-        self.assertIsNone(by["V-a"].body)
-        self.assertIn("made to fail", by["V-a"].error)
-        self.assertEqual((st.ok, st.exit_code), (False, 1))
-        b = by["V-b"].body
-        self.assertEqual(checks_geo.unexpected_failures(b), [])
-        self.assertFalse(by["V-b"].failed)
-        c = checks_of(b)
-        self.assertEqual(b.kind, "stub")
-        self.assertEqual(b.sizing.voicing.shape, "rounded_rectangle")
-        self.assertEqual(c["stub_volume"]["status"], "pass")
-        self.assertLess(abs(b.measurements["volume"]["capped_air_measured_cm3"] / 25.0 - 1.0), 0.005)
-        self.assertEqual(c["voicing_orientation"]["status"], "pass")
-        self.assertEqual(c["stub_pitch_predicted"]["status"], "info")
-        self.assertNotIn("pocket_blend", c)                                 # the plain build has no pocket blend
-        self.assertEqual(b.measurements["holes"], [])
-        self.assertEqual(b.measurements["topology"]["genus"], 1)             # the window and the windway, no holes
-        self.assertFalse([x for x in b.checks if x["name"].startswith("ergo_")])
-        # the same window area as V-a, another shape, another hash
-        va = stub.stub_sizing("V-a", P, 25.0).voicing
-        self.assertAlmostEqual(b.sizing.voicing.window_area_mm2, va.window_area_mm2, places=6)
-        self.assertNotEqual(b.sizing.voicing.version_hash, va.version_hash)
-        self.assertEqual(va.version_hash, K.sizing.size_body(80.0, params=P).voicing.version_hash)
-        self.assertTrue(b.sizing.voicing.is_plain_build)                      # V-b has the plain build: the ellipse cut is made for the teardrop
-        # V-af: the same window with the plain build, so another hash, which no body carries
-        vaf = stub.stub_sizing("V-af", P, 25.0).voicing
-        self.assertTrue(vaf.is_plain_build)
-        self.assertAlmostEqual(vaf.window_area_mm2, va.window_area_mm2, places=9)
-        self.assertEqual(vaf.version_hash, K.voicing.with_build(va, **K.voicing.PLAIN_BUILD).version_hash)
-        self.assertNotIn(vaf.version_hash, report.stub_body_hashes(P))
-        # the blank measurement template of the stub
-        template = out / "V-b" / "V-b_measurement.toml"
-        m = K.measurements.load_stub(template, allow_incomplete=True)
-        self.assertEqual((m.id, m.voicing_hash, m.target_volume_cm3), ("V-b", b.voicing_hash, 25.0))
-        with self.assertRaises(K.measurements.MeasurementIncomplete):
-            K.measurements.load_stub(template)
-        text = st.report_path.read_text(encoding="utf-8")
-        for needle in ("# Stage 1", "## Unexpected failures", "## Expected failures", "## Warnings", "V-a: the build failed", "made to fail"):
-            self.assertIn(needle, text)
 
     def test_stage3_keeps_the_round_1_tubes_and_positions(self):
         cal_path = ROOT / "calibration" / "synthetic-fitted-constants.toml"
@@ -495,6 +437,19 @@ class TestEllipseWindowCut(unittest.TestCase):
         self.assertGreater(seen[True][2], 0.05)                                 # the rule did act on this window
         self.assertEqual(seen[False][0], "fail")
         self.assertLess(seen[False][1] / record, 0.99)
+
+    def test_exit_side_opening_narrows_only_the_windway_half(self):
+        from ocarina_addon import voicing_geo
+        frame = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+        wide = voicing_geo.build(self.v, frame, cut_style="ellipse", cone_widen_mm=6.0)
+        kept = voicing_geo.build(self.v, frame, cut_style="ellipse", cone_widen_mm=6.0, cone_widen_exit_mm=3.0)
+        out = kept.outline
+        n, lab = len(out), out[:, 0] >= out[np.argmax(out[:, 1]), 0]             # the labium half, from the widest points on
+        rw, rk = (np.asarray(s.window[0])[:len(s.window[0]) // n * n].reshape(-1, n, 3) for s in (wide, kept))
+        np.testing.assert_allclose(rk[:, lab], rw[:, lab], atol=1e-9)           # the labium half and the widest points are unchanged
+        self.assertLess(float(np.abs(rk[-1, ~lab, 1]).max()), float(np.abs(rw[-1, ~lab, 1]).max()) - 1.0)   # the windway half is narrower
+        self.assertEqual(kept.info["cone"]["ellipse_width_exit_mm"], self.v.window_width_mm + 6.0)
+        self.assertEqual(wide.info["cone"]["ellipse_width_exit_mm"], wide.info["cone"]["ellipse_width_mm"])
 
     def test_no_preset_uses_an_experimental_setting(self):
         from ocarina_addon import voicing_geo

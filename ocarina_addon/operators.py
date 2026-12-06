@@ -10,14 +10,15 @@ PRESET_ITEMS = [("P0", "P0 control egg", "Ellipsoid 2.2 : 1.5 : 1"), ("P1", "P1 
                 ("P2", "P2 tailed gourd", ""), ("P3", "P3 traditional transverse", "Stashed: in no stage list"),
                 ("P4", "P4 seed", "Smooth, slender seed (docs/08)"),
                 ("P4-bowl", "P4 low voicing bowl", "Soft voicing, uneven wall, selected thumb offset"),
-                ("P4-bowl-sculpt", "P4 bowl, sculpt neck (proportional)",
-                 "Sculpt neck, 2 mm thumb pockets and partition walls; holes and neck scale with the volume, up to 75 cm³"),
-                ("P4-bowl-e889", "P4 bowl, ellipse 8.89 mm", "Elliptical aperture of the same area and length; geometry only"),
-                ("P4-bowl-e1022", "P4 bowl, ellipse 10.22 mm", "Elliptical aperture of the same area, 15 % longer; geometry only")]
+                ("P4-bowl-sculpt", "P4 bowl, thumb pockets (proportional)",
+                 "2 mm thumb pockets and partition walls; holes and neck scale with the volume, up to 75 cm³"),
+                ("P4-bowl-sculpt-grip", "P4 grip mock-up",
+                 "Phase 2 window station and thumb placement for the grip mock-up; up to 75 cm³"),
+                ("P4-bowl-e889", "P4 grip, ellipse 8.89 mm", "Elliptical aperture of the same area and length; geometry only; up to 75 cm³"),
+                ("P4-bowl-e1022", "P4 grip, ellipse 10.22 mm", "Elliptical aperture of the same area, 15 % longer; geometry only; up to 75 cm³")]
 RATING_ITEMS = [("preset", "Preset default", "Use the preset’s voice rating"), ("soft", "Soft", "Window length 8.89 mm"), ("medium", "Medium", "Window length 9.65 mm"),
                 ("loud", "Loud", "Window length 10.41 mm")]
-WINDOW_WALL_ITEMS = [("4.0", "4 mm", "Default wall at the window"),
-                     ("3.0", "3 mm", "Narrower window at the same V0: a teardrop up to 96.9 cm³ (medium)")]
+WINDOW_WALL_ITEMS = [("4.0", "4 mm", "The wall at the window")]
 
 
 class OCA_OT_build_cavity(bpy.types.Operator):
@@ -101,14 +102,46 @@ class OCA_OT_build_base(bpy.types.Operator):
                           description="Capped air volume with all holes closed (the acoustic target)")
     rating: EnumProperty(name="Voice rating", items=RATING_ITEMS, default="preset")
     window_wall: EnumProperty(name="Wall at the window", items=WINDOW_WALL_ITEMS, default="4.0")
+    # The low-poly cone neck and its collar (cone_neck.py). The defaults are the owner's demo of 2026-12-05.
+    neck: EnumProperty(name="Neck", default="RULES", items=[
+        ("RULES", "The preset's", "The neck of the rules"),
+        ("CONE", "Low-poly cone", "A cone of creased rings under a subdivision modifier: move or scale a ring to shape it")])
+    cone_lean_deg: FloatProperty(name="Cone lean (°)", default=9.0, min=-9.0, max=9.0,
+                                 description="The neck and the voicing turned sideways together; + leans the mouth end toward the bulb end")
+    cone_base_width_mm: FloatProperty(name="Cone base width (mm)", default=46.0, min=20.0, max=80.0)
+    cone_base_depth_mm: FloatProperty(name="Cone base depth (mm)", default=25.7, min=12.0, max=60.0)
+    collar: BoolProperty(name="Collar", default=False,
+                         description="A thicker ring around the cone neck, printed as a part of its own that slides on and is glued")
+    collar_start_mm: FloatProperty(name="Collar start (mm)", default=10.0, min=0.0, max=40.0, description="Its lower rim, along the neck from the base ring")
+    collar_height_mm: FloatProperty(name="Collar height (mm)", default=20.0, min=3.0, max=45.0)
+    collar_thickness_mm: FloatProperty(name="Collar thickness (mm)", default=2.0, min=0.8, max=6.0)
+    collar_fitted: BoolProperty(name="Collar fitted to the body", default=True,
+                                description="The lower rim follows the body's surface. Off: a flat rim")
 
     def invoke(self, context, event):
         return context.window_manager.invoke_props_dialog(self, width=520)
 
+    def draw(self, context):
+        col = self.layout.column()
+        for name in ("preset", "v0_cm3", "rating", "window_wall", "neck"):
+            col.prop(self, name)
+        if self.neck == "CONE":
+            for name in ("cone_lean_deg", "cone_base_width_mm", "cone_base_depth_mm", "collar"):
+                col.prop(self, name)
+            if self.collar:
+                for name in ("collar_start_mm", "collar_height_mm", "collar_thickness_mm", "collar_fitted"):
+                    col.prop(self, name)
+
     def execute(self, context):
         from . import shell_edit
+        cone = None
+        if self.neck == "CONE":
+            cone = dict(lean_deg=self.cone_lean_deg, base_mm=(self.cone_base_width_mm, self.cone_base_depth_mm),
+                        collar=dict(start_mm=self.collar_start_mm, height_mm=self.collar_height_mm, thickness_mm=self.collar_thickness_mm,
+                                    fitted=self.collar_fitted) if self.collar else None)
         try:
-            base = shell_edit.build_base(self.preset, self.v0_cm3, rating=None if self.rating == "preset" else self.rating, wall_at_window_mm=float(self.window_wall))
+            base = shell_edit.build_base(self.preset, self.v0_cm3, rating=None if self.rating == "preset" else self.rating,
+                                         wall_at_window_mm=float(self.window_wall), cone_neck=cone)
         except Exception as exc:                 # noqa: BLE001 - show the reason in the UI
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}

@@ -6,7 +6,9 @@ Run it with Blender 5.1 in background mode, from the repository root:
 
     P3 80      preset and V0 in cm3
     ov12       suffix of the body id: the body is P3-80-ov12, so the files of the plain P3-80 stay as they are
-    key=value  any number of preset overrides (numbers, a hole name for sub1_parent / sub2_parent, a
+    key=value  any number of preset overrides, each name checked against the presets, the variants and the
+               override tables, because an unknown one would be dropped in silence (numbers, a hole
+               name for sub1_parent / sub2_parent, a
                comma-separated list of numbers for the station values: width=0.51,0.38,0.33,0.29,0.23,0.18,0.10,
                or a JSON table: thumb_offsets_mm='{"L_thumb": [-4, 0]}'). The preset may be a variant
                (ocarina_addon/presets/variants.toml).
@@ -46,6 +48,7 @@ def main(argv) -> int:
     args = [a for a in argv if not a.startswith("--")]
     pid, v0, suffix = args[0], float(args[1]), args[2]
     overrides = {k: _value(v) for k, v in (a.split("=", 1) for a in args[3:])}
+    presets_mod.check_override_keys(overrides)
     preset = dict(presets_mod.get_preset(pid), **overrides)
     bid = f"{body_mod.default_body_id(pid, v0)}-{suffix}"
     shown = " ".join(f"{k}={v:g}" if isinstance(v, float) else f"{k}={json.dumps(v)}" if isinstance(v, dict) else

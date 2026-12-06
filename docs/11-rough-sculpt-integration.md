@@ -6,7 +6,7 @@ Revised 2026-11-28 after measuring the sculpt mesh itself. The earlier draft wor
 
 ## What the sculpt is
 
-Source: `ocarina oot rough stl.stl` (owner's Desktop, not in the repository; SHA-256 `a8b72a6c…3f366ab4`, 167,615 triangles). Gridded views of [the sculpt](../addon_renders/rough-sculpt-reference/sculpt-thumb-face-grid.png) and of [the baseline](../addon_renders/rough-sculpt-reference/baseline-thumb-face-grid.png) are saved with the [first picks](../addon_renders/rough-sculpt-reference/geometry-reference.toml) and the [annotated thumb face](../addon_renders/rough-sculpt-reference/thumb-face.png). Grid lines are 10 mm apart.
+Source: `ocarina oot rough stl.stl` (owner's Desktop, not in the repository; SHA-256 `a8b72a6c…3f366ab4`, 167,615 triangles). Gridded views of [the sculpt](../addon_renders/rough-sculpt-reference/sculpt-thumb-face-grid.png) and of [the baseline](../addon_renders/rough-sculpt-reference/baseline-thumb-face-grid.png) are saved with the [fitted landmarks](../addon_renders/rough-sculpt-reference/geometry-reference.toml) and the [annotated thumb face](../addon_renders/rough-sculpt-reference/thumb-face.png). Grid lines are 10 mm apart.
 
 - It is a solid exterior with the holes cut in as pockets. It has no cavity, no windway and no labium, so it says nothing about wall thickness, duct or voicing edge.
 - The mesh is one piece but not closed (166 open edges, about 130 edges shared by more than two faces). Measure it; do not boolean with it.
@@ -34,35 +34,32 @@ Frame: origin at the aperture center on the thumb face, first axis toward the mo
 
 | Item | Sculpt × 1.089 | Baseline | Note |
 |---|---:|---:|---|
-| Aperture to mouth end, projected | 63.6 mm | 61.6 mm | first draft said 54.8 unscaled, from a pick short of the end |
+| Aperture to mouth end, projected | 63.22 mm | 61.6 mm | sculpt terminal face; baseline mouth length retained |
 | Neck angle to the body's long axis | about 85–95° | 90° | not resolved; no change planned |
 | Neck section 4.4 mm from the mouth | 18.2 × 13.6 mm | about 16.2 × 16.0 mm | width × depth |
 | Neck section 25 mm from the mouth | 30.4 × 21.1 mm | about 19.8 × 19.7 mm | |
 | Neck section 37 mm from the mouth | 38.2 × 25.7 mm | about 21.9 × 21.8 mm | |
 | Neck section, upper half / lower half | equal | about 4.7 / 10.5 mm at the mouth | baseline computed from the rule, not measured |
 | Neck axis to the mouth-center-to-aperture line | 13° | not comparable | the baseline's flank follows the pipe |
-| Bulb-side thumb (`L_thumb`) | (−0.7, −29.7) | (−7.8, −25.6) | sculpt is the mean of two picks |
-| Tip-side thumb (`R_thumb`) | (−13.0, +27.0) | (−12.8, +30.4) | |
-| Thumb hole diameters | about 10–11 mm | 11.8 and 13.8 mm | kernel sizes stay |
+| Bulb-side thumb (`L_thumb`) | (-2.14, -28.78) | (-7.13, -25.89) | projected rim centres, mm |
+| Tip-side thumb (`R_thumb`) | (-12.41, +27.64) | (-12.86, +30.40) | projected rim centres, mm |
+| Thumb hole diameters | 8.40 and 10.91 mm | 11.8 and 13.8 mm | projected circle diameters; kernel sizes stay |
 | Scoop along the jet, rim to rim | 22.9 mm (7.6 neck side, 15.2 far side) | 24 mm (6.4 and 17.6) | |
 | Scoop across the jet, rim to rim | 35.9 mm | 29.1 mm | |
 | Scoop depth under the rim chord | about 3.3 mm | setting 2.2 mm, measured less | |
-| Opening | round, about 7.6 mm | 8.89 × 9.05 mm | the baseline window stays |
+| Opening | 7.78 mm projected diameter | 8.89 × 9.05 mm | the baseline window stays |
+
+The three scoop rows above are the volume-scale reading (× 1.089), like every other row of the table. The scoop target that Phase 4 works to is the **section-share** reading of the same measurement (`prompts/sculpt-scoop-iterations.md`): 15.9 mm along the jet, 25.0 across and 2.25 deep on the 75 cm³ body, where this table's scale gives 22.9, 35.9 and 3.3. The two disagree on whether the scoop is wider or narrower than the built one, so do not take the rows above as the target. The volume scale was dropped for the neck.
 
 The sculpt's neck sections were cut normal to the neck's own fitted axis. Away from the rounded end they are a straight cone. Scaled, the width is 15.6 + 0.61 s and the depth 12.0 + 0.37 s, with s the distance from the mouth in mm. Depth is 0.70 of width throughout. Baseline sections are computed from the build record (15.4 × 15.2 at the mouth, 25.4 × 25.4 at the exit, linear over 57 mm).
 
-Two independent picks of each thumb center differ by 1.6 to 2.5 mm on the mesh. Treat ±2.7 mm as the scaled pick uncertainty until the centers are fitted to the pocket rims.
+The largest radial residuals over 180 rays are 0.26 mm at the aperture, 0.38 mm at the bulb thumb and 0.40 mm at the tip thumb in mesh units. These describe the circle fits in the +Y projection. The opening and fingertips on a printed instrument still need physical measurement.
 
 ## 1. Register the sculpt to the baseline
 
-Most of this is done above. What remains:
+Completed on the rough STL identified by the full SHA-256 in the reference TOML. The fitted bulb-side thumb corresponds to `L_thumb` in the baseline inspection record. The sculpt frame uses the fitted opening and the midpoint of the mouth end. The baseline frame uses the recorded aperture outline’s mid-length and the projected direction toward the mouth. Thumb coordinates refer to the outer openings.
 
-1. Copy the STL beside the reference TOML, or record its path and the checksum there, so the measurements can be repeated.
-2. Fit each thumb center and the aperture center to its pocket rim instead of picking by eye, and replace the picks in the TOML. Record the residual. Keep the TOML in mesh units and record the scale beside them.
-3. Read the baseline's thumb and aperture centers from the build record, not from a render. The baseline column above was picked from a render to within about 1 mm.
-4. Confirm `L_thumb` is the bulb-side thumb. The −4 mm offset "toward the bulb" in the variant and the hole sizes (11.8 mm at the bulb side) both say so.
-
-**Acceptance:** the TOML holds fitted centers with residuals under 1 mm, and the table above is regenerated from it.
+Repeat from the repository root with `.venv/bin/python tools/register_sculpt.py --write`. The command reads the frozen 80 cm³ inspection record, fits the mesh, writes the reference TOML and regenerates the landmark rows above. The neck and scoop rows retain their earlier section measurements.
 
 ## 2. Shape the neck
 

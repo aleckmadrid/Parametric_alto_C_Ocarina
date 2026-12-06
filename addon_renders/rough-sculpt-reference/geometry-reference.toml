@@ -1,13 +1,43 @@
-source = "ocarina oot rough stl.stl"
+source = "/Users/aleckmdl/Desktop/ocarina oot rough stl.stl"
+sha256 = "a8b72a6c8928447712ad26b4b4e0bd6f3c9fa829e4d1cf94aaaedc7c3f366ab4"
 use = "Exterior geometry and projected thumb placement only"
-projection = "Looking from +Y. Coordinates below use the opening center as origin, first axis toward mouth, second toward tip-side thumb."
+projection = "Looking from +Y in X,Z. Origin at fitted aperture centre; first axis toward terminal mouth centre, second toward tip thumb."
 units = "STL units, assumed mm"
-method = "Approximate landmarks picked on orthographic projection. Neck spans sampled from mesh vertices in slabs +/-1.2 units about each station."
-mouth = [54.8, 0.0]
-bulb_side_thumb = [0.2, -27.6]
-tip_side_thumb = [-13.1, 24.6]
-thumb_center_spacing = 53.9
+scale_to_80_cm3 = 1.089
+method = "180 radial depth-gradient maxima per rim, orthographic frontmost triangle, least-squares circle; see tools/register_sculpt.py"
+mouth = [58.050656, 0.0]
+bulb_side_thumb = [-1.962466, -26.43073]
+tip_side_thumb = [-11.393955, 25.38036]
+thumb_center_spacing = 52.66253
 neck_stations_from_opening = [32, 45, 53]
 neck_projected_width = [29.4, 22.4, 17.4]
 neck_depth_along_y = [20.6, 16.1, 12.9]
 bowl = "Broad oval scoop extending across the neck axis. Small rounded opening offset toward its neck-side rim."
+
+[registration]
+mouth_xz = [166.119785, 4.632088]
+rays_per_rim = 180
+
+[registration.aperture]
+centre_xz = [119.407905, 39.097706]
+radius_mm = 3.570433
+rms_mm = 0.116145
+max_abs_mm = 0.262433
+
+[registration.L_thumb]
+centre_xz = [102.136405, 18.994721]
+radius_mm = 3.857912
+rms_mm = 0.176735
+max_abs_mm = 0.376499
+
+[registration.R_thumb]
+centre_xz = [125.308213, 66.285411]
+radius_mm = 5.00738
+rms_mm = 0.192269
+max_abs_mm = 0.400694
+
+[baseline]
+record = "addon_renders/P4-bowl-80/P4-bowl-80_inspection.json"
+aperture_xy = [0.001282, -4.301742]
+bulb_side_thumb = [-7.134375, -25.885015]
+tip_side_thumb = [-12.859813, 30.396327]

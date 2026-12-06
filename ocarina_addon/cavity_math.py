@@ -61,7 +61,8 @@ class Cavity:
     """One cavity preset at one scale. All results are in body coordinates (mm) unless a name says raw."""
 
     def __init__(self, width, height, exponent: float = 2.0, bend_deg: float = 0.0,
-                 port_u: float = 0.5, port_angle_deg: float = 45.0, scale: float = 1.0, name: str = ""):
+                 port_u: float = 0.5, port_angle_deg: float = 45.0, scale: float = 1.0, name: str = "",
+                 port_yaw_deg: float = 0.0):
         if len(width) != N_STATIONS or len(height) != N_STATIONS:
             raise ValueError(f"a cavity needs {N_STATIONS} width and {N_STATIONS} height stations")
         self.width = [float(v) for v in width]
@@ -72,13 +73,15 @@ class Cavity:
         self.scale = float(scale)
         self.port_theta = self.port_phi = 0.0
         self._port_raw = (0.0, 0.0, 0.0)
+        self.port_yaw_deg = float(port_yaw_deg)
         self.set_port(port_u, port_angle_deg)
 
     # ------------------------------------------------------------------ construction helpers
     @classmethod
     def from_preset(cls, preset: dict, scale: float = 1.0, name: str = "") -> "Cavity":
         return cls(preset["width"], preset["height"], preset.get("exponent", 2.0), preset.get("bend_deg", 0.0),
-                   preset.get("port_u", 0.5), preset.get("port_angle_deg", 45.0), scale, name or preset.get("name", ""))
+                   preset.get("port_u", 0.5), preset.get("port_angle_deg", 45.0), scale, name or preset.get("name", ""),
+                   preset.get("port_yaw_deg", 0.0))
 
     def set_port(self, port_u: float, port_angle_deg: float) -> None:
         """Voicing port: position on the spine (0..1) and angle around the section, measured from the
@@ -163,13 +166,19 @@ class Cavity:
     def port_frame(self):
         """Voicing frame at the port (the origin): (x, y, z) unit vectors in body coordinates.
         z = outward normal. x = jet direction: tangent to the section, pointing from the player side
-        toward the bottom of the body (increasing phi). y = z cross x."""
+        toward the bottom of the body (increasing phi). y = z cross x.
+        port_yaw_deg (preset value, 0 by default) turns x and y about z: the whole voicing, and the neck with it,
+        leans sideways. Positive swings the mouth end toward -y of the unturned frame."""
         z = self.normal(self.port_theta, self.port_phi)
         dv = self.d_phi(self.port_theta, self.port_phi)
         x = tuple(d - _dot(dv, z) * zc for d, zc in zip(dv, z))
         lx = _norm(x)
         x = tuple(c / lx for c in x)
-        return x, _cross(z, x), z
+        y = _cross(z, x)
+        if self.port_yaw_deg:
+            c, s = math.cos(math.radians(self.port_yaw_deg)), math.sin(math.radians(self.port_yaw_deg))
+            x, y = tuple(c * a + s * b for a, b in zip(x, y)), tuple(c * b - s * a for a, b in zip(x, y))
+        return x, y, z
 
     def curvature_radius_along(self, theta: float, phi: float, direction, step_mm: float = 0.5) -> float:
         """Radius of curvature of the surface along a tangent direction, by a 3-point fit on the
