@@ -138,8 +138,11 @@ def size_body(v0_cm3: float | None = None, rating: str | None = None, wall_at_wi
     a4_err = ok.cents(ok.freq(X_w, V0, c), f0)
 
     specs = holes_mod.hole_specs_from_params(P, wall_at_holes_mm)
+    # A trial (docs/14, 2026-12-07): [hole_rules].note_offsets_cents, note -> cents, aims the holes off pitch to cancel
+    # an error this lumped model does not see (a sheet in the chamber). No rule file sets it; the lowest note has no hole.
+    off = H.get("note_offsets_cents") or {}
     sizing = holes_mod.size_holes(
-        f_targets, X_w, V0, specs, ks, c, floor_key=floor_key, psi=psi, tubes_mm=tubes_mm,
+        [f * 2.0 ** (float(off.get(n, 0.0)) / 1200.0) for f, n in zip(f_targets, D["notes"])], X_w, V0, specs, ks, c, floor_key=floor_key, psi=psi, tubes_mm=tubes_mm,
         tube_step_mm=H["tube_step_mm"], tube_max_mm=H["tube_max_mm"], tube_wall_mm=H["tube_wall_mm"],
         no_tube=tuple(H.get("no_tube_holes", ())))
 

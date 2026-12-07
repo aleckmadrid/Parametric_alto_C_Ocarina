@@ -58,14 +58,30 @@ SUBHOLE_SLIDES = dict(sub1_slide_mm=7.4, sub2_slide_mm=5.7, subhole_gap_mm=2.5)
 # The holes that have a subhole, and their subholes, are sized by diameter alone: no tube inward (owner, 2026-12-05).
 NO_TUBES = dict(no_tube_holes=["L_ring", "sub1", "R_middle", "sub2"])
 # 2026-12-06: chamber trials share the same outer shell recipe, voicing settings and test subhole gap.
+NO_WALL = dict(thumb_partitions=0, thumb_patch_bowl_clear=True)   # without the left wall the left pocket must leave the window's
+#                                                                   bowl its plastic, or the bowl leaves a pad outside (2026-12-06)
 CHAMBER_TRIALS = {
-    "pockets": dict(thumb_partitions=0),
+    "pockets": dict(NO_WALL),
     "spencer": {},
     "spencer-refined": dict(thumb_partition_position=0.35, thumb_partition_mm=2.6, thumb_partition_fillet_mm=3.6),
     "spencer-wide-flanks": dict(thumb_partition_flank_per_height=0.9),
     "patent50": dict(thumb_partition_position=0.35, thumb_partition_blocked_share=0.50),
-    "eclipse-sheet": dict(thumb_partitions=0, chamber_sheet_mm=1.6),      # a lengthwise sheet, docs/14
+    # walls that block 20 % of the section each (the stock walls block 17.8 % and 22.1 %), their bed side a 45° ramp
+    "spencer-printable": dict(thumb_partition_underside_deg=45.0, thumb_partition_blocked_share=0.20),
+    "eclipse-sheet": dict(NO_WALL, chamber_sheet_mm=1.6),                 # a lengthwise sheet, docs/14
+    # end 48.5, not 50 or 49: this body's final Boolean left two or three crossing sliver triangles on the outside of the
+    # neck at 50 (at its root) and, with the smoother floor, at 49 (40 to 56 mm from the chamber); the topology check
+    # refuses them. A Boolean accident of the neck's union, not of the floor: any body can meet it (2026-12-07)
+    "oot-floor": dict(NO_WALL, chamber_sheet_mm=0.8, chamber_sheet_start_mm=-30.0, chamber_sheet_end_mm=48.5,   # after the ECAN3
+                      chamber_sheet_edge_gap_mm=7.5, chamber_sheet_follow=True, chamber_sheet_finger_share=0.43),  # Ocarina of Time
 }
+# Holes aimed off pitch by what the cell network says the sheet or floor does to each note (docs/14; synthetic). Cents per
+# note, set round by round from tools/chamber_sheet_network.py --body NAME-tuned; A4 has no hole and stays where it is.
+NOTE_OFFSETS = {
+    "eclipse-sheet": dict(B4=2.2, C5=2.4, D5=0.7, E5=0.4, F5=2.9, G5=16.2, A5=18.9, B5=25.7, C6=25.9, D6=21.3, E6=11.6, F6=12.6),
+    "oot-floor": dict(B4=14.6, C5=12.0, D5=8.3, E5=5.4, F5=5.1, G5=14.6, A5=20.4, B5=42.0, C6=48.2, D6=34.3, E6=11.9, F6=15.6),   # round 2
+}
+CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
@@ -237,6 +253,8 @@ def main(argv):
         result["body_unexpected_failures"] = [c["name"] for c in checks_geo.unexpected_failures(body)]
         result["voicing_hash_built"] = body.voicing_hash
         if args.chamber_trial:
+            if "chamber_sheet_solid" in body.info:                          # for tools/chamber_sheet_network.py
+                export.write_stl(out / f"{body_id}_sheet.stl", *body.info["chamber_sheet_solid"])
             result["chamber_trial"] = dict(name=args.chamber_trial, patches=body.info.get("thumb_patches"),
                                            sheet=body.info.get("chamber_sheet"),
                                            window=dict(zip(("labium", "jet", "across", "outward"),

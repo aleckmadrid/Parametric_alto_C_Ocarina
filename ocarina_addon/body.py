@@ -58,6 +58,11 @@ SHELL_MIN_WALL_MM = 1.32       # an edited shell may not leave less plastic than
 THUMB_PATCH_RIM_MM = 1.5       # the patch wall holds this far beyond each thumb hole's edge (owner, 2026-11-28: the pockets no
                                # larger than the hole needs); thumb_patch_radius_mm, when set, gives one radius for both instead
 THUMB_PATCH_FADE_MM = 4.0      # beyond that the chamber returns to the loft over this width (smoothstep)
+THUMB_PATCH_BOWL_BLEND_MM = 2.0   # thumb_patch_bowl_clear: the pocket's wall grows to the bowl's plastic over this width outside the
+                               # bowl's rim. 2026-12-06: on a body without the left wall the left pocket ran under the rim of the
+                               # window's bowl; the bowl keeps bowl_under_mm of plastic, so it stopped short there and left a
+                               # raised pad with a 0.8 mm step on the outside, between the thumb hole and the window
+THUMB_PATCH_HOLE_RIM_MM = 0.3  # ... and the hole keeps the patch wall to this far beyond its edge
 POCKET_REFINE_ROUNDS = 2       # the chamber's triangles round each thumb pocket are split in four this many times before the
                                # pocket is pushed out (1.4 mm triangles left 10-46 deg creases on the 4 mm fade; 0.35 mm do not)
 # With thumb_patch_balance the loft keeps the scale the shell was made on, and the pockets' air is taken back by
@@ -249,7 +254,8 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
         def shape(c, vs_, target):
             holes = patch_holes(c)
             c = refine_near_thumbs(c, holes, patch_r)
-            V = thumb_pockets(c, holes, patch_tree, patch_mm, patch_r)[0]
+            keep = bowl_plastic(vs_, v, patch_mm) if preset.get("thumb_patch_bowl_clear") and v.window_cut == "bowl" else None
+            V = thumb_pockets(c, holes, patch_tree, patch_mm, patch_r, keep)[0]
             patch_rec["radius_mm"] = {h.name: pocket_radius(h, patch_r) for h in holes if h.deck == "bottom"}
             if balance:
                 V, patch_rec["balance"] = balance_walls(c, V, vs_, v, holes, target,
@@ -268,7 +274,9 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                     float(preset.get("thumb_partition_base_mm", partitions.THICKNESS_BASE_MM)),
                     position=float(preset.get("thumb_partition_position", 0.5)),
                     blocked_share=float(fixed_blockage) if fixed_blockage is not None else None,
-                    flank_per_height=float(preset.get("thumb_partition_flank_per_height", partitions.FLANK_PER_HEIGHT)))
+                    flank_per_height=float(preset.get("thumb_partition_flank_per_height", partitions.FLANK_PER_HEIGHT)),
+                    underside_deg=(float(preset["thumb_partition_underside_deg"])
+                                   if preset.get("thumb_partition_underside_deg") is not None else None))
                 return air_
     sheet_mm, sheet_rec = preset.get("chamber_sheet_mm"), {}
     if sheet_mm is not None:
@@ -278,12 +286,14 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
             raise ValueError("chamber_sheet_mm cannot be built together with thumb_partitions yet")
         from . import partitions
         sheet_keys = dict(start="chamber_sheet_start_mm", end="chamber_sheet_end_mm", edge="chamber_sheet_edge_mm",
-                          lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share")
+                          lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share",
+                          edge_gap="chamber_sheet_edge_gap_mm")
 
         def cut(c, vs_, air_, target):
             holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
                                              slide_max_mm=slide_max).holes
             air_, rec = partitions.cut_sheet(air_, holes, vs_.frame[0], vs_.frame[1], float(v.keepout_inside_mm), float(sheet_mm),
+                                             follow=bool(preset.get("chamber_sheet_follow")), clear=tuple(preset.get("chamber_sheet_clear") or ()),
                                              **{a: float(preset[key]) for a, key in sheet_keys.items() if preset.get(key) is not None})
             sheet_rec.clear()
             sheet_rec.update(rec)
@@ -488,12 +498,16 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     if shape is not None:
         body.info["thumb_patches"] = dict(wall_mm=patch_mm, radius_mm=patch_rec["radius_mm"], radius_rule=patch_r is None,
                                           fade_mm=THUMB_PATCH_FADE_MM, depth_mm=patch_depth,
+                                          bowl_clear=bool(preset.get("thumb_patch_bowl_clear")) and v.window_cut == "bowl",
                                           pocket_cm3=(meshutil.volume(cav.V, cav.F) / 1000.0 - cav.volume_cm3),
                                           loft_cm3=cav.volume_cm3, loft_scale=cav.scale, loft_length_mm=cav.length_mm,
                                           loft_held=hold is not None, balance=patch_rec.get("balance"),
                                           partitions=patch_rec.get("partitions"))
     if sheet_rec:
+        body.info["chamber_sheet_solid"] = sheet_rec.pop("solid")         # a mesh: kept out of the record that is written
         body.info["chamber_sheet"] = dict(sheet_rec)
+    if preset.get("note_offsets_cents"):
+        body.info["note_offsets_cents"] = dict(preset["note_offsets_cents"])
     if preset.get("thumb_offsets_mm"):
         body.info["thumb_offsets_mm"] = {n: [float(x) for x in d] for n, d in preset["thumb_offsets_mm"].items()}
     if shell is not None:
@@ -654,6 +668,29 @@ def check_chamber_inside(cav, envelope, step: int = 5) -> None:
             f"there): the shell was carved or moved too far inward. Add material there")
 
 
+def bowl_plastic(vs, v, patch_mm: float):
+    """The plastic a thumb pocket must leave to the outside at a point p, so that the window's bowl can be cut over it
+    (thumb_patch_bowl_clear): bowl_under_mm and the bowl's depth under the bowl and its rim, the patch wall beyond
+    THUMB_PATCH_BOWL_BLEND_MM from the rim, a smoothstep between. clear_mm: how far p is outside the thumb hole's own
+    edge. The hole keeps the patch wall at its edge and the plastic grows from there over the same blend length, under
+    the rim too: a hard step there was a 4 mm cliff in the pocket beside L_thumb (review of 2026-12-07). The bowl's
+    outline as bowl_cut.py lays it out.
+    shortcut: the distance beyond the rim is taken along the ray from the bowl's centre, not the nearest distance to
+    the ellipse (it reads up to 4 % long on the prefab's bowl, whose ray leans at most 15 degrees from the outline's
+    normal); use the true distance if the bowl gets much less round."""
+    o, fx, fy, _ = (np.asarray(a, float) for a in vs.frame)
+    need = max(float(v.bowl_under_mm) + float(v.bowl_depth_mm), patch_mm)
+
+    def keep(p, clear_mm: float) -> float:
+        q = np.array([(p - o) @ fx + float(v.window_length_mm) - float(v.bowl_centre_xw_mm), (p - o) @ fy])
+        rho = float(np.hypot(q[0] / float(v.bowl_half_length_mm), q[1] / float(v.bowl_half_width_mm)))
+        beyond = float(np.linalg.norm(q)) * (1.0 - 1.0 / max(rho, 1e-9)) - float(v.bowl_rim_out_mm)   # outside the rim, along the ray
+        t = float(np.clip(min(THUMB_PATCH_BOWL_BLEND_MM - beyond, clear_mm) / THUMB_PATCH_BOWL_BLEND_MM, 0.0, 1.0))
+        return patch_mm + (need - patch_mm) * t * t * (3.0 - 2.0 * t)
+
+    return keep
+
+
 def _pocket_depth(env_tree, p, n, patch_mm: float) -> float:
     """How far the chamber must move out at p (along n) to leave patch_mm of plastic to the envelope."""
     hit = meshutil.ray_hits(env_tree, p + n * 1e-3, n, 60.0, limit=1)
@@ -681,10 +718,12 @@ def pocket_radius(h, radius_mm=None) -> float:
     return float(radius_mm) if radius_mm is not None else 0.5 * h.d_mm + THUMB_PATCH_RIM_MM
 
 
-def thumb_pockets(cav, holes, env_tree, patch_mm: float, radius_mm=None):
+def thumb_pockets(cav, holes, env_tree, patch_mm: float, radius_mm=None, keep=None):
     """The thumb patches made on the inside: the loft's points pushed out along their normals so that patch_mm of
     plastic is left to the envelope within pocket_radius of each thumb hole's centre, back to the loft over
     THUMB_PATCH_FADE_MM (smoothstep). Points whose normal turns from the hole's axis (the far side) stay.
+    keep: the plastic to leave at a point, given how far it is outside the hole's edge, instead of patch_mm
+    (bowl_plastic), or None.
     Returns the pushed vertices and the depth of the pocket at each thumb hole's centre."""
     V = np.asarray(cav.V, float)
     N = meshutil.vertex_normals(V, cav.F)
@@ -696,7 +735,8 @@ def thumb_pockets(cav, holes, env_tree, patch_mm: float, radius_mm=None):
         d, rad = np.linalg.norm(V - c, axis=1), pocket_radius(h, radius_mm)
         for i in np.nonzero((d < rad + THUMB_PATCH_FADE_MM) & (N @ ax > 0.0))[0]:
             t = min(1.0, (rad + THUMB_PATCH_FADE_MM - d[i]) / THUMB_PATCH_FADE_MM)
-            push[i] = max(push[i], _pocket_depth(env_tree, V[i], N[i], patch_mm) * t * t * (3.0 - 2.0 * t))
+            left = keep(V[i], d[i] - 0.5 * h.d_mm - THUMB_PATCH_HOLE_RIM_MM) if keep else patch_mm
+            push[i] = max(push[i], _pocket_depth(env_tree, V[i], N[i], left) * t * t * (3.0 - 2.0 * t))
         depth[h.name] = _pocket_depth(env_tree, c, ax, patch_mm)
     return V + push[:, None] * N, depth
 

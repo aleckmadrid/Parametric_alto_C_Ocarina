@@ -86,10 +86,12 @@ def read_triangles(path):
     return tri, pts.min(axis=0), pts.max(axis=0), vol
 
 
-def voxelize(path, h_mm: float):
+def voxelize(path, h_mm: float, box=None):
     """Boolean mask of the cube centres inside a closed mesh (column parity along z), the mesh volume
-    and its bounding-box size."""
+    and its bounding-box size. box: (lo, hi) to lay the cubes over instead of the mesh's own bounds, so that two
+    meshes share one grid."""
     tri, lo, hi, volume = read_triangles(path)
+    lo, hi = box if box is not None else (lo, hi)
     xs = np.arange(lo[0] + 0.5 * h_mm, hi[0], h_mm)
     ys = np.arange(lo[1] + 0.5 * h_mm, hi[1], h_mm)
     zs = np.arange(lo[2] + 0.5 * h_mm, hi[2], h_mm)

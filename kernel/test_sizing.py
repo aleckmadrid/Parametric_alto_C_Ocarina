@@ -245,6 +245,18 @@ class TestFixedVoicingMode(unittest.TestCase):
         for cad, h in zip(b.cad_diameters_mm["print"], b.holes.solutions["print"]):
             self.assertAlmostEqual(cad, h.d_mm + 0.15, delta=1e-12)  # printed = CAD + offset
 
+    def test_note_offsets_resize_the_holes_from_that_note_up(self):
+        plain = sizing.size_body(80.0, "medium", params=P)
+        Q = copy.deepcopy(P)
+        Q["hole_rules"]["note_offsets_cents"] = {"G5": 20.0}
+        aimed = sizing.size_body(80.0, "medium", params=Q)
+        d0, d1 = ([h.d_mm for h in b.holes.solutions["print"]] for b in (plain, aimed))
+        j = P["design"]["notes"].index("G5") - 1                            # the hole that opens for G5
+        self.assertEqual(d0[:j], d1[:j])
+        self.assertGreater(d1[j], d0[j])                                    # sharper: a larger hole
+        self.assertLess(d1[j + 1], d0[j + 1])                               # the next note is still aimed on pitch
+        self.assertEqual((plain.f_targets_hz, plain.voicing.version_hash), (aimed.f_targets_hz, aimed.voicing.version_hash))
+
     def test_cavity_length_source_is_recorded(self):
         self.assertEqual(sizing.size_body(80.0).L_int_source, "P0 egg")
         b = sizing.size_body(80.0, L_int_mm=126.0)

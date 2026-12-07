@@ -3,17 +3,23 @@
     blender -b --factory-startup --python tools/chamber_trial_blend.py -- eclipse-sheet [spencer-wide-flanks ...]
 
 Reads the trial's build in addon_out/ (tools/prototype_cone_neck.py --chamber-trial NAME) and writes
-<body id>-review.blend beside it, in the owner's frame: neck up (+Z), finger holes to the front (-Y).
+<body id>-review.blend beside it, in the owner's frame: neck up (+Z), finger holes to the front (-Y), and pictures
+<body id>-review-*.png: the row of pieces, the open deck, and a look into each thumb hole.
+Pieces 6 and 7 are not in the owner's frame: they stand as on the printer (bulb on the bed at z = 0, upright and leant
+until the neck touches the bed), cut along, with the faces that hang past the 45 degree line in red
+(tools/print_pose_study.py).
 The cuts are for looking only. Nothing here is read back by the add-on.
 """
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -33,7 +39,7 @@ def cut_planes(trial: dict) -> tuple:
     sheet, walls = trial.get("sheet"), ((trial.get("patches") or {}).get("partitions") or {}).get("walls")
     if sheet:                                           # just over the sheet; through its middle; through its free part
         x0 = trial["window"]["labium"][0]
-        return sheet["z_mm"] + 0.5 * sheet["thickness_mm"] + 3.0, x0 + 0.5 * (sheet["start_mm"] + sheet["end_mm"]), 2.0
+        return sheet.get("top_z_mm", sheet["z_mm"] + 0.5 * sheet["thickness_mm"]) + 3.0, x0 + 0.5 * (sheet["start_mm"] + sheet["end_mm"]), 2.0
     if walls:                                           # just over the crests; through the right thumb's wall; down the middle
         return max(w["top_z_mm"] for w in walls.values()) + 3.0, walls["R_thumb"]["x_mm"], 6.5
     return 12.0, 18.0, 6.5
@@ -60,14 +66,75 @@ def build(name: str) -> Path:
     for i, (label, (V, F), color) in enumerate(pieces):
         ob = meshutil.object_from_arrays(label[:63], np.asarray(V, float), np.asarray(F), collection=scene.collection)
         ob.data.transform(TO_OWNER_VIEW)                # the owner's frame, baked: every object keeps rotation 0
-        ob.data.update()
+        ob.data.set_sharp_from_angle(angle=math.radians(30.0))   # smooth skin, crisp rims: shading everything smooth drew
+        ob.data.update()                                #   saw-teeth round every bore on 2026-12-06 (long thin triangles)
         ob.location.x = i * SPACING_MM                  # side by side; set to 0 to lay a piece over another
         ob.color = color
+    print_poses(name, trial, pieces[3][1], len(pieces), scene)
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 0.001
     path = folder / f"{body_id}-review.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    pictures(folder / f"{body_id}-review", trial)
     return path
+
+
+def print_poses(name: str, trial: dict, half, first: int, scene) -> None:
+    """The cut-along half standing as on the printer, once per pose, the hanging faces in red (a material: it shows in
+    the viewport's default colouring)."""
+    from tools import print_pose_study as pp                                    # here: that module imports this one
+    window = trial.get("window") or pp.load("pockets")["trial"]["window"]          # every trial has the same voicing
+    frame = {k: np.asarray(v, float) for k, v in window.items()}
+    whole = pp.load(name)
+    V, F = np.asarray(half[0], float), np.asarray(half[1])
+    c, n, _ = pp.face_geometry(V, F)
+    on_cut = (n[:, 1] < -0.999) & (np.abs(c[:, 1] - c[n[:, 1] < -0.999, 1].max()) < 1e-3)
+    materials = []
+    for label, color in (("printed", BODY_COLOR), ("hanging", (0.9, 0.08, 0.05, 1.0))):
+        materials.append(bpy.data.materials.new(label))
+        materials[-1].diffuse_color = color
+    for i, (pose, lean) in enumerate((("upright", 0.0), ("leant to the bed", pp.lean_to_bed(whole["V"], frame, whole["voicing"])))):
+        up = pp.up_vector(frame, lean)
+        back = np.array([0.0, 1.0, 0.0]) - up[1] * up                              # the cut face to the front (-Y)
+        back /= np.linalg.norm(back)
+        W = V @ np.stack([np.cross(back, up), back, up], axis=1)
+        W[:, 2] -= (np.asarray(whole["V"], float) @ up).min()                      # the bed at z = 0
+        ob = meshutil.object_from_arrays(f"{first + 1 + i} Print pose {pose} ({lean:.0f} deg), hanging faces red"[:63], W, F, collection=scene.collection)
+        for m in materials:
+            ob.data.materials.append(m)
+        ob.data.polygons.foreach_set("material_index", (pp.hanging(n, up) & ~on_cut).astype(np.int32))
+        ob.data.set_sharp_from_angle(angle=math.radians(30.0))
+        ob.data.update()
+        ob.location.x = (first + i) * SPACING_MM
+        ob.color = BODY_COLOR
+
+
+def pictures(stem: Path, trial: dict) -> None:
+    """Check views of the saved scene (the camera is not saved)."""
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_WORKBENCH"
+    shading = scene.display.shading
+    shading.light, shading.color_type, shading.show_cavity, shading.cavity_type = "STUDIO", "OBJECT", True, "BOTH"
+    camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
+    camera.data.type, camera.data.clip_end = "ORTHO", 5000.0
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    views = [("row", (2.0 * SPACING_MM, -800.0, 15.0), (2.0 * SPACING_MM, 0.0, 15.0), 5.1 * SPACING_MM, (2000, 620)),
+             ("open-deck", (SPACING_MM - 30.0, -600.0, 5.0), (SPACING_MM - 30.0, 0.0, 5.0), 150.0, (1500, 900)),
+             ("print-poses", (5.5 * SPACING_MM, -800.0, 75.0), (5.5 * SPACING_MM, 0.0, 75.0), 2.1 * SPACING_MM, (1700, 900))]
+    for h in trial["holes"]:
+        if "thumb" in h["name"]:                         # straight into the bore of the whole body, from outside
+            c, a = (TO_OWNER_VIEW @ Vector(h["centre"]), TO_OWNER_VIEW.to_3x3() @ Vector(h["axis"]))
+            views.append((f"into-{h['name']}", c + 200.0 * a, c, 2.2 * h["diameter_mm"], (900, 900)))
+    for name, where, target, scale, size in views:
+        shading.color_type = "MATERIAL" if name == "print-poses" else "OBJECT"     # the red faces are a material
+        camera.location = where
+        camera.rotation_euler = (Vector(target) - Vector(where)).to_track_quat("-Z", "Y").to_euler()
+        camera.data.ortho_scale = scale
+        scene.render.resolution_x, scene.render.resolution_y = size
+        scene.render.filepath = f"{stem}-{name}.png"
+        bpy.ops.render.render(write_still=True)
+    bpy.data.objects.remove(camera, do_unlink=True)
 
 
 if __name__ == "__main__":

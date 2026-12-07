@@ -110,6 +110,11 @@ def params_for(preset: dict, params: dict) -> dict:
         params = dict(params, voicing_rules=dict(params["voicing_rules"], **{k: x if isinstance(x, str) else float(x) for k, x in over.items()}))
     if preset.get("no_tube_holes"):     # holes sized by their diameter alone, never with an inward tube (kernel holes.plan_tubes)
         params = dict(params, hole_rules=dict(params["hole_rules"], no_tube_holes=list(preset["no_tube_holes"])))
+    if preset.get("note_offsets_cents"):    # a trial: holes aimed off pitch by the cell network's error (kernel sizing.size_body)
+        unknown = sorted(set(preset["note_offsets_cents"]) - set(params["design"]["notes"][1:]))
+        if unknown:
+            raise ValueError(f"note_offsets_cents names {', '.join(unknown)}: not a note with a hole of its own")
+        params = dict(params, hole_rules=dict(params["hole_rules"], note_offsets_cents=dict(preset["note_offsets_cents"])))
     return params
 
 
@@ -138,9 +143,11 @@ UNHASHED_KEYS = ("windway_overshoot_mm", "block_front_mm", "shelf_land_mm", "nec
 CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen_share", "hole_rim_round_mm", "layout_scale", "stub_volume_cm3",
                   "thumb_partition_mm", "thumb_partition_base_mm", "thumb_partition_fillet_mm",
                   "thumb_partition_position", "thumb_partition_blocked_share", "thumb_partition_flank_per_height",
+                  "thumb_partition_underside_deg",
                   "chamber_sheet_mm", "chamber_sheet_start_mm", "chamber_sheet_end_mm", "chamber_sheet_edge_mm",
                   "chamber_sheet_lead_deg", "chamber_sheet_finger_share",
-                  "thumb_patch_balance", "thumb_patch_radius_mm")
+                  "chamber_sheet_edge_gap_mm", "chamber_sheet_follow", "chamber_sheet_clear", "note_offsets_cents",
+                  "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
 
 
 def known_keys(path=None) -> set:

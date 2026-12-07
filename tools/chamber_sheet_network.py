@@ -1,11 +1,13 @@
-"""The ECAN3 cell network on the eclipse-sheet chamber trial (docs/14): the scale with the sheet, with the sheet turned
-into air (same holes), and on the pockets-only control (same air volume, its own holes). Synthetic, pre-calibration.
+"""The ECAN3 cell network on a chamber trial (docs/14): the scale of the trial body, of the same body with its sheet
+turned into air (same holes; only for a body with a sheet), and of the pockets-only control (same air volume, its own
+holes). Synthetic, pre-calibration.
 
-    .venv/bin/python tools/chamber_sheet_network.py [--grid 0.8:3 0.4:2]
+    .venv/bin/python tools/chamber_sheet_network.py [--body eclipse-sheet] [--grid 0.8:3 0.4:2]
 
-Reads the two trial builds in addon_out/ (tools/prototype_cone_neck.py --chamber-trial pockets | eclipse-sheet) and
-writes addon_out/chamber-experiments-2026-12-06/sheet-network.json. Needs scikit-image (cellnet.py).
-A grid is voxel:cell in mm. Pick voxels that divide the sheet's 1.6 mm, or the voxel sheet is the wrong thickness.
+Reads the two trial builds in addon_out/ (tools/prototype_cone_neck.py --chamber-trial pockets | NAME) and writes
+addon_out/chamber-experiments-2026-12-06/<NAME>-network.json (sheet-network.json for eclipse-sheet). Needs scikit-image
+(cellnet.py). A grid is voxel:cell in mm. Pick voxels that divide the sheet's thickness, or the voxel sheet is the wrong
+thickness.
 """
 from __future__ import annotations
 
@@ -34,14 +36,15 @@ K_HOLE = 0.8                # the print holes' end correction, as the kernel siz
 ok = kernel_bridge.kernel().ocarina_kernel
 
 
-def load_body(root: Path, name: str, h: float) -> dict:
+def load_body(root: Path, name: str, h: float, window: dict | None = None) -> dict:
     """The trial's capped air as voxels, its bores taken out (the network gets them as conductances), and its window."""
     folder = root / (PREFIX + name)
     trial = json.loads((folder / "cone-neck-checks.json").read_text(encoding="utf-8"))["chamber_trial"]
     measured = json.loads((folder / f"{PREFIX}{name}.json").read_text(encoding="utf-8"))["measurements"]
     path = folder / f"{PREFIX}{name}_air_capped.stl"
     mask, mesh_mm3, _ = voxelize(path, h)
-    origin = read_triangles(path)[1] + 0.5 * h
+    box = read_triangles(path)[1:3]
+    origin = box[0] + 0.5 * h
     X = origin + h * np.stack(np.meshgrid(*[np.arange(n) for n in mask.shape], indexing="ij"), axis=-1)
     holes, bores = {}, np.zeros_like(mask)
     for r in measured["holes"]:
@@ -54,7 +57,7 @@ def load_body(root: Path, name: str, h: float) -> dict:
         bores |= bore
     cav = mask & ~bores
     # the window: the capped end of the voicing pocket, behind the labium (the edge the jet strikes)
-    w = trial["window"]
+    w = trial.get("window") or window                               # a build from before 2026-12-06 has none: the control's
     labium, jet, outward = (np.asarray(w[k], float) for k in ("labium", "jet", "outward"))
     rel = X - (labium - 0.5 * measured["voicing"]["window_length_mm"] * jet)
     s = rel @ outward
@@ -62,23 +65,15 @@ def load_body(root: Path, name: str, h: float) -> dict:
     window = np.argwhere(column & (s > s[column].max() - 1.5 * h))
     closed_mm3 = cav.sum() * h ** 3 + sum(x["A"] * x["t"] for x in holes.values())
     assert abs(closed_mm3 / mesh_mm3 - 1.0) < 0.01, (name, closed_mm3, mesh_mm3)     # the voxel air is the mesh's air
-    return dict(cav=cav, X=X, origin=origin, holes=holes, window=window, labium=labium, sheet=trial.get("sheet"),
+    return dict(cav=cav, X=X, origin=origin, holes=holes, window=window, labium=labium, sheet=trial.get("sheet"), window_record=w,
+                bores=bores, box=box, sheet_stl=folder / f"{PREFIX}{name}_sheet.stl",
                 mesh_cm3=mesh_mm3 / 1000.0, closed_cm3=closed_mm3 / 1000.0)
 
 
 def sheet_as_air(body: dict, h: float) -> np.ndarray:
-    """The sheet's voxels: the plastic inside each cross-section's convex outline, near the sheet's height. (The chamber's
-    section is convex there, so this also gives back the thin wedge of air that the sheet's root closed.)"""
-    from skimage.morphology import convex_hull_image
-
-    cav, sheet, X = body["cav"], body["sheet"], body["X"]
-    x = X[:, 0, 0, 0] - body["labium"][0]
-    band = np.abs(X[0, :, :, 2] - sheet["z_mm"]) <= 0.5 * sheet["thickness_mm"] + sheet["fillet_mm"] + h
-    fill = np.zeros_like(cav)
-    for i in np.flatnonzero((x > sheet["start_mm"] - 3.0) & (x < sheet["end_mm"] + 3.0)):
-        if cav[i].any():
-            fill[i] = convex_hull_image(cav[i]) & ~cav[i] & band
-    assert abs(fill.sum() * h ** 3 / 1000.0 / sheet["removed_cm3"] - 1.0) < 0.1, (fill.sum() * h ** 3, sheet["removed_cm3"])
+    """The sheet's voxels on the body's grid, from the solid the build wrote (<body id>_sheet.stl)."""
+    fill = voxelize(body["sheet_stl"], h, box=body["box"])[0] & ~body["cav"] & ~body["bores"]
+    assert abs(fill.sum() * h ** 3 / 1000.0 / body["sheet"]["removed_cm3"] - 1.0) < 0.1, (fill.sum() * h ** 3, body["sheet"]["removed_cm3"])
     return fill
 
 
@@ -103,11 +98,14 @@ def scale(body: dict, net, window_g: float, order: list, c: float) -> list:
     return rows
 
 
-def run(root: Path, h: float, cell: float, order: list, targets: list, c: float) -> dict:
-    control, sheet = load_body(root, "pockets", h), load_body(root, "eclipse-sheet", h)
-    fill = sheet_as_air(sheet, h)
-    nets = dict(pockets=(control, network(control, control["cav"], h, cell)), sheet=(sheet, network(sheet, sheet["cav"], h, cell)),
-                sheet_removed=(sheet, network(sheet, sheet["cav"] | fill, h, cell)))
+def run(root: Path, name: str, h: float, cell: float, order: list, targets: list, c: float) -> dict:
+    """The record keeps the keys "sheet" (the trial body) and "sheet_removed" whatever the trial is."""
+    control = load_body(root, "pockets", h)
+    sheet = load_body(root, name, h, control["window_record"])               # every trial has the same voicing
+    fill = sheet_as_air(sheet, h) if sheet["sheet"] else np.zeros_like(sheet["cav"])
+    nets = dict(pockets=(control, network(control, control["cav"], h, cell)), sheet=(sheet, network(sheet, sheet["cav"], h, cell)))
+    if sheet["sheet"]:
+        nets["sheet_removed"] = (sheet, network(sheet, sheet["cav"] | fill, h, cell))
     # one window for all three bodies (they share the voicing): the one that puts the control's lowest note on pitch
     net0 = nets["pockets"][1]
     closed0 = {n: x["A"] * x["t"] for n, x in control["holes"].items()}
@@ -125,25 +123,29 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=ROOT / "addon_out", help="parent folder of the two trial builds")
     parser.add_argument("--grid", nargs="+", default=["0.8:3", "0.4:2"], help="voxel:cell sizes in mm")
-    parser.add_argument("--out", type=Path, default=ROOT / "addon_out" / "chamber-experiments-2026-12-06" / "sheet-network.json")
+    parser.add_argument("--body", default="eclipse-sheet", help="the chamber trial to compare with the control")
+    parser.add_argument("--out", type=Path, help="default: <body>-network.json in addon_out/chamber-experiments-2026-12-06/")
     args = parser.parse_args(argv)
+    args.out = args.out or ROOT / "addon_out" / "chamber-experiments-2026-12-06" / f"{'sheet' if args.body == 'eclipse-sheet' else args.body}-network.json"
     params = tomllib.loads(kernel_bridge.params_path().read_text(encoding="utf-8"))
     order = [r["name"] for r in params["fingering"]["holes"]]
     notes = params["design"]["notes"]
     targets = [ok.midi_f(m, params["design"]["a4_hz"]) for m in params["design"]["notes_midi"]]
     c = ok.c_air(params["design"]["design_air_temp_c"]) * 1000.0
-    result = dict(synthetic=True, notes=notes, targets_hz=targets, opening_order=order, k_hole=K_HOLE, attach_mm=ATTACH_MM, grids=[])
+    result = dict(synthetic=True, body=args.body, notes=notes, targets_hz=targets, opening_order=order, k_hole=K_HOLE, attach_mm=ATTACH_MM, grids=[])
     for grid in args.grid:
         h, cell = (float(x) for x in grid.split(":"))
-        r = run(args.root, h, cell, order, targets, c)
+        r = run(args.root, args.body, h, cell, order, targets, c)
         result["grids"].append(r)
         first = {name: [row["modes_hz"][0] for row in b["scale"]] for name, b in r["bodies"].items()}
         nxt = {name: [row["modes_hz"][1] for row in b["scale"]] for name, b in r["bodies"].items()}
-        print(f"voxel {h:g} mm, cells {cell:g} mm: sheet as air {r['sheet_as_air_cm3']:.3f} cm3 (displacement alone {r['displacement_cents']:+.1f} cents)")
-        print("note  control Hz  sheet - control  sheet - removed   next mode: control / sheet / removed")
+        removed = "sheet_removed" in first                                # a walled body has no sheet to remove
+        print(f"{args.body}, voxel {h:g} mm, cells {cell:g} mm: sheet as air {r['sheet_as_air_cm3']:.3f} cm3 (displacement alone {r['displacement_cents']:+.1f} cents)")
+        print("note  control Hz   body - control   body - removed   next mode: control / body / removed")
         for j, n in enumerate(notes):
             print(f"{n:4s} {first['pockets'][j]:9.1f} {ok.cents(first['sheet'][j], first['pockets'][j]):+12.1f} c "
-                  f"{ok.cents(first['sheet'][j], first['sheet_removed'][j]):+12.1f} c   {nxt['pockets'][j]:8.0f} {nxt['sheet'][j]:6.0f} {nxt['sheet_removed'][j]:6.0f}")
+                  + (f"{ok.cents(first['sheet'][j], first['sheet_removed'][j]):+12.1f} c" if removed else f"{'':14s}")
+                  + f"   {nxt['pockets'][j]:8.0f} {nxt['sheet'][j]:6.0f}" + (f" {nxt['sheet_removed'][j]:6.0f}" if removed else ""))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {args.out}")

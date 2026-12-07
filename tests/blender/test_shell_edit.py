@@ -490,16 +490,85 @@ class TestThumbPatch(unittest.TestCase):
         self.assertEqual(rec["crossings"], 0)
         self.assertAlmostEqual(meshutil.volume(*pocketed) - meshutil.volume(*air), 1000.0 * rec["removed_cm3"], delta=1.0)
         self.assertGreater(rec["removed_cm3"], 1.0)
+        self.assertAlmostEqual(meshutil.volume(*rec["solid"]) / 1000.0, rec["removed_cm3"], delta=0.05)   # the sheet's own solid
         self.assertAlmostEqual(rec["finger_side_share"], partitions.SHEET_FINGER_SHARE, delta=0.01)
         self.assertGreaterEqual(rec["to_labium_mm"], v.keepout_inside_mm)
         deck = {h.name: h.deck for h in self.base.layout.holes}
         sides = {n: h["side"] for n, h in rec["holes_over"].items() if h["share_of_bore"] > 0.5}
-        self.assertGreaterEqual(sum(s == "finger" for s in sides.values()), 3)
+        over = sum(h["share_of_bore"] for n, h in rec["holes_over"].items() if deck[n] == "top")
+        self.assertGreaterEqual(over, 2.0)                                  # the sheet lies under the finger holes (bores' worth)
         for n, side in sides.items():                                       # every hole opens on its own side of the sheet
             self.assertEqual(side, "thumb" if deck[n] == "bottom" else "finger")
+        lo, hi = partitions.SHEET_PART_COVER                                # no thumb bore half behind the sheet (the first sheet's
+        for n, h in rec["holes_over"].items():                              # edge crossed R_thumb's bore on the prefab)
+            self.assertFalse(deck[n] == "bottom" and lo < h["share_of_bore"] < hi, n)
+        self.assertTrue(rec["bays"] or rec["start_moved_for"])              # this body's sheet has to give way to a thumb bore
         self.assertLess(sharp_share(air, pocketed), 0.01)
         with self.assertRaisesRegex(ValueError, "keep-out"):
             partitions.cut_sheet(pocketed, self.base.layout.holes, vs.frame[0], vs.frame[1], 30.0)
+
+    def test_a_ramped_underside_hangs_less(self):
+        """thumb_partition_underside_deg: printed standing on the bulb, the walls' bed side is a ramp, not a shelf."""
+        from mathutils import Vector
+        from ocarina_addon import partitions
+        L, F, vs, v = np.asarray(self.base.cavity.V, float), self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        pocketed = meshutil.boolean((self.V, F), vs.pocket, "UNION")[:2]
+        target = meshutil.volume(*meshutil.boolean((L, F), vs.pocket, "UNION")[:2])
+        tree = meshutil.bvh(*pocketed)
+
+        def hanging(underside):                                             # wall surface under 45 degrees, bulb (-x) on the bed
+            (V, G), rec = partitions.cut_to_target(pocketed, self.base.layout.holes, vs.frame[0], -np.asarray(vs.frame[3], float),
+                                                   v.keepout_inside_mm, target, underside_deg=underside)
+            self.assertAlmostEqual(meshutil.volume(V, G), target, delta=partitions.VOLUME_TOL_MM3)
+            self.assertTrue(meshutil.manifold_report(V, G)["manifold"] and rec["crossings"] == 0)
+            V, G = np.asarray(V, float), np.asarray(G)
+            n = np.cross(V[G[:, 1]] - V[G[:, 0]], V[G[:, 2]] - V[G[:, 0]])  # out of the air: the plastic's normal is -n
+            area = 0.5 * np.linalg.norm(n, axis=1)
+            wall = np.array([tree.find_nearest(Vector(c))[3] > 0.02 for c in V[G].mean(axis=1)])
+            return float(area[wall & (n[:, 0] > 2.0 * area * np.sin(np.radians(47.0)))].sum()), rec
+
+        plain, rec0 = hanging(None)
+        ramped, rec = hanging(45.0)
+        self.assertEqual(rec["underside_deg"], 45.0)
+        self.assertLess(ramped, 0.7 * plain)
+        for n, w in rec["walls"].items():                                   # the ramp is plastic: for the same volume the wall is
+            self.assertLess(w["top_z_mm"], rec0["walls"][n]["top_z_mm"])     # lower and blocks less (so the trial fixes the share)
+            self.assertLess(w["blocked_share"], rec0["walls"][n]["blocked_share"])
+        with self.assertRaisesRegex(ValueError, "underside"):
+            partitions.cut_to_target(pocketed, self.base.layout.holes, vs.frame[0], -np.asarray(vs.frame[3], float),
+                                     v.keepout_inside_mm, target, underside_deg=10.0)
+
+    def test_the_floor_follows_the_chamber_and_clears_a_named_thumb(self):
+        """chamber_sheet_follow, _edge_gap_mm, _clear: the Ocarina of Time's floor (docs/14)."""
+        from ocarina_addon import partitions
+        F, vs, v = self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        pocketed = meshutil.boolean((self.V, F), vs.pocket, "UNION")[:2]
+        air, rec = partitions.cut_sheet(pocketed, self.base.layout.holes, vs.frame[0], vs.frame[1], v.keepout_inside_mm, 0.8,
+                                        start=-30.0, end=50.0, edge_gap=7.5, follow=True, finger_share=0.43, clear=("R_thumb",))
+        rep = meshutil.manifold_report(*air)
+        self.assertTrue(rep["manifold"] and rep["shells"] == 1 and rec["crossings"] == 0)
+        self.assertAlmostEqual(meshutil.volume(*rec["solid"]) / 1000.0, rec["removed_cm3"], delta=0.05)
+        self.assertAlmostEqual(rec["finger_side_share"], 0.43, delta=0.01)
+        self.assertTrue(rec["follows_depth"] and rec["z_range_mm"][1] - rec["z_range_mm"][0] > 1.0)   # not flat
+        self.assertIn("R_thumb", rec["bays"])                               # cleared though the floor would cover it whole
+        self.assertEqual(rec["through_openings"], 1)                        # a hole through the floor, not a notch in its edge
+        self.assertNotIn("R_thumb", rec["holes_over"])
+        self.assertGreaterEqual(rec["holes_over"]["L_thumb"]["share_of_bore"], partitions.SHEET_PART_COVER[1])
+        self.assertGreaterEqual(rec["to_labium_mm"], v.keepout_inside_mm)
+
+    def test_a_pocket_leaves_the_window_bowl_its_plastic(self):
+        from types import SimpleNamespace
+        v = SimpleNamespace(bowl_under_mm=4.0, bowl_depth_mm=2.2, window_length_mm=9.0, bowl_centre_xw_mm=10.0,
+                            bowl_half_length_mm=12.0, bowl_half_width_mm=14.5, bowl_rim_out_mm=1.5)
+        keep = body_mod.bowl_plastic(SimpleNamespace(frame=((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1))), v, 2.0)
+        across = [keep(np.array([1.0, y, 3.0]), 9.0) for y in (0.0, 15.9, 17.0, 18.1, 30.0)]   # the rim ends 16.0 mm across
+        self.assertEqual(across[:2] + across[3:], [6.2, 6.2, 2.0, 2.0])                     # the bowl's plastic; the patch wall
+        self.assertTrue(2.0 < across[2] < 6.2)
+        self.assertEqual([keep(np.array([1.0, y, 3.0]), 0.0) for y in (0.0, 17.0)], [2.0, 2.0])       # the hole keeps its wall
+        self.assertLess(keep(np.array([1.0, 16.5, 3.0]), 0.2), across[2])                    # ... and grows from there
+        self.assertTrue(2.0 < keep(np.array([1.0, 0.0, 3.0]), 1.0) < 6.2)                    # under the bowl too: no cliff
+        V = body_mod.thumb_pockets(self.base.cavity, self.base.layout.holes, self.tree, 2.0, 10.0, keep=lambda p, clear: 1e3)[0]
+        np.testing.assert_allclose(V, np.asarray(self.base.cavity.V, float))                # nothing to spare: no pocket
 
     def test_partition_rejects_a_thumb_rim_that_crosses_the_labium_keepout(self):
         from types import SimpleNamespace

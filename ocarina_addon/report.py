@@ -509,7 +509,9 @@ def option_lines(body) -> list:
                        f"{pt.get('base_mm', pt['thickness_mm']):g} mm at the floor, on concave flanks "
                        f"(radius {pt.get('flank_per_height', 0.65):g} × the wall's height, at most {pt['fillet_mm']:g} mm) sweeping into the floor and up the side "
                        f"walls, a round bowl rising from each thumb hole's rim and one from the labium's keep-out to the crest, "
-                       f"blended smoothly. {height} The walls displace {pt['removed_cm3']:.3f} cm³. "
+                       f"blended smoothly. " + (f"The face toward the bulb is a ramp at {pt['underside_deg']:g}° from the body's axis "
+                                              f"(thumb_partition_underside_deg), for printing bulb down. " if pt.get("underside_deg") else "")
+                       + f"{height} The walls displace {pt['removed_cm3']:.3f} cm³. "
                        f"The section share includes the wall and its flanks on the centre plane. {walls_txt}")
         out.append(f"- **Thumb patches inside (an option of the shell-edit build):** the chamber pushed out around each thumb hole so that "
                    f"{tp['wall_mm']:g} mm of plastic is left within "
@@ -517,7 +519,9 @@ def option_lines(body) -> list:
                       + (" (the hole's radius and 1.5 mm)" if tp.get("radius_rule") else "") if isinstance(tp["radius_mm"], dict)
                       else f"{tp['radius_mm']:g} mm of the hole's centre")
                    + f", fading back over "
-                   f"{tp['fade_mm']:g} mm; the outside is not touched (thumb_patch_wall_mm, thumb_patch_radius_mm). The chamber's change "
+                   f"{tp['fade_mm']:g} mm; the outside is not touched (thumb_patch_wall_mm, thumb_patch_radius_mm). "
+                   + ("Under the window's bowl and its rim the pockets leave the plastic the bowl needs (thumb_patch_bowl_clear). "
+                      if tp.get("bowl_clear") else "") + "The chamber's change "
                    f"{tp['pocket_cm3']:+.3f} cm³, pockets deepest at the holes ({depths}); "
                    + (f"balance walls (thumb_patch_balance) {tp['balance']['mm']:.3f} mm thicker from the inside over "
                       f"{tp['balance']['area_mm2'] / 100.0:.1f} cm² clear of the holes and the window ({tp['balance']['cm3']:.3f} cm³), "
@@ -527,14 +531,27 @@ def option_lines(body) -> list:
     cs = body.info.get("chamber_sheet")
     if cs:
         over = lambda side: ", ".join(f"{n} {100 * h['share_of_bore']:.0f} %" for n, h in cs["holes_over"].items() if h["side"] == side) or "none"
-        out.append(f"- **Chamber sheet (chamber_sheet_mm, a trial after the ECAN3 Eclipse, docs/14):** a flat sheet {cs['thickness_mm']:g} mm "
-                   f"thick along the body, at z {cs['z_mm']:.2f} mm, from {cs['start_mm']:+g} to {cs['end_mm']:+g} mm past the labium. It "
-                   f"grows from the neck-side wall and stops {cs['edge_mm']:g} mm past the labium's line across the body; the end toward the "
+        out.append(f"- **Chamber sheet (chamber_sheet_mm, a trial after the ECAN3 Eclipse, docs/14):** a {'floor at one share of the chamber depth (chamber_sheet_follow, after the ECAN3 Ocarina of Time)' if cs.get('follows_depth') else 'flat sheet'} "
+                   f"{cs['thickness_mm']:g} mm thick along the body, at z {cs['z_mm']:.2f} mm"
+                   + (f" (from {cs['z_range_mm'][0]:.1f} to {cs['z_range_mm'][1]:.1f} mm)" if cs.get('follows_depth') else "")
+                   + f", from {cs['start_mm']:+g} to {cs['end_mm']:+g} mm past the labium. It grows from the neck-side wall and stops "
+                   + (f"{cs['edge_gap_mm']:g} mm short of the far wall (chamber_sheet_edge_gap_mm)" if cs.get('edge_gap_mm') is not None else
+                      f"{cs['edge_mm']:g} mm past the labium's line across the body") + f"; the end toward the "
                    f"bulb leaves the wall at {cs['lead_deg']:g}°. Plan {cs['plan_mm2']:.0f} mm², {cs['removed_cm3']:.3f} cm³ of plastic, "
                    f"which the loft gave back. Air over the sheet: {cs['air_cm3']['finger']:.2f} cm³ on the finger side "
                    f"({100 * cs['finger_side_share']:.0f} %), {cs['air_cm3']['thumb']:.2f} cm³ on the thumb side. Bores over the sheet, "
-                   f"finger side: {over('finger')}; thumb side: {over('thumb')}. Nearest point to the labium {cs['to_labium_mm']:.1f} mm. "
+                   f"finger side: {over('finger')}; thumb side: {over('thumb')}. "
+                   + (f"A bay in the sheet keeps it clear of {', '.join('{} ({:.1f} mm radius)'.format(n, b['radius_mm']) for n, b in cs['bays'].items())}: "
+                      f"no thumb bore is half behind the sheet. " if cs.get("bays") else "")
+                   + ("".join(f"The end toward the bulb starts {d:.1f} mm later to clear {n}. " for n, d in (cs.get("start_moved_for") or {}).items()))
+                   + f"Nearest point to the labium {cs['to_labium_mm']:.1f} mm. "
                    f"The lumped model does not see the sheet; only the capped-mode check does.")
+    off = body.info.get("note_offsets_cents")
+    if off:
+        out.append("- **HOLES AIMED OFF PITCH (note_offsets_cents, a trial, docs/14):** the holes are sized for "
+                   + ", ".join(f"{n} {c:+g}" for n, c in off.items()) + " cents, to cancel what the cell network says the sheet in the "
+                   "chamber does to each note. The lumped model of this report does not see the sheet: by its own numbers these "
+                   "holes play that much off pitch. Not a body for a calibration print.")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")
