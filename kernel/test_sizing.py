@@ -1,5 +1,6 @@
 """Tests for kernel/checks.py, holes.py and sizing.py, including the doc 04 table."""
 import contextlib
+import copy
 import io
 import math
 import pathlib
@@ -15,6 +16,9 @@ import sizing  # noqa: E402
 
 MM = 1e-3
 P = config.load_params()
+# The floor until 2026-12-06. It puts tubes on the subholes, so the tube tests use it; the rule's 2.0 mm puts none.
+P3 = copy.deepcopy(P)
+P3["constraints"]["hole_min_d_mm"] = 3.0
 
 # docs/04-testing-phase.md, "Generated sizes at each step" (holes at k_hole 1.0, plain 4 mm wall)
 # V0 cm3: (shape, window width mm, windway width mm, sub_R, D6 hole, E6 hole, P0 length mm, area/V0^(2/3))
@@ -150,40 +154,50 @@ class TestHoleSolver(unittest.TestCase):
             for p, t in zip(pred, self.f):
                 self.assertLess(abs(ok.cents(p, t)), 1e-6)
 
-    def test_tubes_lift_print_diameters_to_the_floor(self):
+    def test_no_tube_above_the_rules_floor(self):
+        # Owner, 2026-12-06: the floor is 2.0 mm, and a tube only for a bore sized under it. The least bore is sub2 at 65 cm3.
+        self.assertEqual(P["constraints"]["hole_min_d_mm"], 2.0)
         for v0 in (65, 80, 95, 110, 125):
             b = sizing.size_body(float(v0))
+            self.assertEqual(b.holes.tubes_mm, [0.0] * 12, v0)
+            self.assertTrue(all(2.0 <= h.d_mm and not h.below_floor for h in b.holes.solutions["print"]), v0)
+        self.assertAlmostEqual(min(h.d_mm for h in sizing.size_body(65.0).holes.solutions["print"]), 2.15, delta=0.01)
+
+    def test_tubes_lift_print_diameters_to_the_floor(self):
+        for v0 in (65, 80, 95, 110, 125):
+            b = sizing.size_body(float(v0), params=P3)
             for h in b.holes.solutions["print"]:
                 self.assertGreaterEqual(h.d_mm, 3.0 - 1e-9, f"{h.name} at {v0}")
                 self.assertFalse(h.below_floor)
             for t in b.holes.tubes_mm:
                 self.assertAlmostEqual(t / 0.5, round(t / 0.5), places=9)
-        small = sizing.size_body(65.0)
+        small = sizing.size_body(65.0, params=P3)
         self.assertGreater(small.holes.tubes_mm[1], 0.0)             # sub_R needs a tube at 65 cm3
         self.assertGreater(small.holes.tube_wall_displacement_cm3, 0.0)
         self.assertLess(small.holes.tube_wall_displacement_cm3, 0.2)  # doc 03: well under 1 cm3
 
     def test_holes_above_the_floor_get_no_tube(self):
-        b = sizing.size_body(95.0)
+        b = sizing.size_body(95.0, params=P3)
         wall = {h.name: h for h in b.holes.solutions["print"]}
         for name in ("R_pinky", "R_ring", "R_index", "L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"):
             self.assertEqual(wall[name].tube_mm, 0.0, name)
 
     def test_same_chimneys_for_both_k(self):
-        b = sizing.size_body(65.0)
+        b = sizing.size_body(65.0, params=P3)
         a, n = b.holes.solutions["print"], b.holes.solutions["nominal"]
         for p, q in zip(a, n):
             self.assertEqual(p.chimney_mm, q.chimney_mm)
             self.assertGreaterEqual(q.d_mm, p.d_mm)                  # larger k needs a larger bore
 
     def test_fixed_tubes_are_kept(self):
-        b = sizing.size_body(80.0, tubes_mm=[0.0] * 12)
+        b = sizing.size_body(80.0, params=P3, tubes_mm=[0.0] * 12)
         self.assertEqual(b.holes.tubes_mm, [0.0] * 12)
         self.assertTrue(b.holes.solutions["print"][1].below_floor)   # sub_R without a tube is under the floor
         self.assertFalse(b.all_ok)
 
     def test_tube_cap_is_reported(self):
-        tubes, capped = hl.plan_tubes(self.f, self.X, 80e-6, self.specs, 0.8, self.c, tube_max_m=1e-3)
+        specs = hl.hole_specs_from_params(P3)
+        tubes, capped = hl.plan_tubes(self.f, self.X, 80e-6, specs, 0.8, self.c, tube_max_m=1e-3)
         self.assertIn("sub2", capped)
 
     def test_unreachable_scale_raises(self):

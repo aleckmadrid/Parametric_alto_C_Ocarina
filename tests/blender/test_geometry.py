@@ -8,6 +8,7 @@ Every body is built once, written to a temporary folder, read back from disk and
 (ocarina_addon.api.build_checked_body, the path the stage commands use). Nothing in the repository is
 written.
 """
+import copy
 import json
 import math
 import pathlib
@@ -277,12 +278,33 @@ class TestBodyP0(BodyCase):
         self.assertEqual(self.body.voicing_hash, "8533277752bf")                      # P0-65, rules of version 3 (2026-11-19)
         self.assertEqual({c["name"] for c in self.body.checks if c["status"] == "fail"}, {"hole_limits[nominal]"})
 
+    def test_no_inward_tube(self):
+        # Owner, 2026-12-06: the floor is 2.0 mm. The least bore of this body is sub2 at 2.15 mm, so no hole has a tube
+        # (sub1 had 0.5 mm and sub2 5.0 mm under the 3.0 mm floor). TestInwardTubes builds them.
+        self.assertEqual([r["name"] for r in self.m["holes"] if r["tube_kernel_mm"] > 0], [])
+        self.assertNotIn("inward_tubes", self.checks)
+        self.assertAlmostEqual(min(r["d_kernel_mm"] for r in self.m["holes"]), 2.15, delta=0.01)
+
+
+class TestInwardTubes(unittest.TestCase):
+    """The tube rule stays for a bore sized under the floor (owner, 2026-12-06). P0 at 65 cm3 sized with the 3.0 mm
+    floor used until that day has two: sub1 0.5 mm and sub2 5.0 mm."""
+
+    @classmethod
+    def setUpClass(cls):
+        p3 = copy.deepcopy(P)
+        p3["constraints"]["hole_min_d_mm"] = 3.0
+        cls.body = api.build_checked_body("P0", 65.0, str(TMP / "P0-65-floor3"), params=p3, cavity_mode_step=False, root=TMP)
+        cls.m = cls.body.measurements
+
     def test_two_inward_tubes(self):
         tubes = {r["name"]: r for r in self.m["holes"] if r["tube_kernel_mm"] > 0}
         self.assertEqual(sorted(tubes), ["sub1", "sub2"])
         self.assertAlmostEqual(tubes["sub1"]["tube_length_measured_mm"], 0.5, delta=0.05)
         self.assertAlmostEqual(tubes["sub2"]["tube_length_measured_mm"], 5.0, delta=0.05)
         self.assertAlmostEqual(tubes["sub2"]["tube_wall_measured_mm"], 1.2, delta=0.05)
+        self.assertEqual(checks_of(self.body)["inward_tubes"]["status"], "pass")
+        self.assertEqual([c["name"] for c in checks_geo.unexpected_failures(self.body) if c["name"] != "cavity_mode_computed"], [])
 
 
 class TestStages(unittest.TestCase):
@@ -303,7 +325,7 @@ class TestStages(unittest.TestCase):
         self.assertTrue(st.synthetic)
         b, round1 = it.body, K.sizing.size_body(65.0, params=P)
         cal = K.calibration.load_calibration(cal_path)
-        self.assertEqual(list(b.sizing.holes.tubes_mm), list(round1.holes.tubes_mm))          # sub1 0.5 mm, sub2 5.0 mm, kept
+        self.assertEqual(list(b.sizing.holes.tubes_mm), list(round1.holes.tubes_mm))          # kept (none since the 2.0 mm floor, 2026-12-06)
         self.assertEqual(b.voicing_hash, round1.voicing.version_hash)                         # the printed window is kept
         self.assertAlmostEqual(b.sizing.v0_cm3, 65.0, places=9)                               # the printed volume is kept (default)
         fitted = {h.name: h.d_mm for h in b.sizing.holes.solutions["fitted"]}

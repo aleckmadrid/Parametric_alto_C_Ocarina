@@ -132,7 +132,7 @@ class TestKernelBridge(unittest.TestCase):
         sz = k.sizing.size_body(80.0, params=kernel_bridge.load_params())
         self.assertEqual(sz.voicing.version_hash, "312011ec9f0e")           # rules of version 3 (2026-11-19)
         self.assertEqual([h.name for h in sz.holes.solutions["print"]][:2], ["sub1", "sub2"])
-        self.assertAlmostEqual(sz.cavity_volume_for_mesh_cm3, 78.11, delta=0.01)
+        self.assertAlmostEqual(sz.cavity_volume_for_mesh_cm3, 78.07, delta=0.01)    # 78.11 with the tube on sub2 (3.0 mm floor, until 2026-12-06)
 
 
 if __name__ == "__main__":

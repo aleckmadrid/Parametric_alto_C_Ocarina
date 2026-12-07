@@ -139,7 +139,9 @@ class TestRoundBowl(unittest.TestCase):
             f = fine["regions"][n]
             self.assertEqual(f["wide_thin_plate_probes"], 0, n)                               # the verdict holds when finer
             if r["least_plate_mm"] is not None and f["least_plate_mm"] is not None:
-                self.assertAlmostEqual(f["least_plate_mm"], r["least_plate_mm"], delta=checks_geo.TOL_MM, msg=n)
+                # 0.08 mm, not TOL_MM: the default probes read a sloped plate 0.02 to 0.07 mm thick (2026-12-06, the roof in
+                # the window 2.541 against 2.489 at 0.12 and 2.490 at 0.08 mm, once the 2.0 mm floor took the tube off sub2)
+                self.assertAlmostEqual(f["least_plate_mm"], r["least_plate_mm"], delta=0.08, msg=n)
         # an edge's least value moves toward its tip with finer probes (the labium: 0.46 mm at 0.25, its 0.40 mm edge at 0.12);
         # the labium's stays over its limit
         self.assertGreaterEqual(fine["regions"]["labium"]["least_mm"], reg["labium"]["limit_mm"])

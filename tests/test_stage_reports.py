@@ -165,7 +165,7 @@ class TestStage3Report(unittest.TestCase):
         for h, tube in zip(round1.holes.solutions["print"], round1.holes.tubes_mm):
             self.assertAlmostEqual(numbers(rows[h.name][3])[0], tube, delta=0.051, msg=h.name)
             self.assertAlmostEqual(numbers(rows[h.name][7])[0], h.d_mm, delta=0.006, msg=f"{h.name}: round 1 print d")
-        self.assertEqual([t for t in round1.holes.tubes_mm if t > 0], [0.5, 5.0])
+        self.assertEqual([t for t in round1.holes.tubes_mm if t > 0], [])          # [0.5, 5.0] under the 3.0 mm floor, until 2026-12-06
 
     def test_blocks_and_verdict(self):
         for heading in ("## Unexpected failures", "## Expected failures", "## Warnings", "### Round-hole verdict (doc 04, Gate 2)"):

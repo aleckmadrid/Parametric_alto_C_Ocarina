@@ -53,7 +53,10 @@ strouhal_low   = [0.20, 0.30]              # acceptable band on the lowest note
 strouhal_high  = [0.30, 0.40]              # acceptable band on the highest note
 
 [constraints]                              # solver guard rails
-hole_min_d_mm          = 3.0
+# Print floor of every hole, and the limit under which the kernel adds an inward tube (kernel/holes.plan_tubes).
+# 2.0 mm since 2026-12-06 (owner: a 2 mm subhole prints correctly on a 0.4 mm nozzle; a tube only for a bore sized
+# under the floor or one that proves unreliable in print). It was 3.0 mm until then, which put a tube on sub2 of every body.
+hole_min_d_mm          = 2.0
 finger_max_d_mm        = 10.0
 thumb_max_d_mm         = 12.0
 hole_edge_spacing_d    = 1.0               # edge-to-edge spacing, in hole diameters

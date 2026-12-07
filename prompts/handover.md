@@ -6,7 +6,7 @@ State on 2026-12-06, branch `prototype/cone-neck-yaw` (7 commits ahead of `main`
 - Evidence for every number below: the [project review of 2026-12-06](../docs/generated/project-review-2026-12-06.md).
 - History up to 2026-11-26 (checkpoints C0 to C6, the November rules, the kernel and add-on APIs): [addon-v1-notes.md](addon-v1-notes.md). It is frozen; where it and this file differ, this file holds.
 
-**Nothing has been printed or measured.** Every absolute number is pre-calibration.
+**Nothing has been printed or measured.** Every absolute number is pre-calibration. **Owner, 2026-12-06: the print floor is 2.0 mm** (a 2 mm subhole prints correctly on a 0.4 mm nozzle). Inward tubes are used only when a configuration sizes a bore under that floor, or when a printed bore proves unreliable.
 
 ## 1. Where the project stands
 
@@ -21,7 +21,7 @@ State on 2026-12-06, branch `prototype/cone-neck-yaw` (7 commits ahead of `main`
 | Bowl | the owner's oval, 24 mm long (`bowl_half_width_mm` 15.65, `bowl_half_length_mm` 11.98, `bowl_centre_xw_mm` 10.63) |
 | Window | teardrop 8.89 × 8.48 mm, 57.17 mm², W/h 7.41 |
 | Voicing hash | `ee4d2058d0a3` (no measured η_w) |
-| Holes | subhole gap 2.5 mm; holes built without tubes |
+| Holes | subhole gap 2.5 mm; no tubes: every bore is above the 2.0 mm floor (the least is sub2, 2.09 mm) |
 
 Build it (about 3 minutes; output in `addon_out/P4-bowl-sculpt-grip-75-cone-neck-lean/`):
 
@@ -31,7 +31,7 @@ blender -b --factory-startup --python tools/prototype_cone_neck.py -- --variant 
 
 Options: `--ellipse-mm 8.89` or `10.22` (elliptical window; 7.56 fails), `--bowl-half-length <mm>`.
 
-**The build exits with an error every time.** The only failure is `hole_limits[print]`, which the owner accepted: sub1 2.89 mm, sub2 2.09 mm and R_middle 2.99 mm are under the 3.0 mm print floor. See step A2.
+**The build exits clean since step A2 (2026-12-06).** The 2.0 mm floor is in the params, `hole_limits[print]` passes and no hole has a tube; the smallest bores are sub2 2.09, sub1 2.89 and R_middle 2.99 mm. The only failure is the expected one at nominal diameters (below).
 
 **Warnings on this body** (soft checks, to judge on a mock-up): hand span 49.3 mm left (rule 50 to 60); sub2 5.6 mm from R_middle (rule 7 to 11); thumbs along the hand axis; wall at the holes 1.99 to 3.15 mm against the rule's 4 mm. Expected failure at nominal diameters: R_thumb 12.64 mm over the 12 mm pad limit.
 
@@ -53,10 +53,10 @@ In order. A is what makes everything after it possible.
 
 ### A. Turn the prefab into a preset
 
-1. Add a variant in `ocarina_addon/presets/variants.toml` holding what are now constants in `tools/prototype_cone_neck.py`: the yaw, the window shift, the base ring, the bowl, the subhole slides, the 2.5 mm gap, the tube-free holes. Let the script and the panel read it. Compute the chamber length instead of the constant 129.33 mm (a `shortcut:` in the script, wrong at any volume but 75 cm³). Move `BODY_COLOR`, `COLLAR_COLOR` and `base_preset` out of `tools/prototype_neck_collar.py`, then delete that script.
-2. Make the build exit clean: `checks_geo.expected_failure` excuses print-floor failures only from 80 cm³ and knows nothing of tube-free holes. Needs decision 1 below.
+1. Add a variant in `ocarina_addon/presets/variants.toml` holding what are now constants in `tools/prototype_cone_neck.py`: the yaw, the window shift, the base ring, the bowl, the subhole slides and the 2.5 mm gap. Drop the tube-free list (`no_tube_holes`): with the 2.0 mm floor no hole of this body needs a tube, and a future body that sizes a bore under the floor gets one from the kernel's rule. Let the script and the panel read it. Compute the chamber length instead of the constant 129.33 mm (a `shortcut:` in the script, wrong at any volume but 75 cm³). Move `BODY_COLOR`, `COLLAR_COLOR` and `base_preset` out of `tools/prototype_neck_collar.py`, then delete that script.
+2. *Done 2026-12-06.* `[constraints] hole_min_d_mm = 2.0` in `params/alto_c_12hole.toml`, dated: one floor for every hole (decision 1). The same value drives the tube rule (`kernel/holes.plan_tubes`), so every stage body lost its tube on sub2 (and on sub1 at 65 cm³). The stage reports and the eight Stage 2 body reports were rebuilt: voicing hashes unchanged, holes moved at most 0.012 mm, other diameters at most 0.007 mm. The tube tests pass their own 3.0 mm floor, and a Blender test builds P0 at 65 cm³ with it, so the tube code stays covered. Dated notes in docs 02, 03 and 04 and in `addon_checks/README.md`. **One cost:** with no tube in the synthetic round-1 set, the fitter's profile estimate of k_hole is a little less tight (half-width 9.9 % median with ±5-cent noise, 9.1 % with the tube; still inside the 15 % rule). One hole of a printed body measured at two sizes (reamed between the takes) gives it the second size it needs.
 3. Make the report describe the cone neck. Today the rules' neck is built and thrown away, and the report still lists it (37.2 × 25.4 mm base).
-4. Write the body's report to `addon_checks/` and add Blender tests for it (cone neck, collar rim "above", bowl, tube-free holes).
+4. Write the body's report to `addon_checks/` and add Blender tests for it (cone neck, collar rim "above", bowl, the 2.0 mm floor with no tube).
 5. Panel: the cone dialog's defaults are the first demo (P4 at 80 cm³, lean 9°, base 46 × 25.7, no collar); every build dialog starts at 80 cm³, which the sculpt presets (ceiling 75 cm³) refuse.
 
 ### B. Record the design
@@ -116,7 +116,7 @@ The one list. Older lists in other documents are history; an item not here is cl
 
 | # | Decision | Blocks |
 |---|---|---|
-| 1 | Holes under the 3.0 mm print floor (sub1 2.89, sub2 2.09, R_middle 2.99): accept as an expected failure of this body, or change the holes | A2 |
+| 1 | *Closed 2026-12-06 (owner):* 2.0 mm print floor; tubes only under it or for a bore that prints unreliably. Applied as one floor for every hole (step A2, done 2026-12-06) | – |
 | 2 | First print: the body as calibration print, or a stub for this voicing first | any print |
 | 3 | Stage 2 and 3 of doc 04 and the doc 10 baseline print (P4-bowl at 80 cm³): keep as calibration route, or retire | print plan |
 | 4 | Is a manometer available; which pitch tool | any print |

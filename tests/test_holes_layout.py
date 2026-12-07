@@ -233,13 +233,15 @@ class TestRelativeAndOthers(unittest.TestCase):
         self.assertIn("the hole positions are those of the round-1 layout", " ".join(again.messages))
         # Open problem 19 of the notes, closed by the Asian fingering order (2026-11-18): L_ring is the A5 hole, and at
         # the k 1.0 diameters the 9.5 mm slide left 3.78 mm (3.05 mm while L_ring was the B5 hole). With the 10 mm slide
-        # of the owner's decision 1 (2026-11-18) the tightest pair of the layout is another one, and it is clear.
+        # of the owner's decision 1 (2026-11-18) it is 4.28 mm. The right pair was the tightest (4.08 mm) while sub2 had a
+        # tube and a 3.06 mm bore; with the 2.0 mm floor (2026-12-06) sub2 is 2.43 mm and its pair is 4.39 mm.
         by = {r.name: r.d_mm for r in nominal}
         sub = next(g for g in again.gaps if {g[0], g[1]} == {"sub1", "L_ring"})
         self.assertAlmostEqual(sub[2], 10.0 - 0.5 * (by["L_ring"] + by["sub1"]), delta=1e-3)
         self.assertAlmostEqual(sub[2], 4.28, delta=0.01)
-        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub2", "R_middle"})      # the right subhole is now the tightest: 4.08 mm
-        self.assertAlmostEqual(again.gaps[0][2], 4.08, delta=0.01)
+        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub1", "L_ring"})
+        self.assertEqual({again.gaps[1][0], again.gaps[1][1]}, {"sub2", "R_middle"})
+        self.assertAlmostEqual(again.gaps[1][2], 4.39, delta=0.01)
         self.assertGreaterEqual(again.gaps[0][2], hl.MIN_GAP_MM)
         self.assertEqual(again.gaps[0][2] < hl.MIN_GAP_MM, bool([m for m in again.messages if m.startswith("edge gap")]))
 
