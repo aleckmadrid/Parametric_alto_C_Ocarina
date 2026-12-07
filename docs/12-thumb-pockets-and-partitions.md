@@ -1,5 +1,7 @@
 # Thinner thumb walls: inside pockets and partition walls
 
+> Note, 2026-12-07: two options were added to what this page describes, both off by default. `thumb_patch_bowl_clear`: a pocket leaves the plastic the window's bowl needs (without it a body with pockets and no left wall has a 0.8 mm pad on the outside between the left thumb hole and the window). `thumb_partition_underside_deg`: the walls' face toward the bulb is a ramp, for printing bulb down. Both are recorded in [doc 14](14-chamber-experiments.md#run-of-2026-12-07-sheet-fix-print-poses-printable-walls-floor-hole-sizes).
+>
 > Note, 2026-12-06: the rough-sculpt neck is retired. Of the files this page cites, `tools/register_sculpt.py` and every `*-sculpt-neck-*` trial report and render were deleted, except `P4-bowl-80-sculpt-neck` and `P4-bowl-80-sculpt-neck-pw20`, which remain. Read the other references as history.
 
 Handover of the thumb-wall experiment of 2026-11-28 on the rough-sculpt neck body (`P4-bowl` with the neck overrides of doc 11). Everything here is an option of the shell-edit build, off by default. Nothing has been printed.

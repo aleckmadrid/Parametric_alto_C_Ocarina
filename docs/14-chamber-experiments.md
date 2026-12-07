@@ -1,6 +1,6 @@
 # Chamber experiments
 
-Run on 2026-12-06 on the 75 cm³ cone-neck prefab and on matching passive test pieces. Geometry figures come from CAD. All acoustic results in this record are synthetic and pre-calibration.
+Run on 2026-12-06 on the 75 cm³ cone-neck prefab and on matching passive test pieces, and continued on 2026-12-07 ([its own section](#run-of-2026-12-07-sheet-fix-print-poses-printable-walls-floor-hole-sizes): the sheet fix, print poses, printable walls, a floor after the Ocarina of Time, hole sizes from the network). Geometry figures come from CAD. All acoustic results in this record are synthetic and pre-calibration.
 
 ## Spencer and the patent
 
@@ -15,6 +15,8 @@ The trials use the same cone-neck shell recipe, 3.4 mm nominal subhole gap and v
 | Narrow blend | 25.6% / 26.4% | 422 mm² | 1.323 | Pass |
 | Broad blend | 15.4% / 19.2% | 252 mm² | 1.346 | Pass |
 | Patent, 50% | 50.00% / 50.00% | 722 mm² | 1.177 | Pass. Mode needs further analysis. |
+
+> **Note, 2026-12-07.** The overhang column is measured against the pockets-only control of 2026-12-06. That control changed on 2026-12-07 (its left thumb pocket now leaves plastic for the window's bowl), and against the new control the left wall's figure reads about 40 mm² lower. Use the [print-pose table](#print-poses) for overhang; this column is kept as the record of that day.
 
 The table was rebuilt on 2026-12-06 after the wall's field was rewritten ([doc 12, section 4](12-thumb-pockets-and-partitions.md#4-how-the-geometry-works)). The first build of the same day had 0.3 mm teeth where the wall tops meet the side walls. Its figures were within 1 percentage point and 26 mm² of these, except that the patent wall failed the finished-plastic check at 0.10 mm: that thin spot was one of the teeth.
 
@@ -59,10 +61,12 @@ Both main walls are thin sheets that lie roughly parallel to the finger face, li
 
 - **Ocarina of Time:** the window and the left thumb hole open behind the sheet and eight finger holes in front of it. Air reaches the front round the free edge. The right thumb's tube passes through a lens-shaped opening in the sheet. The sheet thickens to 2.1–2.5 mm at its tail end.
 - **Eclipse:** the sheet stands under five finger holes and leaves a shallow channel in front of them, open on three sides. Four smaller pieces (285 mm³ together, 0.7–1.2 mm thick) stand elsewhere in the chamber.
-- **The add-on could build neither** when these were measured: `partitions.py` made crosswise walls beside the thumb holes only. Since later on 2026-12-06 it builds an Eclipse-style sheet as a trial (next section). The Ocarina of Time floor is not built.
+- **The add-on could build neither** when these were measured: `partitions.py` made crosswise walls beside the thumb holes only. Since later on 2026-12-06 it builds an Eclipse-style sheet as a trial (next section), and since 2026-12-07 a floor after the Ocarina of Time's ([below](#a-floor-after-the-ocarina-of-time)).
 - **Printing:** with the body on its bulb end a lengthwise sheet prints as a vertical wall, with no overhang of its own. No orientation has been sliced.
 
 ### Sheet trial on the prefab
+
+> **Note, 2026-12-07.** This section and the next describe the first sheet. The owner found a defect behind a thumb hole; the sheet was reshaped and the trial rebuilt. The current figures are in [the run of 2026-12-07](#run-of-2026-12-07-sheet-fix-print-poses-printable-walls-floor-hole-sizes). The method described here still holds. The build report and the network file linked from these two sections are now those of the rebuilt sheet.
 
 Built on 2026-12-06 as the trial `eclipse-sheet`: the pockets-only prefab with one flat sheet, sized after the Eclipse's. It is a trial, opt-in through `chamber_sheet_mm`, and cannot be combined with the Spencer walls yet.
 
@@ -127,6 +131,228 @@ Cents are hundredths of a semitone; minus is flat. Each cell gives the two grids
 
 [Network results](../addon_checks/chamber-experiments-2026-12-06/sheet-network.json)
 
+## Run of 2026-12-07: sheet fix, print poses, printable walls, floor, hole sizes
+
+An unattended run on the same prefab (75 cm³, voicing hash `ee4d2058d0a3`, unchanged in every build below). Three independent reviews checked the results (reviewers that got the goal, the pictures, the numbers and the code, not the conclusions); what they found and what was done about it is in each part. All acoustic figures are synthetic. Nothing was sliced or printed.
+
+Terms: a **pocket** is the chamber pushed out round a thumb hole so that only 2.0 mm of plastic is left there. The **bowl** is the scoop cut into the outside round the window. A face **hangs** when, in the print pose, it faces down more than 47° from vertical (the 45° rule plus 2° of tolerance). The **lumped model** is the kernel's sizing model: the chamber as one volume of air and each hole as one opening. The **cell network** is the ECAN3 study's model: the chamber's air cut into cells about 3 mm across, so it sees a wall or a sheet. The **first capped mode** is the chamber's own lowest resonance along its length with every hole closed; the project's screen wants it above 1.30 × F6. The **loft** is the chamber's surface; it is scaled to bring the air back to 75 cm³. **RMS** (root mean square) is the typical size of an error. A **Boolean** is the mesh operation that cuts one solid from another.
+
+### What was wrong with the first sheet, and the fix
+
+The owner saw an artefact behind a thumb hole that reached the outer shell. There were two faults, and the first diagnosis (in the plan of this run) missed the one on the outside.
+
+- **Outside: a raised pad between the left thumb hole and the window.** 0.83 mm high, 21 mm². The bowl keeps 4 mm of plastic over the chamber. On a body without the left wall, the left thumb's pocket runs under the bowl's rim, so the bowl stopped short there and left a pad. The pockets-only control had the same pad, which is why "the outside equals the control's" did not show it. Walled bodies are clean: the wall fills that spot.
+- **Fix:** the opt-in key `thumb_patch_bowl_clear`. Under the bowl and its rim the pocket leaves the plastic the bowl needs (6.2 mm), and blends to the 2.0 mm patch wall over 2 mm. The voicing code is not touched. All trials without walls use it. The outside of the control, the sheet body and the floor body is now within 0.03 mm of the walled prefab's, away from the holes. That measure leaves out a 2 mm ring round every hole; measured apart in that ring round both thumb holes, the control and the sheet body are 0.00 mm from the walled prefab (last review, 2026-12-07).
+- **Cost of the fix:** the pocket's side toward the window is a step, 4.2 mm high over 2.4 mm (about 60°). The first version was a 75° cliff; the first review found it. The thumb pockets hang 125 mm² on these bodies against 88 mm² on the walled prefab. Only a bowl-shaped rule that knows the bowl's depth at each point would make it gentler; not done.
+- **Inside: the sheet's edge crossed two thumb bores.** Looking into R_thumb, 78% of the bore was behind the sheet; 16% of L_thumb. New rule in `partitions.cut_sheet`, judged along each bore's line of sight: a thumb bore is behind the sheet whole, or clear of it. A bore between 5% and 95% covered gets a teardrop bay in the sheet (2 mm clear of the bore, its point toward the tail so it prints without support), or the sheet's bulb end starts later. The build fails if a bore is still partly covered. This changes what the key `chamber_sheet_mm` builds on its own: it is no longer the sheet of 2026-12-06. That is deliberate; no preset and no default build sets the key.
+- **On this body:** a bay of 7.4 mm radius round R_thumb, and the bulb end starts 7.6 mm later for L_thumb. Rays straight into both thumb holes reach the chamber roof without touching the sheet (the first review measured this independently).
+- **The saw-teeth round the hole rims** in the first blend were shading, not geometry. The review blends now mark sharp edges.
+- **Limits of the rule:** it looks along the bore's axis only. From about 30° off that axis the sheet's edge can still be seen deep in the chamber. The 5% and 95% bounds are sampled at 37 points per bore.
+
+| | Eclipse (measured) | First sheet (2026-12-06) | Sheet now |
+|---|---:|---:|---:|
+| Sheet, plastic | 2,362 mm³ | 2,382 mm³ | 1,913 mm³ |
+| Plan | 1,480 mm² (32%) | 1,487 mm² | 1,202 mm² (33%) |
+| Air over the sheet, finger side / thumb side | 9.1 / 24.8 cm³ | 9.1 / 24.5 cm³ | 6.9 / 18.6 cm³ (27% / 73%) |
+| Holes on the finger side | L_ring, sub_L, R_index, R_middle, sub_R | L_ring, sub1, sub2, R_index, R_middle | sub1, sub2, R_middle, R_index whole; L_ring 73%, L_middle 59% |
+| Thumb bores partly behind the sheet | none | R_thumb 78%, L_thumb 16% | none |
+| First capped mode / F6 (1.5 / 1.0 / 0.8 mm grids) | – | 1.373 (1,918 / 1,917 / 1,929 Hz) | 1.377 (1,923 / 1,860 / 1,933 Hz) |
+
+- **Checks:** no unexpected failure, 75.003 cm³, thinnest plastic 1.52 mm, 18.6 mm from the labium, no mesh crossings.
+- **The 1.0 mm grid figure (1,860 Hz) is a grid effect:** the 1.6 mm sheet is one or two cells thick there. All three stay above the 1.30 screen.
+- **Thin air is still there:** where the sheet meets the side wall the finger-side channel is 0.6 mm deep (10th percentile). Strands could close it.
+
+The network on the rebuilt sheet (method as [above](#the-sheet-with-the-holes-open); cents, two grids):
+
+| Note | Hole that opens | Sheet against control | Sheet against sheet removed |
+|---|---|---:|---:|
+| A4 | none | −9 / −9 | +14 / +12 |
+| B4 to F5 | sub1 to R_middle | −4 to 0 | +17 to +20 |
+| G5 | R_index | −16 / −16 | +5 / +4 |
+| A5 | L_ring | −19 / −19 | +2 / +2 |
+| B5 | L_middle | −28 / −26 | −5 / −4 |
+| C6 | L_index | −27 / −26 | −4 / −3 |
+| D6 | L_thumb | −24 / −21 | 0 / +1 |
+| E6 | R_thumb | −12 / −12 | +11 / +12 |
+| F6 | L_pinky | −13 / −13 | +9 / +11 |
+
+The smaller sheet does less than the first one (which was 24 to 48 cents flat from G5 to D6), in the same pattern.
+
+### Print poses
+
+`tools/print_pose_study.py` measures, for a built body and a pose, the surface that hangs, split by feature, and how far a hanging face is from a supported edge. Two poses, both standing on the bulb end:
+
+- **Upright:** the body's long axis vertical. This is the pose of the [hand-over](../prompts/handover.md).
+- **Leaning:** tipped toward the neck until the neck's mouth end touches the bed. That is 24.1° on every body here (they share one outside). The second review confirmed that the mouth end and the bulb both touch the bed at that angle. More lean is not possible.
+
+Hanging surface in mm², upright / leaning. "Level" is the part within 20° of horizontal, the hardest to print.
+
+| Body | Inside, all | Walls, sheet or floor (level part) | Farthest from support | Thumb pockets | Bores |
+|---|---:|---:|---:|---:|---:|
+| Pockets only | 396 / 386 | – | – | 125 / 125 | 150 / 145 |
+| Stock Spencer walls | 625 / 641 | 276 / 287 (98 / 44) | 5.1 / 6.3 mm | 88 / 102 | 138 / 134 |
+| Broad blend | 566 / 579 | 214 / 227 (41 / 30) | 4.3 / 5.2 mm | 90 / 100 | 138 / 134 |
+| Patent, 50% | 971 / 1,023 | 647 / 693 (225 / 175) | 7.8 / 7.7 mm | 95 / 98 | 107 / 103 |
+| Printable walls (below) | 464 / 492 | 139 / 164 (31 / 37) | 4.4 / 4.5 mm | 65 / 78 | 134 / 130 |
+| Eclipse sheet | 381 / 370 | 0 / 1 | 0.2 mm | 123 / 122 | 137 / 133 |
+| Floor after the Ocarina of Time | 385 / 370 | 5 / 1 | 0.6 mm | 123 / 123 | 136 / 132 |
+
+The same on every body, with one exception: with the printable walls the voicing surfaces read 127 / 120 mm², because 6 mm² of the ramp's foot hangs inside the zone round the labium.
+
+| | Upright | Leaning |
+|---|---:|---:|
+| Voicing surfaces, all | 121 | 114 |
+| Windway roof and floor | 0 | 0 |
+| One side wall of the windway | 105, all of it level | 105, none of it level |
+| Window and ramp | 15 | 9 |
+| Outside of the neck | 368 | 269 |
+| Room under the neck that supports would fill | 7.2 cm³ | 2.0 cm³ |
+| Outside of the bulb's foot and the body | 545 | 674 |
+
+- **The lean does not hurt the voicing surfaces.** They hang slightly less (114 against 121 mm²). The windway's roof and floor do not hang in either pose. One side wall of the windway is a bridge 1.2 to 3 mm wide: upright it prints level, leaning it prints at 24°.
+- **The lean cuts the neck's support,** from 7.2 to 2.0 cm³ of room under it.
+- **The neck is not the only thing that needs support.** The bulb's rounded foot hangs 545 mm² upright and 674 mm² leaning (141 and 159 mm² of it level): the body stands on a point in both poses. It needs a raft or supports under the foot.
+- **Crosswise walls hang in both poses; a lengthwise sheet or floor does not.** That is the main difference between the two kinds of wall for printing.
+- **Inside, the lean changes little:** a few percent either way.
+- **The tuned twins read as their plain bodies** (inside 381 / 370 and 384 / 370). On the tuned floor body the study files 24 mm² of thumb-pocket surface under "walls, sheet or floor" (29 / 16 mm² there, pockets 95 / 106), because its thumb holes are smaller than the control's and the study tells added plastic by its distance from the control's air. The sums are the same; the floor itself does not hang more.
+- **Not checked:** nothing was sliced. Layers, bridging and support settings are not in this measure. "Farthest from support" can read too short for a hanging patch that has no supported edge of its own. About 26 mm² of the body's flank is counted with the neck.
+
+[Print-pose results](../addon_checks/chamber-experiments-2026-12-06/print-poses.json)
+
+### Printable Spencer walls
+
+The new option `thumb_partition_underside_deg` makes the wall face toward the bulb (the bed side) a ramp at that angle from the body's axis, instead of the round blend. 45° is the print rule. It accepts 20° up to under 90°, and walls up to 20 mm tall.
+
+Heights from low to the patent's 50%, cut on the saved chamber of the stock trial. These are prototypes of the wall cut alone, not finished bodies, and their air volume is not rebalanced.
+
+| Section blocked | Crest above the labium's level (z), left / right | Plastic, plain / ramp | Walls hanging upright, plain / ramp | Leaning, plain / ramp | First capped mode / F6 (1.0 mm grid), plain / ramp |
+|---:|---:|---:|---:|---:|---:|
+| 10% | 3.7 / 3.8 mm | 0.77 / 1.01 cm³ | 166 / 85 mm² | 170 / 103 mm² | 1.381 / 1.375 |
+| 20% | 6.5 / 6.6 mm | 1.82 / 2.47 cm³ | 296 / 147 mm² | 307 / 173 mm² | 1.350 / 1.349 |
+| 30% | 8.9 / 9.0 mm | 3.10 / 4.33 cm³ | 428 / 209 mm² | 450 / 238 mm² | 1.312 / 1.319 |
+| 40% | 11.1 / 11.3 mm | 4.60 / 6.57 cm³ | 556 / 272 mm² | 584 / 308 mm² | 1.268 / 1.280 |
+| 50% | 13.2 / 13.5 mm | 6.34 cm³ / – | 672 mm² / – | 713 mm² / – | 1.207 / – |
+
+- **The second column is the crest's level, not the wall's height.** The chamber's floor lies 0.9 to 1.9 mm below the labium's level under these walls, so the walls are that much taller: 8.4 / 7.5 mm at 20% (the table below).
+- **This table has no tracked evidence.** It was made with a scratch script on the saved chamber and its files were not kept. Only the 20% row with the ramp was built as a body (`spencer-printable`).
+- **The ramp halves the hanging surface at every height.** It costs about 35% more plastic for the same blocking.
+- **Height costs the mode margin either way:** from 30% blocked the first capped mode is near or under the 1.30 screen.
+- **Faults in the prototypes:** the 40% ramped cut has 247 crossing triangles. The 50% ramped wall was refused: the wall solver probed a wall taller than the ramp's room. The solver no longer probes past that room (fixed after the second review); the 50% ramped wall was not run again.
+- **What still hangs** is where the ramp is cut short: by the left thumb's bore on the left wall, and by the labium's keep-out on the right wall. Both sit on the bed side of their wall.
+
+The trial `spencer-printable` is the 45° ramp on walls that block 20% of the section each (the stock walls block 17.8% and 22.1%). A first build kept the stock walls' volume instead; the ramp's extra plastic then made the walls 1.1 mm lower and they blocked 22% less section. The second review pointed out that blocking the section is the wall's job, so the trial fixes the blocking and lets the chamber's loft give the volume back.
+
+| | Stock walls | Printable walls |
+|---|---:|---:|
+| Height, left / right | 7.8 / 7.7 mm | 8.4 / 7.5 mm |
+| Section blocked, left / right | 17.8% / 22.1% | 20.0% / 20.0% |
+| Plastic | 1.82 cm³ | 2.50 cm³ |
+| Walls hanging, upright / leaning | 276 / 287 mm² | 139 / 164 mm² |
+| Level part | 98 / 44 mm² | 31 / 37 mm² |
+| Farthest from support | 5.1 / 6.3 mm | 4.4 / 4.5 mm |
+| First capped mode / F6 (1.5 / 1.0 / 0.8 mm grids) | 1.343 | 1.343 (1,877 / 1,870 / 1,889 Hz) |
+| Right wall to the labium (keep-out 10 mm) | 11.9 mm | 10.5 mm |
+| Checks | no unexpected failure | no unexpected failure, thinnest plastic 1.83 mm |
+
+The network, each walled body against the pockets-only control (cents, two grids):
+
+| Note | Stock walls | Printable walls |
+|---|---:|---:|
+| A4 | −13 / −11 | −14 / −14 |
+| B4, C5 | −13 to −10 | −14 to −11 |
+| D5 to C6 | −5 to +1 | −6 to −1 |
+| D6 | −9 / −8 | −12 / −11 |
+| E6, F6 | −7 to −6 | −11 to −7 |
+
+- **The Spencer walls themselves flatten both ends of the scale by this model,** by 6 to 13 cents (stock) and 7 to 14 cents (printable) against the same body without walls. The lumped model sees none of it. This matters for the calibration print, which is the walled prefab ([hand-over](../prompts/handover.md), decision 8).
+- **The printable walls are 0 to 4 cents further off than the stock walls,** because they are bulkier.
+- **Not checked:** the ramp's 5 mm² of foot within the labium's zone is outside the keep-out (10.5 mm), but only a print shows whether it disturbs the jet. The remaining 139 mm² of hanging wall has not been sliced.
+
+[Build report](../addon_checks/chamber-experiments-2026-12-06/P4-bowl-sculpt-grip-75-cone-neck-lean-exp-spencer-printable.md) · [Network, stock walls](../addon_checks/chamber-experiments-2026-12-06/spencer-network.json) · [Network, printable walls](../addon_checks/chamber-experiments-2026-12-06/spencer-printable-network.json)
+
+### A floor after the Ocarina of Time
+
+`partitions.cut_sheet` has three new options, opt-in through code-only keys: `chamber_sheet_follow` (the sheet lies at one share of the chamber's depth everywhere, so it curves with the chamber), `chamber_sheet_edge_gap_mm` (the free edge follows the far wall at this distance) and `chamber_sheet_clear` (thumb holes that get an opening even where the sheet would cover them whole). The trial `oot-floor` is the pockets-only prefab with such a floor.
+
+| | Ocarina of Time v3 (measured) | Trial `oot-floor` |
+|---|---:|---:|
+| Chamber air | 63.4 cm³ | 75.0 cm³ |
+| Thickness | 0.80–0.85 mm | 0.80 mm |
+| Length | 84 mm | 78.5 mm (30 mm before the labium to 48.5 mm past it) |
+| Out of flat | 12.6 mm (twisted) | 2.1 mm (it follows the chamber's depth, smoothed) |
+| Share of the chamber's plan | 41% (1,690 mm²) | 63% (2,295 mm²) |
+| Plastic | 1,714 mm³ | 1,986 mm³ |
+| Opening beyond the free edge | 7.5 mm (4.6–12.8) | 7.4 mm (7.2–7.5, measured at the floor's height on the build before the last one; the edge's plan has not changed since) |
+| Air over the floor, finger side / thumb side | 13.7 / 18.5 cm³ (43% / 57%) | 23.6 / 31.3 cm³ (43% / 57%) |
+| Air depth, finger side / thumb side (median) | 8.7 / 11.7 mm | 10.9 / 14.5 mm |
+| Holes in front of the floor | eight (all but R_ring and R_pinky) | the same eight, each whole |
+| Behind the floor | the window and L_thumb | the window, L_thumb and R_thumb |
+| Right thumb | a tube through a lens-shaped opening | opens behind the floor, no tube |
+| Tail end | thickens to 2.1–2.5 mm | not built |
+
+- **Checks:** no unexpected failure, 75.002 cm³, one closed chamber, no mesh crossings. First capped mode 1.381 × F6 (1,929 / 1,937 / 1,938 Hz on the three grids). 15.8 mm from the labium.
+- **Thinnest plastic 0.74 mm,** at the floor's rounded free edge (the check's limit is 0.40 mm, one extrusion line). A 0.8 mm floor is two lines of a 0.4 mm nozzle; its edge is one. The 1.2 mm fallback was not built because no check failed.
+- **Printing:** 5 mm² of the floor hangs upright and 1 mm² leaning. It prints as a standing wall.
+- **Surface:** the floor is built from the chamber's depth in columns 1.5 mm apart, averaged over about 5 mm. A first version averaged over half that and showed the thumb pockets as stepped dimples in the floor; the review picture of the present one is smooth. 1.3% of its edge length folds more than 5°, nearly all at the rounded free edge.
+- **Where it is not the measured floor:** it covers 63% of the plan, not 41%. This chamber's plan is smaller (3,620 against 4,150 mm²) and its holes sit further apart along the body, so a floor under the same eight holes is a larger share. It is nearly flat where the real one is twisted. The right thumb has no tube.
+
+**The first attempt had an opening round the right thumb, and was replaced.** It was 14.8 mm wide (about 200 mm²), through the middle of the floor. Both index holes looked through it (R_index 38% over the floor, L_index 24%), so only six holes were in front. The second review pointed out that the real instrument's floor is nearly closed there, because the thumb's tube fills the lens. By the network that floor did little: A4 12 cents flat against the same body without it, and no flattening at the top. It also made the body's surface one handle more complex (a handle is a hole through the solid, like a cup's); the topology check now expects one more handle per opening the sheet's plan counts, and `cut_sheet` refuses a sheet whose mesh has a different number of openings than its plan. The trial now covers the right thumb whole.
+
+**Two builds failed for an unrelated reason.** The closed floor ending 50 mm past the labium left three crossing sliver triangles on the outside at the neck's root, and the topology check refused it. Ending at 49 mm built clean, until the smoother floor: then two slivers (0.001 mm² each) crossed on the neck, 40 to 56 mm from the chamber, while the tuned twin with the same floor built clean. Ending at 48.5 mm builds clean for both. It is an accident of the Boolean that joins the neck, not of the floor: a change of a few hundredths of a millimetre anywhere moves it. It can happen to any body, the check catches it, and it is not fixed.
+
+The network (cents, two grids). The last column is the study's figure for the real Ocarina of Time, floor present against floor removed.
+
+| Note | Hole that opens | Floor against control | Floor against floor removed | Real instrument, present against removed |
+|---|---|---:|---:|---:|
+| A4 | none | −41 / −40 | −18 / −18 | −46 |
+| B4 to F5 | sub1 to R_middle | −16 to −6 | +7 to +15 | −25 to +14 (low and middle notes) |
+| G5 | R_index | −14 / −15 | +8 / +7 | |
+| A5 | L_ring | −17 / −19 | +4 / +3 | |
+| B5 | L_middle | −37 / −37 | −14 / −14 | |
+| C6 | L_index | −43 / −42 | −20 / −19 | |
+| D6 | L_thumb | −35 / −32 | −10 / −8 | −20 |
+| E6 | R_thumb | −9 / −9 | +15 / +16 | |
+| F6 | L_pinky | −10 / −9 | +14 / +15 | −63 (their F6 hole is the right thumb, through the tube) |
+
+- **Result:** by this model the floor makes A4 about 40 cents flat and B5 to D6 32 to 43 cents flat against the control. That is about twice the Eclipse sheet's effect.
+- **It behaves like the real floor at the low end and in the upper middle,** less strongly: A4 −18 against −46, D6 −9 against −20. The plastic alone would raise every note by 23 cents; the air having to pass round the floor takes back more than that.
+- **It does not at the top.** Their top note opens the right thumb through a tube in the floor. Ours opens the left pinky, in front of the floor.
+- **A4 cannot be put right by the holes.** It has none: only a smaller chamber or a larger window raises it. The window is voicing and was not touched. About 3.5 cm³ less air would raise it by 40 cents (pitch goes with the square root of the volume); not built.
+- **Limits:** as for the sheet. On the 0.8 mm grid the floor is one cell thick; the two grids agree within 3 cents, so it does not leak there.
+
+[Floor network results](../addon_checks/chamber-experiments-2026-12-06/oot-floor-network.json) · [Build report](../addon_checks/chamber-experiments-2026-12-06/P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor.md)
+
+### Hole sizes from the network
+
+The lumped model that sizes the holes does not see a sheet or a floor. This step resizes the holes with the cell network, as extra trials `eclipse-sheet-tuned` and `oot-floor-tuned`.
+
+- **How:** a code-only key `note_offsets_cents` (note → cents) reaches the kernel's sizing as `[hole_rules].note_offsets_cents`. Each hole is then sized for its note's pitch plus the offset. The offset is what the network says the body is flat by, against the pockets-only control. Build, run the network, add what is left to the offsets, build again. No rule file sets the key, and the kernel's default is unchanged.
+- **How good the network is:** the study ran it on the two ECAN3 instruments, which are tuned. With the window and one hole constant fitted per instrument it misses their scales by 20 cents RMS (Ocarina of Time, worst note 37) and 35 cents RMS (Eclipse, worst note 78). These are read from the study's stored results; the network was not run on them again. Here only differences between two bodies of one voicing are used, which should be better than that, but nothing proves it.
+- **The tuned twins are aimed at the control, not at pitch.** By the network the control itself reads 16 cents flat to 23 cents sharp against the scale (with its window set so that A4 is exact). The lumped model that sized it says it is in tune. The two models disagree by that much on a plain chamber, and only a print can say which is right.
+
+| | Eclipse sheet, tuned | Ocarina of Time floor, tuned |
+|---|---:|---:|
+| Rounds | 1 | 2 |
+| Notes B4 to F6 against the control, 0.8 mm / 0.4 mm grid | within 3.9 / 2.2 cents | within 4.4 / 0.8 cents |
+| A4 (no hole to resize) | −9 cents | −41 / −40 cents |
+| Largest offsets asked | B5 +26, C6 +26, D6 +21 | C6 +48, B5 +42, D6 +34 |
+| Holes that grow most (print diameter) | R_index 5.42 → 5.71, L_middle 7.45 → 7.78 mm | L_middle 7.44 → 8.25, L_index 5.16 → 5.56 mm |
+| R_thumb (print diameter) | 10.81 → 10.53 mm | 10.81 → 10.01 mm |
+| Hole limits | print pass; nominal R_thumb 12.30 mm over the 12 mm pad limit (the prefab's expected failure, 12.64 mm before) | print and nominal both pass |
+| Checks | no unexpected failure | no unexpected failure |
+
+- **Result:** by the model, both bodies can be brought back within 5 cents of the control on every note that has a hole, with changes of at most 0.8 mm in diameter. No hole passes a limit; the right thumb gets smaller.
+- **A4 stays flat,** by 9 cents with the sheet and 40 cents with the floor. A tuned floor body at 75 cm³ matches the control from B4 up and is 40 cents flat on its lowest note. It needs a smaller chamber first (about 3.5 cm³ less), and then its holes sized again. That was outside this run: the trials are fixed at 75 cm³.
+- **The check against the ECAN3 makers does not confirm the model.** Their top holes have 1.35 to 2.23 times the conductance (how easily air passes) the lumped model needs. The network asks for 0.91 to 1.15 times on our two bodies. Three readings are possible. The makers enlarged their holes for reasons this model does not hold (the network is also 78 cents off on one Eclipse note). Or part of their ratio is the hole constant: it is worked out with k_hole 0.8, and the same study fits 0.90 to 1.05 on those instruments, so their holes look too large at 0.8 with or without a sheet. Or the network underestimates what a sheet does; then the tuned holes here are still too small and the bodies will play flat at the top. The comparison cannot tell these apart.
+- **What follows:** the tuned twins are the model's best guess, not tuned instruments. Each report says in its options that the holes are aimed off pitch. Neither is a body for a calibration print.
+
+[Tuned sheet network](../addon_checks/chamber-experiments-2026-12-06/eclipse-sheet-tuned-network.json) · [Tuned floor network](../addon_checks/chamber-experiments-2026-12-06/oot-floor-tuned-network.json)
+
+### Review blends
+
+Each trial folder in `addon_out/` has `<body id>-review.blend`: five pieces in the owner's frame (the whole body, the finger deck lifted off, a cut across, a cut along, the chamber air), and two pieces standing as on the printer, upright and leaning, with the hanging faces in red. Pictures of the same are beside it (`-review-*.png`, `-pose-*.png`). Written by `tools/chamber_trial_blend.py`.
+
+
 ## Volume bypass
 
 Hickman's design places a vent at the entrance to a downstream chamber. I built four 75 cm³ bench coupons with the same outer footprint, port pattern and main feed. The control puts the pocket's air into the main chamber. The other trays vary pocket volume or the passage into it. Each tray and lid passed a check after export as one closed STL solid. The capped air meshes are within 0.001 cm³ of 75 cm³. The small port excites the chamber for a sweep. The five scale vents raise the test frequency toward F6 and the separate junction vent switches the pocket condition. [Pure Ocarinas bypass proposal](https://pureocarinas.com/ocarina-chamber-shape-range-chamber-volume-bypassing)
@@ -163,6 +389,23 @@ The sheet trial is not in the wall comparison; its numbers are in its own build 
 
 ```bash
 .venv/bin/python tools/chamber_sheet_network.py
+```
+
+The run of 2026-12-07: the trials, then the network, the print poses and the review blends for each. The network writes `<name>-network.json` and needs the `pockets` build; the pose study also needs the `spencer` build (its outside is the reference).
+
+```bash
+for case_id in pockets eclipse-sheet oot-floor spencer-printable eclipse-sheet-tuned oot-floor-tuned; do
+  blender -b --factory-startup --python-exit-code 1 \
+    --python tools/prototype_cone_neck.py -- --chamber-trial "$case_id"
+done
+for case_id in eclipse-sheet oot-floor spencer spencer-printable eclipse-sheet-tuned oot-floor-tuned; do
+  .venv/bin/python tools/chamber_sheet_network.py --body "$case_id"
+done
+blender -b --factory-startup --python-exit-code 1 --python tools/print_pose_study.py -- \
+  pockets spencer spencer-wide-flanks patent50 spencer-printable eclipse-sheet oot-floor \
+  eclipse-sheet-tuned oot-floor-tuned --pictures
+blender -b --factory-startup --python-exit-code 1 --python tools/chamber_trial_blend.py -- \
+  pockets eclipse-sheet oot-floor spencer-printable eclipse-sheet-tuned oot-floor-tuned
 ```
 
 The merged wall comparison is in `addon_out/chamber-experiments-2026-12-06/wall-comparison.json`.
