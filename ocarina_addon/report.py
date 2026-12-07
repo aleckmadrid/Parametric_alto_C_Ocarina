@@ -496,17 +496,21 @@ def option_lines(body) -> list:
         depths = ", ".join(f"{n} {d:.2f} mm" for n, d in tp["depth_mm"].items())
         pt = tp.get("partitions")
         if pt:
-            walls_txt = "; ".join(f"beside {n} at x {w['x_mm']:+.1f} mm, top {w['top_z_mm']:.1f} mm (floor {w['floor_z_mm']:.1f}, roof "
-                                  f"{w['roof_z_mm']:.1f}), flanks {w.get('flank_mm', 0):.1f} mm, {100 * w['blocked_share']:.0f} % of the section, {w['to_labium_mm']:.1f} mm "
-                                  f"from the labium" for n, w in pt["walls"].items())
+            share = pt.get("target_blocked_share")
+            height = (f"The heights are set to block {100 * share:g} % of each section." if share is not None else
+                      f"The height is set to {100 * pt['beta']:.1f} % of the chamber's height to balance the pockets.")
+            walls_txt = " ".join(
+                f"The wall beside {n} at x {w['x_mm']:+.1f} mm blocks {100 * w['blocked_share']:.0f} % of the section. "
+                f"Its crest is at {w['top_z_mm']:.1f} mm (floor {w['floor_z_mm']:.1f}, roof {w['roof_z_mm']:.1f}) "
+                f"with {w.get('flank_mm', 0):.1f} mm flanks and {w['to_labium_mm']:.1f} mm clearance to the labium."
+                for n, w in pt["walls"].items())
             out.append(f"- **Partitions (thumb_partitions, after US 7,799,980 B1 and the Spencer workshop photos):** two walls across "
                        f"the thumb-face half where the pockets meet: a round crest {pt['thickness_mm']:g} mm thick at the top and "
                        f"{pt.get('base_mm', pt['thickness_mm']):g} mm at the floor, on concave flanks "
-                       f"(radius 0.65 x the wall's height, at most {pt['fillet_mm']:g} mm) sweeping into the floor and up the side "
+                       f"(radius {pt.get('flank_per_height', 0.65):g} × the wall's height, at most {pt['fillet_mm']:g} mm) sweeping into the floor and up the side "
                        f"walls, a round bowl rising from each thumb hole's rim and one from the labium's keep-out to the crest, "
-                       f"blended smoothly; their height solved at {100 * pt['beta']:.1f} % of the chamber's height so that "
-                       f"they take back {pt['removed_cm3']:.3f} cm³ (the pockets' air); the share of the section is the wall with "
-                       f"its flanks on its centre plane: {walls_txt}.")
+                       f"blended smoothly. {height} The walls displace {pt['removed_cm3']:.3f} cm³. "
+                       f"The section share includes the wall and its flanks on the centre plane. {walls_txt}")
         out.append(f"- **Thumb patches inside (an option of the shell-edit build):** the chamber pushed out around each thumb hole so that "
                    f"{tp['wall_mm']:g} mm of plastic is left within "
                    + (", ".join(f"{n} {r:.1f}" for n, r in tp["radius_mm"].items()) + " mm of the hole's centre"
@@ -520,6 +524,17 @@ def option_lines(body) -> list:
                       f"the loft held at the shell's scale" if tp.get("balance") else
                       "the partitions took that air back, the loft held at the shell's scale" if pt else "the loft gave that air back")
                    + f", so the capped air stays V0 (loft scale {tp['loft_scale']:.5f}, internal length {tp['loft_length_mm']:.2f} mm).")
+    cs = body.info.get("chamber_sheet")
+    if cs:
+        over = lambda side: ", ".join(f"{n} {100 * h['share_of_bore']:.0f} %" for n, h in cs["holes_over"].items() if h["side"] == side) or "none"
+        out.append(f"- **Chamber sheet (chamber_sheet_mm, a trial after the ECAN3 Eclipse, docs/14):** a flat sheet {cs['thickness_mm']:g} mm "
+                   f"thick along the body, at z {cs['z_mm']:.2f} mm, from {cs['start_mm']:+g} to {cs['end_mm']:+g} mm past the labium. It "
+                   f"grows from the neck-side wall and stops {cs['edge_mm']:g} mm past the labium's line across the body; the end toward the "
+                   f"bulb leaves the wall at {cs['lead_deg']:g}°. Plan {cs['plan_mm2']:.0f} mm², {cs['removed_cm3']:.3f} cm³ of plastic, "
+                   f"which the loft gave back. Air over the sheet: {cs['air_cm3']['finger']:.2f} cm³ on the finger side "
+                   f"({100 * cs['finger_side_share']:.0f} %), {cs['air_cm3']['thumb']:.2f} cm³ on the thumb side. Bores over the sheet, "
+                   f"finger side: {over('finger')}; thumb side: {over('thumb')}. Nearest point to the labium {cs['to_labium_mm']:.1f} mm. "
+                   f"The lumped model does not see the sheet; only the capped-mode check does.")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")

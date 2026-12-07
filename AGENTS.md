@@ -6,7 +6,7 @@ Read [prompts/handover.md](prompts/handover.md) first: current state, next steps
 
 ## Environment (this Mac)
 
-- Blender 5.2: `/opt/homebrew/bin/blender`. Python: `.venv/bin/python` (numpy, scipy).
+- Blender 5.2: `/opt/homebrew/bin/blender`. Python: `.venv/bin/python` (numpy, scipy; trimesh and scikit-image for the ECAN3 study tools, added 2026-12-06).
 - The drive is exFAT: macOS writes `._*` side files (git-ignored) and git prints harmless "non-monotonic index" errors. Add `2>/dev/null` to git commands.
 - zsh does not split unquoted variables; use `${=var}`.
 

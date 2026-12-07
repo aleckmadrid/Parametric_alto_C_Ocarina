@@ -1,0 +1,515 @@
+{
+  "pockets": {
+    "voicing_hash": "ee4d2058d0a3",
+    "capped_air_cm3": 75.00319170212363,
+    "loft_cm3": 71.25301226047719,
+    "partitions": null,
+    "first_capped_mode_hz": 1957.3794787361844,
+    "first_capped_mode_over_f6": 1.4012179590295302,
+    "cavity_mode_status": "pass",
+    "bore_changes_from_spencer": {
+      "sub1": {
+        "centre_mm": 0.28248842696106274,
+        "diameter_mm": 0.08409781789820459,
+        "wall_mm": 0.2478265017271042
+      },
+      "sub2": {
+        "centre_mm": 0.3018355388286527,
+        "diameter_mm": 0.07928673983408574,
+        "wall_mm": 0.2995714247226715
+      },
+      "R_pinky": {
+        "centre_mm": 0.3553567139817924,
+        "diameter_mm": 0.13197859496141273,
+        "wall_mm": 0.3355032131075859
+      },
+      "R_ring": {
+        "centre_mm": 0.3183620355372588,
+        "diameter_mm": 0.13267219564375754,
+        "wall_mm": 0.3052872307598591
+      },
+      "R_middle": {
+        "centre_mm": 0.3111694549819413,
+        "diameter_mm": 0.09765912158856205,
+        "wall_mm": 0.2840314321219921
+      },
+      "R_index": {
+        "centre_mm": 0.33074948606446974,
+        "diameter_mm": 0.1181063779973952,
+        "wall_mm": 0.24170292913913727
+      },
+      "L_ring": {
+        "centre_mm": 0.2712709340005909,
+        "diameter_mm": 0.14542018339265717,
+        "wall_mm": 0.2694997750222683
+      },
+      "L_middle": {
+        "centre_mm": 0.27826780933218875,
+        "diameter_mm": 0.16362172501578254,
+        "wall_mm": 0.2837735079228878
+      },
+      "L_index": {
+        "centre_mm": 0.33674383240136074,
+        "diameter_mm": 0.1455090112946804,
+        "wall_mm": 0.31534551829099655
+      },
+      "L_thumb": {
+        "centre_mm": 0.0715955012047208,
+        "diameter_mm": -0.004874832368123805,
+        "wall_mm": 0.0030639581382272407
+      },
+      "R_thumb": {
+        "centre_mm": 0.058149826295655065,
+        "diameter_mm": -0.007715770521743437,
+        "wall_mm": 0.0015329811722040176
+      },
+      "L_pinky": {
+        "centre_mm": 0.30130974245263076,
+        "diameter_mm": 0.1581703827465084,
+        "wall_mm": 0.2871524542570114
+      }
+    },
+    "bulb_down_wall_overhang_mm2": {},
+    "unexpected_failures": []
+  },
+  "spencer": {
+    "voicing_hash": "ee4d2058d0a3",
+    "capped_air_cm3": 75.00480049985288,
+    "loft_cm3": 73.19219564407085,
+    "partitions": {
+      "beta": 0.2577931729001232,
+      "target_blocked_share": null,
+      "position_from_thumb": 0.5,
+      "thickness_mm": 3.0,
+      "base_mm": 5.0,
+      "fillet_mm": 10.0,
+      "flank_per_height": 0.65,
+      "removed_cm3": 1.818177308754428,
+      "crossings": 0,
+      "walls": {
+        "L_thumb": {
+          "x_mm": -13.171112979788745,
+          "beta": 0.2577931729001232,
+          "top_z_mm": 5.899641363361037,
+          "floor_z_mm": -1.9114917755126957,
+          "roof_z_mm": 28.388508224487303,
+          "flank_mm": 5.0772365402679265,
+          "blocked_share": 0.1779506877781002,
+          "crest_clear_mm": 1.6686186071648352,
+          "to_labium_mm": 11.106648846432936
+        },
+        "R_thumb": {
+          "x_mm": 15.141734168920038,
+          "beta": 0.2577931729001232,
+          "top_z_mm": 7.120269796378697,
+          "floor_z_mm": -0.613525390625,
+          "roof_z_mm": 29.386474609375,
+          "flank_mm": 5.026966871552403,
+          "blocked_share": 0.22120348560256103,
+          "crest_clear_mm": 3.6442285415439466,
+          "to_labium_mm": 11.911383212830314
+        }
+      }
+    },
+    "first_capped_mode_hz": 1875.9821989829143,
+    "first_capped_mode_over_f6": 1.3429485577992308,
+    "cavity_mode_status": "pass",
+    "bore_changes_from_spencer": {
+      "sub1": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "sub2": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      }
+    },
+    "bulb_down_wall_overhang_mm2": {
+      "L_thumb": 145.00002433112695,
+      "R_thumb": 166.77655596878364
+    },
+    "unexpected_failures": []
+  },
+  "spencer-refined": {
+    "voicing_hash": "ee4d2058d0a3",
+    "capped_air_cm3": 75.00481212745471,
+    "loft_cm3": 73.19219564407085,
+    "partitions": {
+      "beta": 0.33396938341940874,
+      "target_blocked_share": null,
+      "position_from_thumb": 0.35,
+      "thickness_mm": 2.6,
+      "base_mm": 5.0,
+      "fillet_mm": 3.6,
+      "flank_per_height": 0.65,
+      "removed_cm3": 1.818165598112435,
+      "crossings": 0,
+      "walls": {
+        "L_thumb": {
+          "x_mm": -13.33973158695358,
+          "beta": 0.33396938341940874,
+          "top_z_mm": 8.207780542095389,
+          "floor_z_mm": -1.9114917755126957,
+          "roof_z_mm": 28.388508224487303,
+          "flank_mm": 3.6,
+          "blocked_share": 0.25548764078290814,
+          "crest_clear_mm": 1.7,
+          "to_labium_mm": 11.284048736204234
+        },
+        "R_thumb": {
+          "x_mm": 16.68500273138322,
+          "beta": 0.33396938341940874,
+          "top_z_mm": 8.206701002112197,
+          "floor_z_mm": -2.413525390625,
+          "roof_z_mm": 29.386474609375,
+          "flank_mm": 3.6,
+          "blocked_share": 0.26415630378786165,
+          "crest_clear_mm": 2.300959979080762,
+          "to_labium_mm": 13.08761448237686
+        }
+      }
+    },
+    "first_capped_mode_hz": 1848.6340864101958,
+    "first_capped_mode_over_f6": 1.3233710221712407,
+    "cavity_mode_status": "pass",
+    "bore_changes_from_spencer": {
+      "sub1": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "sub2": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      }
+    },
+    "bulb_down_wall_overhang_mm2": {
+      "L_thumb": 217.59941521983845,
+      "R_thumb": 204.26385168962673
+    },
+    "unexpected_failures": []
+  },
+  "spencer-wide-flanks": {
+    "voicing_hash": "ee4d2058d0a3",
+    "capped_air_cm3": 75.00441324709301,
+    "loft_cm3": 73.19219564407085,
+    "partitions": {
+      "beta": 0.22373678145767567,
+      "target_blocked_share": null,
+      "position_from_thumb": 0.5,
+      "thickness_mm": 3.0,
+      "base_mm": 5.0,
+      "fillet_mm": 10.0,
+      "flank_per_height": 0.9,
+      "removed_cm3": 1.8185645608832275,
+      "crossings": 0,
+      "walls": {
+        "L_thumb": {
+          "x_mm": -13.171112979788745,
+          "beta": 0.22373678145767567,
+          "top_z_mm": 4.867732702654877,
+          "floor_z_mm": -1.9114917755126957,
+          "roof_z_mm": 28.388508224487303,
+          "flank_mm": 6.101302030350816,
+          "blocked_share": 0.1543626246289191,
+          "crest_clear_mm": 1.6686186071648352,
+          "to_labium_mm": 11.106648846432936
+        },
+        "R_thumb": {
+          "x_mm": 15.141734168920038,
+          "beta": 0.22373678145767567,
+          "top_z_mm": 6.09857805310527,
+          "floor_z_mm": -0.613525390625,
+          "roof_z_mm": 29.386474609375,
+          "flank_mm": 6.040893099357243,
+          "blocked_share": 0.1915799902025606,
+          "crest_clear_mm": 3.6442285415439466,
+          "to_labium_mm": 12.144328026839515
+        }
+      }
+    },
+    "first_capped_mode_hz": 1880.5993397199713,
+    "first_capped_mode_over_f6": 1.3462538037111316,
+    "cavity_mode_status": "pass",
+    "bore_changes_from_spencer": {
+      "sub1": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "sub2": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_ring": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_middle": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_index": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "R_thumb": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      },
+      "L_pinky": {
+        "centre_mm": 0.0,
+        "diameter_mm": 0.0,
+        "wall_mm": 0.0
+      }
+    },
+    "bulb_down_wall_overhang_mm2": {
+      "L_thumb": 119.4769730994907,
+      "R_thumb": 132.64955083236055
+    },
+    "unexpected_failures": []
+  },
+  "patent50": {
+    "voicing_hash": "ee4d2058d0a3",
+    "capped_air_cm3": 75.00322740778704,
+    "loft_cm3": 78.57810976100004,
+    "partitions": {
+      "beta": null,
+      "target_blocked_share": 0.5,
+      "position_from_thumb": 0.35,
+      "thickness_mm": 3.0,
+      "base_mm": 5.0,
+      "fillet_mm": 10.0,
+      "flank_per_height": 0.65,
+      "removed_cm3": 6.9127633079457595,
+      "crossings": 0,
+      "walls": {
+        "L_thumb": {
+          "x_mm": -13.349231055942749,
+          "beta": 0.5001764267683029,
+          "top_z_mm": 13.538528159558771,
+          "floor_z_mm": -1.9169234275817875,
+          "roof_z_mm": 28.983076572418213,
+          "flank_mm": 10.0,
+          "blocked_share": 0.5000000673103209,
+          "crest_clear_mm": 1.5,
+          "to_labium_mm": 11.071565363209118
+        },
+        "R_thumb": {
+          "x_mm": 16.68641118196881,
+          "beta": 0.4910621893405914,
+          "top_z_mm": 13.499547911167145,
+          "floor_z_mm": -2.4108670234680174,
+          "roof_z_mm": 29.989132976531984,
+          "flank_mm": 10.0,
+          "blocked_share": 0.5000000665808243,
+          "crest_clear_mm": 2.101718375549926,
+          "to_labium_mm": 11.888970211210758
+        }
+      }
+    },
+    "first_capped_mode_hz": 1643.4814682227002,
+    "first_capped_mode_over_f6": 1.1765096005260864,
+    "cavity_mode_status": "needs_fem",
+    "bore_changes_from_spencer": {
+      "sub1": {
+        "centre_mm": 0.7580580386262619,
+        "diameter_mm": -0.23822878805799697,
+        "wall_mm": -0.6521153599023819
+      },
+      "sub2": {
+        "centre_mm": 0.8091956050041778,
+        "diameter_mm": -0.07849174991763386,
+        "wall_mm": -0.7831976637244225
+      },
+      "R_pinky": {
+        "centre_mm": 0.9454710424609519,
+        "diameter_mm": -0.37938610934349093,
+        "wall_mm": -0.8733696304261684
+      },
+      "R_ring": {
+        "centre_mm": 0.853258084827308,
+        "diameter_mm": -0.37963061074354876,
+        "wall_mm": -0.7991753593087196
+      },
+      "R_middle": {
+        "centre_mm": 0.8332697172303389,
+        "diameter_mm": -0.27958182550820965,
+        "wall_mm": -0.7450165264308453
+      },
+      "R_index": {
+        "centre_mm": 0.8825099313047303,
+        "diameter_mm": -0.33417394076904205,
+        "wall_mm": -0.6394627541303635
+      },
+      "L_ring": {
+        "centre_mm": 0.7290638144065243,
+        "diameter_mm": -0.41060990344302617,
+        "wall_mm": -0.7051864713430405
+      },
+      "L_middle": {
+        "centre_mm": 0.7473522575000116,
+        "diameter_mm": -0.46360763432174945,
+        "wall_mm": -0.7421529404819012
+      },
+      "L_index": {
+        "centre_mm": 0.89768015335225,
+        "diameter_mm": -0.41785629181388284,
+        "wall_mm": -0.8240906186401844
+      },
+      "L_thumb": {
+        "centre_mm": 0.18952705237948708,
+        "diameter_mm": 0.018461263942773698,
+        "wall_mm": 0.002506239339709282
+      },
+      "R_thumb": {
+        "centre_mm": 0.15645008695068086,
+        "diameter_mm": 0.02140192475023639,
+        "wall_mm": 0.001317773014307022
+      },
+      "L_pinky": {
+        "centre_mm": 0.804260148103875,
+        "diameter_mm": -0.4504400409772549,
+        "wall_mm": -0.7460388690233231
+      }
+    },
+    "bulb_down_wall_overhang_mm2": {
+      "L_thumb": 324.64022409952616,
+      "R_thumb": 397.9203570576723
+    },
+    "unexpected_failures": []
+  }
+}

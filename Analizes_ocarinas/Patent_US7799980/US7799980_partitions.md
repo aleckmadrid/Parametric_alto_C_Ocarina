@@ -1,5 +1,7 @@
 # US 7,799,980 B1 "Ocarina": partial partitions inside the chamber
 
+**2026-12-06.** The status below describes the original study. The low Spencer-style walls have since been implemented, and the [chamber experiments](../../docs/14-chamber-experiments.md) cover the taller patent trial on the cone-neck prefab.
+
 **Status in this project: experimental, parked.** The owner pointed to this patent on 2026-11-16 as the better description of the internal walls seen in the Spencer workshop photos, and asked to keep it as an experiment for later, before advanced builds are explored. Nothing in the add-on, the presets or the stages uses it.
 
 Source: [Google Patents, US7799980B1](https://patents.google.com/patent/US7799980B1/en), read on 2026-11-16. The drawings in `images/` are the patent's own sheets.

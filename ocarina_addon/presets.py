@@ -137,6 +137,9 @@ UNHASHED_KEYS = ("windway_overshoot_mm", "block_front_mm", "shelf_land_mm", "nec
 # Keys that no preset file sets and only the code reads; a build override may still name one.
 CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen_share", "hole_rim_round_mm", "layout_scale", "stub_volume_cm3",
                   "thumb_partition_mm", "thumb_partition_base_mm", "thumb_partition_fillet_mm",
+                  "thumb_partition_position", "thumb_partition_blocked_share", "thumb_partition_flank_per_height",
+                  "chamber_sheet_mm", "chamber_sheet_start_mm", "chamber_sheet_end_mm", "chamber_sheet_edge_mm",
+                  "chamber_sheet_lead_deg", "chamber_sheet_finger_share",
                   "thumb_patch_balance", "thumb_patch_radius_mm")
 
 

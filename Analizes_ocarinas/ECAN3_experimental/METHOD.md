@@ -59,6 +59,8 @@ Higher eigenvalues are the cavity (standing-wave) modes, used for the lumped-mod
 
 **Fitting.** The window conductance is always fitted so the all-closed note is exact; the window geometry of these printed voicings is not reliable enough to predict it. The end-correction coefficient k is then fitted per model (and separately for each acoustic model) to minimise the RMS cents of the whole scale. With the window fitted and k fitted, the only remaining freedom is the geometry, so the residual pattern is what each model fails to explain.
 
+Added 2026-12-06: `tools/measure_walls.py` measures each free wall as a sheet (thickness, size, attached and free edge, the air on each side, the holes on each side) and writes `output/<model>/free_walls.json`. The table is in [docs/14](../../docs/14-chamber-experiments.md#wall-dimensions).
+
 ## 4. Validation (`tools/test_cellnet.py`, all passing)
 
 | Case | Reference | Result |

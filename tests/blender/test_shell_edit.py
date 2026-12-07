@@ -397,6 +397,25 @@ class TestShellEditTooFar(unittest.TestCase):
         self.assertLess(c["value"], 2.5)
 
 
+def sharp_share(air, before, degrees: float = 15.0) -> float:
+    """The share of the edges between two new triangles (further than 0.02 mm from the mesh before) that fold by more
+    than degrees: a measure of teeth and steps on a cut surface."""
+    from mathutils import Vector
+    V, F = np.asarray(air[0], float), np.asarray(air[1])
+    tree = meshutil.bvh(*before)
+    new = np.array([tree.find_nearest(Vector(c))[3] > 0.02 for c in V[F].mean(axis=1)])
+    n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-18)[:, None]
+    e = np.sort(np.stack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], axis=1), axis=2).reshape(-1, 2)
+    fid = np.repeat(np.arange(len(F)), 3)
+    order = np.lexsort((e[:, 1], e[:, 0]))
+    e, fid = e[order], fid[order]
+    same = (e[1:] == e[:-1]).all(axis=1)
+    a, b = fid[:-1][same], fid[1:][same]
+    keep = new[a] & new[b]
+    return float(((n[a] * n[b]).sum(axis=1)[keep] < np.cos(np.radians(degrees))).mean())
+
+
 class TestThumbPatch(unittest.TestCase):
     """Thumb patches on the inside (thumb_patch_wall_mm): the chamber pushed out around the thumb holes until the patch
     wall is left, the loft elsewhere and the outside untouched."""
@@ -457,6 +476,38 @@ class TestThumbPatch(unittest.TestCase):
             self.assertGreaterEqual(w["to_labium_mm"], v.keepout_inside_mm)
             self.assertTrue(0.2 < w["blocked_share"] < 0.7)                # a partial wall: air passes over it
         self.assertGreater(rec["removed_cm3"], 3.0)
+        self.assertEqual(rec["crossings"], 0)
+        # smooth walls: the first field (until 2026-12-06) folded 3 to 4 % of the prefab walls' edges, in teeth at the side walls
+        self.assertLess(sharp_share(air, pocketed[:2]), 0.01)
+
+    def test_the_sheet_divides_the_chamber_under_the_finger_holes(self):
+        from ocarina_addon import partitions
+        F, vs, v = self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        pocketed = meshutil.boolean((self.V, F), vs.pocket, "UNION")[:2]
+        air, rec = partitions.cut_sheet(pocketed, self.base.layout.holes, vs.frame[0], vs.frame[1], v.keepout_inside_mm)
+        rep = meshutil.manifold_report(*air)
+        self.assertTrue(rep["manifold"] and rep["shells"] == 1)             # one chamber: the air passes round the free edges
+        self.assertEqual(rec["crossings"], 0)
+        self.assertAlmostEqual(meshutil.volume(*pocketed) - meshutil.volume(*air), 1000.0 * rec["removed_cm3"], delta=1.0)
+        self.assertGreater(rec["removed_cm3"], 1.0)
+        self.assertAlmostEqual(rec["finger_side_share"], partitions.SHEET_FINGER_SHARE, delta=0.01)
+        self.assertGreaterEqual(rec["to_labium_mm"], v.keepout_inside_mm)
+        deck = {h.name: h.deck for h in self.base.layout.holes}
+        sides = {n: h["side"] for n, h in rec["holes_over"].items() if h["share_of_bore"] > 0.5}
+        self.assertGreaterEqual(sum(s == "finger" for s in sides.values()), 3)
+        for n, side in sides.items():                                       # every hole opens on its own side of the sheet
+            self.assertEqual(side, "thumb" if deck[n] == "bottom" else "finger")
+        self.assertLess(sharp_share(air, pocketed), 0.01)
+        with self.assertRaisesRegex(ValueError, "keep-out"):
+            partitions.cut_sheet(pocketed, self.base.layout.holes, vs.frame[0], vs.frame[1], 30.0)
+
+    def test_partition_rejects_a_thumb_rim_that_crosses_the_labium_keepout(self):
+        from types import SimpleNamespace
+        from ocarina_addon import partitions
+
+        thumb = SimpleNamespace(name="L_thumb", deck="bottom", centre=(-8, 0, 0), d_mm=12)
+        with self.assertRaisesRegex(ValueError, "no room for the partition beside L_thumb"):
+            partitions.wall_centres([thumb], 0.0, 10.0, 3.0, 5.0)
 
     def test_the_limit(self):
         with self.assertRaises(ValueError):                                 # under the 1.32 mm shell minimum

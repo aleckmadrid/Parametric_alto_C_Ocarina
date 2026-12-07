@@ -326,7 +326,7 @@ def fig_modes(net, L, g, mode_list, path, title):
 
 # --------------------------------------------------------------------------- stage 2
 
-def stage2(model, cfg, outdir, imgdir):
+def stage2(model, cfg, outdir, imgdir, mode_comparison=None, walls_only=False):
     t0 = time.time()
     meta = json.loads((outdir / "stage1.json").read_text(encoding="utf-8"))
     z = np.load(outdir / "stage1.npz")
@@ -383,6 +383,8 @@ def stage2(model, cfg, outdir, imgdir):
     tubes = np.isin(wlab, tlabels[tlabels > 0]) & ~voicing
     del wlab, near_b
     walls = walls_all & ~voicing & ~tubes            # free walls: septa, fins, pocket covers
+    if walls_only:                                   # measure_walls.py: the masks, before the networks
+        return dict(L=L, grid=g, cav=cav, walls=walls, tubes=tubes, voicing=voicing, holes=holes, window=wc)
     V_air = cav.sum() * vv
     V_walls = float((walls | tubes).sum() * vv)
     V_free, V_tubes = float(walls.sum() * vv), float(tubes.sum() * vv)
@@ -520,6 +522,21 @@ def stage2(model, cfg, outdir, imgdir):
     cn.attach_opening(net_nw, "window", patches[win["id"]], radius_mm=cfg["attach_mm"])
     for n, hh in holes.items():
         cn.attach_opening(net_nw, n, attach_voxels(cav_nw, n), radius_mm=cfg["attach_mm"])
+    if mode_comparison is not None:
+        comparison = {}
+        for name, network in (("walls_present", net), ("free_walls_removed", net_nw)):
+            for state, names in (("lowest_note", []), ("top_note", order)):
+                openings = {"window": cn.deembed(network, "window", Gw_n_fit)}
+                openings.update({n: cn.deembed(network, n, ok.conductance(holes[n]["A"], holes[n]["t"], kfit_n))
+                                 for n in names})
+                closed = {n: dvc_all[n] for n in order if n not in names}
+                freqs, _ = cn.solve(network, openings, c, n_modes=3, dV_closed=closed)
+                comparison.setdefault(name, {})[state] = freqs.tolist()
+        mode_comparison.parent.mkdir(parents=True, exist_ok=True)
+        mode_comparison.write_text(json.dumps({"synthetic": True, "model": model, "top_note_hz": targets[-1],
+                                               "cell_size_mm": cfg["cell_mm"], "removed_wall_mm3": V_free,
+                                               "modes_hz": comparison}, indent=2) + "\n", encoding="utf-8")
+        return comparison
     # walls effect evaluated at the network's fitted k, same window conductance in both bodies
     (f_wk, _, _, _), _ = network_scale(kfit_n, net, Gw_n_fit)
     (f_nw, veff_nw, byp_nw, _), _ = network_scale(kfit_n, net_nw, Gw_n_fit)
@@ -633,6 +650,7 @@ def main():
     ap.add_argument("model")
     ap.add_argument("--stage1-only", action="store_true")
     ap.add_argument("--redo-stage1", action="store_true")
+    ap.add_argument("--mode-comparison", type=Path, help="write the paired passive modes to JSON instead of the figures and report")
     a = ap.parse_args()
     cfg = load_cfg(a.model)
     outdir = ROOT / "output" / a.model
@@ -642,7 +660,7 @@ def main():
     if a.redo_stage1 or not (outdir / "stage1.npz").exists():
         stage1(a.model, cfg, outdir)
     if not a.stage1_only:
-        stage2(a.model, cfg, outdir, imgdir)
+        stage2(a.model, cfg, outdir, imgdir, mode_comparison=a.mode_comparison)
 
 
 if __name__ == "__main__":

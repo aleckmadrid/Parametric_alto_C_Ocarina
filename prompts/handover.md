@@ -3,10 +3,11 @@
 State on 2026-12-06, branch `prototype/cone-neck-yaw` (7 commits ahead of `main`, pushed). This is the file to read first. It holds the current state, the next steps and the one list of open decisions. Update it at the end of every session; do not start another list elsewhere.
 
 - Conventions and project structure: [CLAUDE.md](../CLAUDE.md).
-- Evidence for every number below: the [project review of 2026-12-06](../docs/generated/project-review-2026-12-06.md).
+- Internal chamber trials and restart checkpoints: [Internal geometry handover](internal-geometry-handover.md).
+- Evidence for every number below: the [project review of 2026-12-06](../docs/generated/project-review-2026-12-06.md). The print plan of section 3 merges the [decision review of 2026-12-06](../docs/generated/handover-decision-review-2026-12-06.md) with trial builds and slicer runs of the same evening.
 - History up to 2026-11-26 (checkpoints C0 to C6, the November rules, the kernel and add-on APIs): [addon-v1-notes.md](addon-v1-notes.md). It is frozen; where it and this file differ, this file holds.
 
-**Nothing has been printed or measured.** Every absolute number is pre-calibration. **Owner, 2026-12-06: the print floor is 2.0 mm** (a 2 mm subhole prints correctly on a 0.4 mm nozzle). Inward tubes are used only when a configuration sizes a bore under that floor, or when a printed bore proves unreliable.
+**The project prefab has not been printed or measured.** Its absolute acoustic numbers are pre-calibration. On 2026-12-06 the owner reported successfully printing both ECAN3 12-hole references, Ocarina of Time v3 and Eclipse. **Owner, 2026-12-06: the print floor is 2.0 mm** (a 2 mm subhole prints correctly on a 0.4 mm nozzle). Inward tubes are used only when a configuration sizes a bore under that floor, or when a printed bore proves unreliable.
 
 ## 1. Where the project stands
 
@@ -21,7 +22,7 @@ State on 2026-12-06, branch `prototype/cone-neck-yaw` (7 commits ahead of `main`
 | Bowl | the owner's oval, 24 mm long (`bowl_half_width_mm` 15.65, `bowl_half_length_mm` 11.98, `bowl_centre_xw_mm` 10.63) |
 | Window | teardrop 8.89 × 8.48 mm, 57.17 mm², W/h 7.41 |
 | Voicing hash | `ee4d2058d0a3` (no measured η_w) |
-| Holes | subhole gap 2.5 mm; no tubes: every bore is above the 2.0 mm floor (the least is sub2, 2.09 mm) |
+| Holes | subhole gap 2.5 mm in the add-on layout (the test prints may use a wider one, section 3); no tubes: every bore is above the 2.0 mm floor (the least is sub2, 2.09 mm); front passages 3.00–3.14 mm, both thumb passages 2.00 mm on the finished mesh |
 
 Build it (about 3 minutes; output in `addon_out/P4-bowl-sculpt-grip-75-cone-neck-lean/`):
 
@@ -31,7 +32,7 @@ blender -b --factory-startup --python tools/prototype_cone_neck.py -- --variant 
 
 Options: `--ellipse-mm 8.89` or `10.22` (elliptical window; 7.56 fails), `--bowl-half-length <mm>`.
 
-**The build exits clean since step A2 (2026-12-06).** The 2.0 mm floor is in the params, `hole_limits[print]` passes and no hole has a tube; the smallest bores are sub2 2.09, sub1 2.89 and R_middle 2.99 mm. The only failure is the expected one at nominal diameters (below).
+**The build exits clean since step A2 (2026-12-06).** The 2.0 mm floor is in the params, `hole_limits[print]` passes and no hole has a tube; the smallest bores are sub2 2.09, sub1 2.89 and R_middle 2.99 mm. The only failure is the expected one at nominal diameters (below). Trial builds without the tube-free list exit clean at both subhole gaps (section 3).
 
 **Warnings on this body** (soft checks, to judge on a mock-up): hand span 49.3 mm left (rule 50 to 60); sub2 5.6 mm from R_middle (rule 7 to 11); thumbs along the hand axis; wall at the holes 1.99 to 3.15 mm against the rule's 4 mm. Expected failure at nominal diameters: R_thumb 12.64 mm over the 12 mm pad limit.
 
@@ -53,10 +54,10 @@ In order. A is what makes everything after it possible.
 
 ### A. Turn the prefab into a preset
 
-1. Add a variant in `ocarina_addon/presets/variants.toml` holding what are now constants in `tools/prototype_cone_neck.py`: the yaw, the window shift, the base ring, the bowl, the subhole slides and the 2.5 mm gap. Drop the tube-free list (`no_tube_holes`): with the 2.0 mm floor no hole of this body needs a tube, and a future body that sizes a bore under the floor gets one from the kernel's rule. Let the script and the panel read it. Compute the chamber length instead of the constant 129.33 mm (a `shortcut:` in the script, wrong at any volume but 75 cm³). Move `BODY_COLOR`, `COLLAR_COLOR` and `base_preset` out of `tools/prototype_neck_collar.py`, then delete that script.
-2. *Done 2026-12-06.* `[constraints] hole_min_d_mm = 2.0` in `params/alto_c_12hole.toml`, dated: one floor for every hole (decision 1). The same value drives the tube rule (`kernel/holes.plan_tubes`), so every stage body lost its tube on sub2 (and on sub1 at 65 cm³). The stage reports and the eight Stage 2 body reports were rebuilt: voicing hashes unchanged, holes moved at most 0.012 mm, other diameters at most 0.007 mm. The tube tests pass their own 3.0 mm floor, and a Blender test builds P0 at 65 cm³ with it, so the tube code stays covered. Dated notes in docs 02, 03 and 04 and in `addon_checks/README.md`. **One cost:** with no tube in the synthetic round-1 set, the fitter's profile estimate of k_hole is a little less tight (half-width 9.9 % median with ±5-cent noise, 9.1 % with the tube; still inside the 15 % rule). One hole of a printed body measured at two sizes (reamed between the takes) gives it the second size it needs.
+1. Add a variant in `ocarina_addon/presets/variants.toml` holding what are now constants in `tools/prototype_cone_neck.py`: the yaw, the window shift, the base ring, the bowl, the subhole slides and the 2.5 mm gap. Drop the tube-free list (`no_tube_holes`): with the 2.0 mm floor no hole of this body needs a tube, and a future body that sizes a bore under the floor gets one from the kernel's rule. Add a second variant for the test prints that differs only in the subhole gap (3.4 mm, section 3). Let the script and the panel read them. Compute the chamber length instead of the constant 129.33 mm (a `shortcut:` in the script, wrong at any volume but 75 cm³). Move `BODY_COLOR`, `COLLAR_COLOR` and `base_preset` out of `tools/prototype_neck_collar.py`, then delete that script.
+2. *Done 2026-12-06.* `[constraints] hole_min_d_mm = 2.0` in `params/alto_c_12hole.toml`, dated: one floor for every hole (decision 1). The same value drives the tube rule (`kernel/holes.plan_tubes`), so every stage body lost its tube on sub2 (and on sub1 at 65 cm³). The stage reports and the eight Stage 2 body reports were rebuilt: voicing hashes unchanged, holes moved at most 0.012 mm, other diameters at most 0.007 mm. The tube tests pass their own 3.0 mm floor, and a Blender test builds P0 at 65 cm³ with it, so the tube code stays covered. Dated notes in docs 02, 03 and 04 and in `addon_checks/README.md`. **One cost:** with no tube in the synthetic round-1 set, the fitter's profile estimate of k_hole is a little less tight (half-width 9.9 % median with ±5-cent noise, 9.1 % with the tube; still inside the 15 % rule). Reaming one hole on the calibration body (section 3, step 3) gives it the second size it needs.
 3. Make the report describe the cone neck. Today the rules' neck is built and thrown away, and the report still lists it (37.2 × 25.4 mm base).
-4. Write the body's report to `addon_checks/` and add Blender tests for it (cone neck, collar rim "above", bowl, the 2.0 mm floor with no tube).
+4. Write the body's report to `addon_checks/` and add Blender tests for it (cone neck, collar rim "above", bowl, the 2.0 mm floor with no tube). Write a blank measurement file from each finished build: the generic `measurements/template-blank.toml` is for `P0-80-a` with an old voicing hash, and the prototype script writes none.
 5. Panel: the cone dialog's defaults are the first demo (P4 at 80 cm³, lean 9°, base 46 × 25.7, no collar); every build dialog starts at 80 cm³, which the sculpt presets (ceiling 75 cm³) refuse.
 
 ### B. Record the design
@@ -77,38 +78,85 @@ In order. A is what makes everything after it possible.
 13. Branches: open a pull request from `prototype/cone-neck-yaw` to `main`. `claude/ocarina-low-voicing-dish-009b14` holds the low-voicing records (`Analizes_ocarinas/Low_voicing/`, 15,733 files) that `variants.toml` cites: merge it or keep it as an archive branch.
 14. Elliptical windows: 8.89 mm builds clean; 10.22 mm builds on the 24 mm bowl but the collar's lower rim dips over the window; 7.56 mm fails (window wider than long). Proposed, not applied: an 8.40 mm variant; size the mouth face from the pipe corners.
 
+### E. Chamber experiments requested 2026-12-06
+
+The [internal geometry handover](internal-geometry-handover.md) holds checkpoints E1–E5, the broad-blend wall sample, the patent comparison and the bypass bench test. Its two prints are not in the print sequence of section 3 until decisions 17 and 18 are made.
+
 ## 3. Next steps in the print testing phase
 
-The plan of [doc 04](../docs/04-testing-phase.md) was written for plain test bodies (P0 to P4 at 65, 80 and 95 cm³) and stubs that are now retired. It still gives the measuring method and the fit. What to print has to be decided again.
+The plan of 2026-12-06. [Doc 04](../docs/04-testing-phase.md) still gives the measuring method and the fit; its body lists (P0 to P4 at 65, 80 and 95 cm³) are not what will be printed (decision 3). Grams and hours are OrcaSlicer 2.5.0-rc estimates from the command line, made on 2026-12-06 with the owner's Elegoo Centauri Carbon 0.4 mm profile, the stock Elegoo PLA (1.25 g/cm³), tree supports from the bed only and a 5 mm brim. The slicing scripts were scratch work and are not kept.
 
 ### Before any print
 
-1. **Decide the first print and what calibrates the voicing** (decision 2). Hash `ee4d2058d0a3` has no η_w and no stub. Two routes: the first body is the calibration print (its all-closed note A4, with the air volume measured, gives η_w·G_w), or a stub is made for this voicing (preset `S0` and `tools/stub_eta_w.py` are kept for that; the stage 1 command is not).
-2. **Decide what happens to Stage 2 and Stage 3 of doc 04** (decision 3). They still run and are tested, but describe bodies nobody plans to print.
-3. **Kit** (decision 4): a water manometer (the measurement file requires a pressure for every note; without one it cannot be loaded), a pitch recorder or tuner, drill-bit shanks as hole gauges, a scale reading 0.1 g.
-4. **Print settings and orientation** (decision 5): doc 04 leaves the settings open; doc 12 §8.4 says the orientation and supports for the partition wall crests block the print. Add: how the collar is printed and glued (0.2 mm clearance, never tested).
-5. **Write the pass line down before printing** (decision 6). Proposal from doc 12: D6 to F6 no more than 30 cents flatter on the walled body than on its control; every note holds over the control's pressure range.
-6. **Optional cheap print first:** the grip mock-up (`P4-bowl-sculpt-grip`, no voicing needed) answers the hand questions (decision 7) before a playable body is printed.
+1. **Kit** (decision 4): a water manometer (the measurement file refuses a note without a pressure); a recorder that saves uncompressed audio, for pitch and spectra, with a tuner for live feedback, both checked against one reference tone; drill-bit shanks as hole gauges and drill bits of 2.1, 2.9 and 3.0 mm to clear the small bores; feeler gauges of 1.0 to 1.2 mm for the windway exit; a scale reading 0.1 g. Rehearse once: one note recorded with its pressure in Pa and its pitch in Hz, written into a measurement file.
+2. **A measurement file written from the finished build** (step A4), not the generic blank.
+3. **Print settings** (decision 5). Start from the profile that printed the ECAN3 references, if it differs from the proposal below.
+   - **Stand the body on its bulb end.** It leaves the least unsupported overhang inside the chamber, where supports cannot be removed. The windway's floor and roof, the 20° ramp and the labium print as vertical walls instead of stair steps. Supports touch only the outside of the neck and the bulb.
 
-### The print
+     | Orientation | Overhang inside the chamber | Supports | Solid body at 0.12 mm |
+     |---|---|---|---|
+     | On the bulb end | 548 mm² (about 380 under the partition walls) | 10.1 g | 4.4 h |
+     | On the tail end (stands on 4.5 mm²) | 913 mm² | 14.1 g | 4.5 h |
+     | Neck up | 1,996 mm² | 9.4 g | 4.6 h |
+     | Flat, window up (the walls hang from the roof) | 2,610 mm² | 16.4 g | 5.2 h |
+     | Flat, window down (supports on the labium) | 3,046 mm² | 17.5 g | 5.2 h |
 
-7. Print at the k_hole 0.8 diameters (small on purpose; holes are corrected or reamed up afterwards).
-8. Bodies: the prefab at 75 cm³; a control without pockets and walls if the walls' effect is to be read; a third body (pockets, no walls) if k_hole is to be measured. The fitter's k_hole estimate needs one hole at two sizes (decision 8).
+   - **0.16 mm layers, solid infill** (on the bulb end: 93.7 g, 3.6 h). Standing, the windway's 1.2 mm height is set by the printed walls, not by the layer count, so 0.12 mm layers buy little. Put the seam away from the window.
+   - **The collar** prints mouth end down, with no supports (5.1 g, 17 min). It is not in the air path, so its fit is mechanical only. Glue the contact area with a little adhesive, clear of the window and the windway.
+   - **Risks of this orientation:** the undersides of the two partition walls print as unsupported shelves 6 to 7 mm deep; every finger-hole bore prints horizontal and sags at its top, so the bores are cleared with the drill bits.
+4. **The pass line** (decision 6), proposed: the first body speaks cleanly on all 13 fingerings; three takes at one pressure agree within 10 cents, otherwise check the seal and record again; it gives a usable A4 and air volume. Walls: D6 to F6 on the walled body no more than 30 cents flatter than on the pockets-only body at a shared pressure, and every note speaks over the other body's pressure range. Repeat a borderline comparison; check the seals and the as-printed sizes before lowering any wall.
+
+### The subhole gap of the test prints
+
+Owner, 2026-12-06: the test prints may use a wider subhole gap; the add-on layout keeps 2.5 mm. Proposed for the test bodies: 3.4 mm, the Miracle's gap and the rule before 2026-12-05.
+
+| | Add-on layout, 2.5 mm | Test prints, 3.4 mm |
+|---|---|---|
+| sub1 from L_ring, centre to centre | 7.57 mm (8.7 at the skin) | 8.47 mm (9.7 at the skin) |
+| sub2 from R_middle, centre to centre | 5.58 mm (6.5 at the skin) | 6.28 mm |
+| sub1 edge gap at k 0.8 / 1.0 / 1.1 | 2.97 / 2.50 / 2.26 mm | 3.87 / 3.40 / 3.16 mm |
+| sub2 edge gap at k 0.8 / 1.0 / 1.1 | 3.04 / 2.88 / 2.79 mm | 3.74 / 3.58 / 3.49 mm |
+
+Both trial builds exit clean with the 2.0 mm floor (voicing hash `ee4d2058d0a3`, no tube, `ergo_subholes` still warns on sub2). The wider gap keeps the round-2 holes clear of each other at frozen positions whatever k the fit gives, and keeps the finger off the open subhole for B4 to G5, so the calibration is not mixed with shading. What carries over to the 2.5 mm layout: η_w (the voicing hash does not change) and k_hole. The position factors of sub1 and sub2 move a little. Shading in the 2.5 mm layout is not measured by the test bodies: the samples and the draft print judge the feel, and the first playable body in the 2.5 mm layout measures it (B4 to G5 against the prediction from the test bodies).
+
+### The prints, in order
+
+| Step | Print | PLA | Time | Answers |
+|---|---|---|---|---|
+| 0 | Samples, printed as on the body (bores horizontal): the three small bores in a 3 mm wall (2.09, 2.89, 2.99 mm); L_ring with sub1 and R_middle with sub2 at 2.5 and 3.4 mm gaps; a 13.4 mm thumb hole; the collar on a short neck section, at the final settings | about 10–15 g (not sliced) | about 1 h | whether the bores print (otherwise a tube, owner 2026-12-06); the subhole spacing by feel; whether the plain control's thumb hole seals; the collar's 0.2 mm fit |
+| 1 | Draft body in the **add-on layout** (2.5 mm), with its collar: bulb end, 0.28 mm, 2 walls, 10 % infill | 51 g | 1.5 h | the hands (decision 7) and which finger closes sub1; then saw it open: the wall undersides, sagging, loose strands |
+| 2 | **Calibration body**, test layout (3.4 mm): 0.16 mm, solid | about 99 g | about 3.9 h | η_w·G_w from A4 and the measured air; the first playing verdict |
+| 3 | Ream one large finger hole toward its fitted size and measure again | 0 g | – | a second size of one hole on one body: the fitter's profile estimate of k_hole |
+| 4 | **Pockets-only body**, test layout, same process | about 99 g | about 3.9 h | the walls' effect (decision 8) |
+| 5 | Plain control, only if decision 8 says so | 97 g | about 3.9 h | the short thumb passages, together with the pockets |
+| 6 | Round 2: ream the bodies to the fitted diameters | 0 g | – | the corrected tuning; reprint (about 99 g) only to test the whole chain |
+
+Steps 0 to 4: about 265 g and 10 printer hours; about 365 g with one failed body in reserve; the plain control adds 97 g. The old doc 04 plan was 1.5 to 2.4 kg.
+
+The bodies to compare (trial builds of 2026-12-06 in `addon_out/`, not kept in git):
+
+| Body | Thumb wall | L_thumb / R_thumb at k 0.8 | First cavity mode | What differs from the walled body |
+|---|---|---|---|---|
+| Walled prefab | 2 mm | 8.96 / 10.81 mm | 1.34 × F6 | – |
+| Pockets-only | 2 mm | 8.96 / 10.80 mm | 1.40 × F6 | the walls only (and the chamber's scale) |
+| Plain control | 6.5 mm | 11.53 / **13.36** mm | 1.39 × F6 | walls, pockets, thumb passages and thumb holes |
+
+The plain control's right thumb hole is over the 12 mm pad limit even at the print diameters (14.71 mm at k 1.0). All three hold 83 g of plastic: the outside is the same and the air is held at 75 cm³.
 
 ### Measuring (doc 04, "Measurements per body")
 
-9. Air volume: tape every hole, fill with water, weigh.
-10. Hole diameters with the gauges.
-11. The 13 notes A4 to F6: three takes each after a minute of warm-up, room temperature noted, each at its breath-curve pressure on the manometer.
-12. Speaking range per note; the break pressure at least for A4.
-13. Spectrum per fingering, to see whether a cavity mode reaches the top notes (the margin is 1.34 against 1.3).
-14. Hand check untaped: each hole covered with a relaxed hand, wrists straight, balance on the right thumb and the tail; whether the thumbs seal on the 2 mm skin.
+5. Air volume: tape every hole at its outer rim, fill with water, weigh; account for water in the window throat and the windway. Note the water and room temperatures.
+6. Hole diameters with the gauges; say which bores were cleared or reamed, for the printer's diameter offset.
+7. The 13 notes A4 to F6: three takes each after a minute of warm-up, each at its breath-curve pressure on the manometer. Repeat A4 with the normal grip to find leaks.
+8. Speaking range per note: onset and break pressure, the break at least for A4.
+9. Spectrum per fingering, to see whether a cavity mode reaches the top notes (the margin is 1.34 against 1.3).
+10. Hand check untaped: each hole covered with a relaxed hand, wrists straight, balance on the right thumb and the tail; whether the thumbs seal on the 2 mm skin.
 
 ### After measuring
 
-15. Fill the measurement file (blank: `measurements/template-blank.toml`) and fit: `python kernel/fit_measurements.py <files> --write-constants <file>`.
-16. Act on the result (doc 12, phase 7): η_w for the hash goes into the calibration and the body is sized again; k_hole decides the volume ceiling and the right thumb hole; the walls' effect becomes a position factor or lower walls.
-17. Round 2: corrected diameters at the frozen hole positions.
+11. Fit the physical files apart from the synthetic ones: `python kernel/fit_measurements.py <files> --write-constants <file>`. Keep the walled and the pockets-only body as two shapes: their thumb holes must not share position factors. Review the fit's assumptions before any constant goes into sizing.
+12. Act on the result (doc 12, phase 7): η_w for the hash goes into the calibration and the body is sized again; k_hole decides the volume ceiling and the right thumb hole (R_thumb reaches 12 mm at k 0.931 on this body); the walls' effect becomes a position factor or lower walls.
+13. Round 2: corrected diameters at the frozen hole positions. A change that moves holes, changes the voicing or the air path gives the specimen a new identity.
 
 ## 4. Open decisions (the owner's)
 
@@ -117,18 +165,21 @@ The one list. Older lists in other documents are history; an item not here is cl
 | # | Decision | Blocks |
 |---|---|---|
 | 1 | *Closed 2026-12-06 (owner):* 2.0 mm print floor; tubes only under it or for a bore that prints unreliably. Applied as one floor for every hole (step A2, done 2026-12-06) | – |
-| 2 | First print: the body as calibration print, or a stub for this voicing first | any print |
-| 3 | Stage 2 and 3 of doc 04 and the doc 10 baseline print (P4-bowl at 80 cm³): keep as calibration route, or retire | print plan |
+| 2 | First print: the body as calibration print (proposed, section 3), or a stub for this voicing first | any print |
+| 3 | Stage 2 and 3 of doc 04 and the doc 10 baseline print (P4-bowl at 80 cm³): retire as the print route and keep their code as fixtures until the new route works end to end (proposed), or keep | print plan |
 | 4 | Is a manometer available; which pitch tool | any print |
-| 5 | Print settings, orientation, supports for the wall crests; how the collar is printed and glued | any print |
-| 6 | The pass line of the print test | any print |
+| 5 | Print settings, orientation, supports for the wall crests; how the collar is printed and glued (proposal in section 3; start from the ECAN3 profile if it differs) | any print |
+| 6 | The pass line of the print test (proposal in section 3) | any print |
 | 7 | Hand layout: which surface the hand checks measure (cavity or outer skin; on the skin the hand span passes), the sideways limit, the 5° lean tolerance; whether the warnings of section 1 are accepted | print of a playable body |
-| 8 | Print a control body and a third body (pockets, no walls), or accept that walls and short chimneys cannot be told apart | print plan |
+| 8 | After the calibration body: the pockets-only body alone (proposed: it reads the walls with the same thumb holes), or also the plain control (its R_thumb is 13.36 mm at print size, over the pad limit) | print plan |
 | 9 | Pad limit for the thumbs judged on print or nominal diameters (R_thumb is 12.64 mm at nominal) | after the first fit |
 | 10 | Scoop under the oval: Deep V or Deep U (`bowl_under_mm` 3.5 or 4.0); the build uses the "broader shoulder" recipe | none |
 | 11 | Lip of 0.16 mm at the window edge: accept as a ledge or thicken to 0.18 mm | none |
 | 12 | Elliptical windows: will a window-shape comparison be printed; add the 8.40 mm variant | D14 |
-| 13 | Base ring 41 mm (code) or 38 mm (owner's edit) | B7 |
-| 14 | Licence file (the manifest says GPL-3.0-or-later; the repository has none); minimum Blender version (5.1 or 5.2) | sharing the add-on |
+| 13 | Base ring 41 mm (code) or 38 mm (owner's edit). A 38 × 25.7 mm trial build fails the roof over the windway (1.26 mm, limit 1.32) and leaves 1.222 mm around the pipe (limit 1.2) | B7 |
+| 14 | Licence file (the manifest says GPL-3.0-or-later; the repository has none, and `tools/pack_extension.py` packs none into the archive); minimum Blender version (5.1 or 5.2) | sharing the add-on |
 | 15 | Low-voicing branch: merge into `main` or keep as an archive | D13 |
 | 16 | Older calibration questions never closed (addon-v1-notes, "Pending owner decisions" 1 to 11, open problems 5, 7, 10, 28): review once after the first fit | round 2 |
+| 17 | Thumb walls: keep the stock Spencer wall, or take the broad blend (`thumb_partition_flank_per_height` 0.9). The broad blend has 19% less estimated overhang (252 against 312 mm²) and blocks less of the section (15.4% / 19.2% against 17.8% / 22.1%). Proposed: print the broad blend as a cut-up draft first, then decide. If taken, it replaces the walled prefab in print steps 1, 2 and 4 ([internal geometry handover](internal-geometry-handover.md), E2) | print steps 1 and 2 |
+| 18 | Bypass bench test: print the control and 1.0 cm³ trays and sweep them, or leave the bypass as a digital study. It needs a sound source and a microphone that resolve a few hertz near 2 kHz; neither is chosen ([internal geometry handover](internal-geometry-handover.md), E4) | none |
+| 19 | Lengthwise sheet (the Eclipse-style trial `eclipse-sheet`): stop at the digital trial, or take it further. Taking it further means resizing the holes from R_index up with the cell network first, because that model puts the sheet body 24 to 48 cents flat from G5 to D6 and the lumped model sees nothing. Proposed: stop here until the first calibration print is measured, and keep the sheet off every calibration print ([internal geometry handover](internal-geometry-handover.md), E4; [doc 14](../docs/14-chamber-experiments.md#the-sheet-with-the-holes-open)) | none |

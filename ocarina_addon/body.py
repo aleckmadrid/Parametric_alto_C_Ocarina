@@ -224,10 +224,13 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     # ---- 2 cavity: solve the loft volume so that loft + pocket = target
     blog = meshutil.BooleanLog()
     walls = shell = user_layout = user_envelope = shape = cut = None
-    balance = False
+    balance = cut_balances = False
     patch_mm = preset.get("thumb_patch_wall_mm")
     if outer is not None:
         user_envelope = join_user_shell(outer, blog, log)
+    fixed_blockage = preset.get("thumb_partition_blocked_share")
+    if fixed_blockage is not None and (patch_mm is None or not preset.get("thumb_partitions")):
+        raise ValueError("thumb_partition_blocked_share needs thumb pockets and partitions")
     if patch_mm is not None:
         # the thumb patches, on the inside: the pockets are part of the chamber's air, so the volume solve gives it back
         patch_mm, patch_r = float(patch_mm), preset.get("thumb_patch_radius_mm")
@@ -255,17 +258,39 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
 
         if walls_in:
             from . import partitions
+            cut_balances = fixed_blockage is None
 
             def cut(c, vs_, air_, target):
                 air_, patch_rec["partitions"] = partitions.cut_to_target(
                     air_, patch_holes(c), vs_.frame[0], -np.asarray(vs_.frame[3], float), float(v.keepout_inside_mm), target * 1000.0,
-                    float(preset.get("thumb_partition_mm") or partitions.THICKNESS_MM),
-                    float(preset.get("thumb_partition_fillet_mm") or partitions.FILLET_MM),
-                    float(preset.get("thumb_partition_base_mm") or partitions.THICKNESS_BASE_MM))
+                    float(preset.get("thumb_partition_mm", partitions.THICKNESS_MM)),
+                    float(preset.get("thumb_partition_fillet_mm", partitions.FILLET_MM)),
+                    float(preset.get("thumb_partition_base_mm", partitions.THICKNESS_BASE_MM)),
+                    position=float(preset.get("thumb_partition_position", 0.5)),
+                    blocked_share=float(fixed_blockage) if fixed_blockage is not None else None,
+                    flank_per_height=float(preset.get("thumb_partition_flank_per_height", partitions.FLANK_PER_HEIGHT)))
                 return air_
-    # with the balance walls or the partitions the loft keeps the base's scale: the loft the shell was made on
+    sheet_mm, sheet_rec = preset.get("chamber_sheet_mm"), {}
+    if sheet_mm is not None:
+        # a lengthwise sheet under the finger holes (after the ECAN3 Eclipse, docs/14): cut from the joined air; its
+        # size is fixed, so the loft's scale gives its volume back
+        if cut is not None:
+            raise ValueError("chamber_sheet_mm cannot be built together with thumb_partitions yet")
+        from . import partitions
+        sheet_keys = dict(start="chamber_sheet_start_mm", end="chamber_sheet_end_mm", edge="chamber_sheet_edge_mm",
+                          lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share")
+
+        def cut(c, vs_, air_, target):
+            holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
+                                             slide_max_mm=slide_max).holes
+            air_, rec = partitions.cut_sheet(air_, holes, vs_.frame[0], vs_.frame[1], float(v.keepout_inside_mm), float(sheet_mm),
+                                             **{a: float(preset[key]) for a, key in sheet_keys.items() if preset.get(key) is not None})
+            sheet_rec.clear()
+            sheet_rec.update(rec)
+            return air_
+    # Volume-balancing walls keep the shell's loft scale. Fixed section coverage and the sheet let the loft compensate.
     hold = (solve_cavity(preset, v, target_cm3, log).cav.target_volume_cm3
-            if shape is not None and (balance or cut is not None) else None)
+            if shape is not None and (balance or cut_balances) else None)
     solved = solve_cavity(preset, v, target_cm3, log, shape=shape, loft_cm3=hold, cut=cut)
 
     # ---- the shell-edit build: the user's shell and neck are the envelope. The wall at each hole is measured on it,
@@ -467,6 +492,8 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                                           loft_cm3=cav.volume_cm3, loft_scale=cav.scale, loft_length_mm=cav.length_mm,
                                           loft_held=hold is not None, balance=patch_rec.get("balance"),
                                           partitions=patch_rec.get("partitions"))
+    if sheet_rec:
+        body.info["chamber_sheet"] = dict(sheet_rec)
     if preset.get("thumb_offsets_mm"):
         body.info["thumb_offsets_mm"] = {n: [float(x) for x in d] for n, d in preset["thumb_offsets_mm"].items()}
     if shell is not None:

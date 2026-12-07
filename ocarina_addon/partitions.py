@@ -6,12 +6,16 @@ pockets' air back, their height solved so that the capped air is V0 with the lof
 
 Geometry, in body coordinates (x along the body, z toward the finger deck). A wall stands across the band
 x_k +- (t/2 + r). The chamber is sliced at each x of a 3-D grid over the band, and d(y, z) is the signed distance to the
-section's outline (positive in the air). The wall is the set
-    |x - x_k| <= t/2 * round(z) + q(d)     and     z <= T + q(d)
-    q(d) = r - sqrt(r^2 - (r - d)^2) on 0 <= d <= r (r outside the air, 0 deeper than r)
-with T = F0 + beta (Z0 - F0) on the wall's centre plane (F0 the lowest floor, Z0 the highest roof there) and round(z) the
-half-round top of the wall's thickness. q(d) is a quarter-round flank of radius r in both senses: the wall sweeps out
-onto the chamber wall (along the thumb face and up the side walls), and its top edge rises into the side walls.
+section's outline (positive in the air). The wall's own section, in (|x - x_k|, z), is a tapered slab with a half-round
+top at T = F0 + beta (Z0 - F0) (F0 the lowest floor, Z0 the highest roof on the wall's centre plane); a(x, z) is the
+distance to it. The wall with its flanks is the set
+    r - sqrt((r - a)^2 + (r - d)^2) < 0     where a < r and d < r     (a < 0 elsewhere)
+a quarter-round of radius r between the wall and the chamber, in both senses: the wall sweeps out onto the chamber wall
+(along the thumb face and up the side walls), and its top edge rises into the side walls.
+
+2026-12-06: the field is now a distance in mm in every direction. The first field measured along x only
+(|x - x_k| minus a half-width), so a surface that did not face along the body was placed on the grid's steps: a comb of
+0.3 mm teeth where the wall's top rises into the side walls, and a special grid alignment for the stock wall.
 
 The clay walls are where two bowls meet (the owner's sketches of 2026-11-28 on the Spencer photo): a narrow round crest
 and long concave flanks falling into the pockets. So the crest is thin and r is large, and two places are carved out of
@@ -34,24 +38,47 @@ FLANK_PER_HEIGHT = 0.65     # the flank radius is this share of the wall's heigh
 CARVE_MARGIN_MM = 0.5       # the keep-out and the thumb holes' rims are kept this much clear
 BLEND_MM = 2.0              # the smooth blend where a bowl meets the wall
 GRID_MM = 0.3               # the grid the wall's surface is drawn on
-TOE_MM = 0.4                # the flanks end this far outside the chamber's surface: no surface shared with the air
+TOE_MM = 0.1                # the flanks end this far outside the chamber's surface: no surface shared with the air.
+#                             They land on the chamber at acos(1 - TOE_MM / r): about 10 deg at r = 6 mm (0.4 mm, until
+#                             2026-12-06, gave 21 deg and a visible outline round each wall)
 VOLUME_TOL_MM3 = 0.5
 
+# The lengthwise sheet (cut_sheet), after the ECAN3 Eclipse (docs/14, "Wall dimensions"; measured 2026-12-06)
+SHEET_MM = 1.6              # the Eclipse sheet is 1.60-1.62 mm
+SHEET_START_MM = -12.0      # along the body from the labium (+ toward the tail): where the sheet has its full width
+SHEET_END_MM = 48.0         # ... and its tail end
+SHEET_EDGE_MM = 10.0        # its free edge, across the body from the labium, away from the neck
+SHEET_LEAD_DEG = 45.0       # the end toward the bulb leaves the wall at this angle to the body's axis: printed bulb down,
+#                             every layer of the sheet is carried by the one below (90: a square end, an overhang)
+SHEET_FINGER_SHARE = 0.27   # the air over the sheet on the finger side, as a share of the air on both sides (Eclipse 0.27)
+SHEET_CORNER_MM = 4.0       # the rounding of the sheet's corners in plan
+SHEET_FILLET_MM = 2.0       # the quarter-round where the sheet meets the chamber wall
 
-def wall_centres(holes, labium_x: float, keepout_mm: float, t: float, r: float) -> dict:
-    """x of each wall's crest: midway between its thumb hole's rim and the labium's keep-out, on the window side of the
-    hole. Raises when the crest does not fit there (the flanks are carved where they reach the hole or the keep-out)."""
+
+def wall_centres(holes, labium_x: float, keepout_mm: float, t: float, t_base: float,
+                 position: float = 0.5) -> dict:
+    """Place each crest between the thumb rim and labium keep-out while keeping room for its widest part.
+
+    The default position is halfway between them. The flanks are carved as they approach the hole and keep-out.
+    """
+    if not 0.0 <= position <= 1.0:
+        raise ValueError("partition position must be between the thumb rim (0) and the labium keep-out (1)")
     out = {}
     for h in holes:
         if h.deck != "bottom":
             continue
         xh, s = float(h.centre[0]), float(np.sign(labium_x - h.centre[0]))
         rim, ko = xh + s * 0.5 * h.d_mm, labium_x - s * keepout_mm
-        room = abs(ko - rim)
-        if room < THICKNESS_BASE_MM + 2.0 * CARVE_MARGIN_MM:
+        room = s * (ko - rim)
+        half_width = 0.5 * max(t, t_base)
+        needed = half_width + CARVE_MARGIN_MM
+        if room < 2.0 * needed:
             raise ValueError(f"no room for the partition beside {h.name}: {room:.1f} mm between its rim and the labium's "
-                             f"keep-out, the crest needs {THICKNESS_BASE_MM + 2.0 * CARVE_MARGIN_MM:.1f} mm")
-        out[h.name] = dict(x=0.5 * (rim + ko), room_mm=room, crest_clear_mm=0.5 * room - 0.5 * t)
+                             f"keep-out, the wall needs {2.0 * needed:.1f} mm")
+        offset = float(np.clip(position * room, needed, room - needed))
+        centre = 0.5 * (rim + ko) if position == 0.5 else rim + s * offset
+        out[h.name] = dict(x=centre, room_mm=room,
+                           crest_clear_mm=min(offset, room - offset) - 0.5 * t)
     return out
 
 
@@ -93,15 +120,15 @@ def signed_distance(Y, Z, segs, chunk: int = 4096):
     return out.reshape(Y.shape)
 
 
-def _q(d, r):
-    dd = np.clip(d, 0.0, r)
-    return r - np.sqrt(np.maximum(r * r - (r - dd) ** 2, 0.0))
-
-
 def _smax(a, b, k: float):
     """Smooth maximum (a polynomial blend of width k): the intersection of two sets with its edge rounded."""
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
     return a * (1.0 - h) + b * h + k * h * (1.0 - h)
+
+
+def _round_union(a, b, r: float):
+    """Two solids given by their distances (negative inside), joined by a quarter-round of radius r where they meet."""
+    return np.maximum(r, np.minimum(a, b)) - np.hypot(np.maximum(r - a, 0.0), np.maximum(r - b, 0.0))
 
 
 def bowl_radius(height, H, rho0: float, e: float):
@@ -111,31 +138,36 @@ def bowl_radius(height, H, rho0: float, e: float):
     return rho0 + (e - rho0) * np.sqrt(1.0 - (1.0 - u) ** 2)
 
 
-def field(xs, Y, Z, D, xk: float, T: float, t: float, r_max: float, F0: float, bowls=(), t_base: float = THICKNESS_BASE_MM):
-    """The wall's field over the grid: negative inside the wall (see the module text). D: signed distances per slice.
-    bowls: dicts (c, a, zf, rho0): a bowl round the axis through c along a (into the chamber) with its floor at height zf,
-    rho0 wide there and rising to the crest's face; it is taken out of the wall with a smooth blend."""
-    r = min(r_max, FLANK_PER_HEIGHT * max(T - F0, 0.0)) + 1e-6
+def field(xs, Y, Z, D, xk: float, T: float, t: float, r_max: float, F0: float, bowls=(),
+          t_base: float = THICKNESS_BASE_MM, flank_per_height: float = FLANK_PER_HEIGHT):
+    """The wall's field over the grid: negative inside the wall, and a distance in mm (see the module text). D: signed
+    distances per slice. bowls: dicts (c, a, zf, rho0): a bowl round the axis through c along a (into the chamber) with
+    its floor at height zf, rho0 wide there and rising to the crest's face; it is taken out of the wall with a smooth
+    blend."""
+    r = min(r_max, flank_per_height * max(T - F0, 0.0)) + 1e-6
+    r_base, r_top = 0.5 * t_base, 0.5 * t
+    h = max(T - r_top - F0, 1e-6)                                      # floor to the centre of the round top
+    sb = float(np.clip((r_base - r_top) / h, -0.95, 0.95))             # the taper of the faces
+    cb = float(np.sqrt(1.0 - sb * sb))
+    zc = Z - F0
+    crest = r_top + (r_base - r_top) * np.clip((h - zc) / h, 0.0, 1.0)  # the half thickness at each height
     phi = np.empty((len(xs),) + Y.shape)
     for i, x in enumerate(xs):
-        q = _q(D[i] + TOE_MM, r)
-        top = T + q
-        zr = top - 0.5 * t
-        crest = 0.5 * t + 0.5 * (t_base - t) * np.clip((zr - Z) / max(T - 0.5 * t - F0, 1e-6), 0.0, 1.0)
-        rnd = np.sqrt(np.clip(1.0 - ((Z - zr) / (0.5 * t)) ** 2, 0.0, 1.0))
-        # the round top spans the crest and its flank, so the width closes to nothing at the top with no step (near the
-        # side walls q > 0: a step of q there drew a comb of teeth where the top edge rises into the side wall)
-        half = np.where(Z > top, 0.0, np.where(Z <= zr, crest + q, (0.5 * t + q) * rnd))
-        f = abs(x - xk) - half
+        u = abs(x - xk)
+        # the distance to the wall's section: its round top, or its tapered face (which runs on below the floor)
+        a = np.where(cb * zc - sb * u > cb * h, np.hypot(u, zc - h) - r_top, cb * u + sb * zc - r_base)
+        b = D[i] + TOE_MM
+        f = np.maximum(_round_union(a, b, r), Z - (T + r + 1.0))                           # nothing above the flanks: only plastic there
         P = np.stack([np.full(Y.shape, x), Y, Z], axis=-1)
-        for b in bowls:
-            rel = P - b["c"]
-            s_ax = rel @ b["a"]                                         # along the axis, into the chamber
-            rho = np.linalg.norm(rel - s_ax[..., None] * b["a"], axis=-1)
-            face = abs(xk - (b["c"][0] + (T - b["c"][2]) * b["a"][0] / b["a"][2])) - 0.5 * t
-            face_z = np.abs(xk - (b["c"][0] + (Z - b["c"][2]) * b["a"][0] / b["a"][2])) - crest    # the tapered crest
-            H = (T - 0.5 * t) - b["zf"]
-            g = np.minimum(bowl_radius(s_ax - b["s_floor"], H, b["rho0"], max(face, b["rho0"])), np.maximum(face_z, b["rho0"])) - rho
+        for bw in bowls:
+            rel = P - bw["c"]
+            s_ax = rel @ bw["a"]                                        # along the axis, into the chamber
+            rho = np.linalg.norm(rel - s_ax[..., None] * bw["a"], axis=-1)
+            face = abs(xk - (bw["c"][0] + (T - bw["c"][2]) * bw["a"][0] / bw["a"][2])) - r_top
+            face_z = np.abs(xk - (bw["c"][0] + (Z - bw["c"][2]) * bw["a"][0] / bw["a"][2])) - crest    # the tapered crest
+            H = (T - r_top) - bw["zf"]
+            g = np.minimum(bowl_radius(s_ax - bw["s_floor"], H, bw["rho0"], max(face, bw["rho0"])),
+                           np.maximum(face_z, bw["rho0"])) - rho
             f = _smax(f, g, BLEND_MM)
         phi[i] = f
     phi[:, [0, -1], :] = 1.0                                            # closed at the grid's sides (outside the air)
@@ -199,13 +231,18 @@ _GRIDS: dict = {}                # the chamber's slices per air mesh and wall (t
 
 
 def cut_to_target(air, holes, labium, labium_normal, keepout_mm: float, target_mm3: float, t: float = THICKNESS_MM,
-                  r: float = FILLET_MM, t_base: float = THICKNESS_BASE_MM):
+                  r: float = FILLET_MM, t_base: float = THICKNESS_BASE_MM, *, position: float = 0.5,
+                  blocked_share: float | None = None, flank_per_height: float = FLANK_PER_HEIGHT):
     """The chamber air with the two walls cut from it, their height (one beta for both) solved so that the air holds
     target_mm3. labium: the labium point (the keep-out's centre); labium_normal: into the chamber there. Returns the
-    air (V, F) and a record."""
+    air (V, F) and a record. With blocked_share, solve each wall to that section coverage instead of balancing volume."""
+    if not all(np.isfinite(p) and p > 0.0 for p in (t, r, t_base, flank_per_height)):
+        raise ValueError("partition crest, base, fillet and flank ratio must be positive and finite")
+    if blocked_share is not None and not 0.0 < blocked_share < 1.0:
+        raise ValueError("partition blocked share must be strictly between 0 and 1")
     aV, aF = air
     labium, n_in = np.asarray(labium, float), np.asarray(labium_normal, float) / np.linalg.norm(labium_normal)
-    walls = wall_centres(holes, float(labium[0]), keepout_mm, t, r)
+    walls = wall_centres(holes, float(labium[0]), keepout_mm, t, t_base, position)
     tree = meshutil.bvh(aV, aF)
     sig = (aV.shape, round(float(aV.sum()), 6), round(float((aV * aV).sum()), 3))
     grids, bowls = {}, {}
@@ -213,13 +250,17 @@ def cut_to_target(air, holes, labium, labium_normal, keepout_mm: float, target_m
     for h in holes:
         if h.name not in walls:
             continue
-        xk, half = walls[h.name]["x"], 0.5 * t + r + 2.0 * GRID_MM
+        xk = walls[h.name]["x"]
+        n_half = int(np.ceil((0.5 * max(t, t_base) + r) / GRID_MM)) + 2
+        half = n_half * GRID_MM
         key = sig + (h.name, round(xk, 6), round(half, 6))
         if key not in _GRIDS:
             near = aV[np.abs(aV[:, 0] - xk) < half + 3.0]
             lo = np.array([xk - half, near[:, 1].min() - 1.5, near[:, 2].min() - 1.5])
-            n = np.ceil((np.array([xk + half, near[:, 1].max() + 1.5, near[:, 2].max() + 1.5]) - lo) / GRID_MM).astype(int) + 1
-            xs, ys, zs = (lo[a] + GRID_MM * np.arange(n[a]) for a in range(3))
+            yz_hi = near[:, 1:].max(axis=0) + 1.5
+            n_yz = np.ceil((yz_hi - lo[1:]) / GRID_MM).astype(int) + 1
+            ys, zs = (start + GRID_MM * np.arange(count) for start, count in zip(lo[1:], n_yz))
+            xs = xk + GRID_MM * np.arange(-n_half, n_half + 1)          # a slice on the crest's centre plane
             Y, Z = np.meshgrid(ys, zs, indexing="ij")
             D = np.stack([signed_distance(Y, Z, section_yz(aV, aF, x)) for x in xs])
             c = D[int(np.argmin(np.abs(xs - xk)))] > 0
@@ -233,48 +274,192 @@ def cut_to_target(air, holes, labium, labium_normal, keepout_mm: float, target_m
         bowls[h.name] = [dict(c=c, a=-ax, s_floor=s_floor, zf=float((c - s_floor * ax)[2]),    # the floor point c + s_floor (-ax)
                               rho0=0.5 * h.d_mm + CARVE_MARGIN_MM), window]
     vol_air = meshutil.volume(aV, aF)
-    if vol_air <= target_mm3:
+    if blocked_share is None and vol_air <= target_mm3:
         raise ValueError("the chamber holds no more than its target: there is no air for the partitions to take back")
 
-    def build(beta):
+    def wall_field(name, beta, section=False):
+        _, xs, Y, Z, D, F0, Z0 = grids[name]
+        if section:
+            middle = len(xs) // 2
+            slices = slice(middle - 1, middle + 2)
+            xs, D = xs[slices], D[slices]
+        return field(xs, Y, Z, D, walls[name]["x"], F0 + beta * (Z0 - F0), t, r, F0, bowls[name], t_base, flank_per_height)
+
+    def blocked(phi, section_air):
+        """The wall's share of a section. The field is a distance, so a cell on the surface counts in part: the share
+        changes evenly with the wall's height (whole cells made the fixed-share height jump, and the loft's solve with it)."""
+        return float((np.clip(0.5 - phi / GRID_MM, 0.0, 1.0) * section_air).sum() / section_air.sum())
+
+    def build(betas):
         Vs, Fs, m = [], [], 0
-        for name, (lo, xs, Y, Z, D, F0, Z0) in grids.items():
-            V, Fw = marching_tets(field(xs, Y, Z, D, walls[name]["x"], F0 + beta * (Z0 - F0), t, r, F0, bowls[name], t_base), lo, GRID_MM)
+        for name, grid in grids.items():
+            lo = grid[0]
+            V, Fw = marching_tets(wall_field(name, betas[name]), lo, GRID_MM)
             Vs.append(V)
             Fs.append(Fw + m)
             m += len(V)
         cV, cF, _ = meshutil.boolean((aV, aF), (np.vstack(Vs), np.vstack(Fs)), "DIFFERENCE")
         return (cV, cF), meshutil.volume(cV, cF)
 
-    b0, b1 = 0.3, 0.5
-    (c0, v0), (c1, v1) = build(b0), build(b1)
-    for _ in range(12):
-        if abs(v1 - target_mm3) < VOLUME_TOL_MM3:
-            break
-        b0, b1, v0 = b1, float(np.clip(b1 + (target_mm3 - v1) * (b1 - b0) / (v1 - v0), 0.02, 0.95)), v1
-        c1, v1 = build(b1)
+    if blocked_share is not None:
+        betas = {}
+        for name, (_, xs, _, _, D, _, _) in grids.items():
+            section_air = D[len(xs) // 2] > 0
+            lo, hi = 0.02, 0.95
+            for _ in range(24):
+                mid = (lo + hi) / 2.0
+                if blocked(wall_field(name, mid, section=True)[1], section_air) < blocked_share:
+                    lo = mid
+                else:
+                    hi = mid
+            betas[name] = hi
+        c1, v1 = build(betas)
     else:
-        raise meshutil.GeometryError(f"the partitions' height did not settle (beta {b1:.3f}, {v1 - target_mm3:+.2f} mm3)")
+        b0, b1 = 0.3, 0.5
+        (_, v0), (c1, v1) = (build(dict.fromkeys(grids, beta)) for beta in (b0, b1))
+        for _ in range(12):
+            if abs(v1 - target_mm3) < VOLUME_TOL_MM3:
+                break
+            if abs(v1 - v0) < 1e-9 or b1 == b0:
+                raise meshutil.GeometryError(f"the partition volume stopped changing at {v1 - target_mm3:+.2f} mm3 from target")
+            b0, b1, v0 = b1, float(np.clip(b1 + (target_mm3 - v1) * (b1 - b0) / (v1 - v0), 0.02, 0.95)), v1
+            c1, v1 = build(dict.fromkeys(grids, b1))
+        if abs(v1 - target_mm3) >= VOLUME_TOL_MM3:
+            raise meshutil.GeometryError(f"the partitions' height did not settle (beta {b1:.3f}, {v1 - target_mm3:+.2f} mm3)")
+        betas = dict.fromkeys(grids, b1)
     crossings = meshutil.self_intersections(*c1)
     if crossings:                    # a sliver where a flank or a bowl meets the chamber at a grazing angle
         cl = meshutil.cleanup(*c1, no_self_intersection=True)
         after = meshutil.self_intersections(*cl)
         if after < crossings and meshutil.manifold_report(*cl)["manifold"]:
             c1, v1, crossings = cl, meshutil.volume(*cl), after
-    rec = dict(beta=float(b1), thickness_mm=t, base_mm=t_base, fillet_mm=r, removed_cm3=(vol_air - v1) / 1000.0, crossings=int(crossings), walls={})
-    for name, (lo, xs, Y, Z, D, F0, Z0) in grids.items():
-        T = F0 + b1 * (Z0 - F0)
-        phi = field(xs, Y, Z, D, walls[name]["x"], T, t, r, F0, bowls[name], t_base)
+    rec = dict(beta=None if blocked_share is not None else b1, target_blocked_share=blocked_share,
+               position_from_thumb=position, thickness_mm=t, base_mm=t_base, fillet_mm=r, flank_per_height=flank_per_height,
+               removed_cm3=(vol_air - v1) / 1000.0, crossings=int(crossings), walls={})
+    for name, (_, xs, Y, Z, D, F0, Z0) in grids.items():
+        T = F0 + betas[name] * (Z0 - F0)
+        phi = wall_field(name, betas[name])
         ic = int(np.argmin(np.abs(xs - walls[name]["x"])))
         c = D[ic] > 0
         solid = (phi < 0) & (D > 0)                                     # the wall where the air was
         X3 = np.broadcast_to(xs[:, None, None], phi.shape)
         pts = np.column_stack([X3[solid], np.broadcast_to(Y, phi.shape)[solid], np.broadcast_to(Z, phi.shape)[solid]])
-        rec["walls"][name] = dict(x_mm=walls[name]["x"], top_z_mm=float(T), floor_z_mm=F0, roof_z_mm=Z0,
-                                  flank_mm=float(min(r, FLANK_PER_HEIGHT * (T - F0))),
-                                  blocked_share=float((c & (phi[ic] < 0)).sum() / c.sum()),
+        rec["walls"][name] = dict(x_mm=walls[name]["x"], beta=betas[name], top_z_mm=float(T), floor_z_mm=F0, roof_z_mm=Z0,
+                                  flank_mm=float(min(r, flank_per_height * (T - F0))),
+                                  blocked_share=blocked(phi[ic], c),
                                   crest_clear_mm=walls[name]["crest_clear_mm"],
                                   to_labium_mm=float(np.linalg.norm(pts - labium, axis=1).min()) if len(pts) else None)
+    if blocked_share is not None and any(
+        not blocked_share <= w["blocked_share"] <= blocked_share + 0.01 for w in rec["walls"].values()
+    ):
+        raise meshutil.GeometryError("the partitions could not reach their target blocked share within one percentage point")
     if any(w["to_labium_mm"] is not None and w["to_labium_mm"] < keepout_mm for w in rec["walls"].values()):
         raise ValueError("a partition comes within the labium's keep-out")
     return c1, rec
+
+
+def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM, *, start: float = SHEET_START_MM,
+              end: float = SHEET_END_MM, edge: float = SHEET_EDGE_MM, lead_deg: float = SHEET_LEAD_DEG,
+              finger_share: float = SHEET_FINGER_SHARE, corner: float = SHEET_CORNER_MM, fillet: float = SHEET_FILLET_MM):
+    """The chamber air with a lengthwise sheet cut from it: a flat wall parallel to the finger deck, attached to the
+    side wall on the neck's side and free on its other edges, as in the ECAN3 Eclipse. It divides the chamber by depth
+    and leaves a shallow channel under the finger holes above it.
+
+    labium: the labium point; the sheet's plan is laid out from it (start, end along the body; edge across it).
+    across: a direction across the body away from the neck (the jet's); only the sign of its y is used.
+    The sheet's height is set so that finger_share of the air over it lies on the finger side. Its volume is not
+    balanced here: the loft's solve gives the air back. Returns the air (V, F) and a record."""
+    if not all(np.isfinite(p) and p > 0.0 for p in (t, corner, fillet)) or not 0.0 < finger_share < 1.0 or not 0.0 < lead_deg <= 90.0 \
+            or end <= start:
+        raise ValueError("sheet thickness, corner and fillet must be positive, the finger share between 0 and 1, the lead "
+                         "angle over 0 and at most 90 degrees, and the end beyond the start")
+    aV, aF = air
+    labium = np.asarray(labium, float)
+    s = 1.0 if across[1] >= 0.0 else -1.0
+    th = np.radians(lead_deg)
+
+    def plan(x, y):
+        """The sheet's outline in plan, as a distance (negative inside): the free edge, the tail end and the slanted
+        end toward the bulb, with rounded corners. The neck's side has no edge: the sheet runs into the chamber wall."""
+        w = s * (y - labium[1]) - edge
+        return _smax(_smax(w, (x - labium[0]) - end, corner), -(x - labium[0] - start) * np.sin(th) + w * np.cos(th), corner)
+
+    # the chamber over the sheet's plan: floor and roof in columns 1.5 mm apart, by rays from mid height
+    tree = meshutil.bvh(aV, aF)
+    reach = edge - (s * (aV[:, 1] - labium[1])).min()                       # from the neck-side wall to the free edge
+    x_lo = max(float(aV[:, 0].min()) - 1.0, labium[0] + start - reach / np.tan(th) - (fillet + 1.0) / np.sin(th))
+    x_hi = labium[0] + end + fillet + 1.0
+    cols = [(x, y) for x in np.arange(x_lo, x_hi, 1.5) for y in np.arange(aV[:, 1].min(), aV[:, 1].max(), 1.5) if plan(x, y) < 0.0]
+    z_mid = 0.5 * (float(aV[:, 2].min()) + float(aV[:, 2].max()))
+    spans = []
+    for x, y in cols:
+        up = meshutil.ray_hits(tree, (x, y, z_mid), (0.0, 0.0, 1.0), 80.0, limit=1)
+        down = meshutil.ray_hits(tree, (x, y, z_mid), (0.0, 0.0, -1.0), 80.0, limit=1)
+        if len(up) == 1 and len(down) == 1 and up[0][1][2] > 0.0 and down[0][1][2] < 0.0:     # from inside: both hits face out
+            spans.append((x, y, z_mid - down[0][0], z_mid + up[0][0]))
+    if len(spans) < 20:
+        raise ValueError("the sheet's plan lies outside the chamber")
+    spans = np.array(spans)
+    floor, roof = spans[:, 2], spans[:, 3]
+
+    def sides(zs):
+        return np.clip(roof - (zs + 0.5 * t), 0.0, None), np.clip((zs - 0.5 * t) - floor, 0.0, None)
+
+    lo, hi = float(floor.min()), float(roof.max())
+    for _ in range(40):                                                      # the finger side's share falls as the sheet rises
+        zs = 0.5 * (lo + hi)
+        above, below = sides(zs)
+        lo, hi = (zs, hi) if above.sum() > finger_share * (above.sum() + below.sum()) else (lo, zs)
+    above, below = sides(zs)
+
+    # the field on a grid over the sheet's band: a plate with a half-round edge, joined to the chamber by a quarter-round
+    n_half = int(np.ceil((0.5 * t + fillet) / GRID_MM)) + 3
+    near = aV[(aV[:, 0] > x_lo - 3.0) & (aV[:, 0] < x_hi + 3.0)]
+    origin = np.array([x_lo, near[:, 1].min() - 1.5, zs - n_half * GRID_MM])
+    xs = origin[0] + GRID_MM * np.arange(int(np.ceil((x_hi - x_lo) / GRID_MM)) + 1)
+    ys = origin[1] + GRID_MM * np.arange(int(np.ceil((near[:, 1].max() + 1.5 - origin[1]) / GRID_MM)) + 1)
+    zz = origin[2] + GRID_MM * np.arange(2 * n_half + 1)
+    Y, Z = np.meshgrid(ys, zz, indexing="ij")
+    dz = np.abs(Z - zs)
+    phi = np.empty((len(xs),) + Y.shape)
+    D = np.empty_like(phi)
+    for i, x in enumerate(xs):
+        segs = section_yz(aV, aF, x)
+        D[i] = signed_distance(Y, Z, segs) if len(segs) else -1e3     # a slice beyond the chamber's end: plastic
+        a = np.hypot(np.maximum(plan(x, Y) + 0.5 * t, 0.0), dz) - 0.5 * t
+        phi[i] = _round_union(a, D[i] + TOE_MM, fillet)
+    phi[:, [0, -1], :] = 1.0
+    phi[:, :, [0, -1]] = 1.0
+    phi[[0, -1]] = 1.0
+    sV, sF = marching_tets(phi, origin, GRID_MM)
+    vol_air = meshutil.volume(aV, aF)
+    cV, cF, _ = meshutil.boolean((aV, aF), (sV, sF), "DIFFERENCE")
+    crossings = meshutil.self_intersections(cV, cF)
+    if crossings:
+        cl = meshutil.cleanup(cV, cF, no_self_intersection=True)
+        after = meshutil.self_intersections(*cl)
+        if after < crossings and meshutil.manifold_report(*cl)["manifold"]:
+            (cV, cF), crossings = cl, after
+    solid = (phi < 0) & (D > 0)                                              # the sheet where the air was
+    X3 = np.broadcast_to(xs[:, None, None], phi.shape)
+    pts = np.column_stack([X3[solid], np.broadcast_to(Y, phi.shape)[solid], np.broadcast_to(Z, phi.shape)[solid]])
+    to_labium = float(np.linalg.norm(pts - labium, axis=1).min())
+    if to_labium < keepout_mm:
+        raise ValueError("the sheet comes within the labium's keep-out")
+    over = {}
+    for h in holes:                                                          # how much of each bore opens over the sheet
+        c, rad = np.asarray(h.centre, float), 0.5 * h.d_mm
+        ring = [(c[0] + rad * q * np.cos(a), c[1] + rad * q * np.sin(a)) for q in (0.35, 0.7, 1.0) for a in np.linspace(0, 2 * np.pi, 12, endpoint=False)]
+        inside = np.mean([plan(x, y) < 0.0 for x, y in ring + [(c[0], c[1])]])
+        if inside > 0.0:
+            over[h.name] = dict(share_of_bore=round(float(inside), 2), side="finger" if c[2] > zs else "thumb")
+    rec = dict(thickness_mm=t, z_mm=float(zs), start_mm=start, end_mm=end, edge_mm=edge, lead_deg=lead_deg, corner_mm=corner,
+               fillet_mm=fillet, attached_side_y=-s, plan_mm2=float(len(spans) * 2.25), reach_mm=float(reach),
+               removed_cm3=(vol_air - meshutil.volume(cV, cF)) / 1000.0, crossings=int(crossings),
+               finger_side_share=float(above.sum() / (above.sum() + below.sum())),
+               air_cm3=dict(finger=float(above.sum() * 2.25 / 1000.0), thumb=float(below.sum() * 2.25 / 1000.0)),
+               depth_mm=dict(finger=[float(v) for v in np.percentile(above, (10, 50, 90))],
+                             thumb=[float(v) for v in np.percentile(below, (10, 50, 90))]),
+               to_labium_mm=to_labium, holes_over=over)
+    return (cV, cF), rec
+

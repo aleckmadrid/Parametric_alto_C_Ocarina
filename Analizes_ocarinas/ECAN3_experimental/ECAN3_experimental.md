@@ -1,5 +1,7 @@
 # ECAN3 experimental alto C ocarinas: chamber shape, internal walls and volume bypassing
 
+**2026-12-06.** The [chamber experiments](../../docs/14-chamber-experiments.md) record the passive mode comparisons with free walls removed and the printable bypass coupons.
+
 This is a separate research track from the parametric add-on. It measures three published, printable, maker-tuned ocarinas by **E.CAN3 / ECAN3**, which use non-standard internal geometry (internal walls, fins, pockets and inward tubes). The aim is to find out what that geometry does acoustically, and whether it is a technique the parametric design can adopt for FDM.
 
 - Method, validation and limits: [METHOD.md](METHOD.md)

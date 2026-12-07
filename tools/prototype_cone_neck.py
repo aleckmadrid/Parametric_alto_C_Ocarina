@@ -57,6 +57,15 @@ CHAMBER_LENGTH_75_MM = 129.33  # shortcut: the chamber's length at 75 cm3, read 
 SUBHOLE_SLIDES = dict(sub1_slide_mm=7.4, sub2_slide_mm=5.7, subhole_gap_mm=2.5)
 # The holes that have a subhole, and their subholes, are sized by diameter alone: no tube inward (owner, 2026-12-05).
 NO_TUBES = dict(no_tube_holes=["L_ring", "sub1", "R_middle", "sub2"])
+# 2026-12-06: chamber trials share the same outer shell recipe, voicing settings and test subhole gap.
+CHAMBER_TRIALS = {
+    "pockets": dict(thumb_partitions=0),
+    "spencer": {},
+    "spencer-refined": dict(thumb_partition_position=0.35, thumb_partition_mm=2.6, thumb_partition_fillet_mm=3.6),
+    "spencer-wide-flanks": dict(thumb_partition_flank_per_height=0.9),
+    "patent50": dict(thumb_partition_position=0.35, thumb_partition_blocked_share=0.50),
+    "eclipse-sheet": dict(thumb_partitions=0, chamber_sheet_mm=1.6),      # a lengthwise sheet, docs/14
+}
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
@@ -168,15 +177,21 @@ def main(argv):
     parser.add_argument("--collar-rim", choices=("cut", "above", "trim", "blend"), default="above", help="a fitted collar's lower rim (see cone_neck.collar_rings)")
     parser.add_argument("--collar-plain", action="store_true", help="a flat lower rim: do not fit it to the body")
     parser.add_argument("--renders", action="store_true")
+    parser.add_argument("--chamber-trial", choices=CHAMBER_TRIALS, help="build a 75 cm³ chamber experiment with the 3.4 mm test gap")
     parser.add_argument("--no-body", action="store_true", help="only the .blend: do not build and check the body")
     args = parser.parse_args(argv)
     variant = dict(VARIANTS[args.variant])
     variant.update({k: x for k, x in (("yaw", args.yaw), ("shift", args.shift), ("thumbs", args.thumbs)) if x is not None})
     body_id = f"{BASE_ID}-{args.variant}" + ("" if args.ellipse_mm is None else f"-e{round(100 * args.ellipse_mm)}")
+    if args.chamber_trial:
+        body_id += f"-exp-{args.chamber_trial}"
     out = (args.out or ROOT / "addon_out" / body_id).resolve()
     out.mkdir(parents=True, exist_ok=True)
     params = kernel_bridge.load_params()
     preset = preset_of(variant, dict(BOWL, **{k: x for k, x in (("bowl_centre_xw_mm", args.bowl_centre), ("bowl_half_length_mm", args.bowl_half_length)) if x is not None}), args.ellipse_mm)
+    if args.chamber_trial:
+        preset.update(CHAMBER_TRIALS[args.chamber_trial], subhole_gap_mm=3.4)
+        preset.pop("no_tube_holes", None)
     base = shell_edit.base_parts(preset, 75.0, params=params, body_id=body_id, verbose=False)
     (shell, _), _ = shell_edit._uneven_of(preset, base, params)
     v = base.sizing.voicing
@@ -221,6 +236,14 @@ def main(argv):
         finished = export.read_stl(body.files["stl"])
         result["body_unexpected_failures"] = [c["name"] for c in checks_geo.unexpected_failures(body)]
         result["voicing_hash_built"] = body.voicing_hash
+        if args.chamber_trial:
+            result["chamber_trial"] = dict(name=args.chamber_trial, patches=body.info.get("thumb_patches"),
+                                           sheet=body.info.get("chamber_sheet"),
+                                           window=dict(zip(("labium", "jet", "across", "outward"),
+                                                           ([float(x) for x in f] for f in body.voicing.frame))),
+                                           air_cm3=body.air_capped_cm3,
+                                           holes=[dict(name=h.name, centre=list(h.centre), axis=list(h.axis),
+                                                       diameter_mm=h.d_mm, wall_mm=h.wall_mm) for h in body.layout.holes])
         built = {h.name: h for h in body.layout.holes}
         result["subholes_built"] = {s: dict(parent=r["parent"], slide_mm=r["slide_mm"], d_mm=built[s].d_mm, parent_d_mm=built[r["parent"]].d_mm,
                                             edge_gap_mm=r["slide_mm"] - 0.5 * built[s].d_mm - 0.5 * built[r["parent"]].d_mm,

@@ -56,6 +56,10 @@ The 1.6 mm body is the same line with `sculpt-neck-pw16` and `thumb_patch_wall_m
   - two bowls blended into the crest: one rising from the thumb hole's rim, one from the edge of the keep-out.
 
   The surface is drawn with marching tetrahedra on a 0.3 mm grid and cut from the chamber air. A note on the first attempts: column heightfields left slivers at the side walls, and surface nets left non-manifold edges.
+
+  Note, 2026-12-06: the wall's field was rewritten as a distance in millimetres: a tapered slab with a round top, joined to the chamber by a quarter-round of the flank radius. The first field measured along the body only, so it still drew 0.3 mm teeth where the wall tops rise into the side walls: on the cone-neck prefab 3 to 4 % of the walls' edges folded by more than 15°, against 0.15 % now. The flanks now land on the chamber at about 10° instead of 21°. The special grid alignment the stock wall needed is gone. A Blender test guards the smoothness (`sharp_share` in `tests/blender/test_shell_edit.py`). Still there: about 6 % of the walls' triangles are slivers (the mesher's, not visible), and a faint line where each thumb bowl meets the crest's face.
+
+  Note, 2026-12-06: `partitions.py` also cuts a lengthwise sheet (`cut_sheet`, preset key `chamber_sheet_mm`), a trial after the ECAN3 Eclipse. It is a different wall with its own record: [doc 14, sheet trial](14-chamber-experiments.md#sheet-trial-on-the-prefab).
 - **Volume** ([body.py](../ocarina_addon/body.py) `solve_cavity`):
   - The loft is held at the base's scale, the loft the shell was made on, so every deck wall stays the designed 3 mm.
   - The kernel's chamber target rises because the thin thumb bores hold less air.
@@ -91,7 +95,7 @@ On the 2 mm and 1.6 mm bodies:
   - Rays at 6,287 points of the thumb-face skin all land on the designed skin; one ray grazes the far side wall, where the surface is 0.0 mm off.
   - The round bowl is the as-built body's, except at the thumb holes' edges (the holes are smaller).
   - The back wall is never thinner than the patch wall.
-- Two defects were found by that audit and fixed: stair-stepped pocket rims (the loft's 1.4 mm triangles, now refined to about 0.35 mm), and a comb of teeth where the wall tops meet the side wall (a step in the wall's field, now continuous).
+- Two defects were found by that audit and fixed: stair-stepped pocket rims (the loft's 1.4 mm triangles, now refined to about 0.35 mm), and a comb of teeth where the wall tops meet the side wall (a step in the wall's field, now continuous). Note, 2026-12-06: the teeth were smaller, not gone; section 4 has the fix.
 
 Pictures: `addon_renders/P4-bowl-80-sculpt-neck-pw20/` and `-pw16/`. Each has the usual views, the two new cut-aways (`cut_thumb_half.png`, `cut_deck_half.png`: the body sliced through the chamber's middle and seen from inside) and `section_thumbs.png`, which crosses both walls.
 
