@@ -61,6 +61,9 @@ SHEET_BORE_CLEAR_MM = 2.0   # a thumb bore that the sheet's edge would cross get
 #                             behind a sheet, and the Ocarina of Time's sheet has an opening round R_thumb's tube)
 SHEET_PART_COVER = (0.05, 0.95)   # a thumb bore covered by a share between these is a fault
 SHEET_COLUMN_MM = 1.5       # the chamber's depth is read in columns this far apart
+DIP_RIM_MM = 3.0            # a dip (cut_sheet's dips, 2026-12-08): flat this far past the hole's edge,
+DIP_FACE_MM = (6.0, 10.0)   # its height taken from the chamber wall this far past the hole's edge (clear of its pocket),
+DIP_SLOPE = 0.6             # then rising back to the sheet at this slope (31 degrees)
 SHEET_SMOOTH_PASSES = 16    # a following sheet's height is averaged over its neighbours this many times (about 5 mm; 4 passes left 1.5 mm steps over the thumb pockets, 2026-12-07)
 
 
@@ -401,7 +404,7 @@ def cut_to_target(air, holes, labium, labium_normal, keepout_mm: float, target_m
 def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM, *, start: float = SHEET_START_MM,
               end: float = SHEET_END_MM, edge: float = SHEET_EDGE_MM, lead_deg: float = SHEET_LEAD_DEG,
               finger_share: float = SHEET_FINGER_SHARE, corner: float = SHEET_CORNER_MM, fillet: float = SHEET_FILLET_MM,
-              edge_gap: float | None = None, follow: bool = False, clear=(), lean: float = 0.0):
+              edge_gap: float | None = None, follow: bool = False, clear=(), lean: float = 0.0, dips=()):
     """The chamber air with a lengthwise sheet cut from it: a flat wall parallel to the finger deck, attached to the
     side wall on the neck's side and free on its other edges, as in the ECAN3 Eclipse. It divides the chamber by depth
     and leaves a shallow channel under the finger holes above it.
@@ -414,6 +417,9 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
     lean: with follow, the share of the depth changes by this much per mm across the body, away from the neck (the
           ECAN3 Ocarina of Time's floor: -0.0078, nearer the finger deck at its attached edge; docs/14, 2026-12-07).
     With edge_gap and follow it is the Ocarina of Time's floor (docs/14).
+    dips: (hole name, gap mm) pairs, with follow only: the sheet is brought down to gap mm over the chamber wall round
+          that hole (its face, read clear of the hole's pocket), flat over the hole and DIP_RIM_MM past it, rising back
+          at DIP_SLOPE (docs/15 step 2b, reading B, 2026-12-08). The finger share is solved before the dips.
     The sheet's height is set so that finger_share of the air over it lies on the finger side. Its volume is not
     balanced here: the loft's solve gives the air back. Returns the air (V, F) and a record; the record's "solid" is the
     sheet where the air was, as a closed mesh (V, F)."""
@@ -450,6 +456,25 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
                               np.maximum((v + u - rad * np.sqrt(2.0)) / np.sqrt(2.0), rad / np.sqrt(2.0) - u))
             p = _smax(p, -tear, min(corner, 2.0))
         return p
+
+    by_name = {h.name: h for h in holes}
+    if any(n not in by_name for n, _ in dips):
+        raise ValueError("a dip in the sheet names a hole this body does not have")
+    dip_rec = {}
+
+    def dip(G, gx, gy, floor, roof, h, gap):
+        """The sheet's heights G with the dip round hole h: gap mm (plus half the sheet) from the chamber wall."""
+        rho = np.hypot(gx[:, None] - h.centre[0], gy[None, :] - h.centre[1]) - 0.5 * h.d_mm
+        ring = (rho > DIP_FACE_MM[0]) & (rho < DIP_FACE_MM[1])
+        bottom = h.deck == "bottom"
+        wall = (floor if bottom else roof)[ring]
+        if not np.isfinite(wall).any():
+            raise ValueError(f"no chamber wall round {h.name} to bring the sheet down to")
+        face = float(np.nanmedian(wall))
+        sgn = 1.0 if bottom else -1.0
+        cap = face + sgn * (gap + 0.5 * t) + sgn * DIP_SLOPE * np.maximum(rho - DIP_RIM_MM, 0.0)
+        dip_rec[h.name] = dict(gap_mm=gap, face_z_mm=face, sheet_mid_z_over_hole_mm=face + sgn * (gap + 0.5 * t))
+        return np.minimum(G, cap) if bottom else np.maximum(G, cap)
 
     tree = meshutil.bvh(aV, aF)
     reach = float(np.max(free(aV[:, 0]))) - across_y.min()                  # from the neck-side wall to the free edge
@@ -495,10 +520,14 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
             for _ in range(SHEET_SMOOTH_PASSES):                             # the pockets' dimples and the mesh's facets ironed out
                 P = np.pad(G, 1, mode="edge")
                 G = sum(P[a:a + G.shape[0], b:b + G.shape[1]] for a in range(3) for b in range(3)) / 9.0
+            for name, gap in dips:
+                G = dip(G, gx, gy, floor, roof, by_name[name], float(gap))
             da, db = np.gradient(G, SHEET_COLUMN_MM)
             height, tilt = _bilinear(gx, gy, G), _bilinear(gx, gy, np.sqrt(1.0 + da * da + db * db))
             z = G[over]
         else:
+            if dips:
+                raise ValueError("a dip in the sheet needs chamber_sheet_follow")
             height, tilt = (lambda x, y: q + 0.0 * np.asarray(y, float)), (lambda x, y: 1.0)
         return dict(height=height, tilt=tilt, x_lo=x_lo, columns=int(over.sum()), chamber_columns=int(air_here.sum()),
                     z=float(np.median(z)), z_range=(float(np.min(z)), float(np.max(z))), above=above, below=below)
@@ -599,6 +628,7 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
                # on the finished body (checks_geo's topology check expects it)
                through_openings=sum(1 for cx, cy, rad in bays if s * (cy - labium[1]) - free(cx) + rad <= 0.0
                                     and cx - labium[0] + rad * np.sqrt(2.0) < end),
+               dips=dip_rec,
                solid=marching_tets(np.maximum(phi, -D), origin, GRID_MM))
     # the plan's count against the mesh: each hole through the sheet is one handle more on the air (one closed shell)
     handles = lambda V, F: 1 - (len(np.unique(F)) - len(F) // 2) // 2

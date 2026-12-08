@@ -78,9 +78,12 @@ def load_body(root: Path, name: str, h: float, window: dict | None = None) -> di
 
 
 def sheet_as_air(body: dict, h: float) -> np.ndarray:
-    """The sheet's voxels on the body's grid, from the solid the build wrote (<body id>_sheet.stl)."""
+    """The sheet's voxels on the body's grid, from the solid the build wrote (<body id>_sheet.stl). A duct through the
+    sheet (passages.py, 2026-12-08) gave the sheet inside it back as air: that part is air already, and a passage's own
+    wall stays."""
     fill = voxelize(body["sheet_stl"], h, box=body["box"])[0] & ~body["cav"] & ~body["bores"]
-    assert abs(fill.sum() * h ** 3 / 1000.0 / body["sheet"]["removed_cm3"] - 1.0) < 0.1, (fill.sum() * h ** 3, body["sheet"]["removed_cm3"])
+    removed = body["sheet"]["removed_cm3"] - sum(p.get("sheet_given_back_cm3", 0.0) for p in (body["sheet"].get("passages") or {}).values())
+    assert abs(fill.sum() * h ** 3 / 1000.0 / removed - 1.0) < 0.1, (fill.sum() * h ** 3, removed)
     return fill
 
 

@@ -13,6 +13,9 @@ the tubes on it, and the body cut by a plane through the tubes; pictures *-tubes
 A body with a chamber bypass (chamber_bypass, 2026-12-08) gets three more pieces, in the owner's frame: the body cut along
 the bypass through the hole's centre (the hole, the pocket or trunk, its slot or mouth), the thumb deck cut at half
 the bypass's depth (its plan from inside) and the bypass's walls alone; pictures *-bypass-cut.png and *-bypass-plan.png.
+A body with a passage through the sheet (sheet_passages, 2026-12-08) gets two more pieces per passage, in the owner's
+frame: the body cut through the hole's axis along the body and across it (the hole, the passage and the sheet);
+pictures *-passage-<hole>-along.png and *-passage-<hole>-across.png.
 The cuts are for looking only. Nothing here is read back by the add-on.
 """
 from __future__ import annotations
@@ -80,12 +83,36 @@ def build(name: str) -> Path:
     tubed = tube_pieces(body, [h for h in holes if h.get("tube_kernel_mm", 0.0) > 0.0], len(pieces) + 2, scene)
     bypass_at = len(pieces) + 2 + (2 if tubed else 0)
     bypass = bypass_pieces(body, trial.get("bypass"), folder / f"{body_id}_bypass.stl", bypass_at, scene)
+    passages_at = bypass_at + (3 if bypass else 0)
+    passage = passage_pieces(body, (trial.get("sheet") or {}).get("passages") or {}, passages_at, scene)
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 0.001
     path = folder / f"{body_id}-review.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
-    pictures(folder / f"{body_id}-review", trial, len(pieces) + 2 if tubed else None, (bypass_at, bypass) if bypass else None)
+    pictures(folder / f"{body_id}-review", trial, len(pieces) + 2 if tubed else None, (bypass_at, bypass) if bypass else None,
+             (passages_at, passage) if passage else None)
     return path
+
+
+def passage_pieces(body, passages: dict, first: int, scene) -> list:
+    """Two pieces per passage through the sheet (2026-12-08): the body cut by the vertical plane through the hole's inner
+    end along the body (the -y half, its cut face toward +y) and across it (the +x half, its cut face toward -x).
+    Returns [(hole, inner end, where the pieces are)], empty for a body without a passage."""
+    out = []
+    for name, rec in passages.items():
+        c = np.asarray(rec["inner_end"], float)
+        cuts = [(f"{first + 1 + 2 * len(out)} {name} passage, cut along the body", (-BIG, BIG, -BIG, c[1], -BIG, BIG)),
+                (f"{first + 2 + 2 * len(out)} {name} passage, cut across the body", (c[0], BIG, -BIG, BIG, -BIG, BIG))]
+        for i, (label, box) in enumerate(cuts):
+            V, F = meshutil.boolean(body, meshutil.box_local(*box), "INTERSECT")[:2]
+            ob = meshutil.object_from_arrays(label[:63], np.asarray(V, float), np.asarray(F), collection=scene.collection)
+            ob.data.transform(TO_OWNER_VIEW)
+            ob.data.set_sharp_from_angle(angle=math.radians(30.0))
+            ob.data.update()
+            ob.location.x = (first + 2 * len(out) + i) * SPACING_MM
+            ob.color = BODY_COLOR
+        out.append((name, c, first + 2 * len(out)))
+    return out
 
 
 def bypass_frame(bp: dict):
@@ -186,7 +213,7 @@ def print_poses(name: str, trial: dict, half, first: int, scene) -> None:
         ob.color = BODY_COLOR
 
 
-def pictures(stem: Path, trial: dict, tubes_at: int | None = None, bypass=None) -> None:
+def pictures(stem: Path, trial: dict, tubes_at: int | None = None, bypass=None, passage=None) -> None:
     """Check views of the saved scene (the camera is not saved). tubes_at: the place of the first tube piece, if any.
     bypass: (the place of the first bypass piece, where to look), if any."""
     scene = bpy.context.scene
@@ -214,6 +241,12 @@ def pictures(stem: Path, trial: dict, tubes_at: int | None = None, bypass=None) 
         for i, (name, normal) in enumerate((("bypass-cut", look["across"]), ("bypass-plan", look["up"]))):
             c = TO_OWNER_VIEW @ Vector(look["centre"]) + Vector(((at + i) * SPACING_MM, 0.0, 0.0))
             views.append((name, c + 400.0 * (R @ Vector(normal)), c, look["span"], (1500, 1000)))
+    if passage is not None:                              # each passage cut, seen square on its cut face
+        R = TO_OWNER_VIEW.to_3x3()
+        for hole, c, at in passage[1]:
+            for i, (side, normal) in enumerate((("along", (0.0, 1.0, 0.0)), ("across", (-1.0, 0.0, 0.0)))):
+                t = TO_OWNER_VIEW @ Vector(c + np.array([0.0, 0.0, 12.0])) + Vector(((at + i) * SPACING_MM, 0.0, 0.0))
+                views.append((f"passage-{hole}-{side}", t + 400.0 * (R @ Vector(normal)), t, 60.0, (1200, 1000)))
     for name, where, target, scale, size in views:
         shading.color_type = "MATERIAL" if name == "print-poses" else "OBJECT"     # the red faces are a material
         camera.location = where

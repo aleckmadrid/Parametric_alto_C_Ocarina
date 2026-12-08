@@ -123,18 +123,35 @@ def size_body(k, preset: dict, params: dict, v0_cm3: float, rating=None, wall_at
 
     hole_tubes_mm (code only, 2026-12-08, docs/15 step 2a, decision 23): hole name -> tube length in mm, after the ECAN3
     Eclipse. The named holes get that tube; every other hole keeps the tube rule's. Only holes change: not in the voicing
-    hash."""
+    hash.
+    sheet_passages (code only, 2026-12-08, docs/15 step 2b; ocarina_addon/passages.py): a duct's hole is sized as if it had
+    the duct's equivalent tube (passages.equivalent_tubes), then the tube is taken out of the sizing: the duct is built
+    in the chamber instead, so no tube is built or counted as plastic. Its rows keep the chimney the kernel used."""
+    from . import passages
     sz = k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=params, **kw)
-    fixed = preset.get("hole_tubes_mm")
-    if not fixed:
+    fixed = dict(preset.get("hole_tubes_mm") or {})
+    ducts = passages.equivalent_tubes(passages.specs_of(preset.get("sheet_passages"), fixed))
+    if not fixed and not ducts:
         return sz
     names = [r.name for r in sz.holes.solutions[sz.holes.floor_key]]
     bad = sorted(set(fixed) - set(names)) + sorted(n for n, t in fixed.items() if float(t) < 0.0)
     bad += sorted(set(fixed) & set(params["hole_rules"].get("no_tube_holes", ())))
+    bad += sorted(set(ducts) - set(names)) + sorted(set(ducts) & set(fixed))
     if bad:
-        raise ValueError(f"hole_tubes_mm: {', '.join(bad)} is not a hole that may take a tube of that length")
-    tubes = [float(fixed.get(n, t)) for n, t in zip(names, sz.holes.tubes_mm)]
-    return k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=params, tubes_mm=tubes, **kw)
+        raise ValueError(f"hole_tubes_mm / sheet_passages: {', '.join(bad)} is not a hole that may take a tube of that length")
+    tubes = [float(dict(fixed, **ducts).get(n, t)) for n, t in zip(names, sz.holes.tubes_mm)]
+    sz = k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=params, tubes_mm=tubes, **kw)
+    if not ducts:
+        return sz
+    tw = float(params["hole_rules"]["tube_wall_mm"])
+    phantom = sum(k.holes.tube_wall_displacement_m3(r.d_mm * 1e-3, r.tube_mm * 1e-3, tw * 1e-3)
+                  for r in sz.holes.solutions[sz.holes.floor_key] if r.name in ducts) / 1e-6       # cm3 of tube never built
+    holes = dataclasses.replace(sz.holes, tubes_mm=[0.0 if n in ducts else t for n, t in zip(names, sz.holes.tubes_mm)],
+                                tube_wall_displacement_cm3=sz.holes.tube_wall_displacement_cm3 - phantom,
+                                solutions={key: [dataclasses.replace(r, tube_mm=0.0) if r.name in ducts else r for r in rows]
+                                           for key, rows in sz.holes.solutions.items()})
+    return dataclasses.replace(sz, holes=holes, tube_plastic_cm3=sz.tube_plastic_cm3 - phantom,
+                               cavity_volume_for_mesh_cm3=sz.cavity_volume_for_mesh_cm3 - phantom / sz.volume_factor)
 
 
 CONE_WIDEN_DEFAULT_MM = 2.5    # "ellipse" cut: how far each side of the window opens at the outer face
@@ -166,7 +183,7 @@ CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen
                   "chamber_sheet_mm", "chamber_sheet_start_mm", "chamber_sheet_end_mm", "chamber_sheet_edge_mm",
                   "chamber_sheet_lead_deg", "chamber_sheet_finger_share",
                   "chamber_sheet_edge_gap_mm", "chamber_sheet_follow", "chamber_sheet_clear", "chamber_sheet_lean_per_mm", "note_offsets_cents",
-                  "hole_tubes_mm", "chamber_bypass", "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
+                  "hole_tubes_mm", "chamber_bypass", "sheet_passages", "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
 
 
 def known_keys(path=None) -> set:

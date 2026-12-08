@@ -290,15 +290,27 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                           lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share",
                           edge_gap="chamber_sheet_edge_gap_mm", lean="chamber_sheet_lean_per_mm")
 
+        # a hole's passage through the sheet (passages.py, docs/15 step 2b, 2026-12-08): a duct cut in after the sheet,
+        # a tube checked against it, or the sheet brought down near the hole. Holes and chamber only: not in the hash.
+        from . import passages
+        passage_specs = passages.specs_of(preset.get("sheet_passages"), preset.get("hole_tubes_mm"))
+
         def cut(c, vs_, air_, target):
             holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
                                              slide_max_mm=slide_max).holes
+            air0 = air_
             air_, rec = partitions.cut_sheet(air_, holes, vs_.frame[0], vs_.frame[1], float(v.keepout_inside_mm), float(sheet_mm),
                                              follow=bool(preset.get("chamber_sheet_follow")), clear=tuple(preset.get("chamber_sheet_clear") or ()),
+                                             dips=tuple((n, p["gap_mm"]) for n, p in passage_specs.items() if p["kind"] == "near"),
                                              **{a: float(preset[key]) for a, key in sheet_keys.items() if preset.get(key) is not None})
+            if passage_specs:
+                air_, rec["passages"] = passages.cut_passages(air0, air_, holes, passage_specs, tube_wall_mm=tube_wall)
+                rec["joined_passages"] = sum(1 for p in passage_specs.values() if p["kind"] != "near")
             sheet_rec.clear()
             sheet_rec.update(rec)
             return air_
+    if preset.get("sheet_passages") and sheet_mm is None:
+        raise ValueError("sheet_passages needs a chamber sheet (chamber_sheet_mm)")
     bypass_spec, bypass_rec = preset.get("chamber_bypass"), {}
     if bypass_spec:
         # a volume bypass beside one hole (bypass.py, docs/15 step 2c, 2026-12-08): walls cut from the joined air. The

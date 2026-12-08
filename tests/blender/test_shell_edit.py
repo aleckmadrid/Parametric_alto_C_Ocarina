@@ -8,6 +8,7 @@ cavity-mode step is switched off here (it has its own tests), so `cavity_mode_co
 lists of failures.
 """
 import json
+import math
 import pathlib
 import sys
 import unittest
@@ -726,3 +727,63 @@ class TestChamberBypass(unittest.TestCase):
             bypass.cut_bypass(self.air, self.holes, dict(hole="L_thumb", kind="trunk"))
         with self.assertRaisesRegex(ValueError, "does not know"):
             bypass.spec_of(dict(hole="R_thumb", kind="pocket", length_mm=10.0))
+
+
+class TestSheetPassage(unittest.TestCase):
+    """sheet_passages (ocarina_addon/passages.py, docs/15 step 2b, 2026-12-08) on a plain box of air with a flat sheet:
+    a duct is closed round its sides, open at both ends, and joins the sheet; a dip brings the sheet near the hole."""
+
+    @classmethod
+    def setUpClass(cls):
+        from types import SimpleNamespace
+        cls.box = meshutil.box_local(-40.0, 60.0, -20.0, 20.0, -15.0, 15.0)
+        plate = meshutil.box_local(-41.0, 61.0, -21.0, 10.0, 0.0, 0.8)          # a sheet from the -y wall, free edge at y = 10
+        cls.sheeted = meshutil.boolean(cls.box, plate, "DIFFERENCE")[:2]
+        cls.hole = SimpleNamespace(name="R_thumb", centre=(0.0, -5.0, -15.0), axis=(0.0, 0.0, -1.0), d_mm=8.0, deck="bottom", tube_mm=0.0)
+
+    def test_a_duct_is_closed_round_open_at_both_ends_and_joins_the_sheet(self):
+        from ocarina_addon import passages
+        specs = passages.specs_of({"R_thumb": dict(kind="duct", length_mm=16.5)})
+        air, rec = passages.cut_passages(self.box, self.sheeted, [self.hole], specs)
+        r = rec["R_thumb"]
+        rin, rout = 0.5 * r["inner_d_mm"], 0.5 * r["outer_d_mm"]
+        self.assertAlmostEqual(rin, 4.0 * math.sqrt(2.0))
+        self.assertAlmostEqual(r["sheet_from_inner_end_mm"][1], 15.8, delta=0.01)
+        self.assertAlmostEqual(r["beyond_sheet_mm"], 0.7, delta=0.01)
+        rep = meshutil.manifold_report(*air)
+        self.assertTrue(rep["manifold"] and rep["shells"] == 1)
+        tree = meshutil.bvh(*air)
+        c = np.array([0.0, -5.0, 0.0])
+        for a in np.linspace(0.0, 2 * math.pi, 8, endpoint=False):         # closed round: wall faces at rin and rout everywhere,
+            d = np.array([math.cos(a), math.sin(a), 0.0])                    # at the sheet's height too (the sheet given back inside)
+            for z in (-7.0, 0.4, 1.2):                                       # the duct ends at z = 1.5
+                hits = meshutil.ray_hits(tree, c + (0, 0, z), d, 3.0 * rout)
+                self.assertAlmostEqual(hits[0][0], rin, delta=0.15)
+                if z != 0.4:
+                    self.assertAlmostEqual(hits[1][0], rout, delta=0.15)
+            self.assertFalse(meshutil.inside(tree, c + (rout + 1.0) * d + (0, 0, 0.4)))   # joined: plastic from the wall into the sheet
+        up = meshutil.ray_hits(tree, np.array([0.0, -5.0, -14.5]), (0.0, 0.0, 1.0), 40.0)
+        self.assertAlmostEqual(up[0][0], 29.5, delta=0.05)                   # open at both ends: nothing between floor and roof
+        self.assertTrue(meshutil.inside(tree, np.array([rout + 2.0, -5.0, -7.0])))       # the air round it, under the sheet
+        with self.assertRaisesRegex(ValueError, "short of the sheet"):
+            passages.cut_passages(self.box, self.sheeted, [self.hole], passages.specs_of({"R_thumb": dict(kind="duct", length_mm=15.5)}))
+        step = meshutil.boolean(self.sheeted, meshutil.box_local(3.0, 61.0, -21.0, 10.0, 0.7, 2.0), "DIFFERENCE")[:2]
+        with self.assertRaisesRegex(ValueError, "inside the sheet at its outer radius"):       # passes on its axis, not at x > 3
+            passages.cut_passages(self.box, step, [self.hole], specs)
+
+    def test_settings_are_checked(self):
+        from ocarina_addon import passages
+        with self.assertRaisesRegex(ValueError, "needs hole_tubes_mm"):
+            passages.specs_of({"R_thumb": dict(kind="tube")})
+        with self.assertRaisesRegex(ValueError, "does not know"):
+            passages.specs_of({"R_thumb": dict(kind="near", length_mm=3.0)})
+        self.assertEqual(passages.equivalent_tubes(passages.specs_of({"R_thumb": dict(kind="duct", length_mm=19.5)})), {"R_thumb": 9.75})
+
+    def test_a_dip_brings_the_sheet_near_the_hole(self):
+        from ocarina_addon import partitions, passages
+        hole = self.hole
+        air, rec = partitions.cut_sheet(self.box, [hole], (0.0, -20.0, 0.0), (0.0, 1.0, 0.0), 1.0, 0.8, start=-30.0, end=50.0, edge=25.0,
+                                        follow=True, dips=[("R_thumb", 4.0)])
+        self.assertAlmostEqual(rec["dips"]["R_thumb"]["face_z_mm"], -15.0, delta=0.01)
+        near = passages.cut_passages(self.box, air, [hole], passages.specs_of({"R_thumb": dict(kind="near")}))[1]["R_thumb"]
+        self.assertAlmostEqual(near["gap_from_inner_end_mm"], 4.0, delta=0.4)

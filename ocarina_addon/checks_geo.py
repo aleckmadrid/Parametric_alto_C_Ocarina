@@ -956,13 +956,15 @@ def evaluate(body, m, params) -> list:
     t = m["topology"]
     n_open = len(body.layout.holes) + 2                       # holes, window, windway mouth
     through = int((body.info.get("chamber_sheet") or {}).get("through_openings", 0))   # a bay closed all round (partitions.cut_sheet)
+    # 2026-12-08: a duct or tube joined to the sheet (passages.py) bridges the shell and the sheet: one handle each
+    through += int((body.info.get("chamber_sheet") or {}).get("joined_passages", 0))
     ok = (t["manifold"] and t["shells"] == 1 and t["zero_length_edges"] == 0 and t["degenerate_faces"] == 0
           and t["self_intersections"] == 0 and t["genus"] == n_open - 1 + through)
     C.append(_check("topology", ok, t["genus"], n_open - 1 + through,
                     f"manifold {t['manifold']}, shells {t['shells']}, boundary edges {t['boundary_edges']}, non-manifold edges "
                     f"{t['nonmanifold_edges']}, zero-length edges {t['zero_length_edges']}, degenerate triangles {t['degenerate_faces']}, "
                     f"self-intersections {t['self_intersections']}, genus {t['genus']} (expected {n_open - 1 + through}: {len(body.layout.holes)} holes, "
-                    f"the window and the windway" + (f", and {through} opening through the chamber sheet" if through else "") + ")"))
+                    f"the window and the windway" + (f", and {through} opening through or passage joined to the chamber sheet" if through else "") + ")"))
 
     # ---- voicing hash and voicing numbers
     again = k.voicing.voicing_hash_of(v)

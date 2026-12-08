@@ -103,6 +103,16 @@ def _air_below(cols, top):
     return out
 
 
+def inner_end(tree, hole):
+    """The hole's inner end on this air (tree: its BVH). A thumb pocket (body.thumb_pockets) moves the chamber out along
+    the axis after the layout put the centre on the loft (on the prefab's R_thumb 4.5 mm deeper, 0.45 mm off in plan;
+    2026-12-08). The layout's centre when the air is not there."""
+    c0, axis = np.asarray(hole.centre, float), np.asarray(hole.axis, float)
+    start = c0 - 5.0 * axis
+    hit = meshutil.ray_hits(tree, start, axis, 30.0, limit=1) if meshutil.inside(tree, start) else []
+    return start + axis * hit[0][0] if hit else c0
+
+
 def cut_bypass(air, holes, raw_spec: dict, labium=None, keepout_mm: float | None = None, *, seal: bool = False):
     """The chamber air (V, F) with the bypass's walls cut from it, and a record. The record's "solid" is the plastic that
     was air, as a closed mesh. seal: close the neck or the mouth too (for the tests: the bypass's air comes out as a
@@ -113,11 +123,7 @@ def cut_bypass(air, holes, raw_spec: dict, labium=None, keepout_mm: float | None
         raise ValueError(f"chamber_bypass: no hole {spec['hole']} on this body")
     hole, kind, t, depth = by[spec["hole"]], spec["kind"], float(spec["wall_mm"]), float(spec["depth_mm"])
     c0, axis = np.asarray(hole.centre, float), np.asarray(hole.axis, float)
-    # the hole's inner end on this air: a thumb pocket (body.thumb_pockets) moves the chamber out along the axis after
-    # the layout put the centre on the loft (on the prefab's R_thumb 4.5 mm deeper, 0.45 mm off in plan; 2026-12-08)
-    tree, start_pt = meshutil.bvh(*air), c0 - 5.0 * axis
-    hit = meshutil.ray_hits(tree, start_pt, axis, 30.0, limit=1) if meshutil.inside(tree, start_pt) else []
-    c = start_pt + axis * hit[0][0] if hit else c0
+    c = inner_end(meshutil.bvh(*air), hole)
     r = 0.5 * float(hole.d_mm)
     up = np.array([0.0, 0.0, 1.0 if axis[2] < 0.0 else -1.0])          # into the chamber
     th = math.radians(float(spec["direction_deg"]))

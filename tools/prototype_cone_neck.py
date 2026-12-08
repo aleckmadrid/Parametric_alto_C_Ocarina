@@ -106,6 +106,17 @@ CHAMBER_TRIALS["bypass-pocket2"] = dict(CHAMBER_TRIALS["pockets"], chamber_bypas
     hole="R_thumb", kind="pocket", air_cm3=1.9, width_mm=14.0, depth_mm=10.0, neck_mm=[4.0, 3.0]))
 CHAMBER_TRIALS["bypass-trunk35"] = dict(CHAMBER_TRIALS["pockets"], chamber_bypass=dict(
     hole="R_thumb", kind="trunk", length_mm=35.0, depth_mm=9.0))
+# The right thumb through the floor (docs/15 step 2b, 2026-12-08), on oot-floor at 63.8 cm³ (build with --volume 63.8).
+# Each passage runs from the hole's inner end through the floor and about 0.65 mm past its far face all round its outer
+# radius: the floor leans, so its far face along R_thumb's axis is 18.85 mm on its axis but up to 20.9 mm at the tube's
+# outer radius (8.75 mm) and up to 21.3 mm at the duct's (10.74 mm). A first try at 19.5 mm (0.65 mm past the face on the
+# axis) left the tube's end inside the floor on one side. The real Ocarina of Time's duct is 9.6 mm (its floor is nearer
+# the hole; 1a.md). Holes and chamber only: not in the voicing hash.
+DUCT_MM, TUBE_MM = 22.0, 21.5
+CHAMBER_TRIALS["oot-floor-rthumb-tube"] = dict(CHAMBER_TRIALS["oot-floor"], sheet_passages={"R_thumb": dict(kind="duct", length_mm=DUCT_MM)})
+CHAMBER_TRIALS["oot-floor-rthumb-collar"] = dict(CHAMBER_TRIALS["oot-floor"], sheet_passages={"R_thumb": dict(kind="near", gap_mm=4.0)})
+CHAMBER_TRIALS["oot-floor-rthumb-narrow"] = dict(CHAMBER_TRIALS["oot-floor"], hole_tubes_mm={"R_thumb": TUBE_MM},
+                                                 sheet_passages={"R_thumb": dict(kind="tube")})
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 

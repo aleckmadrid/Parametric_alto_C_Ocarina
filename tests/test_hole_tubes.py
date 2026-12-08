@@ -43,7 +43,22 @@ class TestHoleTubes(unittest.TestCase):
             presets.size_body(self.k, {"hole_tubes_mm": {"sub1": 8.0}}, P, 75.0)
 
     def test_the_key_is_known(self):
-        presets.check_override_keys(["hole_tubes_mm"])
+        presets.check_override_keys(["hole_tubes_mm", "sheet_passages"])
+
+    def test_a_duct_sizes_its_hole_with_the_equivalent_tube_and_builds_none(self):
+        """sheet_passages kind duct (2026-12-08): the hole is sized as with a tube of length / area_ratio; no tube is left."""
+        P = presets.params_for({"no_tube_holes": []}, self.P)
+        duct = presets.size_body(self.k, {"sheet_passages": {"R_thumb": dict(kind="duct", length_mm=19.5)}}, P, 75.0)
+        same = presets.size_body(self.k, {"hole_tubes_mm": {"R_thumb": 9.75}}, P, 75.0)
+        plain = presets.size_body(self.k, {}, P, 75.0)
+        a, b = self.rows(duct), self.rows(same)
+        self.assertAlmostEqual(a["R_thumb"].d_mm, b["R_thumb"].d_mm, places=9)
+        self.assertEqual(a["R_thumb"].tube_mm, 0.0)
+        self.assertAlmostEqual(a["R_thumb"].chimney_mm, b["R_thumb"].chimney_mm, places=9)
+        self.assertAlmostEqual(duct.tube_plastic_cm3, plain.tube_plastic_cm3, places=6)
+        self.assertAlmostEqual(duct.cavity_volume_for_mesh_cm3 - same.cavity_volume_for_mesh_cm3, plain.tube_plastic_cm3 - same.tube_plastic_cm3, places=6)
+        with self.assertRaises(ValueError):                              # a duct and a tube on one hole
+            presets.size_body(self.k, {"hole_tubes_mm": {"R_thumb": 9.0}, "sheet_passages": {"R_thumb": dict(kind="duct", length_mm=19.5)}}, P, 75.0)
 
 
 if __name__ == "__main__":
