@@ -189,7 +189,7 @@ python -m unittest discover -s tests
 ```
 
 ```bash
-"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python tests/run_blender_tests.py
+"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python-exit-code 1 --python tests/run_blender_tests.py
 ```
 
 ```bash

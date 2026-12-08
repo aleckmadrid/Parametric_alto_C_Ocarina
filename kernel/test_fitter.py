@@ -772,9 +772,16 @@ class TestCalibrationFile(TmpDirTest):
         self.assertTrue(any("R_ring" in w for w in info["warnings"]))
 
     def test_fixed_tubes_can_be_passed_to_stage3(self):
-        round1 = sizing.size_body(65.0)
+        # Round 1 as it was printed under the 3.0 mm floor: tubes on sub1 and sub2. Under today's 2.0 mm floor the
+        # sizing would choose none, so a tube here can only be the one passed in (2026-12-07; with round 1 sized at
+        # 2.0 mm both lists were all zero and the test passed without the argument).
+        p3 = copy.deepcopy(P)
+        p3["constraints"]["hole_min_d_mm"] = 3.0
+        round1 = sizing.size_body(65.0, params=p3)
+        self.assertEqual(sum(t > 0 for t in round1.holes.tubes_mm), 2)
+        self.assertFalse(any(cal_mod.size_body_from_calibration(self.cal, 65.0, shape="P0", params=P)[0].holes.tubes_mm))
         body, info = cal_mod.size_body_from_calibration(self.cal, 65.0, shape="P0", params=P, tubes_mm=round1.holes.tubes_mm)
-        self.assertEqual(body.holes.tubes_mm, round1.holes.tubes_mm)
+        self.assertEqual(list(body.holes.tubes_mm), list(round1.holes.tubes_mm))
 
     def test_stage3_sizing_known_hash_keeps_the_window(self):
         v0 = 80.0

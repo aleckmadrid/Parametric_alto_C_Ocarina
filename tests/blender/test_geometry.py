@@ -308,6 +308,12 @@ class TestInwardTubes(unittest.TestCase):
 
 
 class TestStages(unittest.TestCase):
+    CAL = ROOT / "calibration" / "synthetic-fitted-constants.toml"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.st = stages.run_stage3(TMP / "stage3", cls.CAL, renders=False, params=P, root=TMP, only=["P0-65-r2"])
+
     def test_stage_lists_of_the_plan(self):
         self.assertEqual([b[2] for b in stages.STAGE2_BODIES],
                          ["P0-65", "P0-80", "P0-95", "P1-80", "P2-80", "P4-80", "P0-80-b", "P0-80-c"])
@@ -317,8 +323,8 @@ class TestStages(unittest.TestCase):
         self.assertEqual(len(stages.STAGE3_BODIES), 7)
 
     def test_stage3_keeps_the_round_1_tubes_and_positions(self):
-        cal_path = ROOT / "calibration" / "synthetic-fitted-constants.toml"
-        st = stages.run_stage3(TMP / "stage3", cal_path, renders=False, params=P, root=TMP, only=["P0-65-r2"])
+        cal_path, st = self.CAL, self.st
+        self.assertTrue(st.ok)
         self.assertEqual(len(st.items), 1)
         it = st.items[0]
         self.assertIsNotNone(it.body, it.error)
@@ -350,6 +356,56 @@ class TestStages(unittest.TestCase):
         self.assertIn("Round-hole verdict", text)
         m = K.measurements.load_measurement(TMP / "stage3" / "P0-65-r2" / "P0-65-r2_measurement.toml", allow_incomplete=True)
         self.assertEqual(m.voicing_hash, b.voicing_hash)
+
+    def test_a_failure_after_the_build_fails_the_stage_and_the_next_body_still_runs(self):
+        # Until 2026-12-07 a measurement template that could not be written left the stage "OK" with exit code 0: the
+        # body existed and its geometry had no failure. Two jobs, the body of the run above handed to both; the first
+        # template write raises.
+        from unittest import mock
+        out = TMP / "stage3-template-error"
+        (out / "P0-65-r2").mkdir(parents=True)
+        write, calls = K.measurements.write_measurement_file, []
+
+        def failing_once(path, *a, **kw):
+            calls.append(path)
+            if len(calls) == 1:
+                raise OSError("disk full")
+            return write(path, *a, **kw)
+
+        with mock.patch.object(stages, "STAGE3_BODIES", [("P0", 65.0, True), ("P0", 65.0, True)]), \
+                mock.patch.object(stages.api, "build_checked_body", return_value=self.st.items[0].body), \
+                mock.patch.object(K.measurements, "write_measurement_file", failing_once):
+            st = stages.run_stage3(out, self.CAL, renders=False, params=P, root=TMP)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual([it.failed for it in st.items], [True, False])
+        self.assertIsNotNone(st.items[0].body)
+        self.assertEqual(st.items[0].error, "OSError: disk full")
+        self.assertFalse(st.ok)
+        self.assertEqual(st.exit_code, 1)
+        text = st.report_path.read_text(encoding="utf-8")
+        self.assertIn("**P0-65-r2: a step after the build failed.** OSError: disk full", text)
+        self.assertIn("1 of 2 bodies have no unexpected failure", text)
+
+
+class TestPrintPoseRule(unittest.TestCase):
+    """tools/print_pose_study.py (docs/14): which faces hang. The study's areas (hand-over decisions 17 and 20) rest on
+    this rule; the body-wide numbers need the trial builds and are not tested."""
+
+    def test_a_face_hangs_past_47_degrees_from_vertical(self):
+        from tools import print_pose_study as pose
+        V = np.array([(0, 0, 0), (2, 0, 0), (0, 3, 0)], float)
+        centre, normal, area = pose.face_geometry(V, np.array([(0, 2, 1), (0, 1, 2)]))      # facing -z, then +z
+        self.assertTrue(np.allclose(normal, [(0, 0, -1), (0, 0, 1)]) and np.allclose(area, 3.0) and np.allclose(centre[0], (2 / 3, 1, 0)))
+        up = np.array([0.0, 0.0, 1.0])
+        tilt = lambda deg: np.array([math.cos(math.radians(deg)), 0.0, -math.sin(math.radians(deg))])   # this far past vertical
+        normals = np.array([normal[0], normal[1], tilt(0.0), tilt(45.0), tilt(50.0)])
+        self.assertEqual(pose.hanging(normals, up).tolist(), [True, False, False, False, True])   # 45 degrees prints, 50 hangs
+        frame = dict(jet=np.array([0.3, -1.0, 0.2]))
+        self.assertTrue(np.allclose(pose.up_vector(frame, 0.0), (1, 0, 0)))                    # upright: the tail end up
+        lean = pose.up_vector(frame, 24.0)
+        self.assertAlmostEqual(float(np.linalg.norm(lean)), 1.0)
+        self.assertAlmostEqual(math.degrees(math.acos(lean[0])), 24.0)
+        self.assertLess(lean[1], 0.0)                                                          # leaned toward the mouth end
 
 
 class TestEllipseWindowCut(unittest.TestCase):

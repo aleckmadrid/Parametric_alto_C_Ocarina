@@ -538,6 +538,27 @@ class TestThumbPatch(unittest.TestCase):
             partitions.cut_to_target(pocketed, self.base.layout.holes, vs.frame[0], -np.asarray(vs.frame[3], float),
                                      v.keepout_inside_mm, target, underside_deg=10.0)
 
+    def test_the_printable_wall_blocks_its_fixed_share(self):
+        """The trial "spencer-printable" (docs/14, hand-over decision 17): the ramped underside with
+        thumb_partition_blocked_share. Each wall is solved to its share of the section; the volume is not balanced."""
+        from ocarina_addon import partitions
+        L, F, vs, v = np.asarray(self.base.cavity.V, float), self.base.cavity.F, self.base.voicing, self.base.sizing.voicing
+        pocketed = meshutil.boolean((self.V, F), vs.pocket, "UNION")[:2]
+        target = meshutil.volume(*meshutil.boolean((L, F), vs.pocket, "UNION")[:2])
+        cut = lambda share: partitions.cut_to_target(pocketed, self.base.layout.holes, vs.frame[0], -np.asarray(vs.frame[3], float),
+                                                     v.keepout_inside_mm, target, underside_deg=45.0, blocked_share=share)
+        (V, G), rec = cut(0.20)
+        self.assertTrue(meshutil.manifold_report(V, G)["manifold"] and rec["crossings"] == 0)
+        self.assertIsNone(rec["beta"])                                       # no height shared by both walls
+        self.assertEqual((rec["target_blocked_share"], rec["underside_deg"]), (0.20, 45.0))
+        self.assertEqual(len(rec["walls"]), 2)
+        for n, w in rec["walls"].items():
+            self.assertGreaterEqual(w["blocked_share"], 0.20, n)
+            self.assertLessEqual(w["blocked_share"], 0.21, n)
+        self.assertLess(meshutil.volume(V, G), meshutil.volume(*pocketed))   # the walls took air and nothing gave it back
+        with self.assertRaisesRegex(ValueError, "blocked share"):
+            cut(1.0)
+
     def test_the_floor_follows_the_chamber_and_clears_a_named_thumb(self):
         """chamber_sheet_follow, _edge_gap_mm, _clear: the Ocarina of Time's floor (docs/14)."""
         from ocarina_addon import partitions

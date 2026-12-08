@@ -61,7 +61,8 @@ class Item:
 
     @property
     def failed(self) -> bool:
-        return self.body is None or bool(self.unexpected)
+        # an error with a body: a step after the build raised (the measurement template, the body report), 2026-12-07
+        return self.body is None or bool(self.error) or bool(self.unexpected)
 
 
 @dataclass
@@ -130,7 +131,7 @@ def _run(stage: Stage, jobs, body_report_dir, render_root, renders: bool, only=N
         except Exception as exc:                       # noqa: BLE001 - one body must not stop the stage
             traceback.print_exc()
             item.error = f"{type(exc).__name__}: {exc}"
-            print(f"[stage {stage.number}] {item.body_id}: BUILD FAILED: {item.error}", flush=True)
+            print(f"[stage {stage.number}] {item.body_id}: {'BUILD FAILED' if item.body is None else 'FAILED AFTER THE BUILD'}: {item.error}", flush=True)
         item.seconds = time.time() - t0
     stage.seconds = time.time() - t_stage
     stage.report_path.parent.mkdir(parents=True, exist_ok=True)

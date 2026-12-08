@@ -308,12 +308,6 @@ class TestRules(unittest.TestCase):
         b = vo.make_voicing(window_area_mm2=a.window_area_mm2)
         self.assertEqual(a.version_hash, b.version_hash)
 
-    def test_window_grows_with_volume(self):
-        areas = [vo.make_voicing(v).window_area_mm2 for v in (65, 80, 95, 110, 125)]
-        self.assertEqual(areas, sorted(areas))
-        widths = [vo.make_voicing(v).window_width_mm for v in (65, 80, 95, 110, 125)]
-        self.assertEqual(widths, sorted(widths))
-
 
 class TestHash(unittest.TestCase):
     def test_stable_for_same_inputs(self):

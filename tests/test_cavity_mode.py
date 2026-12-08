@@ -79,11 +79,13 @@ class TestSolver(unittest.TestCase):
 
     def test_a_cell_joined_only_at_an_edge_is_left_out(self):
         # a rounded hole rim left such cells on a 1.5 mm grid, and each one read as a second zero mode ("0 Hz")
-        m = np.zeros((62, 24, 18), dtype=bool)
-        m[:60] = True
-        m[61, 0, 0] = True                               # touches the box at an edge only, not at a face
-        f, _, _ = solver.modes_of_mask(m, 1.0, k=2, c=C)
+        m = np.zeros((61, 25, 18), dtype=bool)
+        m[:60, :24] = True
+        m[60, 24, 0] = True                              # touches the box cell (59, 23, 0) along an edge, at no face
+        f, _, idx = solver.modes_of_mask(m, 1.0, k=2, c=C)
         self.assertAlmostEqual(f[0] / (C / (2 * 0.060)), 1.0, delta=5e-4)
+        self.assertEqual(idx[60, 24, 0], -1)             # left out of the solve (it would be in with edge connectivity)
+        self.assertEqual(int((idx >= 0).sum()), 60 * 24 * 18)
 
     def test_sphere_is_one_percent_low(self):
         r, h = 20.0, 1.0                                 # the tool's self-test uses 25 mm and finds -1.0 %
@@ -107,6 +109,19 @@ class TestSolver(unittest.TestCase):
             self.assertEqual([g["grid_mm"] for g in res["grids"]], [1.5, 3.0])
             self.assertAlmostEqual(res["voxel_cm3"], 56.7, delta=1e-6)
 
+    def test_voxelize_on_a_grid_shared_with_another_mesh(self):
+        # box=(lo, hi): the chamber studies lay a sheet's solid over the air's own grid (tools/chamber_sheet_network.py)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = pathlib.Path(tmp) / "box.stl"
+            write_box_stl(p, 4.0, 3.0, 2.0)                                  # from the origin
+            lo, hi = np.array([-2.0, -2.0, -3.0]), np.array([5.0, 4.0, 3.0])   # the other mesh's bounds: a 7 x 6 x 6 grid
+            mask, volume, _ = solver.voxelize(p, 1.0, box=(lo, hi))
+            self.assertEqual(mask.shape, (7, 6, 6))
+            self.assertAlmostEqual(volume, 24.0, delta=1e-9)                 # the mesh's own volume, whatever the grid
+            want = np.zeros((7, 6, 6), dtype=bool)
+            want[2:6, 2:5, 3:5] = True                                       # centres x 0.5..3.5, y 0.5..2.5, z 0.5..1.5
+            self.assertTrue((mask == want).all())
+
     def test_the_tool_uses_the_same_functions(self):
         """tools/cavity_modes_fd.py must import the method from the add-on's solver file, not carry a copy."""
         text = (ROOT / "tools" / "cavity_modes_fd.py").read_text(encoding="utf-8")
@@ -116,10 +131,18 @@ class TestSolver(unittest.TestCase):
 
 
 class TestRunInASecondProcess(unittest.TestCase):
-    def test_run_on_a_box(self):
-        exe, note = cavity_mode.find_python(refresh=True)
+    def setUp(self):
+        # find_python never offers the interpreter it runs in (inside Blender that one has no scipy). Run from the
+        # project's .venv, that left only the system Python and both tests skipped. When this interpreter has numpy and
+        # scipy it is the solver's Python here; otherwise the search decides, and a skip says why (2026-12-07).
+        self.addCleanup(setattr, cavity_mode, "_python", cavity_mode._python)
+        if solver is not None:
+            cavity_mode._python = (sys.executable, "")
+        exe, note = cavity_mode.find_python(refresh=solver is None)
         if exe is None:
             self.skipTest(note)
+
+    def test_run_on_a_box(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = pathlib.Path(tmp) / "box_air_capped.stl"
             write_box_stl(p, 120.0, 30.0, 24.0)
@@ -133,9 +156,6 @@ class TestRunInASecondProcess(unittest.TestCase):
             self.assertEqual(res["grid_mm"], cavity_mode.GRIDS_MM[0])
 
     def test_a_broken_file_is_reported(self):
-        exe, note = cavity_mode.find_python()
-        if exe is None:
-            self.skipTest(note)
         with tempfile.TemporaryDirectory() as tmp:
             p = pathlib.Path(tmp) / "broken_air_capped.stl"
             p.write_bytes(b"not an stl")

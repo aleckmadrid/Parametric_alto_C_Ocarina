@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 addon_out/
 dist/
+# temporary inbox of review blends for the owner (copies; the originals stay in addon_out/)
+owner_review/
 
 # ECAN3 analysis: third-party STLs and large voxel caches stay local
 Analizes_ocarinas/ECAN3_experimental/models/*.stl

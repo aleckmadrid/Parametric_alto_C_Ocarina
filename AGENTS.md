@@ -10,16 +10,17 @@ Read [prompts/handover.md](prompts/handover.md) first: current state, next steps
 - The drive is exFAT: macOS writes `._*` side files (git-ignored) and git prints harmless "non-monotonic index" errors. Add `2>/dev/null` to git commands.
 - zsh does not split unquoted variables; use `${=var}`.
 
-Tests (about 20 minutes in all; the Blender suite is about 15):
+Tests (about 20 minutes in all; the Blender suite is about 15). `.venv/bin/python tools/run_tests.py` runs all five and prints one table:
 
 ```bash
 (cd kernel && ../.venv/bin/python -m unittest discover -s .)
 .venv/bin/python -m unittest discover -s tests
-OCARINA_PYTHON=$PWD/.venv/bin/python blender -b --factory-startup --python tests/run_blender_tests.py
+.venv/bin/python -m unittest discover -s Analizes_ocarinas/ECAN3_experimental/tools
+OCARINA_PYTHON=$PWD/.venv/bin/python blender -b --factory-startup --python-exit-code 1 --python tests/run_blender_tests.py
 BLENDER=/opt/homebrew/bin/blender .venv/bin/python -m unittest discover -s tests/extension
 ```
 
-`tools/run_tests.py` defaults to a Windows path; set `BLENDER=/opt/homebrew/bin/blender` to use it.
+Keep `--python-exit-code 1` on any Blender command whose exit status is read: without it Blender exits 0 when the script crashes.
 
 ## Where things go
 

@@ -75,7 +75,10 @@ class TestStage2Report(unittest.TestCase):
             self.assertAlmostEqual(a1, a2, delta=1.0, msg=f"{v0}: window area (doc 04 rounds 46.5 to 47)")
             for col, name, tol in ((2, "windway", 0.05), (3, "sub2", 0.05), (4, "D6 thumb", 0.05), (5, "E6 thumb", 0.05),
                                    (6, "P0 length", 0.5), (7, "area ratio", 0.0005)):
-                for got, exp in zip(numbers(row[col]), numbers(want[col])):
+                got_all, exp_all = numbers(row[col]), numbers(want[col])
+                self.assertTrue(exp_all, f"{v0} cm3: {name}: doc 04 has no number")
+                self.assertEqual(len(got_all), len(exp_all), f"{v0} cm3: {name}: {row[col]!r} against {want[col]!r}")   # zip() alone passed a blank cell
+                for got, exp in zip(got_all, exp_all):
                     self.assertAlmostEqual(got, exp, delta=tol, msg=f"{v0} cm3: {name}")
 
     def test_three_separate_blocks_and_no_unexpected_failure(self):

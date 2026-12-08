@@ -139,7 +139,7 @@ def pictures(stem: Path, trial: dict) -> None:
 
 if __name__ == "__main__":
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    for bad in [n for n in names if n not in CHAMBER_TRIALS]:
+    for bad in [n for n in names if n.rpartition("-v")[0] not in CHAMBER_TRIALS and n not in CHAMBER_TRIALS]:   # NAME-v638: built with --volume 63.8
         raise SystemExit(f"unknown chamber trial {bad!r}; one of {', '.join(CHAMBER_TRIALS)}")
     for n in names or ["eclipse-sheet"]:
         print(f"wrote {build(n)}")

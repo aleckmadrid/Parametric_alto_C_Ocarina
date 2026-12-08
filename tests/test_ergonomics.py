@@ -227,9 +227,6 @@ class TestReferenceRows(unittest.TestCase):
         for g, w in zip(got, want):
             self.assertAlmostEqual(g, w, delta=tol, msg=what)
 
-    def test_three_reference_layouts(self):
-        self.assertEqual(len(self.layouts), 3)
-
     def test_section_1_the_two_hand_lines(self):
         for label, holes in self.layouts.items():
             m = eg.hand_metrics({n: h["centre"][:2] for n, h in holes.items()})

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import pathlib
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -27,7 +28,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ADDON = ROOT / "ocarina_addon"
-DEFAULT_BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
+DEFAULT_BLENDER = shutil.which("blender") or r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe"
 sys.path.insert(0, str(ROOT))
 from ocarina_addon import kernel_bridge  # noqa: E402  (standard library only)
 

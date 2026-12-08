@@ -32,11 +32,15 @@ BLENDER = os.environ.get("BLENDER", pack_extension.DEFAULT_BLENDER)
 
 
 def real_profile() -> pathlib.Path:
-    """The owner's own Blender 5.1 user folder (it must stay untouched)."""
+    """The owner's own Blender user folder, every version in it (it must stay untouched). Until 2026-12-07 this was
+    the 5.1 folder at its Windows or Linux place: on macOS it named a folder that does not exist and the check compared
+    two empty listings."""
     base = os.environ.get("APPDATA")
     if base:
-        return pathlib.Path(base) / "Blender Foundation" / "Blender" / "5.1"
-    return pathlib.Path.home() / ".config" / "blender" / "5.1"
+        return pathlib.Path(base) / "Blender Foundation" / "Blender"
+    if sys.platform == "darwin":
+        return pathlib.Path.home() / "Library" / "Application Support" / "Blender"
+    return pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or pathlib.Path.home() / ".config") / "blender"
 
 
 def listing(folder: pathlib.Path) -> dict:
@@ -135,8 +139,12 @@ class TestExtensionInstall(unittest.TestCase):
         self.assertAlmostEqual(r["cavity_mode"], 2.24, delta=0.05)
 
     def test_the_owners_profile_is_untouched(self):
-        self.assertEqual(self.before, self.after)
-        self.assertFalse((real_profile() / "extensions" / "user_default" / "parametric_ocarina").exists())
+        # The owner may have the extension installed: only a change counts (a Blender left open may write its own files
+        # during the run and fail this; close it and run again).
+        if not self.before:
+            self.skipTest(f"no Blender user folder at {real_profile()}: nothing to compare")
+        changed = sorted(k for k in set(self.before) | set(self.after) if self.before.get(k) != self.after.get(k))
+        self.assertEqual(changed, [])
 
 
 if __name__ == "__main__":

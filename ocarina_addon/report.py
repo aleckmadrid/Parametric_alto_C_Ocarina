@@ -422,7 +422,8 @@ def stage_report(stage) -> str:
 
     # ---- the three blocks
     out += ["", "## Unexpected failures", ""]
-    lines = [f"- **{it.body_id}: the build failed.** {it.error}" for it in broken]
+    lines = [f"- **{it.body_id}: {'the build failed' if it.body is None else 'a step after the build failed'}.** {it.error}"
+             for it in stage.items if it.body is None or it.error]
     lines += [f"- **{it.body_id}** `{c['name']}`: {c['message']}" for it in built for c in check_blocks(it.body.checks)["unexpected"]]
     out += lines or ["None."]
     if stage.number == 3 and any(c["name"] == "hole_spacing" for it in built for c in check_blocks(it.body.checks)["unexpected"]):
