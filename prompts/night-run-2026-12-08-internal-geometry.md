@@ -1,6 +1,6 @@
 # Night run of 2026-12-08: internal geometry (doc 15), unattended
 
-**History (2026-12-08): this run was carried out on 2026-12-08, 00:15 to about 05:00.** Its result is the [morning report](../docs/generated/night-run-2026-12-08.md); the state after it is in [handover.md](handover.md). Do not run this file again.
+**History (2026-12-08): this run was carried out on 2026-12-08, 00:15 to 04:35.** Its result is the [morning report](../docs/generated/night-run-2026-12-08.md); the state after it is in [handover.md](handover.md). Do not run this file again.
 
 Written 2026-12-07, extended 2026-12-08. The owner approved this plan on both days. Paste this file's path into one Fable session at effort **high** and let it run. Nobody answers questions during the night: never stop to ask. When something is unclear, take the safer reading, write down what you chose, and go on.
 
