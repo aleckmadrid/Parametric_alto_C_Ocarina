@@ -555,6 +555,12 @@ class TestThumbPatch(unittest.TestCase):
         self.assertNotIn("R_thumb", rec["holes_over"])
         self.assertGreaterEqual(rec["holes_over"]["L_thumb"]["share_of_bore"], partitions.SHEET_PART_COVER[1])
         self.assertGreaterEqual(rec["to_labium_mm"], v.keepout_inside_mm)
+        # chamber_sheet_lean_per_mm: the floor leans across the body and still divides the air as asked
+        lean = partitions.cut_sheet(pocketed, self.base.layout.holes, vs.frame[0], vs.frame[1], v.keepout_inside_mm, 0.8, start=-30.0,
+                                    end=50.0, edge_gap=7.5, follow=True, finger_share=0.43, clear=("R_thumb",), lean=-0.0078)[1]
+        self.assertGreater(lean["z_range_mm"][1] - lean["z_range_mm"][0], rec["z_range_mm"][1] - rec["z_range_mm"][0] + 1.0)
+        self.assertAlmostEqual(lean["finger_side_share"], 0.43, delta=0.01)
+        self.assertEqual(lean["crossings"], 0)
 
     def test_a_pocket_leaves_the_window_bowl_its_plastic(self):
         from types import SimpleNamespace

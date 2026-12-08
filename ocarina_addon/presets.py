@@ -146,7 +146,7 @@ CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen
                   "thumb_partition_underside_deg",
                   "chamber_sheet_mm", "chamber_sheet_start_mm", "chamber_sheet_end_mm", "chamber_sheet_edge_mm",
                   "chamber_sheet_lead_deg", "chamber_sheet_finger_share",
-                  "chamber_sheet_edge_gap_mm", "chamber_sheet_follow", "chamber_sheet_clear", "note_offsets_cents",
+                  "chamber_sheet_edge_gap_mm", "chamber_sheet_follow", "chamber_sheet_clear", "chamber_sheet_lean_per_mm", "note_offsets_cents",
                   "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
 
 

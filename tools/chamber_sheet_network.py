@@ -98,9 +98,9 @@ def scale(body: dict, net, window_g: float, order: list, c: float) -> list:
     return rows
 
 
-def run(root: Path, name: str, h: float, cell: float, order: list, targets: list, c: float) -> dict:
+def run(root: Path, name: str, h: float, cell: float, order: list, targets: list, c: float, control: str = "pockets") -> dict:
     """The record keeps the keys "sheet" (the trial body) and "sheet_removed" whatever the trial is."""
-    control = load_body(root, "pockets", h)
+    control = load_body(root, control, h)
     sheet = load_body(root, name, h, control["window_record"])               # every trial has the same voicing
     fill = sheet_as_air(sheet, h) if sheet["sheet"] else np.zeros_like(sheet["cav"])
     nets = dict(pockets=(control, network(control, control["cav"], h, cell)), sheet=(sheet, network(sheet, sheet["cav"], h, cell)))
@@ -124,6 +124,7 @@ def main(argv=None) -> int:
     parser.add_argument("--root", type=Path, default=ROOT / "addon_out", help="parent folder of the two trial builds")
     parser.add_argument("--grid", nargs="+", default=["0.8:3", "0.4:2"], help="voxel:cell sizes in mm")
     parser.add_argument("--body", default="eclipse-sheet", help="the chamber trial to compare with the control")
+    parser.add_argument("--control", default="pockets", help="the plain body to compare with (pockets-v638 for a 63.8 cm³ trial)")
     parser.add_argument("--out", type=Path, help="default: <body>-network.json in addon_out/chamber-experiments-2026-12-06/")
     args = parser.parse_args(argv)
     args.out = args.out or ROOT / "addon_out" / "chamber-experiments-2026-12-06" / f"{'sheet' if args.body == 'eclipse-sheet' else args.body}-network.json"
@@ -135,7 +136,7 @@ def main(argv=None) -> int:
     result = dict(synthetic=True, body=args.body, notes=notes, targets_hz=targets, opening_order=order, k_hole=K_HOLE, attach_mm=ATTACH_MM, grids=[])
     for grid in args.grid:
         h, cell = (float(x) for x in grid.split(":"))
-        r = run(args.root, args.body, h, cell, order, targets, c)
+        r = run(args.root, args.body, h, cell, order, targets, c, args.control)
         result["grids"].append(r)
         first = {name: [row["modes_hz"][0] for row in b["scale"]] for name, b in r["bodies"].items()}
         nxt = {name: [row["modes_hz"][1] for row in b["scale"]] for name, b in r["bodies"].items()}

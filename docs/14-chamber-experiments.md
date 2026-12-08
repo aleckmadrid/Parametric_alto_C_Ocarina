@@ -315,12 +315,69 @@ The network (cents, two grids). The last column is the study's figure for the re
 | F6 | L_pinky | −10 / −9 | +14 / +15 | −63 (their F6 hole is the right thumb, through the tube) |
 
 - **Result:** by this model the floor makes A4 about 40 cents flat and B5 to D6 32 to 43 cents flat against the control. That is about twice the Eclipse sheet's effect.
-- **It behaves like the real floor at the low end and in the upper middle,** less strongly: A4 −18 against −46, D6 −9 against −20. The plastic alone would raise every note by 23 cents; the air having to pass round the floor takes back more than that.
+- *(2026-12-07, later: superseded. Under one analysis for both, it does not; see [the equal analysis](#the-same-analysis-on-the-ecan3-ocarina-of-time-and-on-our-floor).)* **It behaves like the real floor at the low end and in the upper middle,** less strongly: A4 −18 against −46, D6 −9 against −20. The plastic alone would raise every note by 23 cents; the air having to pass round the floor takes back more than that.
 - **It does not at the top.** Their top note opens the right thumb through a tube in the floor. Ours opens the left pinky, in front of the floor.
 - **A4 cannot be put right by the holes.** It has none: only a smaller chamber or a larger window raises it. The window is voicing and was not touched. About 3.5 cm³ less air would raise it by 40 cents (pitch goes with the square root of the volume); not built.
 - **Limits:** as for the sheet. On the 0.8 mm grid the floor is one cell thick; the two grids agree within 3 cents, so it does not leak there.
 
 [Floor network results](../addon_checks/chamber-experiments-2026-12-06/oot-floor-network.json) · [Build report](../addon_checks/chamber-experiments-2026-12-06/P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor.md)
+
+### The floor at the Ocarina of Time's own volume (63.8 cm³), 2026-12-07
+
+The 75 cm³ floor sits in a chamber 18% larger than the ECAN3 Ocarina of Time's (63.8 cm³). The owner asked for the like-for-like trial. `--volume 63.8` builds the same recipe at that volume, the floor's ends scaled with the body's length, with its own plain control.
+
+- **A new voicing, never reviewed or measured.** The kernel sizes the window from the volume: 8.89 × 7.18 mm, hash `5d6c7fc27fa2` (the prefab: `ee4d2058d0a3`). The owner approved this for the trial on 2026-12-07.
+- **Result: the floor does the same at this size.** Against its own control (0.8 / 0.4 mm grid): A4 −39 / −38 cents, B4 to A5 −6 to −18, B5 −33 / −30, C6 −38 / −36, D6 −29 / −27, E6 and F6 −7 to −9. At 75 cm³ these were −41 / −40, −6 to −19, −37, −43 / −42, −35 / −32, −9 to −10.
+- **So the smaller chamber does not cure the flat A4.** The window shrinks with the volume and the plain body is back on pitch; the floor then takes the same 40 cents. A floor body needs a window or volume sized with the floor in place, which the lumped model cannot do.
+- **Geometry:** floor 2,038 mm² in plan (63%), 1.76 cm³, air 43% / 57%, 15.0 mm from the labium, no opening through it. Air 63.802 cm³. First capped mode 2,026 Hz, 1.450 × F6 (control 2,063 Hz, 1.477).
+- **Hands:** every length is 0.927 of the 80 cm³ template (0.979 at 75 cm³). Finger pitch falls to 15.9 to 16.8 mm (range 16.5 to 20.5) and hand span to 46.7 / 47.4 mm (range 50 to 60): two soft warnings, one of them new. Hole limits pass.
+- **Not clean:** the control fails `topology` with 2 crossing triangles, the neck's Boolean accident again. Its air mesh is whole and is all the network reads; it was not rebuilt. The floor body has no unexpected failure.
+- **Not done:** no tuned twin, no print-pose study, no review blend. Shortcut in the recipe: the chamber's length is taken to go with the cube root of the volume.
+
+[Network results at 63.8 cm³](../addon_checks/chamber-experiments-2026-12-06/oot-floor-v638-network.json)
+
+#### The same analysis on the ECAN3 Ocarina of Time and on our floor
+
+The owner's question was whether our floor behaves like the Ocarina of Time's. `tools/chamber_floor_equal_analysis.py` puts both through one analysis: the cell network with cells of 2 mm, the window set so that the body with its floor plays A4, every hole at the same k_hole (0.938, the value the study fitted for the Ocarina of Time), and each note compared with the same body with its floor turned into air. Cents, floor present minus floor removed:
+
+| Note | ECAN3 Ocarina of Time (63.8 cm³) | Our floor at 63.8 cm³ | Our floor at 75 cm³ |
+|---|---:|---:|---:|
+| A4 | −50 | −16 | −20 |
+| B4 | −29 | +6 | +4 |
+| C5 | −17 | +9 | +7 |
+| D5 | +5 | +13 | +11 |
+| E5 | +12 | +14 | +13 |
+| F5 | +11 | +15 | +13 |
+| G5 | 0 | +10 | +9 |
+| A5 | +10 | +10 | +8 |
+| B5 | +3 | −2 | −6 |
+| C6 | −10 | −6 | −11 |
+| D6 | −29 | +1 | −3 |
+| E6 | +1 | +18 | +18 |
+| F6 | −71 | +18 | +16 |
+| Next resonance, all holes closed | 1,487 Hz (1.06 × F6) | 2,087 Hz (1.49 × F6) | 1,980 Hz (1.42 × F6) |
+| Window conductance the network needs for A4 | 11.8 mm | 4.3 mm | 5.1 mm |
+
+- **It does not behave the same.** Our floor is a much weaker barrier. It matches the Ocarina of Time only from D5 to C6. At the low end it does a third of the real floor's work (A4 −16 against −50) and it does not flatten B4 and C5 at all. At D6 and F6 it does nothing like it.
+- **The clearest sign is the next resonance.** The real floor pulls it down to 1,487 Hz, just above the top note. Ours leaves it at 2,087 Hz. The real floor makes the air travel a long folded path; ours does not.
+- **Volume is not the reason.** Our floor reads nearly the same at 63.8 and at 75 cm³.
+- **The floor's own shape is not the reason (three more trials at 63.8 cm³, same analysis).** The real floor leans: it lies at 77% of the depth from the thumb face at its attached edge and at 52% at its free edge (measured on the mesh; it is not twisted along its length). Ours is 2,038 mm² in plan against the real 1,689 mm², with the same reach and length; it covers 63% instead of 41% because the seed body has less plan for the same air.
+
+| Trial (cents, floor present minus removed) | A4 | B4 | C5 | B5 | C6 | D6 | F6 | Next resonance |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ECAN3 Ocarina of Time | −50 | −29 | −17 | +3 | −10 | −29 | −71 | 1,487 Hz |
+| `oot-floor` | −16 | +6 | +9 | −2 | −6 | +1 | +18 | 2,087 Hz |
+| `oot-floor-lean` (the real lean, −0.0078 of the depth per mm across) | −15 | +7 | +10 | −2 | −6 | +1 | +18 | 2,087 Hz |
+| `oot-floor-open` (right thumb clear of the floor, edge gap 12 mm: 1,508 mm², 46%) | −10 | +6 | +7 | +8 | +8 | +8 | +15 | 2,095 Hz |
+| `oot-floor-lean-open` (both) | −11 | +5 | +6 | +8 | +8 | +8 | +15 | 2,095 Hz |
+
+- **Reading:** the lean changes nothing (1 cent). The smaller, open floor is a weaker barrier still, further from the real one. What is left is the body: the Ocarina of Time's chamber is a thin crescent (19.5 mm deep at the floor, 4,150 mm² in plan), so its air lies far from the window along shallow channels. The seed body is rounder and deeper (3,258 mm² in plan), and its air stays near the window whatever the floor. Not tested: a thinner, longer body.
+- **State of the three builds:** `oot-floor-lean` and `oot-floor-lean-open` have no unexpected failure; `oot-floor-open` fails `topology` (the neck's Boolean accident), its air mesh is whole. New option `chamber_sheet_lean_per_mm` (code-only, with `chamber_sheet_follow`).
+- **Other differences, not tested:** their top note opens the right thumb through a tube in the floor; ours opens the left pinky in front of it.
+- **Against pitch the comparison says little.** The real, tuned instrument reads up to 36 cents off by this network (its known miss). Ours reads within 25 cents at the k_hole its holes were sized for (0.8), and 7 to 86 cents flat at 0.938, as any body sized at 0.8 would.
+- **Limits:** the Ocarina of Time's cells come from 0.3 mm voxels and ours from 0.4 mm; cells of 3 mm give the same within 2 cents on both. At k_hole 0.8 our columns change by at most 7 cents. In the study "floor removed" turns all 1.72 cm³ of free wall into air, of which the floor is 1.71. The network is not calibrated against any recording.
+
+[Ocarina of Time results](../addon_checks/chamber-experiments-2026-12-06/floor-equal-ecan-oot.json) · [our floors](../addon_checks/chamber-experiments-2026-12-06/floor-equal-ours.json)
 
 ### Hole sizes from the network
 
@@ -406,6 +463,14 @@ blender -b --factory-startup --python-exit-code 1 --python tools/print_pose_stud
   eclipse-sheet-tuned oot-floor-tuned --pictures
 blender -b --factory-startup --python-exit-code 1 --python tools/chamber_trial_blend.py -- \
   pockets eclipse-sheet oot-floor spencer-printable eclipse-sheet-tuned oot-floor-tuned
+# the floor at 63.8 cm3 against the ECAN3 Ocarina of Time (a trial voicing)
+for case_id in pockets oot-floor oot-floor-lean oot-floor-open oot-floor-lean-open; do
+  blender -b --factory-startup --python tools/prototype_cone_neck.py -- --chamber-trial "$case_id" --volume 63.8
+done
+.venv/bin/python tools/chamber_sheet_network.py --body oot-floor-v638 --control pockets-v638
+.venv/bin/python tools/chamber_floor_equal_analysis.py oot
+.venv/bin/python tools/chamber_floor_equal_analysis.py \
+  oot-floor-v638,oot-floor-lean-v638,oot-floor-open-v638,oot-floor-lean-open-v638,oot-floor 0.938
 ```
 
 The merged wall comparison is in `addon_out/chamber-experiments-2026-12-06/wall-comparison.json`.

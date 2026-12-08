@@ -401,7 +401,7 @@ def cut_to_target(air, holes, labium, labium_normal, keepout_mm: float, target_m
 def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM, *, start: float = SHEET_START_MM,
               end: float = SHEET_END_MM, edge: float = SHEET_EDGE_MM, lead_deg: float = SHEET_LEAD_DEG,
               finger_share: float = SHEET_FINGER_SHARE, corner: float = SHEET_CORNER_MM, fillet: float = SHEET_FILLET_MM,
-              edge_gap: float | None = None, follow: bool = False, clear=()):
+              edge_gap: float | None = None, follow: bool = False, clear=(), lean: float = 0.0):
     """The chamber air with a lengthwise sheet cut from it: a flat wall parallel to the finger deck, attached to the
     side wall on the neck's side and free on its other edges, as in the ECAN3 Eclipse. It divides the chamber by depth
     and leaves a shallow channel under the finger holes above it.
@@ -411,6 +411,8 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
     edge_gap: the free edge follows the chamber's far wall this far from it, instead of running straight at edge.
     follow: the sheet lies at one share of the chamber's depth everywhere (a curved floor), instead of flat.
     clear: names of thumb holes that get a bay even where the sheet would cover them whole.
+    lean: with follow, the share of the depth changes by this much per mm across the body, away from the neck (the
+          ECAN3 Ocarina of Time's floor: -0.0078, nearer the finger deck at its attached edge; docs/14, 2026-12-07).
     With edge_gap and follow it is the Ocarina of Time's floor (docs/14).
     The sheet's height is set so that finger_share of the air over it lies on the finger side. Its volume is not
     balanced here: the loft's solve gives the air back. Returns the air (V, F) and a record; the record's "solid" is the
@@ -473,14 +475,15 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
         if over.sum() < 20:
             raise ValueError("the sheet's plan lies outside the chamber")
         f, r = floor[over], roof[over]
-        lo, hi = (0.0, 1.0) if follow else (float(f.min()), float(r.max()))
+        lo, hi = (-1.0, 2.0) if follow else (float(f.min()), float(r.max()))           # wide: a leaning floor's share is q at the labium's line
+        share = lambda q: np.clip(q + lean * s * (gy[None, :] - labium[1]) + 0.0 * gx[:, None], 0.1, 0.9)
         for _ in range(40):                                                  # the finger side's share falls as the sheet rises
             q = 0.5 * (lo + hi)
-            z = f + q * (r - f) if follow else np.full(len(f), q)
+            z = f + share(q)[over] * (r - f) if follow else np.full(len(f), q)
             above, below = np.clip(r - (z + 0.5 * t), 0.0, None), np.clip((z - 0.5 * t) - f, 0.0, None)
             lo, hi = (q, hi) if above.sum() > finger_share * (above.sum() + below.sum()) else (lo, q)
         if follow:
-            G = floor + q * (roof - floor)
+            G = floor + share(q) * (roof - floor)
             for _ in range(len(gx) + len(gy)):                               # carried on beyond the chamber, cell by cell
                 gap = np.isnan(G)
                 if not gap.any():
@@ -580,7 +583,7 @@ def cut_sheet(air, holes, labium, across, keepout_mm: float, t: float = SHEET_MM
         if inside > 0.0:
             over[h.name] = dict(share_of_bore=round(inside, 2), side="finger" if z > zs else "thumb",
                                 air_mm=round(abs(z - zs) - 0.5 * t, 2))      # from the bore's inner end to the sheet's face
-    rec = dict(thickness_mm=t, z_mm=cut["z"], z_range_mm=[z_low, z_high], top_z_mm=z_high + 0.5 * t, follows_depth=bool(follow),
+    rec = dict(thickness_mm=t, z_mm=cut["z"], z_range_mm=[z_low, z_high], top_z_mm=z_high + 0.5 * t, follows_depth=bool(follow), lean_per_mm=lean,
                start_mm=start, end_mm=end, edge_mm=edge, edge_gap_mm=edge_gap, lead_deg=lead_deg, corner_mm=corner,
                fillet_mm=fillet, attached_side_y=-s, plan_mm2=float(cut["columns"] * SHEET_COLUMN_MM ** 2),
                plan_share=cut["columns"] / cut["chamber_columns"], reach_mm=float(reach),

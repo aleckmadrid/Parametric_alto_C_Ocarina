@@ -75,6 +75,10 @@ CHAMBER_TRIALS = {
     "oot-floor": dict(NO_WALL, chamber_sheet_mm=0.8, chamber_sheet_start_mm=-30.0, chamber_sheet_end_mm=48.5,   # after the ECAN3
                       chamber_sheet_edge_gap_mm=7.5, chamber_sheet_follow=True, chamber_sheet_finger_share=0.43),  # Ocarina of Time
 }
+# Nearer the real floor (docs/14, 2026-12-07): its lean across the body, and the right thumb clear of it with a wider gap
+CHAMBER_TRIALS["oot-floor-lean"] = dict(CHAMBER_TRIALS["oot-floor"], chamber_sheet_lean_per_mm=-0.0078)
+CHAMBER_TRIALS["oot-floor-open"] = dict(CHAMBER_TRIALS["oot-floor"], chamber_sheet_edge_gap_mm=12.0, chamber_sheet_clear=["R_thumb"])
+CHAMBER_TRIALS["oot-floor-lean-open"] = dict(CHAMBER_TRIALS["oot-floor-open"], chamber_sheet_lean_per_mm=-0.0078)
 # Holes aimed off pitch by what the cell network says the sheet or floor does to each note (docs/14; synthetic). Cents per
 # note, set round by round from tools/chamber_sheet_network.py --body NAME-tuned; A4 has no hole and stays where it is.
 NOTE_OFFSETS = {
@@ -85,12 +89,12 @@ CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
-def preset_of(variant: dict, bowl: dict | None = None, ellipse_mm: float | None = None):
+def preset_of(variant: dict, bowl: dict | None = None, ellipse_mm: float | None = None, v0_cm3: float = 75.0):
     preset = dict(base_preset(), port_yaw_deg=variant["yaw"], windway_overshoot_mm=OVERSHOOT_MM, **SUBHOLE_SLIDES, **NO_TUBES, **(BOWL if bowl is None else bowl))
     shift = float(variant["shift"])
     if shift:
-        scale = float(presets.at_volume(preset, 75.0).get("layout_scale", 1.0))     # preset lengths are scaled to the volume
-        preset["port_u"] = preset["port_u"] - shift / CHAMBER_LENGTH_75_MM
+        scale = float(presets.at_volume(preset, v0_cm3).get("layout_scale", 1.0))     # preset lengths are scaled to the volume
+        preset["port_u"] = preset["port_u"] - shift / (CHAMBER_LENGTH_75_MM * (v0_cm3 / 75.0) ** (1.0 / 3.0))   # shortcut: the length taken to go with the cube root of the volume
         preset["layout_centre_from_port_mm"] = preset["layout_centre_from_port_mm"] + shift / scale
         thumbs = float(variant.get("thumbs", shift))                               # the thumb holes go with the window
         preset["thumb_offsets_mm"] = {k: [a - thumbs / scale, b] for k, (a, b) in preset["thumb_offsets_mm"].items()}
@@ -193,22 +197,27 @@ def main(argv):
     parser.add_argument("--collar-rim", choices=("cut", "above", "trim", "blend"), default="above", help="a fitted collar's lower rim (see cone_neck.collar_rings)")
     parser.add_argument("--collar-plain", action="store_true", help="a flat lower rim: do not fit it to the body")
     parser.add_argument("--renders", action="store_true")
-    parser.add_argument("--chamber-trial", choices=CHAMBER_TRIALS, help="build a 75 cm³ chamber experiment with the 3.4 mm test gap")
+    parser.add_argument("--chamber-trial", choices=CHAMBER_TRIALS, help="build a chamber experiment with the 3.4 mm test gap (75 cm³ unless --volume)")
+    parser.add_argument("--volume", type=float, default=75.0, help="air volume, cm³; another volume gives another window, so a new voicing hash (a chamber trial only)")
     parser.add_argument("--no-body", action="store_true", help="only the .blend: do not build and check the body")
     args = parser.parse_args(argv)
     variant = dict(VARIANTS[args.variant])
     variant.update({k: x for k, x in (("yaw", args.yaw), ("shift", args.shift), ("thumbs", args.thumbs)) if x is not None})
     body_id = f"{BASE_ID}-{args.variant}" + ("" if args.ellipse_mm is None else f"-e{round(100 * args.ellipse_mm)}")
     if args.chamber_trial:
-        body_id += f"-exp-{args.chamber_trial}"
+        body_id += f"-exp-{args.chamber_trial}" + ("" if args.volume == 75.0 else f"-v{round(10 * args.volume)}")
     out = (args.out or ROOT / "addon_out" / body_id).resolve()
     out.mkdir(parents=True, exist_ok=True)
     params = kernel_bridge.load_params()
-    preset = preset_of(variant, dict(BOWL, **{k: x for k, x in (("bowl_centre_xw_mm", args.bowl_centre), ("bowl_half_length_mm", args.bowl_half_length)) if x is not None}), args.ellipse_mm)
+    preset = preset_of(variant, dict(BOWL, **{k: x for k, x in (("bowl_centre_xw_mm", args.bowl_centre), ("bowl_half_length_mm", args.bowl_half_length)) if x is not None}), args.ellipse_mm, args.volume)
     if args.chamber_trial:
         preset.update(CHAMBER_TRIALS[args.chamber_trial], subhole_gap_mm=3.4)
         preset.pop("no_tube_holes", None)
-    base = shell_edit.base_parts(preset, 75.0, params=params, body_id=body_id, verbose=False)
+        if args.volume != 75.0:                         # the sheet's ends are mm at 75 cm3: they go with the body's length
+            preset.update({k: preset[k] * (args.volume / 75.0) ** (1.0 / 3.0) for k in ("chamber_sheet_start_mm", "chamber_sheet_end_mm") if k in preset})
+    elif args.volume != 75.0:
+        parser.error("--volume is for a chamber trial: the prefab is 75 cm³")
+    base = shell_edit.base_parts(preset, args.volume, params=params, body_id=body_id, verbose=False)
     (shell, _), _ = shell_edit._uneven_of(preset, base, params)
     v = base.sizing.voicing
     cone = Cone(*cone_rings(base, variant["base"], variant["base_shift"]))
@@ -248,7 +257,7 @@ def main(argv):
             piece, result["collar"]["piece"] = bevel_cut_edge(piece, shell, outside, result["collar"]["bevel_mm"])
         export.write_stl(out / f"{body_id}_collar.stl", *piece)
     if not args.no_body:
-        body = api.build_checked_body(preset, 75.0, out, params=params, root=ROOT, body_id=body_id, outer=(shell, neck))
+        body = api.build_checked_body(preset, args.volume, out, params=params, root=ROOT, body_id=body_id, outer=(shell, neck))
         finished = export.read_stl(body.files["stl"])
         result["body_unexpected_failures"] = [c["name"] for c in checks_geo.unexpected_failures(body)]
         result["voicing_hash_built"] = body.voicing_hash

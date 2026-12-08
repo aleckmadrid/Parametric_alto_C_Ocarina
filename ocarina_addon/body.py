@@ -287,7 +287,7 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
         from . import partitions
         sheet_keys = dict(start="chamber_sheet_start_mm", end="chamber_sheet_end_mm", edge="chamber_sheet_edge_mm",
                           lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share",
-                          edge_gap="chamber_sheet_edge_gap_mm")
+                          edge_gap="chamber_sheet_edge_gap_mm", lean="chamber_sheet_lean_per_mm")
 
         def cut(c, vs_, air_, target):
             holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
