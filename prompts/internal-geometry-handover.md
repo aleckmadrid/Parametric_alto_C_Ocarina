@@ -2,6 +2,8 @@
 
 Written 2026-12-06, extended 2026-12-07, rewritten in full on 2026-12-07 after the floor comparison. It covers every experiment on what goes inside the chamber: crosswise thumb walls, a lengthwise sheet, a floor after the Ocarina of Time, the print pose, and the bypass coupons.
 
+**2026-12-08:** a night run added thirteen or more trial bodies (tubes, right thumb passages, bypass, a thinner body) and three trial keys. They are not listed below: see the [night report](../docs/generated/night-run-2026-12-08.md) and [doc 15, section 7](../docs/15-internal-geometry-plan.md#7-findings-of-the-night-run-of-2026-12-08).
+
 **Nothing here has been printed, sliced or measured.** Every acoustic figure is synthetic and pre-calibration. The main [handover](handover.md) owns the print sequence and every open decision ([section 4](handover.md#4-open-decisions-the-owners): decisions 8, 17, 18, 19, 20 and 21 belong to this track). This file does not repeat them.
 
 ## 1. Where the track stands
