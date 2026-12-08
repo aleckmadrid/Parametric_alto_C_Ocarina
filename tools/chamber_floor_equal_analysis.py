@@ -5,6 +5,7 @@ per note: body against pitch, body against the same body with the free walls / f
     .venv/bin/python tools/chamber_floor_equal_analysis.py oot
     .venv/bin/python tools/chamber_floor_equal_analysis.py oot-floor-v638,oot-floor 0.938     # the OoT's fitted k_hole
     .venv/bin/python tools/chamber_floor_equal_analysis.py oot-floor-thin-v638,oot-floor-v638 0.938 OUT.json   # elsewhere (2026-12-08)
+    .venv/bin/python tools/chamber_floor_equal_analysis.py NAME 0.938 OUT.json --walls-as-air    # passage walls removed too
 
 Writes floor-equal-*.json into addon_out/chamber-experiments-2026-12-06/. The study's stage 2 runs in a scratch copy:
 its own output folder is not touched."""
@@ -37,12 +38,15 @@ else:
     order = [r["name"] for r in params["fingering"]["holes"]]
     targets = [ok.midi_f(m, params["design"]["a4_hz"]) for m in params["design"]["notes_midi"]]
     c = ok.c_air(params["design"]["design_air_temp_c"]) * 1000.0
+    walls = "--walls-as-air" in sys.argv          # the passages' walls removed with the floor, as the real reference (2026-12-08)
+    if walls:
+        sys.argv.remove("--walls-as-air")
     for name in sys.argv[1].split(","):
         for k in (0.8, float(sys.argv[2])):
             csn.K_HOLE = k
             for h, cell in ((0.8, 3.0), (0.4, 2.0)):
                 body = csn.load_body(REPO / "addon_out", name, h)
-                fill = csn.sheet_as_air(body, h)
+                fill = csn.sheet_as_air(body, h, passage_walls=walls)
                 net, net0 = csn.network(body, body["cav"], h, cell), csn.network(body, body["cav"] | fill, h, cell)
                 closed = {n: x["A"] * x["t"] for n, x in body["holes"].items()}
                 g = brentq(lambda g: cn.solve(net, {"window": cn.deembed(net, "window", g)}, c, n_modes=1, dV_closed=closed)[0][0] - targets[0], 0.2, 60.0, xtol=1e-6)

@@ -84,8 +84,11 @@ CHAMBER_TRIALS["oot-floor-lean-open"] = dict(CHAMBER_TRIALS["oot-floor-open"], c
 NOTE_OFFSETS = {
     "eclipse-sheet": dict(B4=2.2, C5=2.4, D5=0.7, E5=0.4, F5=2.9, G5=16.2, A5=18.9, B5=25.7, C6=25.9, D6=21.3, E6=11.6, F6=12.6),
     "oot-floor": dict(B4=14.6, C5=12.0, D5=8.3, E5=5.4, F5=5.1, G5=14.6, A5=20.4, B5=42.0, C6=48.2, D6=34.3, E6=11.9, F6=15.6),   # round 2
-}
-CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
+    # 2026-12-08 (docs/15 step 2e): against pockets (bypass) and pockets-v638 (the two right-thumb passages, --volume 63.8)
+    "bypass-pocket2": dict(B4=1.1, C5=1.5, D5=3.2, E5=11.2, F5=12.6, G5=12.8, A5=11.7, B5=12.2, C6=14.2, D6=17.7, E6=6.1, F6=7.2),
+    "oot-floor-rthumb-tube": dict(B4=45.9, C5=36.5, D5=20.7, E5=14.5, F5=11.4, G5=9.6, A5=11.0, B5=18.1, C6=20.4, D6=21.6, E6=13.1, F6=23.1),  # round 2
+    "oot-floor-rthumb-collar": dict(B4=32.1, C5=25.4, D5=16.0, E5=9.5, F5=6.0, G5=3.5, A5=3.9, B5=11.6, C6=16.0, D6=10.0, E6=12.0, F6=10.7),
+}  # the "-tuned" trials are made below, after every trial they copy
 # Inward tubes of a fixed length on the low-note holes, after the ECAN3 Eclipse (docs/15 step 2a, decision 23; 2026-12-08):
 # a small hole gets a larger bore. hole_tubes_mm changes only holes, so it is not in the voicing hash.
 LOW_HOLES = ("sub1", "sub2", "R_pinky", "R_ring", "R_middle", "L_pinky")
@@ -117,6 +120,21 @@ CHAMBER_TRIALS["oot-floor-rthumb-tube"] = dict(CHAMBER_TRIALS["oot-floor"], shee
 CHAMBER_TRIALS["oot-floor-rthumb-collar"] = dict(CHAMBER_TRIALS["oot-floor"], sheet_passages={"R_thumb": dict(kind="near", gap_mm=4.0)})
 CHAMBER_TRIALS["oot-floor-rthumb-narrow"] = dict(CHAMBER_TRIALS["oot-floor"], hole_tubes_mm={"R_thumb": TUBE_MM},
                                                  sheet_passages={"R_thumb": dict(kind="tube")})
+# docs/15 step 2e (2026-12-08): the duct with the 8 mm tubes on the low holes (--volume 63.8); the desk study's third
+# bypass shape; the printable ramped walls at 30 % of the section each. Holes and chamber only: not in the voicing hash.
+# At 8 mm everywhere (try 1) sub2's and R_middle's tubes ran into the duct's outlet (sub2 0.8 mm past its end plane, 8.7 mm
+# from its axis against its 10.66 mm outer radius): those two are shortened to clear the outlet by 1 mm.
+CHAMBER_TRIALS["oot-floor-rthumb-tube-tubes8"] = dict(CHAMBER_TRIALS["oot-floor-rthumb-tube"],
+                                                      hole_tubes_mm=dict(dict.fromkeys(LOW_HOLES, 8.0), sub2=6.2, R_middle=5.8))
+CHAMBER_TRIALS["bypass-trunk20"] = dict(CHAMBER_TRIALS["pockets"], chamber_bypass=dict(hole="R_thumb", kind="trunk", length_mm=20.0, depth_mm=9.0))
+CHAMBER_TRIALS["spencer-ramp30"] = dict(CHAMBER_TRIALS["spencer-printable"], thumb_partition_blocked_share=0.30)
+# docs/15 step 2e, E6 (2026-12-08): mixed tube lengths on pockets; and the sheet body with each low tube as long as keeps
+# 1 mm of air to the built eclipse-sheet's sheet, capped at 8 mm (measured by addon_out/night-2026-12-08/e6_tube_lengths.py
+# with the 8 mm bore's outer radius). Holes only: not in the voicing hash.
+CHAMBER_TRIALS["tubes-mixed"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict(sub1=6.0, sub2=6.0, R_pinky=6.0, R_ring=8.0))
+CHAMBER_TRIALS["eclipse-sheet-tubes-clear"] = dict(CHAMBER_TRIALS["eclipse-sheet"], hole_tubes_mm=dict(
+    sub1=6.3, sub2=5.7, R_pinky=8.0, R_ring=8.0, R_middle=4.3, L_pinky=8.0))
+CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 

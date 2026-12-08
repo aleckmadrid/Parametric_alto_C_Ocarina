@@ -771,6 +771,25 @@ class TestSheetPassage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inside the sheet at its outer radius"):       # passes on its axis, not at x > 3
             passages.cut_passages(self.box, step, [self.hole], specs)
 
+    def test_the_ring_is_read_past_a_cup_and_no_reading_is_refused(self):
+        """verify-2b point 3 (2026-12-08): round a thumb pocket's cup the chamber wall stands inward of the hole's inner end,
+        so a ring cast from just off the wall starts in plastic and reads nothing; that let a duct buried on one side pass."""
+        from ocarina_addon import passages
+        cup = meshutil.boolean(meshutil.cylinder((0.0, -5.0, -15.0), (0.0, 0.0, 1.0), 12.0, -1.0, 3.0, 64),
+                               meshutil.cylinder((0.0, -5.0, -15.0), (0.0, 0.0, 1.0), 5.0, -2.0, 4.0, 64), "DIFFERENCE")[:2]
+        box = meshutil.boolean(self.box, cup, "DIFFERENCE")[:2]                   # a rim 3 mm high from r 5 to 12 round the hole
+        lean = meshutil.boolean(box, meshutil.box_local(-41.0, 61.0, -21.0, 10.0, 0.0, 0.8), "DIFFERENCE")[:2]
+        lean = meshutil.boolean(lean, meshutil.box_local(3.0, 61.0, -21.0, 10.0, 0.7, 2.0), "DIFFERENCE")[:2]   # thicker at x > 3
+        specs = passages.specs_of({"R_thumb": dict(kind="duct", length_mm=16.5)})
+        with self.assertRaisesRegex(ValueError, "inside the sheet at its outer radius"):       # buried on one side, past the cup
+            passages.cut_passages(box, lean, [self.hole], specs)
+        r = passages.cut_passages(box, lean, [self.hole], passages.specs_of({"R_thumb": dict(kind="duct", length_mm=17.5)}))[1]["R_thumb"]
+        self.assertAlmostEqual(r["beyond_sheet_all_round_mm"], 0.5, delta=0.05)               # the least value round the ring
+        self.assertAlmostEqual(r["beyond_sheet_mm"], 1.7, delta=0.05)                         # on the axis
+        strip = meshutil.boolean(box, meshutil.box_local(-2.0, 2.0, -7.0, -3.0, 0.0, 0.8), "DIFFERENCE")[:2]     # a floor only over the axis
+        with self.assertRaisesRegex(ValueError, "could not be read round"):
+            passages.cut_passages(box, strip, [self.hole], specs)
+
     def test_settings_are_checked(self):
         from ocarina_addon import passages
         with self.assertRaisesRegex(ValueError, "needs hole_tubes_mm"):

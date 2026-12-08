@@ -60,7 +60,8 @@ def load_body(root: Path, name: str, h: float, window: dict | None = None) -> di
         bore = mask & (s > -tube) & (np.linalg.norm(rel - s[..., None] * axis, axis=-1) < 0.5 * r["d_kernel_mm"])
         area = math.pi * r["d_kernel_mm"] ** 2 / 4.0
         holes[r["name"]] = dict(bore=bore, A=area, t=r["chimney_kernel_mm"], G=ok.conductance(area, r["chimney_kernel_mm"], K_HOLE),
-                                tube_mm=tube, beyond_end=(s < -tube + 0.5 * h) if tube > 0 else None)
+                                tube_mm=tube, beyond_end=(s < -tube + 0.5 * h) if tube > 0 else None, axis=axis, d_mm=r["d_kernel_mm"],
+                                tube_wall_mm=r.get("tube_wall_measured_mm"))
         bores |= bore
     cav = mask & ~bores
     # the window: the capped end of the voicing pocket, behind the labium (the edge the jet strikes)
@@ -77,13 +78,30 @@ def load_body(root: Path, name: str, h: float, window: dict | None = None) -> di
                 mesh_cm3=mesh_mm3 / 1000.0, closed_cm3=closed_mm3 / 1000.0)
 
 
-def sheet_as_air(body: dict, h: float) -> np.ndarray:
+def sheet_as_air(body: dict, h: float, passage_walls: bool = False) -> np.ndarray:
     """The sheet's voxels on the body's grid, from the solid the build wrote (<body id>_sheet.stl). A duct through the
-    sheet (passages.py, 2026-12-08) gave the sheet inside it back as air: that part is air already, and a passage's own
-    wall stays."""
+    sheet (passages.py, 2026-12-08) gave the sheet inside it back as air: that part is air already, and by default a
+    passage's own wall stays. passage_walls: the walls of the sheet's ducts and tubes become air too, as the ECAN3
+    study's reference for the real instrument removes its duct with its floor (verify-2b point 1, 2026-12-08): the
+    plastic in the wall's cylinder (radius inside - 0.6 voxel to outside + 0.6 voxel) from 0.5 mm inside the hole's inner
+    end to one voxel past the passage's end. A tube's bore stays the hole's neck (the hole keeps the conductance it was
+    sized with). shortcut: the cylinder also takes the shell's own plastic inside it (a thumb pocket's cup rim near the
+    root); upgrade with the build's wall solid if the figure is used beyond a comparison."""
     fill = voxelize(body["sheet_stl"], h, box=body["box"])[0] & ~body["cav"] & ~body["bores"]
-    removed = body["sheet"]["removed_cm3"] - sum(p.get("sheet_given_back_cm3", 0.0) for p in (body["sheet"].get("passages") or {}).values())
+    passages = (body["sheet"].get("passages") or {}) if body["sheet"] else {}
+    removed = body["sheet"]["removed_cm3"] - sum(p.get("sheet_given_back_cm3", 0.0) for p in passages.values())
     assert abs(fill.sum() * h ** 3 / 1000.0 / removed - 1.0) < 0.1, (fill.sum() * h ** 3, removed)
+    if passage_walls:
+        for name, p in passages.items():
+            if p["kind"] == "near":
+                continue
+            hole = body["holes"][name]
+            rel = body["X"] - np.asarray(p["inner_end"])
+            depth = -(rel @ hole["axis"])                                    # mm inward from the inner end
+            r = np.linalg.norm(rel + depth[..., None] * hole["axis"], axis=-1)
+            rin, rout = (0.5 * p["inner_d_mm"], 0.5 * p["outer_d_mm"]) if p["kind"] == "duct" else \
+                (0.5 * hole["d_mm"], 0.5 * hole["d_mm"] + hole["tube_wall_mm"])
+            fill = fill | (~body["cav"] & ~body["bores"] & (r > rin - 0.6 * h) & (r < rout + 0.6 * h) & (depth > 0.5) & (depth < p["length_mm"] + h))
     return fill
 
 

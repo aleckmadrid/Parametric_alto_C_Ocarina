@@ -49,7 +49,8 @@ def equivalent_tubes(specs: dict) -> dict:
     """hole -> the same-bore tube the kernel sizes a duct's hole with: the duct in series with the hole, as a tube of
     length length_mm / area_ratio (the duct's inertance, L / A_duct, at the hole's area).
     shortcut: the kernel has no duct model; a plain series inertance, no end corrections at the duct's two ends and no
-    lens shape; replace when a print of the duct is measured."""
+    lens shape, and the duct's air stays in the chamber volume too (counted twice: 6.7 cm³, 10 % of V0, on the 22 mm duct
+    of oot-floor-rthumb-tube-v638; verify-2b, 2026-12-08); replace when a print of the duct is measured."""
     return {n: float(s["length_mm"]) / float(s["area_ratio"]) for n, s in specs.items() if s["kind"] == "duct"}
 
 
@@ -85,9 +86,12 @@ def cut_passages(air_before, air, holes, specs: dict, tube_wall_mm: float = 0.0)
         # the sheet leans: its far face is read on the passage's outer ring too, not only on the axis (2026-12-08, after a
         # tube that passed the sheet on its axis ended inside it on one side and left a 0.04 mm sliver)
         ring = _ring_far_mm(meshutil, tree, c, axis, rout, start=max(0.5, r["sheet_from_inner_end_mm"][0] - 5.0))
+        if not ring:        # no reading round the ring is a refusal, not a pass (verify-2b point 3, 2026-12-08)
+            raise ValueError(f"sheet_passages[{name}]: the sheet could not be read round the {s['kind']}'s outer radius "
+                             f"{rout:.2f} mm (no ray from under it met the sheet)")
         top_all = max([top] + ring)
         r.update(length_mm=length, beyond_sheet_mm=length - top, beyond_sheet_all_round_mm=length - top_all,
-                 sheet_far_face_ring_mm=[min(ring), max(ring)] if ring else None, to_roof_mm=crossing[2] - length)
+                 sheet_far_face_ring_mm=[min(ring), max(ring)], ring_points=len(ring), to_roof_mm=crossing[2] - length)
         if length <= top:
             raise ValueError(f"sheet_passages[{name}]: the {s['kind']} ends {top - length:.2f} mm short of the sheet's far face")
         if length <= top_all:

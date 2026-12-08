@@ -117,6 +117,30 @@
      "inside_hanging_mm2": 778.3285724082814,
      "near_r_thumb_hanging_mm2": 624.5989710407847
     }
+   },
+   "oot-floor-rthumb-tube-tuned-v638": {
+    "inside_mm2": 15903.713694020058,
+    "near_r_thumb_mm2": 4977.669208817266,
+    "upright": {
+     "inside_hanging_mm2": 789.0481742315205,
+     "near_r_thumb_hanging_mm2": 612.0676897579103
+    },
+    "lean": {
+     "inside_hanging_mm2": 774.8911570521551,
+     "near_r_thumb_hanging_mm2": 617.5257505460565
+    }
+   },
+   "oot-floor-rthumb-collar-tuned-v638": {
+    "inside_mm2": 14501.335549817202,
+    "near_r_thumb_mm2": 3840.3473091428564,
+    "upright": {
+     "inside_hanging_mm2": 248.86019509599697,
+     "near_r_thumb_hanging_mm2": 73.60467344695665
+    },
+    "lean": {
+     "inside_hanging_mm2": 239.81382527790083,
+     "near_r_thumb_hanging_mm2": 85.10814341857159
+    }
    }
   }
  },
