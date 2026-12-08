@@ -5,7 +5,7 @@ Nothing here has been printed or measured. Diameters and the cents per 0.1 mm co
 ## The result first
 
 - **Three of the four trials built and exported; the fourth (`eclipse-sheet-tubes8`) did not.** Each of the three that built fails at least one check that its control (`pockets`) passes. The tubes themselves come out right: measured 6.00 and 8.00 mm long, wall 1.20 mm. The voicing hash stays `ee4d2058d0a3` and the air stays at 75 cm³ (within 0.09 %).
-- **The bores grow, as decision 23 hoped.** With 8 mm tubes, sub1 goes from 2.97 to 4.84 mm and sub2 from 2.16 to 3.60 mm (print size). 6 mm tubes give about two thirds of that growth.
+- **The bores grow, as decision 23 hoped.** With 8 mm tubes, sub1 goes from 2.97 to 4.84 mm and sub2 from 2.16 to 3.60 mm (print size). 6 mm tubes give about 0.8 of that growth (corrected 2026-12-08 after the verifier; the first text said two thirds).
 - **Print error matters about a third less.** By the lumped model, a bore 0.1 mm off moves the note that hole opens by:
   - sub1 (B4): 9.5 cents on the control, 6.5 with an 8 mm tube;
   - sub2 (C5): 7.3 against 4.8 cents;

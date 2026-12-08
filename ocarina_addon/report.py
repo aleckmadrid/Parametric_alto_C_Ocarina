@@ -558,6 +558,16 @@ def option_lines(body) -> list:
         out.append("- **FIXED INWARD TUBES (hole_tubes_mm, a trial, docs/15 step 2a):** "
                    + ", ".join(f"{n} {t:g} mm" for n, t in tubes.items()) + ", after the ECAN3 Eclipse; the bores are sized for "
                    "them. Decision 1 allows a tube only under the 2.0 mm print floor: this body sets it aside (decision 23).")
+    bp = body.info.get("chamber_bypass")
+    if bp:                                                       # 2026-12-08, bypass.py; not in the voicing hash
+        shape = (f"a pocket {bp['length_mm']:.1f} mm long, {bp['inner_width_mm']:g} mm wide, {bp['depth_mm']:g} mm deep over the face, "
+                 f"open only through a slot {bp['neck_slot_mm']['across']:g} × {bp['neck_slot_mm']['height_above_floor']:g} mm on the "
+                 f"floor through its near wall ({bp['neck_area_mm2']:.1f} mm²)" if bp["kind"] == "pocket" else
+                 f"a trunk {bp['length_mm']:g} mm long, {bp['inner_width_mm']:.2f} mm wide, {bp['depth_mm']:g} mm deep over the face, "
+                 f"roofed {'over the hole' if bp['roof_covers_hole'] else 'beyond the hole'}, closed at its far end")
+        out.append(f"- **CHAMBER BYPASS (chamber_bypass, a trial, docs/15 step 2c):** beside {bp['hole']}, {shape}; walls "
+                   f"{bp['wall_mm']:g} mm. Its air {bp['device_air_cm3']:.2f} cm³ is part of the capped air; its plastic "
+                   f"({bp['removed_cm3']:.2f} cm³) was given back by the loft. The lumped model of this report does not see it.")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")

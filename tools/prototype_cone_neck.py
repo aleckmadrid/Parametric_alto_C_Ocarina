@@ -99,6 +99,13 @@ CHAMBER_TRIALS["eclipse-sheet-tubes8"] = dict(CHAMBER_TRIALS["eclipse-sheet"], h
 # loft. Only the chamber's shape changes, not the window: not in the voicing hash (the volume sets the window).
 THIN_DEPTH = 0.65
 CHAMBER_TRIALS["oot-floor-thin"] = dict(CHAMBER_TRIALS["oot-floor"], height=[THIN_DEPTH * x for x in base_preset()["height"]])
+# A volume bypass on the right thumb (docs/15 step 2c, 2026-12-08), the two shapes the cell network ranked first
+# (addon_checks/night-2026-12-08/bypass-network): its geometry as tools/bypass_trunk_network.py cut it. Only the chamber
+# changes: not in the voicing hash.
+CHAMBER_TRIALS["bypass-pocket2"] = dict(CHAMBER_TRIALS["pockets"], chamber_bypass=dict(
+    hole="R_thumb", kind="pocket", air_cm3=1.9, width_mm=14.0, depth_mm=10.0, neck_mm=[4.0, 3.0]))
+CHAMBER_TRIALS["bypass-trunk35"] = dict(CHAMBER_TRIALS["pockets"], chamber_bypass=dict(
+    hole="R_thumb", kind="trunk", length_mm=35.0, depth_mm=9.0))
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
@@ -277,8 +284,10 @@ def main(argv):
         if args.chamber_trial:
             if "chamber_sheet_solid" in body.info:                          # for tools/chamber_sheet_network.py
                 export.write_stl(out / f"{body_id}_sheet.stl", *body.info["chamber_sheet_solid"])
+            if "chamber_bypass_solid" in body.info:                         # 2026-12-08: the bypass's walls, for the review blend
+                export.write_stl(out / f"{body_id}_bypass.stl", *body.info["chamber_bypass_solid"])
             result["chamber_trial"] = dict(name=args.chamber_trial, patches=body.info.get("thumb_patches"),
-                                           sheet=body.info.get("chamber_sheet"),
+                                           sheet=body.info.get("chamber_sheet"), bypass=body.info.get("chamber_bypass"),
                                            window=dict(zip(("labium", "jet", "across", "outward"),
                                                            ([float(x) for x in f] for f in body.voicing.frame))),
                                            air_cm3=body.air_capped_cm3,

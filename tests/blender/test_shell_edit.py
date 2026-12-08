@@ -662,3 +662,67 @@ class TestShellEditConeNeck(unittest.TestCase):
         self.assertGreater(collar["volume_cm3"], 0.5)
         piece = bpy.data.objects[self.body.object_names["collar"]]
         self.assertAlmostEqual(meshutil.volume(*meshutil.evaluated_arrays(piece)[:2]) / 1000.0, collar["volume_cm3"], places=3)
+
+
+class TestChamberBypass(unittest.TestCase):
+    """chamber_bypass (ocarina_addon/bypass.py, docs/15 step 2c, 2026-12-08) on a plain box of air: the bypass is closed
+    except for its neck or mouth, and holds the air asked for. A few seconds; needs no base."""
+
+    @classmethod
+    def setUpClass(cls):
+        from types import SimpleNamespace
+        cls.air = meshutil.box_local(-40.0, 60.0, -20.0, 20.0, -15.0, 15.0)     # 60 cm³, the floor at z = -15
+        cls.holes = [SimpleNamespace(name="R_thumb", centre=(0.0, 0.0, -15.0), axis=(0.0, 0.0, -1.0), d_mm=10.0, deck="bottom")]
+
+    def shells(self, air):
+        rep = meshutil.manifold_report(*air)
+        self.assertTrue(rep["manifold"])
+        return sorted(v / 1000.0 for v in meshutil.shell_volumes(*air))
+
+    def test_the_face_bridges_a_dimple_and_keeps_a_slope(self):
+        from ocarina_addon import bypass
+        floor = np.zeros((400, 3))
+        floor[180:210] = -4.0                                            # a dimple 9 mm long on a 0.3 mm grid: bridged
+        self.assertTrue(np.allclose(bypass.face_of(floor, 0.3), 0.0, atol=1e-9))
+        floor[:] = np.linspace(0.0, 12.0, 400)[:, None]                 # away from the mirrored ends
+        self.assertTrue(np.allclose(bypass.face_of(floor, 0.3)[100:300], floor[100:300], atol=1e-6))
+
+    def test_a_pocket_is_closed_but_for_its_neck_and_holds_its_air(self):
+        from ocarina_addon import bypass
+        spec = dict(hole="R_thumb", kind="pocket", air_cm3=1.9)
+        air, rec = bypass.cut_bypass(self.air, self.holes, spec)
+        self.assertEqual(len(self.shells(air)), 1)                      # open through the slot
+        self.assertAlmostEqual(rec["device_air_cm3"], 1.9, delta=0.02)
+        self.assertAlmostEqual(rec["length_mm"], 1900.0 / (14.0 * 10.0), delta=0.1)
+        self.assertAlmostEqual(rec["neck_area_mm2"], 12.0, delta=0.6)   # 4 x 3 mm
+        self.assertAlmostEqual(meshutil.volume(*rec["solid"]) / 1000.0, rec["removed_cm3"], delta=0.02)
+        sealed, _ = bypass.cut_bypass(self.air, self.holes, spec, seal=True)
+        small = self.shells(sealed)
+        self.assertEqual(len(small), 2)                                 # the slot was its only way out
+        self.assertAlmostEqual(small[0], 1.9, delta=0.04)
+        from types import SimpleNamespace                               # a centre left on the loft, over a thumb pocket:
+        above = [SimpleNamespace(**dict(vars(self.holes[0]), centre=(0.0, 0.0, -12.0)))]    # the frame starts on the floor
+        self.assertAlmostEqual(bypass.cut_bypass(self.air, above, spec)[1]["centre_from_layout_mm"][2], -3.0, places=3)
+
+    def test_a_trunk_is_open_only_at_its_mouth(self):
+        from ocarina_addon import bypass
+        spec = dict(hole="R_thumb", kind="trunk", length_mm=35.0, depth_mm=9.0)
+        air, rec = bypass.cut_bypass(self.air, self.holes, spec)
+        self.assertEqual(len(self.shells(air)), 1)
+        w = 10.0 + 2 * bypass.BORE_GAP_MM                                # the hole's width, clear of its bore
+        self.assertAlmostEqual(rec["inner_width_mm"], w)
+        self.assertAlmostEqual(rec["device_air_cm3"], w * 9.0 * 35.0 / 1000.0, delta=0.03)
+        self.assertAlmostEqual(rec["bypass_air_cm3"], w * 9.0 * 25.0 / 1000.0, delta=0.03)   # beyond the hole's far edge
+        sealed, _ = bypass.cut_bypass(self.air, self.holes, spec, seal=True)
+        small = self.shells(sealed)
+        self.assertEqual(len(small), 2)                                 # a wall across the mouth shuts it
+        self.assertAlmostEqual(small[0], w * 9.0 * (35.0 - 1.2) / 1000.0, delta=0.06)
+
+    def test_no_room_and_bad_settings_are_refused(self):
+        from ocarina_addon import bypass
+        with self.assertRaisesRegex(ValueError, "no room"):              # toward the near end: 40 mm of chamber for 35 + walls
+            bypass.cut_bypass(self.air, self.holes, dict(hole="R_thumb", kind="trunk", length_mm=50.0, direction_deg=180.0))
+        with self.assertRaisesRegex(ValueError, "no hole"):
+            bypass.cut_bypass(self.air, self.holes, dict(hole="L_thumb", kind="trunk"))
+        with self.assertRaisesRegex(ValueError, "does not know"):
+            bypass.spec_of(dict(hole="R_thumb", kind="pocket", length_mm=10.0))

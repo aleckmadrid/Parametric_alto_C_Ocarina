@@ -299,6 +299,22 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
             sheet_rec.clear()
             sheet_rec.update(rec)
             return air_
+    bypass_spec, bypass_rec = preset.get("chamber_bypass"), {}
+    if bypass_spec:
+        # a volume bypass beside one hole (bypass.py, docs/15 step 2c, 2026-12-08): walls cut from the joined air. The
+        # loft's scale gives their plastic back, and the bypass's own air counts in the capped air (V0). It changes only
+        # the chamber, so it is not in the voicing hash.
+        if cut is not None:
+            raise ValueError("chamber_bypass cannot be built together with thumb_partitions or chamber_sheet_mm yet")
+        from . import bypass
+
+        def cut(c, vs_, air_, target):
+            holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
+                                             slide_max_mm=slide_max).holes
+            air_, rec = bypass.cut_bypass(air_, holes, bypass_spec, labium=vs_.frame[0], keepout_mm=float(v.keepout_inside_mm))
+            bypass_rec.clear()
+            bypass_rec.update(rec)
+            return air_
     # Volume-balancing walls keep the shell's loft scale. Fixed section coverage and the sheet let the loft compensate.
     hold = (solve_cavity(preset, v, target_cm3, log).cav.target_volume_cm3
             if shape is not None and (balance or cut_balances) else None)
@@ -507,6 +523,9 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     if sheet_rec:
         body.info["chamber_sheet_solid"] = sheet_rec.pop("solid")         # a mesh: kept out of the record that is written
         body.info["chamber_sheet"] = dict(sheet_rec)
+    if bypass_rec:
+        body.info["chamber_bypass_solid"] = bypass_rec.pop("solid")       # a mesh: kept out of the record that is written
+        body.info["chamber_bypass"] = dict(bypass_rec)
     if preset.get("note_offsets_cents"):
         body.info["note_offsets_cents"] = dict(preset["note_offsets_cents"])
     if preset.get("hole_tubes_mm"):

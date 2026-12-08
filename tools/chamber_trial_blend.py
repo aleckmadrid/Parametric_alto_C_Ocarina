@@ -10,6 +10,9 @@ until the neck touches the bed), cut along, with the faces that hang past the 45
 (tools/print_pose_study.py).
 A body with inward tubes gets pieces 8 and 9 (2026-12-08), in the owner's frame: the finger deck seen from inside with
 the tubes on it, and the body cut by a plane through the tubes; pictures *-tubes-deck.png and *-tubes-cut.png.
+A body with a chamber bypass (chamber_bypass, 2026-12-08) gets three more pieces, in the owner's frame: the body cut along
+the bypass through the hole's centre (the hole, the pocket or trunk, its slot or mouth), the thumb deck cut at half
+the bypass's depth (its plan from inside) and the bypass's walls alone; pictures *-bypass-cut.png and *-bypass-plan.png.
 The cuts are for looking only. Nothing here is read back by the add-on.
 """
 from __future__ import annotations
@@ -75,12 +78,44 @@ def build(name: str) -> Path:
     print_poses(name, trial, pieces[3][1], len(pieces), scene)
     holes = json.loads((folder / f"{body_id}.json").read_text(encoding="utf-8"))["measurements"]["holes"]
     tubed = tube_pieces(body, [h for h in holes if h.get("tube_kernel_mm", 0.0) > 0.0], len(pieces) + 2, scene)
+    bypass_at = len(pieces) + 2 + (2 if tubed else 0)
+    bypass = bypass_pieces(body, trial.get("bypass"), folder / f"{body_id}_bypass.stl", bypass_at, scene)
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 0.001
     path = folder / f"{body_id}-review.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
-    pictures(folder / f"{body_id}-review", trial, len(pieces) + 2 if tubed else None)
+    pictures(folder / f"{body_id}-review", trial, len(pieces) + 2 if tubed else None, (bypass_at, bypass) if bypass else None)
     return path
+
+
+def bypass_frame(bp: dict):
+    """The bypass's frame (build frame): origin at the hole's inner centre, along, across, into the chamber."""
+    f = bp["frame"]
+    return tuple(np.asarray(f[k], float) for k in ("origin", "along", "across", "into_chamber"))
+
+
+def bypass_pieces(body, bp: dict | None, stl: Path, first: int, scene) -> dict | None:
+    """Three more pieces for a body with a chamber bypass (2026-12-08): the body cut along the bypass's centre line
+    (the half on the -across side, its cut face toward +across), the thumb deck cut at half the bypass's depth over the
+    face (the mean of its two ends), and the bypass's walls alone. Returns where to look, or None for a body without a bypass."""
+    if not bp:
+        return None
+    o, es, eu, up = bypass_frame(bp)
+    w_mid = bp["face_at_hole_mm"] + 0.5 * (bp["face_rise_mm"] + bp["depth_mm"])      # the face rises along it: mid of both ends
+    local = lambda box: (meshutil.frame_points(box[0], o, es, eu, up), box[1])
+    s0, s1 = bp["box_s_mm"]
+    pieces = [(f"{first + 1} Cut along the bypass at {bp['hole']}'s centre", meshutil.boolean(body, local(meshutil.box_local(-BIG, BIG, -BIG, 0.0, -BIG, BIG)), "INTERSECT")[:2]),
+              (f"{first + 2} Thumb deck cut at half the bypass's depth", meshutil.boolean(body, local(meshutil.box_local(-BIG, BIG, -BIG, BIG, -BIG, w_mid)), "INTERSECT")[:2])]
+    if stl.exists():
+        pieces.append((f"{first + 3} The bypass's walls alone", export.read_stl(str(stl))))
+    for i, (label, (V, F)) in enumerate(pieces):
+        ob = meshutil.object_from_arrays(label[:63], np.asarray(V, float), np.asarray(F), collection=scene.collection)
+        ob.data.transform(TO_OWNER_VIEW)
+        ob.data.set_sharp_from_angle(angle=math.radians(30.0))
+        ob.data.update()
+        ob.location.x = (first + i) * SPACING_MM
+        ob.color = BODY_COLOR
+    return dict(centre=o + es * 0.5 * (s0 + s1) + up * w_mid, across=eu, up=up, span=max(s1 - s0, 20.0) + 2 * abs(s0) + 12.0)
 
 
 def tube_plane(tubes: list) -> tuple:
@@ -151,8 +186,9 @@ def print_poses(name: str, trial: dict, half, first: int, scene) -> None:
         ob.color = BODY_COLOR
 
 
-def pictures(stem: Path, trial: dict, tubes_at: int | None = None) -> None:
-    """Check views of the saved scene (the camera is not saved). tubes_at: the place of the first tube piece, if any."""
+def pictures(stem: Path, trial: dict, tubes_at: int | None = None, bypass=None) -> None:
+    """Check views of the saved scene (the camera is not saved). tubes_at: the place of the first tube piece, if any.
+    bypass: (the place of the first bypass piece, where to look), if any."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     shading = scene.display.shading
@@ -172,6 +208,12 @@ def pictures(stem: Path, trial: dict, tubes_at: int | None = None) -> None:
         x = tubes_at * SPACING_MM - 25.0
         views += [("tubes-deck", (x, 600.0, 0.0), (x, 0.0, 0.0), 190.0, (1500, 900)),
                   ("tubes-cut", (x + SPACING_MM, -10.0, 600.0), (x + SPACING_MM, -10.0, 0.0), 190.0, (1500, 900))]
+    if bypass is not None:                               # the cut face from +across; the deck from inside, along +into the chamber
+        at, look = bypass
+        R = TO_OWNER_VIEW.to_3x3()
+        for i, (name, normal) in enumerate((("bypass-cut", look["across"]), ("bypass-plan", look["up"]))):
+            c = TO_OWNER_VIEW @ Vector(look["centre"]) + Vector(((at + i) * SPACING_MM, 0.0, 0.0))
+            views.append((name, c + 400.0 * (R @ Vector(normal)), c, look["span"], (1500, 1000)))
     for name, where, target, scale, size in views:
         shading.color_type = "MATERIAL" if name == "print-poses" else "OBJECT"     # the red faces are a material
         camera.location = where
