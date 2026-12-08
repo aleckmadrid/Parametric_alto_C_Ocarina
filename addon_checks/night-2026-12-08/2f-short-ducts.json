@@ -1,0 +1,966 @@
+{
+ "synthetic": true,
+ "written": "2026-12-08",
+ "pad_limit_mm": 12.0,
+ "first_duct": "oot-floor-rthumb-tube-v638",
+ "notes": {},
+ "trials": {
+  "oot-floor-rthumb-duct-near-v638": {
+   "base": "oot-floor-v638",
+   "kernel_asked": {
+    "base": "oot-floor-v638",
+    "duct_mm": 15.5,
+    "nominal_mm": 14.107713840393998,
+    "print_mm": 13.12493880955037,
+    "chimney_mm": 9.743739012628794,
+    "over_12": true,
+    "vs_first_duct_14p75_mm": -0.6422861596060017
+   },
+   "built": true,
+   "checks": {
+    "unexpected": [
+     "hole_limits[print]",
+     "hole_limits[nominal]"
+    ],
+    "expected": [],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_finger_pitch",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "hole_limits[print]": "R_thumb 13.12 mm above the 12 mm pad limit",
+     "hole_limits[nominal]": "R_thumb 14.11 mm above the 12 mm pad limit",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (R_thumb) to 3.09 mm (R_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: sub1 2.95 mm, sub2 2.93 mm, R_pinky 2.92 mm, R_ring 2.93 mm, R_middle 2.94 mm, L_ring 2.93 mm, L_middle 2.93 mm, L_thumb 1.99 mm, R_thumb 1.99 mm, L_pinky 2.93 mm",
+     "inward_tubes": "sub2: length 1.000 mm (kernel 1.0), wall 1.198 mm, 28.8 mm to the opposite wall, 42.5 mm to the labium",
+     "ergo_finger_pitch": "finger pitch out of range: L_pinky to L_ring 15.9 mm, L_ring to L_middle 16.4 mm, L_middle to L_index 16.0 mm, R_pinky to R_ring 15.9 mm. Measured: left 15.9 / 16.4 / 16.0 mm, right 15.9 / 16.6 / 16.8 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 16.7 / 17.0 / 17.5, right 16.1 / 16.8 / 17.9 mm",
+     "ergo_hand_span": "hand span out of range: left hand 46.7 mm, right hand 47.4 mm. Measured: left 46.7 mm, right 47.4 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 49.0, right 48.5 mm",
+     "ergo_subholes": "sub2 is 6.0 mm from R_middle. Measured: sub1 from L_ring: 8.0 mm, +0\u00b0 off the normal of the left-hand line (+7.9 mm forward, +0.0 mm toward the index); at the outer skin 9.2 mm; sub2 from R_middle: 6.0 mm, -0\u00b0 off the normal of the right-hand line (+6.0 mm forward, -0.0 mm toward the index); at the outer skin 7.1 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -10.6 mm from R middle; L thumb -0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -10.6 mm from R middle (ok -8 to +3), L thumb -0.1 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "on_base": {
+    "hole_limits[print]": false,
+    "hole_limits[nominal]": false
+   },
+   "r_thumb": {
+    "print_mm": 13.123207915984143,
+    "nominal_mm": 14.10630153962584,
+    "over_12": true
+   },
+   "kernel_reproduces_build_mm": 0.0,
+   "voicing_hash": "5d6c7fc27fa2",
+   "air_capped_cm3": 63.80501493070714,
+   "capped_mode": {
+    "hz": 1955.0,
+    "x_f6": 1.4,
+    "screen": 1.3,
+    "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor-rthumb-duct-near-v638_air_capped.stl; holes and window closed): 1955 Hz = 1.40 \u00d7 F6 on a 1.5 mm grid of 18949 cells (2 mm grid: 1967 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test"
+   },
+   "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor-rthumb-duct-near-v638-review.blend",
+   "passage": {
+    "kind": "duct",
+    "inner_end": [
+     25.40296187297504,
+     7.336135754159612,
+     -4.486456556024905
+    ],
+    "sheet_from_inner_end_mm": [
+     11.518287658691406,
+     12.322674168109893
+    ],
+    "length_mm": 15.5,
+    "beyond_sheet_mm": 3.1773258318901068,
+    "beyond_sheet_all_round_mm": 1.0736015906333911,
+    "sheet_far_face_ring_mm": [
+     11.321107102394105,
+     14.426398409366609
+    ],
+    "ring_points": 33,
+    "to_roof_mm": 16.707055058002467,
+    "inner_d_mm": 18.559018616626737,
+    "outer_d_mm": 20.359018616626738,
+    "wall_mm": 0.9,
+    "area_ratio": 2.0,
+    "hole_d_mm": 13.123207915984143,
+    "root_mm": 1.5,
+    "sheet_given_back_cm3": 0.2332419024376577,
+    "wall_cut_cm3": 0.7022901880796635
+   },
+   "ring": {
+    "length_mm": 15.5,
+    "inner_d_mm": 18.559018616626737,
+    "outer_d_mm": 20.359018616626738,
+    "ring_points": 66,
+    "far_face_max_mm": 14.541198147296907,
+    "least_clearance_mm": 0.9588018527030933,
+    "on_axis_mm": 3.1773258318901068,
+    "recorded_all_round_mm": 1.0736015906333911,
+    "chamber_wall_round_duct_mm": [
+     2.5429182052612305,
+     2.7393076419830322,
+     5.809811592102051
+    ],
+    "free_length_mm": [
+     9.69018840789795,
+     12.760692358016968,
+     12.95708179473877
+    ],
+    "to_roof_mm": 16.707055058002467,
+    "sheet_from_inner_end_mm": [
+     11.518287658691406,
+     12.322674168109893
+    ]
+   },
+   "section": {
+    "16": 146.5,
+    "17": 117.625,
+    "18": 95.1875,
+    "19": 82.625,
+    "20": 71.1875,
+    "21": 60.375,
+    "22": 51.8125,
+    "23": 47.75,
+    "24": 43.5,
+    "25": 41.875,
+    "26": 42.875,
+    "27": 43.6875,
+    "28": 44.1875,
+    "29": 47.5,
+    "30": 54.6875,
+    "31": 64.6875,
+    "32": 79.875,
+    "33": 103.75,
+    "34": 137.375,
+    "35": 151.5,
+    "36": 157.0
+   },
+   "kept": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -73.86040901678363,
+       "sub1": -42.84324066681851,
+       "sub2": -30.762036613398227,
+       "L_index": 16.80494696370589,
+       "L_thumb": 12.935381247399866,
+       "R_thumb": -1.6058980896161121
+      },
+      "next_x_f6": 1.3369326746269434
+     },
+     "3": {
+      "cents": {
+       "A4": -75.38894263503649,
+       "sub1": -44.5544776447506,
+       "sub2": -32.190441307371394,
+       "L_index": 16.631300860122845,
+       "L_thumb": 11.98623797113242,
+       "R_thumb": -5.671084277932286
+      },
+      "next_x_f6": 1.3325842761743742
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -73.86040901678282,
+       "sub1": -41.224414982223024,
+       "sub2": -28.934511641491873,
+       "L_index": 14.96293849155,
+       "L_thumb": 12.735181799099875,
+       "R_thumb": -5.759909771761504
+      },
+      "next_x_f6": 1.3369326746269417
+     },
+     "3": {
+      "cents": {
+       "A4": -75.38894263503649,
+       "sub1": -42.934831547292454,
+       "sub2": -30.351372103033302,
+       "L_index": 14.799267991404975,
+       "L_thumb": 11.70719818609863,
+       "R_thumb": -10.538645520306984
+      },
+      "next_x_f6": 1.3325842761743738
+     }
+    }
+   },
+   "removed": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -67.83767432548268,
+       "sub1": -37.22119744418997,
+       "sub2": -23.643924734824555,
+       "L_index": 27.332769801098028,
+       "L_thumb": 23.047506022607468,
+       "R_thumb": -26.2988103018083
+      },
+      "next_x_f6": 1.3369326746269432
+     },
+     "3": {
+      "cents": {
+       "A4": -68.54850555185048,
+       "sub1": -38.06031493459882,
+       "sub2": -24.21257239497931,
+       "L_index": 27.9687145977443,
+       "L_thumb": 23.01384673972951,
+       "R_thumb": -24.263461196195514
+      },
+      "next_x_f6": 1.3325842761743736
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -67.83767432548248,
+       "sub1": -35.63295743455702,
+       "sub2": -21.783593553841467,
+       "L_index": 25.4889997951838,
+       "L_thumb": 22.845520152177016,
+       "R_thumb": -36.86774755206436
+      },
+      "next_x_f6": 1.3369326746269432
+     },
+     "3": {
+      "cents": {
+       "A4": -68.54850555185048,
+       "sub1": -36.46756725866864,
+       "sub2": -22.338116793084712,
+       "L_index": 26.14225537562489,
+       "L_thumb": 22.75125002140823,
+       "R_thumb": -34.82729459991981
+      },
+      "next_x_f6": 1.3325842761743738
+     }
+    }
+   },
+   "hang": {
+    "inside_mm2": 15324.964270448754,
+    "near_r_thumb_mm2": 4692.77338034487,
+    "upright": {
+     "inside_hanging_mm2": 590.9773696380862,
+     "near_r_thumb_hanging_mm2": 415.67301168025267
+    },
+    "lean": {
+     "inside_hanging_mm2": 576.1732198204811,
+     "near_r_thumb_hanging_mm2": 421.744855552985
+    }
+   }
+  },
+  "oot-floor-thin-rthumb-tube-v638": {
+   "base": "oot-floor-thin-v638",
+   "kernel_asked": {
+    "base": "oot-floor-thin-v638",
+    "duct_mm": 18.0,
+    "nominal_mm": 14.388382425313031,
+    "print_mm": 13.468610303996403,
+    "chimney_mm": 10.997832253575327,
+    "over_12": true,
+    "vs_first_duct_14p75_mm": -0.361617574686969
+   },
+   "built": true,
+   "checks": {
+    "unexpected": [
+     "hole_limits[print]",
+     "hole_limits[nominal]",
+     "voicing_keepouts"
+    ],
+    "expected": [],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_finger_pitch",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "hole_limits[print]": "R_thumb 13.47 mm above the 12 mm pad limit",
+     "hole_limits[nominal]": "R_thumb 14.39 mm above the 12 mm pad limit",
+     "voicing_keepouts": "inside: 0 of 3000 sample points within 10 mm of the labium are plastic; free depth below the window 10.3 mm; no tube inside the keep-out; outside: 4432 points of the surface inside the 45\u00b0 flare from the window rim (the plastic above the outer face stands at most 90\u00b0 steep seen from the rim, 4.2 mm high; allowed up to 45\u00b0)",
+     "shell_hole_walls": "edited shell: wall at the holes from 2.00 mm (R_thumb) to 2.91 mm (R_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: sub1 2.89 mm, sub2 2.87 mm, R_pinky 2.86 mm, R_ring 2.87 mm, R_middle 2.88 mm, R_index 2.91 mm, L_ring 2.88 mm, L_middle 2.88 mm, L_index 2.88 mm, L_thumb 2.00 mm, R_thumb 2.00 mm, L_pinky 2.88 mm",
+     "inward_tubes": "sub2: length 1.000 mm (kernel 1.0), wall 1.198 mm, 22.4 mm to the opposite wall, 39.9 mm to the labium",
+     "ergo_finger_pitch": "finger pitch out of range: L_pinky to L_ring 15.9 mm, L_ring to L_middle 16.4 mm, L_middle to L_index 16.0 mm, R_pinky to R_ring 15.9 mm. Measured: left 15.9 / 16.4 / 16.0 mm, right 15.9 / 16.6 / 17.1 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 16.2 / 16.8 / 16.8, right 15.9 / 16.8 / 17.8 mm",
+     "ergo_hand_span": "hand span out of range: left hand 47.0 mm, right hand 48.1 mm. Measured: left 47.0 mm, right 48.1 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 48.3, right 48.7 mm",
+     "ergo_subholes": "sub2 is 6.0 mm from R_middle. Measured: sub1 from L_ring: 8.0 mm, +0\u00b0 off the normal of the left-hand line (+7.9 mm forward, +0.0 mm toward the index); at the outer skin 8.6 mm; sub2 from R_middle: 6.0 mm, +0\u00b0 off the normal of the right-hand line (+6.0 mm forward, +0.0 mm toward the index); at the outer skin 6.6 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -10.8 mm from R middle; L thumb +0.5 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -10.8 mm from R middle (ok -8 to +3), L thumb +0.5 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "on_base": {
+    "hole_limits[print]": false,
+    "hole_limits[nominal]": false,
+    "voicing_keepouts": true
+   },
+   "r_thumb": {
+    "print_mm": 13.468286279020239,
+    "nominal_mm": 14.38825913785908,
+    "over_12": true
+   },
+   "kernel_reproduces_build_mm": 0.0,
+   "voicing_hash": "5d6c7fc27fa2",
+   "air_capped_cm3": 63.801115125534764,
+   "capped_mode": {
+    "hz": 1721.0,
+    "x_f6": 1.23,
+    "screen": 1.3,
+    "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor-thin-rthumb-tube-v638_air_capped.stl; holes and window closed): 1721 Hz = 1.23 \u00d7 F6 on a 1.5 mm grid of 19080 cells (2 mm grid: 1728 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test"
+   },
+   "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-oot-floor-thin-rthumb-tube-v638-review.blend",
+   "passage": {
+    "kind": "duct",
+    "inner_end": [
+     25.21425922502095,
+     8.2817241894689,
+     -4.727315642242541
+    ],
+    "sheet_from_inner_end_mm": [
+     14.262804985046387,
+     15.065568042755126
+    ],
+    "length_mm": 18.0,
+    "beyond_sheet_mm": 2.9344319572448736,
+    "beyond_sheet_all_round_mm": 1.1243671646118152,
+    "sheet_far_face_ring_mm": [
+     15.150438023567201,
+     16.875632835388185
+    ],
+    "ring_points": 36,
+    "to_roof_mm": 7.5931831855773915,
+    "inner_d_mm": 19.04703311771389,
+    "outer_d_mm": 20.84703311771389,
+    "wall_mm": 0.9,
+    "area_ratio": 2.0,
+    "hole_d_mm": 13.468286279020239,
+    "root_mm": 1.5,
+    "sheet_given_back_cm3": 0.24312964660437866,
+    "wall_cut_cm3": 0.8681586789054855
+   },
+   "ring": {
+    "length_mm": 18.0,
+    "inner_d_mm": 19.04703311771389,
+    "outer_d_mm": 20.84703311771389,
+    "ring_points": 72,
+    "far_face_max_mm": 16.90932245349884,
+    "least_clearance_mm": 1.0906775465011584,
+    "on_axis_mm": 2.9344319572448736,
+    "recorded_all_round_mm": 1.1243671646118152,
+    "chamber_wall_round_duct_mm": [
+     2.8116073608398438,
+     3.003967046737671,
+     5.2438859939575195
+    ],
+    "free_length_mm": [
+     12.75611400604248,
+     14.996032953262329,
+     15.188392639160156
+    ],
+    "to_roof_mm": 7.5931831855773915,
+    "sheet_from_inner_end_mm": [
+     14.262804985046387,
+     15.065568042755126
+    ]
+   },
+   "section": {
+    "16": 227.125,
+    "17": 193.5625,
+    "18": 171.5625,
+    "19": 155.5625,
+    "20": 143.25,
+    "21": 130.0625,
+    "22": 119.875,
+    "23": 114.75,
+    "24": 110.5,
+    "25": 109.625,
+    "26": 106.1875,
+    "27": 109.5625,
+    "28": 112.875,
+    "29": 116.125,
+    "30": 129.1875,
+    "31": 138.8125,
+    "32": 154.1875,
+    "33": 175.8125,
+    "34": 231.1875,
+    "35": 241.5,
+    "36": 282.0625
+   },
+   "kept": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -71.22377877250737,
+       "sub1": -31.94876668705091,
+       "sub2": -22.077273657430414,
+       "L_index": 7.472079939030794,
+       "L_thumb": 6.708783401975415,
+       "R_thumb": -24.583816660370484
+      },
+      "next_x_f6": 1.1919783965027988
+     },
+     "3": {
+      "cents": {
+       "A4": -72.90564953278002,
+       "sub1": -33.520167320235885,
+       "sub2": -23.29758512763607,
+       "L_index": 5.214216983352931,
+       "L_thumb": 5.573691230312261,
+       "R_thumb": -30.64701545559486
+      },
+      "next_x_f6": 1.187810314953897
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -71.22377877250737,
+       "sub1": -29.959549160998673,
+       "sub2": -20.018565802789556,
+       "L_index": 3.502348096918989,
+       "L_thumb": 4.600956908068657,
+       "R_thumb": -31.985468769914807
+      },
+      "next_x_f6": 1.1919783965027988
+     },
+     "3": {
+      "cents": {
+       "A4": -72.90564953277601,
+       "sub1": -31.513535052688226,
+       "sub2": -21.21034119874759,
+       "L_index": 0.8425277297258561,
+       "L_thumb": 3.295373507488402,
+       "R_thumb": -38.85231428650586
+      },
+      "next_x_f6": 1.1878103149538972
+     }
+    }
+   },
+   "removed": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -68.29114686955658,
+       "sub1": -30.610029159206672,
+       "sub2": -17.326632383722707,
+       "L_index": 18.3089672736716,
+       "L_thumb": 13.669480939099747,
+       "R_thumb": -67.30399892571164
+      },
+      "next_x_f6": 1.1919783965027992
+     },
+     "3": {
+      "cents": {
+       "A4": -68.78282938287937,
+       "sub1": -31.031938044007745,
+       "sub2": -17.464078915629837,
+       "L_index": 17.051355501147736,
+       "L_thumb": 13.40520929724234,
+       "R_thumb": -70.62989832113372
+      },
+      "next_x_f6": 1.1878103149538972
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -68.29114686955619,
+       "sub1": -28.737590221519866,
+       "sub2": -15.230403631026798,
+       "L_index": 14.308281281319553,
+       "L_thumb": 11.054455300455963,
+       "R_thumb": -84.08045284617587
+      },
+      "next_x_f6": 1.1919783965027988
+     },
+     "3": {
+      "cents": {
+       "A4": -68.78282938287975,
+       "sub1": -29.145164419267836,
+       "sub2": -15.344306663292654,
+       "L_index": 12.644581344929412,
+       "L_thumb": 10.594187465579456,
+       "R_thumb": -88.18703751339058
+      },
+      "next_x_f6": 1.1878103149538963
+     }
+    }
+   },
+   "hang": {
+    "inside_mm2": 17945.44396806346,
+    "near_r_thumb_mm2": 5214.852801541425,
+    "upright": {
+     "inside_hanging_mm2": 669.2424138224601,
+     "near_r_thumb_hanging_mm2": 489.65777180403626
+    },
+    "lean": {
+     "inside_hanging_mm2": 664.5563529961393,
+     "near_r_thumb_hanging_mm2": 514.9228961214711
+    }
+   }
+  }
+ },
+ "real": {
+  "2": {
+   "cents": {
+    "A4": -50.421982772643624,
+    "sub1": -28.901881286030765,
+    "sub2": -16.60165041215812,
+    "L_index": -28.61119861245767,
+    "L_thumb": 0.6576146483363906,
+    "R_thumb": -71.00351334288047
+   },
+   "next_x_f6": 1.0645397119861344
+  },
+  "3": {
+   "cents": {
+    "A4": -50.494321536106774,
+    "sub1": -27.67854317104864,
+    "sub2": -15.68630591316207,
+    "L_index": -28.5029457911187,
+    "L_thumb": 0.2284488993885285,
+    "R_thumb": -69.53193049331357
+   },
+   "next_x_f6": 1.0713738431534376
+  }
+ },
+ "refs": {
+  "oot-floor-v638": {
+   "kept": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -15.667015900923618,
+       "sub1": 6.067637325298714,
+       "sub2": 9.431780737375107,
+       "L_index": -6.047143576981265,
+       "L_thumb": 0.582137848340657,
+       "R_thumb": 17.8821116342025
+      },
+      "next_x_f6": 1.4940628933171898
+     },
+     "3": {
+      "cents": {
+       "A4": -16.513836612941017,
+       "sub1": 5.131427373159742,
+       "sub2": 8.513765751643746,
+       "L_index": -6.021045903280827,
+       "L_thumb": 0.4533154308489877,
+       "R_thumb": 17.691714315195863
+      },
+      "next_x_f6": 1.4914505757157241
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -15.667015900923618,
+       "sub1": 7.082899406378263,
+       "sub2": 10.391896181942537,
+       "L_index": -11.430457844010022,
+       "L_thumb": -2.941893450153297,
+       "R_thumb": 17.368337775374915
+      },
+      "next_x_f6": 1.4940628933171896
+     },
+     "3": {
+      "cents": {
+       "A4": -16.51383661294121,
+       "sub1": 6.155713904231359,
+       "sub2": 9.487605185069635,
+       "L_index": -11.453079025792187,
+       "L_thumb": -3.108095376986794,
+       "R_thumb": 17.160485987793933
+      },
+      "next_x_f6": 1.4914505757157241
+     }
+    }
+   },
+   "removed": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -15.667015900923618,
+       "sub1": 6.067637325298714,
+       "sub2": 9.431780737375107,
+       "L_index": -6.047143576981265,
+       "L_thumb": 0.582137848340657,
+       "R_thumb": 17.8821116342025
+      },
+      "next_x_f6": 1.4940628933171898
+     },
+     "3": {
+      "cents": {
+       "A4": -16.513836612941017,
+       "sub1": 5.131427373159742,
+       "sub2": 8.513765751643746,
+       "L_index": -6.021045903280827,
+       "L_thumb": 0.4533154308489877,
+       "R_thumb": 17.691714315195863
+      },
+      "next_x_f6": 1.4914505757157241
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -15.667015900923618,
+       "sub1": 7.082899406378263,
+       "sub2": 10.391896181942537,
+       "L_index": -11.430457844010022,
+       "L_thumb": -2.941893450153297,
+       "R_thumb": 17.368337775374915
+      },
+      "next_x_f6": 1.4940628933171896
+     },
+     "3": {
+      "cents": {
+       "A4": -16.51383661294121,
+       "sub1": 6.155713904231359,
+       "sub2": 9.487605185069635,
+       "L_index": -11.453079025792187,
+       "L_thumb": -3.108095376986794,
+       "R_thumb": 17.160485987793933
+      },
+      "next_x_f6": 1.4914505757157241
+     }
+    }
+   },
+   "ring": null,
+   "section": {
+    "16": 391.75,
+    "17": 394.1875,
+    "18": 409.8125,
+    "19": 426.5625,
+    "20": 430.5625,
+    "21": 435.875,
+    "22": 443.625,
+    "23": 442.6875,
+    "24": 441.6875,
+    "25": 435.4375,
+    "26": 430.9375,
+    "27": 421.0,
+    "28": 413.4375,
+    "29": 399.6875,
+    "30": 384.5625,
+    "31": 364.25,
+    "32": 348.375,
+    "33": 327.25,
+    "34": 301.1875,
+    "35": 281.1875,
+    "36": 269.875
+   },
+   "hang": {
+    "inside_mm2": 14212.733350301156,
+    "near_r_thumb_mm2": 3313.547652029051,
+    "upright": {
+     "inside_hanging_mm2": 245.3428592223267,
+     "near_r_thumb_hanging_mm2": 73.11050246285492
+    },
+    "lean": {
+     "inside_hanging_mm2": 236.03969469970394,
+     "near_r_thumb_hanging_mm2": 83.71620274581477
+    }
+   }
+  },
+  "oot-floor-thin-v638": {
+   "kept": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -33.019379689042324,
+       "sub1": -0.7142110564402175,
+       "sub2": 4.147930489114118,
+       "L_index": -7.71852503501191,
+       "L_thumb": -2.6444794877479363,
+       "R_thumb": 18.16568119959374
+      },
+      "next_x_f6": 1.2980731381728028
+     },
+     "3": {
+      "cents": {
+       "A4": -35.027409563847094,
+       "sub1": -2.3064714046273127,
+       "sub2": 2.7801105937411443,
+       "L_index": -11.902134621326883,
+       "L_thumb": -5.24868021509449,
+       "R_thumb": 17.677370249049865
+      },
+      "next_x_f6": 1.2969426046485877
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -33.019379689041926,
+       "sub1": 0.829523034631292,
+       "sub2": 5.606174609554322,
+       "L_index": -14.101248497418073,
+       "L_thumb": -7.151520518304616,
+       "R_thumb": 17.160333531760003
+      },
+      "next_x_f6": 1.298073138172803
+     },
+     "3": {
+      "cents": {
+       "A4": -35.027409563847485,
+       "sub1": -0.7362617276600887,
+       "sub2": 4.273331848807016,
+       "L_index": -18.913232912433006,
+       "L_thumb": -10.100297052099844,
+       "R_thumb": 16.644719283984774
+      },
+      "next_x_f6": 1.2969426046485877
+     }
+    }
+   },
+   "removed": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -33.019379689042324,
+       "sub1": -0.7142110564402175,
+       "sub2": 4.147930489114118,
+       "L_index": -7.71852503501191,
+       "L_thumb": -2.6444794877479363,
+       "R_thumb": 18.16568119959374
+      },
+      "next_x_f6": 1.2980731381728028
+     },
+     "3": {
+      "cents": {
+       "A4": -35.027409563847094,
+       "sub1": -2.3064714046273127,
+       "sub2": 2.7801105937411443,
+       "L_index": -11.902134621326883,
+       "L_thumb": -5.24868021509449,
+       "R_thumb": 17.677370249049865
+      },
+      "next_x_f6": 1.2969426046485877
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -33.019379689041926,
+       "sub1": 0.829523034631292,
+       "sub2": 5.606174609554322,
+       "L_index": -14.101248497418073,
+       "L_thumb": -7.151520518304616,
+       "R_thumb": 17.160333531760003
+      },
+      "next_x_f6": 1.298073138172803
+     },
+     "3": {
+      "cents": {
+       "A4": -35.027409563847485,
+       "sub1": -0.7362617276600887,
+       "sub2": 4.273331848807016,
+       "L_index": -18.913232912433006,
+       "L_thumb": -10.100297052099844,
+       "R_thumb": 16.644719283984774
+      },
+      "next_x_f6": 1.2969426046485877
+     }
+    }
+   },
+   "ring": null,
+   "section": {
+    "16": 352.1875,
+    "17": 360.75,
+    "18": 377.6875,
+    "19": 393.125,
+    "20": 395.8125,
+    "21": 405.375,
+    "22": 411.0625,
+    "23": 411.1875,
+    "24": 412.125,
+    "25": 411.3125,
+    "26": 405.8125,
+    "27": 401.125,
+    "28": 393.875,
+    "29": 382.375,
+    "30": 367.8125,
+    "31": 353.0,
+    "32": 341.5,
+    "33": 322.0,
+    "34": 298.8125,
+    "35": 283.4375,
+    "36": 275.75
+   },
+   "hang": {
+    "inside_mm2": 16759.11097000394,
+    "near_r_thumb_mm2": 4038.4162217273592,
+    "upright": {
+     "inside_hanging_mm2": 242.76127720907144,
+     "near_r_thumb_hanging_mm2": 62.783129107314615
+    },
+    "lean": {
+     "inside_hanging_mm2": 222.58736800903998,
+     "near_r_thumb_hanging_mm2": 72.40799501153674
+    }
+   }
+  },
+  "oot-floor-rthumb-tube-v638": {
+   "kept": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -50.73359091353137,
+       "sub1": -22.671372999439907,
+       "sub2": -14.472225874393402,
+       "L_index": 9.864936904537057,
+       "L_thumb": 9.183667529074043,
+       "R_thumb": -13.106146046360987
+      },
+      "next_x_f6": 1.3070277661861782
+     },
+     "3": {
+      "cents": {
+       "A4": -52.02517340982341,
+       "sub1": -23.927155147743473,
+       "sub2": -15.676078607802442,
+       "L_index": 8.711086860026743,
+       "L_thumb": 9.101713290678923,
+       "R_thumb": -15.669678526203187
+      },
+      "next_x_f6": 1.2967159501546301
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -50.73359091353137,
+       "sub1": -21.245396770334985,
+       "sub2": -12.962292279591555,
+       "L_index": 6.938187058914904,
+       "L_thumb": 8.017556331256301,
+       "R_thumb": -18.650676331488544
+      },
+      "next_x_f6": 1.3070277661861782
+     },
+     "3": {
+      "cents": {
+       "A4": -52.02517340982341,
+       "sub1": -22.489662240931352,
+       "sub2": -14.156725227435631,
+       "L_index": 5.630062156997714,
+       "L_thumb": 7.873497187921918,
+       "R_thumb": -21.578058442429757
+      },
+      "next_x_f6": 1.2967159501546304
+     }
+    }
+   },
+   "removed": {
+    "0.938": {
+     "2": {
+      "cents": {
+       "A4": -46.3525540316697,
+       "sub1": -19.504243030089004,
+       "sub2": -7.3748568121521085,
+       "L_index": 24.640719943670376,
+       "L_thumb": 21.432499799013378,
+       "R_thumb": -54.82994178912107
+      },
+      "next_x_f6": 1.3070277661861782
+     },
+     "3": {
+      "cents": {
+       "A4": -48.12471997473038,
+       "sub1": -21.466848644764415,
+       "sub2": -8.756007859672785,
+       "L_index": 24.59646588599583,
+       "L_thumb": 21.941508872470425,
+       "R_thumb": -54.05531223417301
+      },
+      "next_x_f6": 1.2967159501546304
+     }
+    },
+    "0.8": {
+     "2": {
+      "cents": {
+       "A4": -46.35255403166989,
+       "sub1": -18.17005783102023,
+       "sub2": -5.789199265280106,
+       "L_index": 21.66809859903665,
+       "L_thumb": 19.997131635455045,
+       "R_thumb": -70.70277195417776
+      },
+      "next_x_f6": 1.3070277661861784
+     },
+     "3": {
+      "cents": {
+       "A4": -48.124719974729786,
+       "sub1": -20.13769996647994,
+       "sub2": -7.154057963954351,
+       "L_index": 21.484292655113023,
+       "L_thumb": 20.406733116455797,
+       "R_thumb": -70.03575828418828
+      },
+      "next_x_f6": 1.2967159501546304
+     }
+    }
+   },
+   "ring": {
+    "length_mm": 22.0,
+    "inner_d_mm": 19.686966714593492,
+    "outer_d_mm": 21.486966714593493,
+    "ring_points": 64,
+    "far_face_max_mm": 21.29787136411667,
+    "least_clearance_mm": 0.7021286358833301,
+    "on_axis_mm": 3.2935780754089343,
+    "recorded_all_round_mm": 3.2935780754089343,
+    "chamber_wall_round_duct_mm": [
+     3.1370482444763184,
+     3.465681314468384,
+     5.951922416687012
+    ],
+    "free_length_mm": [
+     16.04807758331299,
+     18.534318685531616,
+     18.86295175552368
+    ],
+    "to_roof_mm": 10.230693485260012,
+    "sheet_from_inner_end_mm": [
+     17.89342498779297,
+     18.706421924591066
+    ]
+   },
+   "section": {
+    "16": 186.8125,
+    "17": 155.1875,
+    "18": 127.25,
+    "19": 111.375,
+    "20": 96.8125,
+    "21": 79.0,
+    "22": 73.9375,
+    "23": 73.9375,
+    "24": 73.1875,
+    "25": 71.6875,
+    "26": 72.1875,
+    "27": 72.3125,
+    "28": 82.1875,
+    "29": 87.125,
+    "30": 100.625,
+    "31": 119.5,
+    "32": 148.0625,
+    "33": 192.3125,
+    "34": 255.875,
+    "35": 249.5625,
+    "36": 283.1875
+   },
+   "hang": {
+    "inside_mm2": 15914.273438547309,
+    "near_r_thumb_mm2": 4986.610919173323,
+    "upright": {
+     "inside_hanging_mm2": 793.2545333094195,
+     "near_r_thumb_hanging_mm2": 619.4928819075445
+    },
+    "lean": {
+     "inside_hanging_mm2": 778.3285724082814,
+     "near_r_thumb_hanging_mm2": 624.5989710407847
+    }
+   }
+  }
+ }
+}

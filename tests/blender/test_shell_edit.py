@@ -797,6 +797,11 @@ class TestSheetPassage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not know"):
             passages.specs_of({"R_thumb": dict(kind="near", length_mm=3.0)})
         self.assertEqual(passages.equivalent_tubes(passages.specs_of({"R_thumb": dict(kind="duct", length_mm=19.5)})), {"R_thumb": 9.75})
+        # a duct may also dip the sheet (2026-12-08): the dip goes to cut_sheet, a plain duct adds none
+        specs = passages.specs_of({"R_thumb": dict(kind="duct", length_mm=13.0, dip_mm=4.0), "L_thumb": dict(kind="duct", length_mm=20.0)})
+        self.assertEqual(passages.dips_of(specs), (("R_thumb", 4.0),))
+        with self.assertRaisesRegex(ValueError, "must be positive"):
+            passages.specs_of({"R_thumb": dict(kind="duct", length_mm=13.0, dip_mm=0.0)})
 
     def test_a_dip_brings_the_sheet_near_the_hole(self):
         from ocarina_addon import partitions, passages

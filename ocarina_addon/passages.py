@@ -3,6 +3,8 @@ name -> settings, on a body with a sheet (chamber_sheet_mm). Any thumb or finger
 - "duct": a round duct wider than the hole (area_ratio times its area), wall wall_mm, from the hole's inner end through
   the sheet, length_mm along the axis; its wall joins the sheet. The ECAN3 Ocarina of Time's right thumb has this (a
   lens 21.4 x 16.7 mm, twice the hole, wall 0.7 to 0.9 mm; addon_checks/night-2026-12-08/ecan-tube-study/1a.md).
+  Optional dip_mm (2026-12-08, docs/15 step 2f): the sheet is first brought down to dip_mm over the chamber wall round
+  the hole, as "near" does, so a shorter duct reaches through it.
 - "tube": the hole's own inward tube (hole_tubes_mm) through the sheet, the sheet joined round it. Only checked here:
   body.py builds the tube.
 - "near": no passage; the sheet is brought down to gap_mm over the chamber wall round the hole (partitions.cut_sheet's
@@ -16,7 +18,8 @@ import math
 
 import numpy as np
 
-KINDS = dict(duct=dict(length_mm=None, area_ratio=2.0, wall_mm=0.9), tube={}, near=dict(gap_mm=4.0))
+KINDS = dict(duct=dict(length_mm=None, area_ratio=2.0, wall_mm=0.9, dip_mm=None), tube={}, near=dict(gap_mm=4.0))
+OPTIONAL = ("dip_mm",)        # may stay None
 SEGMENTS = 96
 ROOT_MM = 1.5               # the duct's wall runs at least this far outward past the hole's inner end (into the shell)
 
@@ -33,7 +36,7 @@ def specs_of(raw: dict | None, tubes: dict | None = None) -> dict:
         if unknown:
             raise ValueError(f"sheet_passages[{name}] ({kind}) does not know {', '.join(unknown)}")
         spec = dict(KINDS[kind], **s, kind=kind)
-        nums = [k for k in KINDS[kind]]
+        nums = [k for k in KINDS[kind] if not (k in OPTIONAL and spec[k] is None)]
         if not all(spec[k] is not None and math.isfinite(float(spec[k])) and float(spec[k]) > 0.0 for k in nums):
             raise ValueError(f"sheet_passages[{name}]: {', '.join(nums)} must be positive")
         if kind == "duct" and float(spec["area_ratio"]) <= 1.0:
@@ -43,6 +46,12 @@ def specs_of(raw: dict | None, tubes: dict | None = None) -> dict:
             raise ValueError(f"sheet_passages[{name}]: a 'tube' passage needs hole_tubes_mm on the hole, and only it may have one")
         out[name] = spec
     return out
+
+
+def dips_of(specs: dict) -> tuple:
+    """(hole, gap mm) for each place the sheet is brought down: a "near" passage, or a duct with dip_mm."""
+    return tuple((n, float(s["gap_mm"] if s["kind"] == "near" else s["dip_mm"])) for n, s in specs.items()
+                 if s["kind"] == "near" or s.get("dip_mm") is not None)
 
 
 def equivalent_tubes(specs: dict) -> dict:

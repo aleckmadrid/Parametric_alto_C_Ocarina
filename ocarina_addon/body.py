@@ -301,7 +301,7 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
             air0 = air_
             air_, rec = partitions.cut_sheet(air_, holes, vs_.frame[0], vs_.frame[1], float(v.keepout_inside_mm), float(sheet_mm),
                                              follow=bool(preset.get("chamber_sheet_follow")), clear=tuple(preset.get("chamber_sheet_clear") or ()),
-                                             dips=tuple((n, p["gap_mm"]) for n, p in passage_specs.items() if p["kind"] == "near"),
+                                             dips=passages.dips_of(passage_specs),
                                              **{a: float(preset[key]) for a, key in sheet_keys.items() if preset.get(key) is not None})
             if passage_specs:
                 air_, rec["passages"] = passages.cut_passages(air0, air_, holes, passage_specs, tube_wall_mm=tube_wall)

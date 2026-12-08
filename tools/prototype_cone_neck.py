@@ -134,7 +134,13 @@ CHAMBER_TRIALS["spencer-ramp30"] = dict(CHAMBER_TRIALS["spencer-printable"], thu
 CHAMBER_TRIALS["tubes-mixed"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict(sub1=6.0, sub2=6.0, R_pinky=6.0, R_ring=8.0))
 CHAMBER_TRIALS["eclipse-sheet-tubes-clear"] = dict(CHAMBER_TRIALS["eclipse-sheet"], hole_tubes_mm=dict(
     sub1=6.3, sub2=5.7, R_pinky=8.0, R_ring=8.0, R_middle=4.3, L_pinky=8.0))
-CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
+# docs/15 step 2f (2026-12-08): shorter ducts (--volume 63.8). The floor dipped to 4 mm over the chamber wall round R_thumb
+# (as the collar trial) with the duct through it; and the duct on the thinner body. Lengths: the sheet's far face read
+# round the duct's ring on the collar and oot-floor-thin builds, plus about 1 mm (duct_ring_2f.py). Not in the hash.
+CHAMBER_TRIALS["oot-floor-rthumb-duct-near"] = dict(CHAMBER_TRIALS["oot-floor"],
+                                                    sheet_passages={"R_thumb": dict(kind="duct", length_mm=15.5, dip_mm=4.0)})
+CHAMBER_TRIALS["oot-floor-thin-rthumb-tube"] = dict(CHAMBER_TRIALS["oot-floor-thin"], sheet_passages={"R_thumb": dict(kind="duct", length_mm=18.0)})
+CHAMBER_TRIALS.update({f"{name}-tuned":dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
