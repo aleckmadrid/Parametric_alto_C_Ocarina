@@ -8,6 +8,9 @@ Reads the two trial builds in addon_out/ (tools/prototype_cone_neck.py --chamber
 addon_out/chamber-experiments-2026-12-06/<NAME>-network.json (sheet-network.json for eclipse-sheet). Needs scikit-image
 (cellnet.py). A grid is voxel:cell in mm. Pick voxels that divide the sheet's thickness, or the voxel sheet is the wrong
 thickness.
+An inward tube is read as a longer hole neck (chimney = wall + tube, as the kernel sizes it), opening at the tube's inner
+end (2026-12-08). shortcut: the tube's wall is in the voxels only, and a gap under one cell between the tube's end and a
+wall or sheet is smeared; upgrade with a finer grid if a tube ends within 2 mm of a surface.
 """
 from __future__ import annotations
 
@@ -51,9 +54,13 @@ def load_body(root: Path, name: str, h: float, window: dict | None = None) -> di
         rel = X - np.asarray(r["centre"])
         axis = np.asarray(r["axis"])
         s = rel @ axis
-        bore = mask & (s > 0.0) & (np.linalg.norm(rel - s[..., None] * axis, axis=-1) < 0.5 * r["d_kernel_mm"])
+        # an inward tube is part of the hole's neck (its chimney is wall + tube, 2026-12-08): its bore leaves the chamber's
+        # cells too, and the hole opens into the chamber at the tube's inner end
+        tube = float(r.get("tube_kernel_mm") or 0.0)
+        bore = mask & (s > -tube) & (np.linalg.norm(rel - s[..., None] * axis, axis=-1) < 0.5 * r["d_kernel_mm"])
         area = math.pi * r["d_kernel_mm"] ** 2 / 4.0
-        holes[r["name"]] = dict(bore=bore, A=area, t=r["chimney_kernel_mm"], G=ok.conductance(area, r["chimney_kernel_mm"], K_HOLE))
+        holes[r["name"]] = dict(bore=bore, A=area, t=r["chimney_kernel_mm"], G=ok.conductance(area, r["chimney_kernel_mm"], K_HOLE),
+                                tube_mm=tube, beyond_end=(s < -tube + 0.5 * h) if tube > 0 else None)
         bores |= bore
     cav = mask & ~bores
     # the window: the capped end of the voicing pocket, behind the labium (the edge the jet strikes)
@@ -82,7 +89,11 @@ def network(body: dict, cav: np.ndarray, h: float, cell: float):
     cn.attach_opening(net, "window", body["window"], radius_mm=ATTACH_MM)
     six = ndi.generate_binary_structure(3, 1)
     for name, hole in body["holes"].items():
-        cn.attach_opening(net, name, np.argwhere(ndi.binary_dilation(hole["bore"], six, iterations=2) & cav), radius_mm=ATTACH_MM)
+        at = ndi.binary_dilation(hole["bore"], six, iterations=2) & cav
+        if hole["beyond_end"] is not None:          # a tube: only the cells at its open end, not those along its outside
+            at &= hole["beyond_end"]
+            assert at.any(), (name, "no chamber cell at the tube's open end")
+        cn.attach_opening(net, name, np.argwhere(at), radius_mm=ATTACH_MM)
     return net
 
 

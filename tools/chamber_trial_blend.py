@@ -8,6 +8,8 @@ Reads the trial's build in addon_out/ (tools/prototype_cone_neck.py --chamber-tr
 Pieces 6 and 7 are not in the owner's frame: they stand as on the printer (bulb on the bed at z = 0, upright and leant
 until the neck touches the bed), cut along, with the faces that hang past the 45 degree line in red
 (tools/print_pose_study.py).
+A body with inward tubes gets pieces 8 and 9 (2026-12-08), in the owner's frame: the finger deck seen from inside with
+the tubes on it, and the body cut by a plane through the tubes; pictures *-tubes-deck.png and *-tubes-cut.png.
 The cuts are for looking only. Nothing here is read back by the add-on.
 """
 from __future__ import annotations
@@ -71,12 +73,52 @@ def build(name: str) -> Path:
         ob.location.x = i * SPACING_MM                  # side by side; set to 0 to lay a piece over another
         ob.color = color
     print_poses(name, trial, pieces[3][1], len(pieces), scene)
+    holes = json.loads((folder / f"{body_id}.json").read_text(encoding="utf-8"))["measurements"]["holes"]
+    tubed = tube_pieces(body, [h for h in holes if h.get("tube_kernel_mm", 0.0) > 0.0], len(pieces) + 2, scene)
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 0.001
     path = folder / f"{body_id}-review.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
-    pictures(folder / f"{body_id}-review", trial)
+    pictures(folder / f"{body_id}-review", trial, len(pieces) + 2 if tubed else None)
     return path
+
+
+def tube_plane(tubes: list) -> tuple:
+    """A vertical plane (build frame) through the inward tubes: the line y = a + b x fitted to their mid points. Returns
+    (a, b) and each tube's distance from the plane against its bore radius."""
+    mid = np.array([np.asarray(h["centre"], float) - 0.5 * h["tube_kernel_mm"] * np.asarray(h["axis"], float) for h in tubes])
+    b, a = np.polyfit(mid[:, 0], mid[:, 1], 1) if len(np.unique(mid[:, 0].round(3))) > 1 else (0.0, float(mid[0, 1]))
+    off = (mid[:, 1] - (a + b * mid[:, 0])) / math.hypot(1.0, b)
+    return float(a), float(b), {h["name"]: (float(o), 0.5 * h["d_kernel_mm"]) for h, o in zip(tubes, off)}
+
+
+def tube_pieces(body, tubes: list, first: int, scene) -> bool:
+    """Two more pieces for a body with inward tubes (2026-12-08): the finger deck seen from inside with the tubes standing
+    on it, and the body cut by a vertical plane through the tubes (a tube whose axis is off the plane by more than its
+    bore's radius shows its outside, not its bore). Nothing when the body has no tube."""
+    if not tubes:
+        return False
+    z = min(float((np.asarray(h["centre"], float) - h["tube_kernel_mm"] * np.asarray(h["axis"], float))[2]) for h in tubes) - 2.0
+    a, b, off = tube_plane(tubes)
+    half = meshutil.box_local(-BIG, BIG, 0.0, BIG, -BIG, BIG)                 # y > 0, then turned and moved onto the plane
+    t = math.atan(b)
+    R = np.array([[math.cos(t), -math.sin(t), 0.0], [math.sin(t), math.cos(t), 0.0], [0.0, 0.0, 1.0]])
+    half = (np.asarray(half[0], float) @ R.T + np.array([0.0, a, 0.0]), half[1])
+    print("tube plane y = %.2f + %.4f x; off the plane / bore radius, mm: " % (a, b)
+          + ", ".join(f"{n} {o:+.1f} / {r:.1f}" for n, (o, r) in off.items()), flush=True)
+    cut = sorted(n for n, (o, r) in off.items() if abs(o) < r)
+    pieces = [(f"{first + 1} Finger deck from inside, the tubes (over {z:.1f} mm)",
+               meshutil.boolean(body, meshutil.box_local(-BIG, BIG, -BIG, BIG, z, BIG), "INTERSECT")[:2]),
+              (f"{first + 2} Cut through the tubes ({', '.join(cut) or 'none'} through the bore)",
+               meshutil.boolean(body, half, "INTERSECT")[:2])]
+    for i, (label, (V, F)) in enumerate(pieces):
+        ob = meshutil.object_from_arrays(label[:63], np.asarray(V, float), np.asarray(F), collection=scene.collection)
+        ob.data.transform(TO_OWNER_VIEW)
+        ob.data.set_sharp_from_angle(angle=math.radians(30.0))
+        ob.data.update()
+        ob.location.x = (first + i) * SPACING_MM
+        ob.color = BODY_COLOR
+    return True
 
 
 def print_poses(name: str, trial: dict, half, first: int, scene) -> None:
@@ -109,8 +151,8 @@ def print_poses(name: str, trial: dict, half, first: int, scene) -> None:
         ob.color = BODY_COLOR
 
 
-def pictures(stem: Path, trial: dict) -> None:
-    """Check views of the saved scene (the camera is not saved)."""
+def pictures(stem: Path, trial: dict, tubes_at: int | None = None) -> None:
+    """Check views of the saved scene (the camera is not saved). tubes_at: the place of the first tube piece, if any."""
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     shading = scene.display.shading
@@ -126,6 +168,10 @@ def pictures(stem: Path, trial: dict) -> None:
         if "thumb" in h["name"]:                         # straight into the bore of the whole body, from outside
             c, a = (TO_OWNER_VIEW @ Vector(h["centre"]), TO_OWNER_VIEW.to_3x3() @ Vector(h["axis"]))
             views.append((f"into-{h['name']}", c + 200.0 * a, c, 2.2 * h["diameter_mm"], (900, 900)))
+    if tubes_at is not None:                             # the deck from inside (from behind, +Y); the tube cut from above (+Z)
+        x = tubes_at * SPACING_MM - 25.0
+        views += [("tubes-deck", (x, 600.0, 0.0), (x, 0.0, 0.0), 190.0, (1500, 900)),
+                  ("tubes-cut", (x + SPACING_MM, -10.0, 600.0), (x + SPACING_MM, -10.0, 0.0), 190.0, (1500, 900))]
     for name, where, target, scale, size in views:
         shading.color_type = "MATERIAL" if name == "print-poses" else "OBJECT"     # the red faces are a material
         camera.location = where
@@ -138,6 +184,9 @@ def pictures(stem: Path, trial: dict) -> None:
 
 
 if __name__ == "__main__":
+    _a, _b, _off = tube_plane([dict(name=n, centre=[x, 1.0 + 0.5 * x, 9.0], axis=[0.0, 0.0, 1.0], tube_kernel_mm=8.0, d_kernel_mm=4.0)
+                               for n, x in (("p", 0.0), ("q", 10.0))])          # self-check: two tubes on y = 1 + x / 2
+    assert abs(_a - 1.0) < 1e-9 and abs(_b - 0.5) < 1e-9 and all(abs(o) < 1e-9 for o, _ in _off.values()), (_a, _b, _off)
     names = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for bad in [n for n in names if n.rpartition("-v")[0] not in CHAMBER_TRIALS and n not in CHAMBER_TRIALS]:   # NAME-v638: built with --volume 63.8
         raise SystemExit(f"unknown chamber trial {bad!r}; one of {', '.join(CHAMBER_TRIALS)}")

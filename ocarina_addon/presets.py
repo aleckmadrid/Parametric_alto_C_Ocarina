@@ -118,6 +118,25 @@ def params_for(preset: dict, params: dict) -> dict:
     return params
 
 
+def size_body(k, preset: dict, params: dict, v0_cm3: float, rating=None, wall_at_window_mm=None, **kw):
+    """k.sizing.size_body(v0_cm3, rating, wall_at_window_mm, params=params, **kw), with a trial's fixed inward tubes.
+
+    hole_tubes_mm (code only, 2026-12-08, docs/15 step 2a, decision 23): hole name -> tube length in mm, after the ECAN3
+    Eclipse. The named holes get that tube; every other hole keeps the tube rule's. Only holes change: not in the voicing
+    hash."""
+    sz = k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=params, **kw)
+    fixed = preset.get("hole_tubes_mm")
+    if not fixed:
+        return sz
+    names = [r.name for r in sz.holes.solutions[sz.holes.floor_key]]
+    bad = sorted(set(fixed) - set(names)) + sorted(n for n, t in fixed.items() if float(t) < 0.0)
+    bad += sorted(set(fixed) & set(params["hole_rules"].get("no_tube_holes", ())))
+    if bad:
+        raise ValueError(f"hole_tubes_mm: {', '.join(bad)} is not a hole that may take a tube of that length")
+    tubes = [float(fixed.get(n, t)) for n, t in zip(names, sz.holes.tubes_mm)]
+    return k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=params, tubes_mm=tubes, **kw)
+
+
 CONE_WIDEN_DEFAULT_MM = 2.5    # "ellipse" cut: how far each side of the window opens at the outer face
 
 # The build of the voicing is part of the kernel's record since 2026-11-18 (kernel/voicing.py, BUILD_FIELDS), and of
@@ -147,7 +166,7 @@ CODE_ONLY_KEYS = ("port_yaw_deg", "subhole_gap_mm", "no_tube_holes", "cone_widen
                   "chamber_sheet_mm", "chamber_sheet_start_mm", "chamber_sheet_end_mm", "chamber_sheet_edge_mm",
                   "chamber_sheet_lead_deg", "chamber_sheet_finger_share",
                   "chamber_sheet_edge_gap_mm", "chamber_sheet_follow", "chamber_sheet_clear", "chamber_sheet_lean_per_mm", "note_offsets_cents",
-                  "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
+                  "hole_tubes_mm", "thumb_patch_balance", "thumb_patch_radius_mm", "thumb_patch_bowl_clear")
 
 
 def known_keys(path=None) -> set:

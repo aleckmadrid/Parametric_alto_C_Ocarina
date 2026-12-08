@@ -208,8 +208,9 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     # ---- 1 sizing (hole sizes do not depend on the cavity length; the checks do, see below)
     if sizing_fn is None:
         def sizing_fn(L_int_mm, walls=None):
-            return k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P, L_int_mm=L_int_mm,
-                                      wall_at_holes_mm=walls)
+            return presets_mod.size_body(k, preset, P, v0_cm3, rating, wall_at_window_mm, L_int_mm=L_int_mm, wall_at_holes_mm=walls)
+    elif preset.get("hole_tubes_mm"):
+        raise ValueError("hole_tubes_mm (a trial) needs the kernel's own sizing, not a sizing_fn or fitted constants")
     # A variant build may replace build fields of the voicing (window cut, pitch, neck ...). The replacement goes into
     # the record, so the hash that is stored, checked and written to the measurement template names what was built.
     plain_sizing_fn = sizing_fn
@@ -508,6 +509,8 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
         body.info["chamber_sheet"] = dict(sheet_rec)
     if preset.get("note_offsets_cents"):
         body.info["note_offsets_cents"] = dict(preset["note_offsets_cents"])
+    if preset.get("hole_tubes_mm"):
+        body.info["hole_tubes_mm"] = {n: float(t) for n, t in preset["hole_tubes_mm"].items()}
     if preset.get("thumb_offsets_mm"):
         body.info["thumb_offsets_mm"] = {n: [float(x) for x in d] for n, d in preset["thumb_offsets_mm"].items()}
     if shell is not None:

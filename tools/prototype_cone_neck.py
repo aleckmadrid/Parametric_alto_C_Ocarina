@@ -86,6 +86,13 @@ NOTE_OFFSETS = {
     "oot-floor": dict(B4=14.6, C5=12.0, D5=8.3, E5=5.4, F5=5.1, G5=14.6, A5=20.4, B5=42.0, C6=48.2, D6=34.3, E6=11.9, F6=15.6),   # round 2
 }
 CHAMBER_TRIALS.update({f"{name}-tuned": dict(CHAMBER_TRIALS[name], note_offsets_cents=offsets) for name, offsets in NOTE_OFFSETS.items()})
+# Inward tubes of a fixed length on the low-note holes, after the ECAN3 Eclipse (docs/15 step 2a, decision 23; 2026-12-08):
+# a small hole gets a larger bore. hole_tubes_mm changes only holes, so it is not in the voicing hash.
+LOW_HOLES = ("sub1", "sub2", "R_pinky", "R_ring", "R_middle", "L_pinky")
+CHAMBER_TRIALS["tubes6-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 6.0))
+CHAMBER_TRIALS["tubes8-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 8.0))
+CHAMBER_TRIALS["tubes8-sub"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(("sub1", "sub2"), 8.0))
+CHAMBER_TRIALS["eclipse-sheet-tubes8"] = dict(CHAMBER_TRIALS["eclipse-sheet"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 8.0))
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 

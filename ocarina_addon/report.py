@@ -553,6 +553,11 @@ def option_lines(body) -> list:
                    + ", ".join(f"{n} {c:+g}" for n, c in off.items()) + " cents, to cancel what the cell network says the sheet in the "
                    "chamber does to each note. The lumped model of this report does not see the sheet: by its own numbers these "
                    "holes play that much off pitch. Not a body for a calibration print.")
+    tubes = body.info.get("hole_tubes_mm")
+    if tubes:
+        out.append("- **FIXED INWARD TUBES (hole_tubes_mm, a trial, docs/15 step 2a):** "
+                   + ", ".join(f"{n} {t:g} mm" for n, t in tubes.items()) + ", after the ECAN3 Eclipse; the bores are sized for "
+                   "them. Decision 1 allows a tube only under the 2.0 mm print floor: this body sets it aside (decision 23).")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")

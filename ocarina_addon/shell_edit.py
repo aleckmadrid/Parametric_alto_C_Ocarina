@@ -105,7 +105,7 @@ def base_parts(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     log = (lambda *a: print(f"[{body_id} base]", *a, flush=True)) if verbose else (lambda *a: None)
 
     sz = presets_mod.resolve_sizing(preset, sizing_fn(None) if sizing_fn is not None else
-                                    k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P))
+                                    presets_mod.size_body(k, preset, P, v0_cm3, rating, wall_at_window_mm))
     v = sz.voicing
     wall = float(P["hole_rules"]["wall_at_holes_mm"])
     segments = int(P["constraints"].get("mesh_hole_segments", body_mod.HOLE_SEGMENTS_DEFAULT))
