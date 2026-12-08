@@ -204,9 +204,15 @@ def passage(m, centre, axis):
     fr = sample(m["free"].view(np.uint8), P, o, h).astype(bool)
     hit_free = t[fr]
     other = t[((lab == SHELL) | (lab == WALL) | (lab == 0)) & ~fr]
-    tube_rows = [r for r in rows if r["ring_free"] > 0.5]
+    # the free part (N2b fix, 2026-12-08, after the verifier's 0.12 mm measurement): the trailing run of slices whose wall,
+    # to the air outside it, is under 2 mm. The chamber-air test above (inner_skin, kept for 1b) is tripped by a side recess.
+    i = len(rows)
+    while i > 0 and rows[i - 1]["wall"] == rows[i - 1]["wall"] and rows[i - 1]["wall"] < 2.0:
+        i -= 1
+    tube_rows = rows[i:]
+    free_from = rows[i]["off"] if tube_rows else end
     return dict(outer_end=round(float(start), 2), inner_end=round(float(end), 2), length=round(float(start - end), 2),
-                inner_skin=round(float(skin), 2), inside_chamber=round(float(skin - end), 2),
+                inner_skin=round(float(skin), 2), free_from=round(float(free_from), 2), inside_chamber=round(float(free_from - end), 2),
                 bore_min=min(rows, key=lambda r: r["area"]), bore_inner=rows[-1],
                 bore_median_area=round(float(np.median([r["area"] for r in rows])), 1),
                 wall_median=round(float(np.nanmedian([r["wall"] for r in tube_rows])), 2) if tube_rows else None,
@@ -358,7 +364,7 @@ def run_1a():
                          else "hole into a recess" if spread > 1.2 else "plain hole")
             p["is_tube"] = p["kind"] == "tube"
             p["bore_d"] = round(float(2.0 * np.sqrt(p["bore_median_area"] / np.pi)), 2)
-            p["solid_round_bore"] = round(p["outer_end"] - p["inner_skin"], 2)          # shell (or boss) the bore crosses before the chamber
+            p["solid_round_bore"] = round(p["outer_end"] - p["free_from"], 2)           # shell (or boss) the bore crosses before it stands free
             out["holes"][name] = p
         if model == "oot":
             geo, at = geodesic(m)
@@ -420,7 +426,7 @@ def build_readings(res):
     duct = [r for r in p["rows"] if r["ring_free"] > 0.5]
     A_hole, d_hole, t_hole = p["study"]["A_min"], p["study"]["d_eq"], p["study"]["t"]
     A_duct = float(np.median([r["area"] for r in duct]))
-    L_duct = p["inner_skin"] - p["inner_end"]
+    L_duct = p["inside_chamber"]
     G_hole = g_kernel(A_hole, t_hole, d_hole, k)
     G_both = 1.0 / (1.0 / G_hole + L_duct / A_duct)
     s = p["sheet"]
@@ -464,6 +470,11 @@ def report(res):
       "sliced every 0.25 mm along each hole's axis at 0.2 mm pixels. Lengths are ± about 0.3 to 0.5 mm. No pitch is computed here. "
       "Frame of the study: x along the body, y through it (finger face at −y on the OoT, +y on the Eclipse; the window and the thumbs on the other face), "
       "z up from the mouthpiece tip. \"Offset\" runs along the hole's axis: 0 at the study's hole centre, + outward.\n")
+    w("*Corrected 2026-12-08 (task N2b), after a verifier measured the meshes at 0.12 mm:* the part of a tube that \"stands free\" and its wall "
+      "are now read from the trailing slices whose wall is under 2 mm thick. Before, a side recess of chamber air (Eclipse sub_L) counted as free "
+      "(3.4 mm, now 1.6) and the wall median took in slices inside the thick finger face (2.0 to 2.1 mm and \"11.3\", now about 1.0 to 1.3). "
+      f"The right thumb's duct now reads {R['inside_chamber']:.1f} mm free instead of 9.9 (its top is a fillet over 2 mm thick). The verifier reads the duct wall at "
+      "0.9 mm; these 0.30 mm voxels read 0.7. No conclusion changes.\n")
     ap = R["air_path_from_window_mm"]
     o = ap["outside_passage_same_depth"]
     w("## The answer in short\n")
@@ -510,7 +521,7 @@ def report(res):
         w(f"| {r['off']:+.1f} | {r['long']:.1f} × {r['short']:.1f} | {r['area']:.0f} | {100 * r['ring_free']:.0f}% | {100 * r['chamber_around']:.0f}% |")
     sh = R["sheet"]
     w(f"\n- The ring round the axis is closed from offset {R['outer_end']:+.1f} (outer rim) to {R['inner_end']:+.1f}: {R['length']:.1f} mm. "
-      f"Chamber air surrounds it from {R['inner_skin']:+.1f}, so {R['inside_chamber']:.1f} mm of it is a duct standing in the chamber. "
+      f"Chamber air surrounds it from {R['inner_skin']:+.1f}; its wall is under 2 mm thick from {R['free_from']:+.1f}, so {R['inside_chamber']:.1f} mm of it is a duct standing free in the chamber. "
       "From about 3 mm inside the skin, three quarters or more of the ring is floor sheet; the rest is where the lens's lower tip runs along the shell.")
     wr = R["wall_reach"]
     w(f"- The outlet is cut on a slant. The duct's wall reaches offset {wr['-u']} on the bulb side (−u), where it turns into the floor; {wr['+v']} on the "
@@ -720,7 +731,43 @@ def moved_body(m, ref, p1a, geo_at):
     near2 = np.min(np.abs(((ang2[:, None] - np.array(sectors)[None, :]) + 180) % 360 - 180), axis=1) <= 7.5
     opened_full = idx2[near2 & (m["L"][tuple(idx2.T)] == WALL)]
     cap_outlet = duct_interior(m, c, a, u, v, end, end + 1.0, 0.5 * long_ + 2.0)
-    return dict(sectors=sectors, opened=opened, cap=cap, fill=fill, inside_path=inside_path, opened_full=opened_full, cap_outlet=cap_outlet)
+    # N2b (2026-12-08): 'air_moved' opens the same sides in a band low in the duct (1.5 to 5.5 mm above the outlet) and caps
+    # the outlet, keeping the plenum and its cap: the duct's air joins the window's pocket there, the hole still opens into the plenum
+    idx3, t3, pu3, pv3 = local_coords(m, c, a, u, v, 0.5 * long_ + 2.5, end + 1.5, end + 5.5)
+    ang3 = np.degrees(np.arctan2(pv3, pu3)) % 360
+    near3 = np.min(np.abs(((ang3[:, None] - np.array(sectors)[None, :]) + 180) % 360 - 180), axis=1) <= 7.5
+    opened_low = idx3[near3 & (m["L"][tuple(idx3.T)] == WALL)]
+    # 'narrow_tube': the duct's air outside a circle of the thumb hole's bore is filled: a plain tube through the floor
+    duct = duct_interior(m, c, a, u, v, end, skin, 0.5 * long_ + 2.0)
+    rel = m["origin"] + duct * m["h"] - c
+    rad = np.linalg.norm(rel - np.outer(rel @ a, a), axis=1)
+    narrow_fill = duct[rad > 0.5 * hh["d_eq"]]
+    moved = duct_interior(m, c, a, u, v, end + 1.0, skin - 4.0, 0.5 * long_ + 2.0)        # finger-side air in 'cap', window-side in 'open'
+    return dict(sectors=sectors, opened=opened, cap=cap, fill=fill, inside_path=inside_path, opened_full=opened_full, cap_outlet=cap_outlet,
+                opened_low=opened_low, narrow_fill=narrow_fill, moved_mm3=float(len(moved) * m["h"] ** 3))
+
+
+def cell_sides(m, net):
+    """+1 for a cell above the floor (the window's side), -1 below it (the finger side), 0 beyond the floor's footprint.
+    The floor's height in each column (x, z) is the mean y of its voxels there."""
+    S = m["sheet"]
+    cnt = S.sum(axis=1)
+    mid = np.einsum("ijk,j->ik", S.astype(np.float32), np.arange(S.shape[1], dtype=np.float32)) / np.maximum(cnt, 1)
+    i = np.clip(np.round((net.X - m["origin"]) / m["h"]).astype(int), 0, np.array(S.shape) - 1)
+    has = cnt[i[:, 0], i[:, 2]] > 0
+    return np.where(has, np.sign(i[:, 1] - mid[i[:, 0], i[:, 2]]), 0).astype(int)
+
+
+def shift_volume(m, net, to_window, to_finger):
+    """Volume bookkeeping in the network (N2b, 2026-12-08): add to_window mm3 to the window-side cells and to_finger to the
+    finger-side cells, each spread in proportion to the cells' volumes. shortcut: moves air without moving any wall, so it
+    cannot say where the air sits on its side; use a mesh variant when one can be built (air_moved is the mesh twin of air_moved_book)."""
+    side = cell_sides(m, net)
+    for sg, dv in ((1, to_window), (-1, to_finger)):
+        sel = side == sg
+        net.V[sel] = net.V[sel] + dv * net.V[sel] / net.V[sel].sum()
+    return dict(window_side_cm3=round(float(net.V[side == 1].sum()) / 1000, 2), finger_side_cm3=round(float(net.V[side == -1].sum()) / 1000, 2),
+                beyond_floor_cm3=round(float(net.V[side == 0].sum()) / 1000, 2))
 
 
 def body_variant(m, ref, add_air, add_wall):
@@ -765,9 +812,20 @@ def run_1b(cell):
                          wall_opened_mm3=round(len(mv["opened"]) * vv, 1), cap_mm3=round(len(mv["cap"]) * vv, 1),
                          duct_filled_mm3=round(len(mv["fill"]) * vv, 1), open_wall_opened_mm3=round(len(mv["opened_full"]) * vv, 1),
                          open_cap_at_outlet_mm3=round(len(mv["cap_outlet"]) * vv, 1),
-                         opened_not_free_wall_mm3=round(float((~m["free"][tuple(mv["opened_full"].T)]).sum()) * vv, 1)), variants={})
-    for name, air, wall in (("cap", mv["opened"], mv["cap"]), ("open", mv["opened_full"], mv["cap_outlet"]),
-                            ("filled", mv["opened"], np.vstack([mv["cap"], mv["fill"]]))):
+                         opened_not_free_wall_mm3=round(float((~m["free"][tuple(mv["opened_full"].T)]).sum()) * vv, 1),
+                         duct_air_moved_by_open_mm3=round(mv["moved_mm3"], 1), low_wall_opened_mm3=round(len(mv["opened_low"]) * vv, 1),
+                         narrow_tube_fill_mm3=round(len(mv["narrow_fill"]) * vv, 1)), variants={})
+    none = np.zeros((0, 3), int)
+    dvm, dvn = mv["moved_mm3"], len(mv["narrow_fill"]) * vv
+    hh_r = holes["R_thumb"]
+    duct_mid = np.asarray(hh_r["centre"]) + 0.5 * (p1a["inner_skin"] + p1a["inner_end"]) * frame(hh_r["axis"])[0]
+    for name, air, wall, shift in (("cap", mv["opened"], mv["cap"], None), ("open", mv["opened_full"], mv["cap_outlet"], None),
+                                   ("filled", mv["opened"], np.vstack([mv["cap"], mv["fill"]]), None),
+                                   ("air_moved", np.vstack([mv["opened"], mv["opened_low"]]), np.vstack([mv["cap"], mv["cap_outlet"]]), None),
+                                   ("air_moved_book", mv["opened"], mv["cap"], (dvm, -dvm)),
+                                   ("wide_air_stays", mv["opened_full"], mv["cap_outlet"], (-dvm, dvm)),
+                                   ("narrow_tube", none, mv["narrow_fill"], None),
+                                   ("narrow_tube_given_back", none, mv["narrow_fill"], (0.0, dvn))):
         cav_net, att = body_variant(m, ref, air, wall)
         # the hole now lands where? air path from the window to its attachment voxels, on the moved body
         Lm = m["L"].copy()
@@ -777,6 +835,7 @@ def run_1b(cell):
         pts = m["origin"] + att["R_thumb"] * m["h"]
         land = [x for x in (at_m(q) for q in pts[:: max(1, len(pts) // 40)]) if x is not None]
         net_m = build(m, cav_net, holes, att, cell)
+        sides = shift_volume(m, net_m, *(shift or (0.0, 0.0)))
         ap = play(m, net_m, holes, k)                                   # window re-set by the rule (lowest note exact)
         ar = play(m, net_r, holes, k, Gw=ap["Gw"])                       # the same floor-removed body as before
         a0 = play(m, net_m, holes, k, Gw=bp["Gw"])                       # window kept at the reference setting
@@ -784,7 +843,18 @@ def run_1b(cell):
             air_change_mm3=round((len(air) - len(wall)) * vv, 1), attach_air_path_mm=[min(land), float(np.median(land))] if land else None,
             step_cents=cents(np.array(ap["f"]), np.array(ar["f"])).tolist(), window_g=ap["Gw"],
             step_cents_window_kept=cents(np.array(a0["f"]), np.array(br["f"])).tolist(),
-            closed_modes=ap["closed_modes"], top_note_modes=ap["top_note_modes"])
+            closed_modes=ap["closed_modes"], top_note_modes=ap["top_note_modes"],
+            duct_air_path_mm=at_m(duct_mid), shift_mm3=list(shift) if shift else None, sides_after=sides)
+    # N2b: the thumb order swapped (L_thumb opens last), the reference bodies
+    sw = list(order)
+    sw[-2], sw[-1] = sw[-1], sw[-2]
+    m2 = dict(m, cfg=dict(m["cfg"], order=sw))
+    bp2 = play(m2, net_p, holes, k)
+    br2 = play(m2, net_r, holes, k, Gw=bp2["Gw"])
+    out["thumb_order"] = dict(study=dict(order=order, step_cents=step_before.tolist()),
+                              swapped=dict(order=sw, step_cents=cents(np.array(bp2["f"]), np.array(br2["f"])).tolist(),
+                                           net_cents_vs_target=cents(np.array(bp2["f"]), np.array(bp2["targets"])).tolist()),
+                              study_net_cents_vs_target=cents(np.array(bp["f"]), np.array(bp["targets"])).tolist())
     out["seconds"] = round(time.time() - t0, 1)
     path = OUT / "1b.json"
     allr = json.loads(path.read_text()) if path.exists() else dict(date="2026-12-08", note=SHEET_NOTE, cells={})
@@ -792,6 +862,41 @@ def run_1b(cell):
     path.write_text(json.dumps(allr, indent=1, default=float) + "\n")
     (OUT / "1b.md").write_text(report_1b(allr))
     print((OUT / "1b.md").read_text())
+
+
+def reading_1b(C, keys):
+    """N2b: what the -71 on the real instrument comes from, as far as these runs tell (the numbers decide the wording)."""
+    def mv(vn):
+        return [C[k_]["variants"][vn]["step_cents"][-1] - C[k_]["before"]["step_cents"][-1] for k_ in keys]
+    big = lambda x: min(abs(v) for v in x) >= 15
+    side, air, wide, narrow = mv("cap"), mv("air_moved"), mv("wide_air_stays"), mv("narrow_tube_given_back")
+    parts = []
+    parts.append(f"the opening's side alone moves the F6 step by {', '.join(f'{v:+.0f}' for v in side)} cents")
+    parts.append(f"the duct's air moved to the window's side (the hole unchanged) by {', '.join(f'{v:+.0f}' for v in air)}")
+    parts.append(f"a wide space at the hole with the air left where it was by {', '.join(f'{v:+.0f}' for v in wide)}")
+    parts.append(f"a narrow tube instead of the wide duct (volume given back) by {', '.join(f'{v:+.0f}' for v in narrow)}")
+    # A positive move means the real instrument's feature (the one the variant removes) adds that much to the negative step.
+    feats = (("the opening on the finger side", side), ("the duct's air on the finger side", air),
+             ("the hole opening into a confined space (duct or plenum) rather than a wide one", wide), ("the wide lens duct rather than a narrow tube", narrow))
+    adds = [f"{n} (at least {min(x):.0f} cents)" for n, x in feats if big(x) and min(x) > 0]
+    against = [f"{n} (at least {-max(x):.0f} cents)" for n, x in feats if big(x) and max(x) < 0]
+    small = [n for n, x in feats if not big(x)]
+    mixed = [n for n, x in feats if big(x) and min(x) < 0 < max(x)]
+    txt ="**Where the −71 comes from, as far as these runs tell.** Against the real instrument's −71 (cells " + ", ".join(k_ + " mm" for k_ in keys) + "): " + "; ".join(parts) + ". "
+    txt += "A positive move means the feature of the real instrument that the variant takes away adds that much to the negative step. "
+    if adds:
+        txt += "Adds 15 cents or more at both cell sizes: " + "; ".join(adds) + ". "
+    else:
+        txt += "No feature adds 15 cents or more at both cell sizes. "
+    if against:
+        txt += "Works the other way (taking it away makes the step more negative still): " + "; ".join(against) + ". "
+    if small:
+        txt += "Under 15 cents at one cell size or both: " + "; ".join(small) + ". "
+    if mixed:
+        txt += "Changes sign between the cell sizes: " + "; ".join(mixed) + ". "
+    txt += ("The rest of the −71, most of it, stays with the body and its floor as a whole, not with the right thumb's passage. "
+            "Every figure is the uncalibrated network's.")
+    return txt
 
 
 def report_1b(allr):
@@ -883,16 +988,76 @@ def report_1b(allr):
         oth = float(np.median((np.array(C[keys[0]]["variants"]["open"]["step_cents"]) - np.array(C[keys[0]]["before"]["step_cents"]))[:-1]))
         w("\n**What the two variants say together.** Moving only the place where the hole opens (*cap*: the hole now opens to the window's side, "
           f"the duct's air stays on the finger side) changes the right thumb's step by {max(abs(mv_[('cap', k_)]) for k_ in keys):.0f} cents at most. "
-          f"*open* changes two things at once: about {(r0m['cap_mm3'] + r0m['duct_filled_mm3']) / 1000:.1f} cm³ of the duct's air changes sides (finger side to the window's pocket), "
+          f"*open* changes two things at once: about {r0m.get('duct_air_moved_by_open_mm3', r0m['cap_mm3'] + r0m['duct_filled_mm3']) / 1000:.1f} cm³ of the duct's air changes sides (finger side to the window's pocket), "
           f"and the hole opens into a wide space instead of a 3 mm plenum. It raises the right thumb's step by {mv_[('open', keys[0])]:.0f} cents and moves the other notes by {oth:+.0f} (median). "
-          "The network cannot tell those two apart here. What it does say: the path the thumb's air takes, alone, is not the lever. "
+          + ("The next section separates the two (N2b). " if all("air_moved" in C[k_]["variants"] for k_ in keys) else "The network cannot tell those two apart here. ")
+          + "What it does say: the path the thumb's air takes, alone, is not the lever. "
           "The gate as written reads unsettled, because *open* lands between 25 and 50.\n")
     else:
         w("\nOnly one cell size so far: G1 waits for the second.\n")
+    # N2b: separating what 'open' changes, and the narrow tube
+    if all("air_moved" in C[k_]["variants"] for k_ in keys):
+        mv0 = C[keys[0]]["move"]
+        what = {"cap": f"opening moved to the window's side (3 mm plenum); duct air stays on the finger side",
+                "open": "opening moved, wide space at the hole, and the duct's air moved to the window's side",
+                "air_moved": f"as cap, plus the duct's air ({mv0['duct_air_moved_by_open_mm3'] / 1000:.1f} cm³) joined to the window's pocket through a window low in the duct "
+                             f"({mv0['low_wall_opened_mm3']:.0f} mm³ of wall opened), outlet capped; the hole still opens into the small plenum",
+                "air_moved_book": "as cap, with the same volume moved from the finger side's cells to the window side's (bookkeeping, no wall moved): the twin of air_moved",
+                "wide_air_stays": "as open (wide space at the hole), with the duct's volume given back from the window side's cells to the finger side's (bookkeeping)",
+                "narrow_tube": f"no move: the lens duct becomes a plain tube of the thumb hole's bore through the floor, still to the finger side ({mv0['narrow_tube_fill_mm3'] / 1000:.1f} cm³ of duct air filled)",
+                "narrow_tube_given_back": "as narrow_tube, with the filled volume given back to the finger side's cells (bookkeeping)",
+                "filled": "as cap, with the duct below the cap filled (a volume check)"}
+        w("## Separating what *open* changes (task N2b, 2026-12-08)\n")
+        w("Bookkeeping variants move air between the cells above the floor (the window's side) and below it (the finger side), in proportion to the cells' "
+          "volumes, without moving a wall; cells beyond the floor's footprint are left alone. *air_moved* is the mesh version of *air_moved_book*, "
+          "so their agreement says how far the bookkeeping can be trusted.\n")
+        w("| variant | what it changes | net air mm³ | air path into the duct mm | " + " | ".join(f"F6 step moved by, {k_} mm (others' median)" for k_ in keys) + " |")
+        w("|---|---|---:|---:|" + "---:|" * len(keys))
+        for vn in ("cap", "air_moved", "air_moved_book", "wide_air_stays", "open", "narrow_tube", "narrow_tube_given_back", "filled"):
+            V0 = C[keys[0]]["variants"][vn]
+            cellsx = []
+            for k_ in keys:
+                sb, sa = np.array(C[k_]["before"]["step_cents"]), np.array(C[k_]["variants"][vn]["step_cents"])
+                cellsx.append(f"{sa[-1] - sb[-1]:+.1f} ({float(np.median((sa - sb)[:-1])):+.1f})")
+            net_air = V0["air_change_mm3"] + sum(V0["shift_mm3"] or [0.0])
+            w(f"| {vn} | {what[vn]} | {round(net_air):+d} | {V0['duct_air_path_mm'] if V0['duct_air_path_mm'] is not None else 'filled'} | " + " | ".join(cellsx) + " |")
+        w("\nAir path into the duct: from the window to the middle of the old duct, on that body (60.6 mm on the real one; about 40 means the window's pocket).\n")
+        w("Full per-note steps of every variant are in 1b.json.\n")
+        w(reading_1b(C, keys) + "\n")
+    if all("thumb_order" in C[k_] for k_ in keys):
+        w("## The thumb order (task N2b)\n")
+        w("The study assumes the left thumb opens at E6 and the right thumb last, at F6. Here the reference analysis runs once more with the two swapped "
+          "(right thumb at E6, left thumb last), same bodies, same k_hole, window re-set by the same rule. Steps: floor present minus floor removed.\n")
+        w("| cells | order | E6 opens | E6 step | F6 opens | F6 step | network RMS miss of the scale, cents |")
+        w("|---|---|---|---:|---|---:|---:|")
+        for k_ in keys:
+            T = C[k_]["thumb_order"]
+            for lab_, o, st, nt in (("study", T["study"]["order"], T["study"]["step_cents"], T["study_net_cents_vs_target"]),
+                                   ("swapped", T["swapped"]["order"], T["swapped"]["step_cents"], T["swapped"]["net_cents_vs_target"])):
+                w(f"| {k_} mm | {lab_} | {o[-2]} | {st[-2]:+.1f} | {o[-1]} | {st[-1]:+.1f} | {float(np.sqrt(np.mean(np.array(nt) ** 2))):.1f} |")
+        T = C[keys[0]]["thumb_order"]
+        w(f"\nBy thumb: the right thumb steps {T['study']['step_cents'][-1]:+.1f} when it opens last and {T['swapped']['step_cents'][-2]:+.1f} when it opens at E6; "
+          f"the left thumb {T['study']['step_cents'][-2]:+.1f} at E6 and {T['swapped']['step_cents'][-1]:+.1f} last ({keys[0]} mm). "
+          "F6 is the body with every hole open in both orders, so its step cannot depend on the order: what the study reads as the right thumb's step at F6 "
+          "is the step of the body with both thumbs open. Opened alone (the other thumb closed), the right thumb steps "
+          f"{T['swapped']['step_cents'][-2]:+.0f} and the left {T['study']['step_cents'][-2]:+.0f}: the right thumb's hole carries the large negative step in either order. "
+          "The RMS column is the network against the target scale at the stored k_hole (fitted for the study's order), a weak hint only of which order the "
+          "instrument plays: the network misses by 20 cents RMS anyway. Doc 15 section 3 compares holes by name, so it depends on this order through which "
+          "note each thumb's step is read at.\n")
     w("## Not checked, or unsure\n")
-    w("- Three ways of moving the opening were tried (*cap*, *open*, *filled*); they disagree, so the result depends on how the move is built. "
-      "A variant that moves the duct's air without widening the room round the hole (or the reverse) would separate the two effects in *open*; not run.")
-    w("- The thumb order (R_thumb last, F6) is the study's assumption.")
+    if all("air_moved" in C[k_]["variants"] for k_ in keys):
+        w("- The bookkeeping variants spread a volume over many cells in proportion to their size; the real air would sit in one place. "
+          "*air_moved* against *air_moved_book* is the only check of that, and only for the duct's air.")
+        w("- The wide-space effect runs through the network's attachment rule: the hole's air is spread over the cells within 7 mm (geodesic) of its inner end, "
+          "and the kernel's end correction assumes a wide space. In a 3 mm plenum or a duct that spread is squeezed. How much of the wide-space effect is real "
+          "and how much is that rule was not tested.")
+    else:
+        w("- Three ways of moving the opening were tried (*cap*, *open*, *filled*); they disagree, so the result depends on how the move is built. "
+          "A variant that moves the duct's air without widening the room round the hole (or the reverse) would separate the two effects in *open*; not run.")
+    if not all("thumb_order" in C[k_] for k_ in keys):
+        w("- The thumb order (R_thumb last, F6) is the study's assumption.")
+    else:
+        w("- Which order the real instrument plays is not known; the swapped run only shows how much depends on it. The swap re-used the k_hole fitted for the study's order.")
     w(f"- The floor-removed body is the reference's own; in *open*, {r0['move']['opened_not_free_wall_mm3']} mm³ of opened wall was joint solid (not free wall), "
       "which the reference's floor-removed body keeps as solid. Negligible against 63,400 mm³, but not exactly the same body.")
     w("- k_hole at 1.5 mm was fitted by the study's rule; it came out equal to the 2 mm value to three decimals.")
