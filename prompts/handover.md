@@ -46,7 +46,7 @@ Options: `--ellipse-mm 8.89` or `10.22` (elliptical window; 7.56 fails), `--bowl
 | Left thumb hole edge to the bowl outline | 1.14 mm | none set (seal check passes) |
 | Lip at the window edge under the windway floor | 0.16 mm | reported as a ledge; the bowl hand-over asked for 0.18 mm |
 
-**Tests** (full run on 2026-12-07, macOS, Blender 5.2.0 LTS, with the test fixes of that day, not committed yet): kernel 164, plain 150 (none skipped), study 3, Blender 105 (1 skipped, a base class), extension 4; all pass. The generic P4 cone neck and collar have tests. No test builds the 75 cm³ prefab yet (step A4). The [test suite audit](../docs/generated/test_audit.md) lists what was fixed and what is left.
+**Tests** (full run on 2026-12-08 04:35, macOS, Blender 5.2, on branch `night/2026-12-08-internal-geometry`): kernel 164, plain 159 (none skipped), study 3, Blender 113 (1 skipped, a base class), extension 4; all pass. The 17 tests added that night cover the trial keys of section 2 E. The generic P4 cone neck and collar have tests. No test builds the 75 cm³ prefab yet (step A4). The [test suite audit](../docs/generated/test_audit.md) lists what was fixed and what is left.
 
 ## 2. Next steps in the program
 
