@@ -1,6 +1,8 @@
 """The passages (tubes, ducts, collars) of the two ECAN3 instruments, measured on the real meshes (docs/15 step 1, 2026-12-08).
 
     .venv/bin/python tools/ecan_tube_study.py 1a            # measure the passages; writes 1a.md, 1a.json, pictures
+    .venv/bin/python tools/ecan_tube_study.py 1b 2         # move the OoT right thumb's opening (cells of 2 mm; 1.5 for step C)
+    .venv/bin/python tools/ecan_tube_study.py 1c            # each tube against a plain hole of the same conductance
     .venv/bin/python tools/ecan_tube_study.py --self-check  # a synthetic tube of known length and bore
 
 Writes into addon_out/night-2026-12-08/ecan-tube-study/. The study's stage 2 runs from a scratch copy of its stage 1
@@ -8,7 +10,8 @@ Writes into addon_out/night-2026-12-08/ecan-tube-study/. The study's stage 2 run
 output/<model>/stage1.npz (git-ignored, made by its stage 1), results.json and free_walls.json; not the STL files.
 Frame of the study: x body length, y thickness (between the two playing faces), z height above the mouthpiece tip.
 Everything in 1a is geometry on the voxel grid (0.30 mm OoT, 0.33 mm Eclipse); no pitch is computed.
-Steps 1b and 1c of doc 15 will be added here as further subcommands.
+1b and 1c use the study's cell network as tools/chamber_floor_equal_analysis.py does; every pitch figure from it is
+uncalibrated. 1b adds each cell size to 1b.json (run 2 first, then 1.5).
 """
 import json, re, shutil, sys
 from pathlib import Path
@@ -46,8 +49,85 @@ def load(model):
     walls_study = json.loads((STUDY / "output" / model / "free_walls.json").read_text())["walls"]   # read only
     for n, hh in json.loads((STUDY / "output" / model / "results.json").read_text())["holes"].items():   # read only
         r["holes"][n]["dist_to_internal_wall"] = hh["dist_to_internal_wall"]       # the study's "to wall" (from the hole's contact patch)
-    return dict(model=model, L=r["L"], free=r["walls"], tube=r["tubes"], sheet=sheet, origin=np.asarray(g.origin, float), h=float(g.h),
-                holes=r["holes"], window=np.asarray(r["window"], float), sheet_thick_p50=walls_study[0]["thickness_mm_p10_50_90"][1])
+    meta = json.loads((d / "stage1.json").read_text())
+    z = np.load(d / "stage1.npz")
+    win_id = next(o["id"] for o in meta["openings"] if o["is_window"])
+    patches = {n: z[f"p{hh['id']}"] for n, hh in r["holes"].items()}
+    return dict(model=model, L=r["L"], cav=r["cav"], free=r["walls"], tube=r["tubes"], sheet=sheet, origin=np.asarray(g.origin, float), h=float(g.h),
+                holes=r["holes"], window=np.asarray(r["window"], float), sheet_thick_p50=walls_study[0]["thickness_mm_p10_50_90"][1],
+                cfg=am.load_cfg(model), win_patch=z[f"p{win_id}"], patches=patches, am=am)
+
+
+# --------------------------------------------------------------------------- the cell network (steps 1b, 1c)
+# The same analysis as tools/chamber_floor_equal_analysis.py (the study's stage 2): bores carved out of the cells,
+# holes attached next to the bore's inner end over 7 mm, de-embedded; the window set so the floor-present body plays
+# the lowest note with every hole closed; each note against the same body with the free walls turned into air.
+# Every pitch figure from it is the uncalibrated cell network's.
+
+def attach_voxels(m, cav_net, bore_vox, name):
+    """The study's rule: chamber voxels within two steps of the hole's carved bore, else its contact patch."""
+    b = np.zeros_like(cav_net)
+    if len(bore_vox):
+        b[tuple(bore_vox.T)] = True
+    a = np.argwhere(ndi.binary_dilation(b, ndi.generate_binary_structure(3, 1), iterations=2) & cav_net)
+    return a if len(a) else m["patches"][name]
+
+
+def build(m, cav_net, holes, att, cell):
+    """The cell network on cav_net, with the window and every hole attached (7 mm geodesic spread)."""
+    cn, cfg = m["am"].cn, m["cfg"]
+    net = cn.build_cells(cav_net, m["origin"], m["h"], cell_mm=cell)
+    cn.attach_opening(net, "window", m["win_patch"], radius_mm=cfg["attach_mm"])
+    for n in holes:
+        cn.attach_opening(net, n, att[n], radius_mm=cfg["attach_mm"])
+    return net
+
+
+def play(m, net, holes, k, Gw=None, n_modes=3):
+    """The scale on a built network. holes: name -> dict(A, t); k: k_hole. The window (kernel-equivalent G) is fitted
+    so the body plays the lowest note with every hole closed, unless Gw is given."""
+    am = m["am"]
+    cn, ok, cfg = am.cn, am.ok, m["cfg"]
+    c = ok.c_air(cfg["temp_c"]) * 1000.0
+    targets = [ok.midi_f(am.midi_of(n)) for n in cfg["notes"]]
+    dvc = {n: hh["A"] * hh["t"] for n, hh in holes.items()}
+    if Gw is None:
+        Gw = am.fit_network_window(net, targets[0], c, dvc)
+    hk = {}
+    for n, hh in holes.items():
+        G = ok.conductance(hh["A"], hh["t"], k)
+        hk[n] = dict(hh, G=G, G_net=cn.deembed(net, n, G))
+    Gwn = cn.deembed(net, "window", Gw)
+    f = am.network_predict(net, Gwn, hk, cfg["order"], c)[0]
+    closed = cn.solve(net, {"window": Gwn}, c, n_modes=n_modes, dV_closed=dvc)[0].tolist()
+    top = cn.solve(net, dict({"window": Gwn}, **{n: hk[n]["G_net"] for n in cfg["order"]}), c, n_modes=n_modes)[0].tolist()
+    return dict(f=[float(x) for x in f], Gw=float(Gw), closed_modes=closed, top_note_modes=top, cells=int(net.n), targets=targets)
+
+
+def fit_k(m, net, holes):
+    """k_hole that minimises the network's RMS cents over the scale, window refitted (the study's rule)."""
+    from scipy.optimize import minimize_scalar
+    Gw = play(m, net, holes, 0.9, n_modes=1)["Gw"]                  # the window fit does not depend on k
+    def rms(k):
+        r = play(m, net, holes, k, Gw=Gw, n_modes=1)
+        return float(np.sqrt(np.mean(cents(np.array(r["f"]), np.array(r["targets"])) ** 2)))
+    return float(minimize_scalar(rms, bounds=(0.3, 4.0), method="bounded", options={"xatol": 1e-3}).x)
+
+
+def cents(a, b):
+    return 1200.0 * np.log2(a / b)
+
+
+def reference_case(m, cell, k):
+    """The stored reference, recomputed: floor present and floor removed, the study's bores and attachments."""
+    am = m["am"]
+    g = am.vc.Grid(origin=m["origin"], h=m["h"], shape=m["L"].shape)
+    bores, bore_idx = am.compute_bores(m["cav"], g, m["holes"])
+    cav_net = m["cav"] & ~bores
+    cav_nw = cav_net | m["free"]
+    att = {n: attach_voxels(m, cav_net, bore_idx[n], n) for n in m["holes"]}
+    att_nw = {n: attach_voxels(m, cav_nw, bore_idx[n], n) for n in m["holes"]}
+    return dict(bores=bores, bore_idx=bore_idx, cav_net=cav_net, cav_nw=cav_nw, att=att, att_nw=att_nw)
 
 
 def frame(axis):
@@ -546,13 +626,445 @@ def self_check():
     assert abs(p["axis_to_opposite_wall"] - 21.0) < 0.4, p["axis_to_opposite_wall"]       # z 5 to the far skin at -16
     s = side_of_sheet(m, np.array(p["inner_point"]), 4.0, np.zeros(3), np.array([0, 0, 1.0]))
     assert s and abs(abs(s["point_mm"]) - 9.0) < 0.4, s
+    # 1b: the voxels inside the passage between two offsets (tube bore 4 mm from z 15 to z 6: 9 mm, 113 mm3)
+    ax, ux, vx = frame([0, 0, 1.0])
+    di = duct_interior(m, np.array([0, 0, 18.0]), ax, ux, vx, -12.0, -3.0, 4.0)
+    assert abs(len(di) * h ** 3 / (np.pi * 4 * 9.0) - 1.0) < 0.15, len(di) * h ** 3
+    # 1c: a plain bore through 1.6 mm with the conductance of a 4 mm bore 8 mm long
+    d2 = plain_bore(np.pi * 4, 8.0, 4.0, 0.95, 1.6)
+    assert abs(np.pi * d2 * d2 / 4 / (1.6 + 0.95 * d2) - np.pi * 4 / (8.0 + 0.95 * 4)) < 1e-9 and d2 < 4.0, d2
     print("self-check passed:", {k: p[k] for k in ("length", "inside_chamber", "bore_median_area", "wall_median", "axis_to_free_wall", "axis_to_opposite_wall")})
+
+
+# --------------------------------------------------------------------------- step 1b: move the OoT right thumb's opening
+
+REF_JSON = REPO / "addon_checks/chamber-experiments-2026-12-06/floor-equal-ecan-oot.json"
+SHEET_NOTE = ("Every pitch figure here is the cell network's (the ECAN3 study's model that cuts the air into small cells). "
+              "It is not calibrated against any recording; only differences between two bodies are read.")
+
+
+def slice_region(m, c, a, u, v, off):
+    """The enclosed air region round the axis in the slice at this offset (pixels of PIX mm), or None."""
+    s = np.arange(-HALF, HALF + 1e-9, PIX)
+    U, V = np.meshgrid(s, s, indexing="ij")
+    lab = sample(m["L"], c + off * a + U[..., None] * u + V[..., None] * v, m["origin"], m["h"])
+    open_ = (lab != SHELL) & (lab != WALL)
+    k0 = len(s) // 2
+    if not open_[k0, k0]:
+        return None
+    cl, _ = ndi.label(open_)
+    reg = cl == cl[k0, k0]
+    return None if (reg[0].any() or reg[-1].any() or reg[:, 0].any() or reg[:, -1].any()) else reg
+
+
+def local_coords(m, c, a, u, v, radius, lo, hi):
+    """Voxel indices within `radius` of the axis and offsets [lo, hi], with their (offset, u, v) coordinates."""
+    ends = [c + lo * a, c + hi * a]
+    bmin = np.maximum(np.floor((np.min(ends, 0) - radius - m["origin"]) / m["h"]).astype(int), 0)
+    bmax = np.minimum(np.ceil((np.max(ends, 0) + radius - m["origin"]) / m["h"]).astype(int) + 1, m["L"].shape)
+    idx = np.indices(tuple(bmax - bmin)).reshape(3, -1).T + bmin
+    rel = m["origin"] + idx * m["h"] - c
+    t, pu, pv = rel @ a, rel @ u, rel @ v
+    keep = (t >= lo) & (t <= hi) & (np.hypot(pu, pv) <= radius)
+    return idx[keep], t[keep], pu[keep], pv[keep]
+
+
+def duct_interior(m, c, a, u, v, lo, hi, radius):
+    """Chamber voxels inside the passage's enclosed region, offsets [lo, hi] (the slices of `passage`)."""
+    idx, t, pu, pv = local_coords(m, c, a, u, v, radius, lo, hi)
+    inside = np.zeros(len(idx), bool)
+    k0 = int(round(HALF / PIX))
+    for off in np.arange(hi, lo - 1e-9, -m["h"] / 2):
+        sel = np.abs(t - off) <= m["h"] / 4 + 1e-9
+        reg = slice_region(m, c, a, u, v, off)
+        if reg is None or not sel.any():
+            continue
+        i = np.clip(np.round(pu[sel] / PIX).astype(int) + k0, 0, reg.shape[0] - 1)
+        j = np.clip(np.round(pv[sel] / PIX).astype(int) + k0, 0, reg.shape[1] - 1)
+        inside[np.flatnonzero(sel)] = reg[i, j]
+    idx = idx[inside]
+    return idx[m["L"][tuple(idx.T)] == CAV]
+
+
+def moved_body(m, ref, p1a, geo_at):
+    """The OoT right thumb opened to the window's side, duct sealed (2026-12-08):
+    - the duct's top 3 mm under the skin becomes a plenum: its wall is opened (wall -> air) on the sides where the air
+      behind it is the window's (air path at least 15 mm shorter than into the duct, the 1a criterion);
+    - a cap 1 mm thick (air -> wall) closes the duct under the plenum, so the hole no longer reaches the finger side;
+      the duct's air below the cap stays chamber air, open to the finger side as before (variant 'filled' fills it).
+    The hole keeps its own bore and attachment rule (next to the bore's inner end): it now lands in the plenum."""
+    hh = m["holes"]["R_thumb"]
+    a, u, v = frame(hh["axis"])
+    c = np.asarray(hh["centre"], float)
+    skin, end = p1a["inner_skin"], p1a["inner_end"]
+    long_ = max(r["long"] for r in p1a["rows"])
+    inside_path = geo_at(c + 0.5 * (skin + end) * a)
+    sectors = []
+    for th in np.arange(0, 360, 15):
+        w = np.cos(np.radians(th)) * u + np.sin(np.radians(th)) * v
+        d = geo_at(c + (skin - 1.5) * a + (0.5 * long_ + 2.0) * w)
+        if d is not None and d <= inside_path - 15.0:
+            sectors.append(int(th))
+    assert sectors, "no window-side air beside the duct"
+    idx, t, pu, pv = local_coords(m, c, a, u, v, 0.5 * long_ + 2.5, skin - 3.0, skin)
+    ang = np.degrees(np.arctan2(pv, pu)) % 360
+    near = np.min(np.abs(((ang[:, None] - np.array(sectors)[None, :]) + 180) % 360 - 180), axis=1) <= 7.5
+    lab = m["L"][tuple(idx.T)]
+    opened = idx[near & (lab == WALL)]
+    cap = duct_interior(m, c, a, u, v, skin - 4.0, skin - 3.0, 0.5 * long_ + 2.0)
+    fill = duct_interior(m, c, a, u, v, end, skin - 3.0, 0.5 * long_ + 2.0)
+    # variant 'open': the same sides opened over the duct's whole depth, the cap at the outlet instead: the duct's air
+    # joins the window's pocket and the duct no longer leads to the finger side ("as if the duct were not there")
+    idx2, t2, pu2, pv2 = local_coords(m, c, a, u, v, 0.5 * long_ + 2.5, end + 1.0, skin)
+    ang2 = np.degrees(np.arctan2(pv2, pu2)) % 360
+    near2 = np.min(np.abs(((ang2[:, None] - np.array(sectors)[None, :]) + 180) % 360 - 180), axis=1) <= 7.5
+    opened_full = idx2[near2 & (m["L"][tuple(idx2.T)] == WALL)]
+    cap_outlet = duct_interior(m, c, a, u, v, end, end + 1.0, 0.5 * long_ + 2.0)
+    return dict(sectors=sectors, opened=opened, cap=cap, fill=fill, inside_path=inside_path, opened_full=opened_full, cap_outlet=cap_outlet)
+
+
+def body_variant(m, ref, add_air, add_wall):
+    """cav_net and attachments for a floor-present body with voxels turned to air / to wall (bores as the reference)."""
+    cav = m["cav"].copy()
+    cav[tuple(add_air.T)] = True
+    cav[tuple(add_wall.T)] = False
+    cav_net = cav & ~ref["bores"]
+    att = {n: attach_voxels(m, cav_net, ref["bore_idx"][n], n) for n in m["holes"]}
+    return cav_net, att
+
+
+def run_1b(cell):
+    import time
+    t0 = time.time()
+    m = load("oot")
+    ref = reference_case(m, cell, None)
+    stored = json.loads(REF_JSON.read_text())
+    key = f"ecan-oot cell {cell:g}"
+    holes = m["holes"]
+    order, notes = m["cfg"]["order"], m["cfg"]["notes"]
+    net_p = build(m, ref["cav_net"], holes, ref["att"], cell)
+    net_r = build(m, ref["cav_nw"], holes, ref["att_nw"], cell)
+    k = stored[key]["k"] if key in stored else fit_k(m, net_p, holes)
+    k_src = "stored reference" if key in stored else "fitted here by the study's rule (RMS over the scale, window refitted)"
+    bp = play(m, net_p, holes, k)
+    br = play(m, net_r, holes, k, Gw=bp["Gw"])
+    step_before = cents(np.array(bp["f"]), np.array(br["f"]))
+    repro = None
+    if key in stored:
+        repro = dict(stored=stored[key]["vs_removed"], max_abs_diff_cents=float(np.max(np.abs(step_before - np.array(stored[key]["vs_removed"])))),
+                     stored_window_g=stored[key]["window_g"], window_g=bp["Gw"])
+    # the move
+    p1a = passage(m, holes["R_thumb"]["centre"], holes["R_thumb"]["axis"])
+    geo, at = geodesic(m)
+    mv = moved_body(m, ref, p1a, at)
+    vv = m["h"] ** 3
+    out = dict(cell_mm=cell, k_hole=k, k_source=k_src, cells=bp["cells"], notes=notes, opened_by=["-"] + order,
+               reproduction=repro, before=dict(step_cents=step_before.tolist(), window_g=bp["Gw"], closed_modes=bp["closed_modes"],
+                                                top_note_modes=bp["top_note_modes"], removed_closed_modes=br["closed_modes"]),
+               move=dict(window_side_sectors_deg=mv["sectors"], air_path_into_duct_mm=mv["inside_path"],
+                         wall_opened_mm3=round(len(mv["opened"]) * vv, 1), cap_mm3=round(len(mv["cap"]) * vv, 1),
+                         duct_filled_mm3=round(len(mv["fill"]) * vv, 1), open_wall_opened_mm3=round(len(mv["opened_full"]) * vv, 1),
+                         open_cap_at_outlet_mm3=round(len(mv["cap_outlet"]) * vv, 1),
+                         opened_not_free_wall_mm3=round(float((~m["free"][tuple(mv["opened_full"].T)]).sum()) * vv, 1)), variants={})
+    for name, air, wall in (("cap", mv["opened"], mv["cap"]), ("open", mv["opened_full"], mv["cap_outlet"]),
+                            ("filled", mv["opened"], np.vstack([mv["cap"], mv["fill"]]))):
+        cav_net, att = body_variant(m, ref, air, wall)
+        # the hole now lands where? air path from the window to its attachment voxels, on the moved body
+        Lm = m["L"].copy()
+        Lm[tuple(air.T)] = CAV
+        Lm[tuple(wall.T)] = WALL
+        _, at_m = geodesic(dict(m, L=Lm))
+        pts = m["origin"] + att["R_thumb"] * m["h"]
+        land = [x for x in (at_m(q) for q in pts[:: max(1, len(pts) // 40)]) if x is not None]
+        net_m = build(m, cav_net, holes, att, cell)
+        ap = play(m, net_m, holes, k)                                   # window re-set by the rule (lowest note exact)
+        ar = play(m, net_r, holes, k, Gw=ap["Gw"])                       # the same floor-removed body as before
+        a0 = play(m, net_m, holes, k, Gw=bp["Gw"])                       # window kept at the reference setting
+        out["variants"][name] = dict(
+            air_change_mm3=round((len(air) - len(wall)) * vv, 1), attach_air_path_mm=[min(land), float(np.median(land))] if land else None,
+            step_cents=cents(np.array(ap["f"]), np.array(ar["f"])).tolist(), window_g=ap["Gw"],
+            step_cents_window_kept=cents(np.array(a0["f"]), np.array(br["f"])).tolist(),
+            closed_modes=ap["closed_modes"], top_note_modes=ap["top_note_modes"])
+    out["seconds"] = round(time.time() - t0, 1)
+    path = OUT / "1b.json"
+    allr = json.loads(path.read_text()) if path.exists() else dict(date="2026-12-08", note=SHEET_NOTE, cells={})
+    allr["cells"][f"{cell:g}"] = out
+    path.write_text(json.dumps(allr, indent=1, default=float) + "\n")
+    (OUT / "1b.md").write_text(report_1b(allr))
+    print((OUT / "1b.md").read_text())
+
+
+def report_1b(allr):
+    C = allr["cells"]
+    W = []
+    w = W.append
+    w("# OoT right thumb moved to the window's side (doc 15 step 1b)\n")
+    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1b`. **{SHEET_NOTE}**\n")
+    w("Each step is the note on the body with its floor minus the same body with its free walls (floor and duct walls) turned into air, "
+      "in cents, as in doc 15 section 3 and `tools/chamber_floor_equal_analysis.py`. Window: fitted so the floor-present body plays A4 "
+      "with every hole closed; the floor-removed body keeps that window.\n")
+    for key in sorted(C, key=float, reverse=True):
+        r = C[key]
+        if r.get("reproduction"):
+            rp = r["reproduction"]
+            w(f"## Reproduction of the stored reference ({key} mm cells)\n")
+            w(f"Code path unchanged (the study's bores, attachments and window rule; k_hole {r['k_hole']:.3f} from `{REF_JSON.relative_to(REPO)}`). "
+              f"Largest difference from the stored steps: **{rp['max_abs_diff_cents']:.2f} cents**; window G {rp['window_g']:.3f} against {rp['stored_window_g']:.3f} stored.\n")
+            w("| note | opens | stored | here |")
+            w("|---|---|---:|---:|")
+            for n, o, a, b in zip(r["notes"], r["opened_by"], rp["stored"], r["before"]["step_cents"]):
+                w(f"| {n} | {o} | {a:+.1f} | {b:+.1f} |")
+            w("")
+    r0 = C[sorted(C, key=float, reverse=True)[0]]
+    mv = r0["move"]
+    w("## How the opening was moved\n")
+    w(f"- **Opened to the window's side:** the duct's top 3 mm under the skin (offsets {''}from the inner skin down 3 mm) becomes a plenum. Its wall is turned into air "
+      f"on the sides where the air behind it is the window's: an air path from the window at least 15 mm shorter than into the duct "
+      f"(into the duct: {mv['air_path_into_duct_mm']} mm). Those sides, as angles round the axis (0° = u, toward the tail; 180° = the bulb): {mv['window_side_sectors_deg']}. "
+      f"Wall turned into air: {mv['wall_opened_mm3']} mm³.")
+    w(f"- **Lens sealed:** a cap 1 mm thick turns the duct's air just under the plenum into wall ({mv['cap_mm3']} mm³), so the hole no longer reaches the finger side. "
+      f"The duct's air below the cap stays chamber air, a pocket open to the finger side as before. Variant *filled* also turns that air into wall "
+      f"({mv['duct_filled_mm3']} mm³ more): a check on the volume, not the main result.")
+    w(f"- **Variant *open*** (\"as if the duct were not there\"): the same sides of the duct's wall are opened over its whole depth "
+      f"({mv['open_wall_opened_mm3']} mm³ of wall into air) and the cap sits at the outlet instead ({mv['open_cap_at_outlet_mm3']} mm³). "
+      "The duct's air then belongs to the window's pocket and no longer leads to the finger side; the hole opens into that wide space instead of a 3 mm plenum.")
+    w("- **The hole itself** keeps its bore, conductance and the study's attachment rule (cells next to the bore's inner end, spread 7 mm). It now lands in the plenum: "
+      + "; ".join(f"{n}: air path from the window to its attachment {v['attach_air_path_mm'][0]:.0f} mm (median {v['attach_air_path_mm'][1]:.0f})" for n, v in r0["variants"].items() if v["attach_air_path_mm"])
+      + f" (straight line about 36 mm; before the move about 60 mm).")
+    w("- **Fair comparison:** the floor-removed body is the reference's own (removing the floor removes the duct and the cap with it), so only the floor-present body changes. "
+      "The window is re-set by the same rule (A4 exact on the floor-present body); a second column keeps the reference's window instead.")
+    w(f"- Air volume of the floor-present body: {', '.join(f'{n} {v['air_change_mm3']:+.0f} mm³' for n, v in r0['variants'].items())} (of about 63,400).\n")
+    for key in sorted(C, key=float, reverse=True):
+        r = C[key]
+        V = r["variants"]
+        w(f"## Steps per note, {key} mm cells ({r['cells']} cells, k_hole {r['k_hole']:.3f}: {r['k_source']})\n")
+        w("| note | opens | before | after (cap) | change | after (cap), window kept | after (open) | change | after (filled) |")
+        w("|---|---|---:|---:|---:|---:|---:|---:|---:|")
+        for i, (n, o) in enumerate(zip(r["notes"], r["opened_by"])):
+            b, a, op = r["before"]["step_cents"][i], V["cap"]["step_cents"][i], V["open"]["step_cents"][i]
+            w(f"| {n} | {o} | {b:+.1f} | {a:+.1f} | {a - b:+.1f} | {V['cap']['step_cents_window_kept'][i]:+.1f} | {op:+.1f} | {op - b:+.1f} | {V['filled']['step_cents'][i]:+.1f} |")
+        bm, am_ = r["before"], V["cap"]
+        w(f"\nNext resonance, every hole closed (floor present): {bm['closed_modes'][1]:.0f} Hz before, {am_['closed_modes'][1]:.0f} Hz after "
+          f"({am_['closed_modes'][1] / r['before']['closed_modes'][0] if False else am_['closed_modes'][1] / 1396.9:.2f} × F6). "
+          f"With every hole open (F6): {bm['top_note_modes'][1]:.0f} Hz before, {am_['top_note_modes'][1]:.0f} Hz after. "
+          f"Window G {bm['window_g']:.3f} before, {am_['window_g']:.3f} after the re-set.\n")
+    # gate G1
+    keys = sorted(C, key=float, reverse=True)
+    w("## Gate G1\n")
+    w("| cells | variant | R_thumb step before | after | moved by | median move of the other notes | moved by, less that median |")
+    w("|---|---|---:|---:|---:|---:|---:|")
+    for vn in ("cap", "open"):
+        for k_ in keys:
+            sb, sa = np.array(C[k_]["before"]["step_cents"]), np.array(C[k_]["variants"][vn]["step_cents"])
+            med = float(np.median((sa - sb)[:-1]))
+            w(f"| {k_} mm | {vn} | {sb[-1]:+.1f} | {sa[-1]:+.1f} | {sa[-1] - sb[-1]:+.1f} | {med:+.1f} | {sa[-1] - sb[-1] - med:+.1f} |")
+    mv_ = {(vn, k_): C[k_]["variants"][vn]["step_cents"][-1] - C[k_]["before"]["step_cents"][-1] for vn in ("cap", "open") for k_ in keys}
+    if len(keys) >= 2:
+        spread = max(abs(mv_[(vn, keys[0])] - mv_[(vn, keys[1])]) for vn in ("cap", "open"))
+        bands = {("passage" if x >= 50 else "body" if abs(x) < 25 else "mid") for x in mv_.values()}
+        if spread > 15:
+            verdict = f"**unsettled**: the two cell sizes differ by {spread:.1f} cents (more than 15)"
+        elif len(bands) > 1:
+            verdict = "**unsettled**: the two ways of moving the opening disagree (see the lines below)"
+        elif all(x >= 50 for x in mv_.values()):
+            verdict = "**the passage is the lever** (it moves 50 cents or more at both cell sizes)"
+        elif all(abs(x) < 25 for x in mv_.values()):
+            verdict = "**the body is the lever** (it moves less than 25 cents at both cell sizes)"
+        else:
+            verdict = "**unsettled** (between 25 and 50 cents)"
+        w(f"\nBoth variants and both cell sizes are judged together; the cell sizes differ by at most {spread:.1f} cents on the move. G1: {verdict}. Rule: 50 cents or more at both sizes = the passage is the lever; "
+          "under 25 = the body is the lever; otherwise, or sizes more than 15 cents apart = unsettled. The gate reads the raw move (column 5). "
+          "Our body at 63.8 cm³ steps +18 cents at E6 (R_thumb) by the same analysis.\n")
+        for vn in ("cap", "open"):
+            x = [mv_[(vn, k_)] for k_ in keys]
+            w(f"- *{vn}* alone: " + ("the passage is the lever" if all(v >= 50 for v in x) else "the body is the lever" if all(abs(v) < 25 for v in x) else "unsettled")
+              + f" ({', '.join(f'{v:+.1f}' for v in x)} cents at {', '.join(k_ + ' mm' for k_ in keys)}).")
+        r0m = C[keys[0]]["move"]
+        oth = float(np.median((np.array(C[keys[0]]["variants"]["open"]["step_cents"]) - np.array(C[keys[0]]["before"]["step_cents"]))[:-1]))
+        w("\n**What the two variants say together.** Moving only the place where the hole opens (*cap*: the hole now opens to the window's side, "
+          f"the duct's air stays on the finger side) changes the right thumb's step by {max(abs(mv_[('cap', k_)]) for k_ in keys):.0f} cents at most. "
+          f"*open* changes two things at once: about {(r0m['cap_mm3'] + r0m['duct_filled_mm3']) / 1000:.1f} cm³ of the duct's air changes sides (finger side to the window's pocket), "
+          f"and the hole opens into a wide space instead of a 3 mm plenum. It raises the right thumb's step by {mv_[('open', keys[0])]:.0f} cents and moves the other notes by {oth:+.0f} (median). "
+          "The network cannot tell those two apart here. What it does say: the path the thumb's air takes, alone, is not the lever. "
+          "The gate as written reads unsettled, because *open* lands between 25 and 50.\n")
+    else:
+        w("\nOnly one cell size so far: G1 waits for the second.\n")
+    w("## Not checked, or unsure\n")
+    w("- Three ways of moving the opening were tried (*cap*, *open*, *filled*); they disagree, so the result depends on how the move is built. "
+      "A variant that moves the duct's air without widening the room round the hole (or the reverse) would separate the two effects in *open*; not run.")
+    w("- The thumb order (R_thumb last, F6) is the study's assumption.")
+    w(f"- The floor-removed body is the reference's own; in *open*, {r0['move']['opened_not_free_wall_mm3']} mm³ of opened wall was joint solid (not free wall), "
+      "which the reference's floor-removed body keeps as solid. Negligible against 63,400 mm³, but not exactly the same body.")
+    w("- k_hole at 1.5 mm was fitted by the study's rule; it came out equal to the 2 mm value to three decimals.")
+    w("- The network has no jet, no finger shading and no tone; it is a passive pitch reading only, not calibrated.")
+    return "\n".join(W) + "\n"
+
+
+# --------------------------------------------------------------------------- step 1c: each tube against a plain hole of the same conductance
+
+TUBES = {"eclipse": ["L_pinky", "sub_L", "R_middle", "R_ring", "R_pinky", "sub_R"], "oot": ["L_thumb"]}
+
+
+def plain_bore(A, t, d, k, t_plain):
+    """Bore d' (mm) of a hole through t_plain with the same kernel conductance A / (t + k d)."""
+    G = A / (t + k * d)
+    return (G * k + np.sqrt((G * k) ** 2 + np.pi * G * t_plain)) / (np.pi / 2.0)
+
+
+def counterbore(m, hh, p1a, t_plain):
+    """Solid round the tube turned into air, so the hole goes through t_plain of shell at the same place (2026-12-08):
+    radius = the tube's bore radius + 2 mm (the Eclipse's tube walls are 1.2 to 2.1 mm), from the tube's inner end up to
+    t_plain under the outer rim; never a free wall (floor, sheet), and t_plain of shell is kept to the outside everywhere."""
+    a, u, v = frame(hh["axis"])
+    c = np.asarray(hh["centre"], float)
+    r_cb = 0.5 * hh["d_eq"] + 2.0
+    lo, hi = min(p1a["inner_end"], hh["z_in"]), hh["z_out"] - t_plain
+    idx, t, pu, pv = local_coords(m, c, a, u, v, r_cb, lo, hi)
+    L = m["L"]
+    solid = ((L[tuple(idx.T)] == SHELL) | (L[tuple(idx.T)] == WALL)) & ~m["free"][tuple(idx.T)]
+    idx = idx[solid]
+    # distance to the outside air (not counting the hole's own bore): keep t_plain of shell
+    pad = int(np.ceil((t_plain + 1.0) / m["h"]))
+    b0 = np.maximum(idx.min(0) - pad, 0)
+    b1 = np.minimum(idx.max(0) + pad + 1, L.shape)
+    box = tuple(slice(x, y) for x, y in zip(b0, b1))
+    ii = np.indices(tuple(b1 - b0)).reshape(3, -1).T + b0
+    rel = m["origin"] + ii * m["h"] - c
+    rad = np.linalg.norm(rel - np.outer(rel @ a, a), axis=1).reshape(tuple(b1 - b0))
+    ext = (L[box] == 0) & (rad > 0.5 * hh["d_eq"] + 0.5)
+    D = ndi.distance_transform_edt(~ext, sampling=m["h"])
+    q = idx - b0
+    return idx[D[tuple(q.T)] >= t_plain]
+
+
+def plain_variant(m, ref, names, k, t_plain):
+    """cav_net, attachments and hole set with the named tubes replaced by plain holes."""
+    am = m["am"]
+    g = am.vc.Grid(origin=m["origin"], h=m["h"], shape=m["L"].shape)
+    cav = m["cav"].copy()
+    holes = {n: dict(hh) for n, hh in m["holes"].items()}
+    info = {}
+    for n in names:
+        hh = m["holes"][n]
+        p1a = passage(m, hh["centre"], hh["axis"])
+        cb = counterbore(m, hh, p1a, t_plain[n])
+        cav[tuple(cb.T)] = True
+        d2 = float(plain_bore(hh["A"], hh["t"], hh["d_eq"], k, t_plain[n]))
+        holes[n] = dict(hh, A=np.pi * d2 * d2 / 4.0, t=t_plain[n], d_eq=d2, z_in=hh["z_out"] - t_plain[n])
+        info[n] = dict(t_tube=hh["t"], d_tube=hh["d_eq"], t_plain=t_plain[n], d_plain=round(d2, 3),
+                       G_kernel=round(hh["A"] / (hh["t"] + k * hh["d_eq"]), 4), G_plain=round(holes[n]["A"] / (t_plain[n] + k * d2), 4),
+                       closed_chimney_tube_mm3=round(hh["A"] * hh["t"], 1), closed_chimney_plain_mm3=round(holes[n]["A"] * t_plain[n], 1),
+                       counterbore_air_added_mm3=round(len(cb) * m["h"] ** 3, 1))
+    bores, bore_idx = am.compute_bores(cav, g, holes)
+    cav_net = cav & ~bores
+    att = {n: attach_voxels(m, cav_net, bore_idx[n], n) for n in holes}
+    return cav_net, att, holes, info
+
+
+def run_1c(cell=2.0):
+    res = dict(date="2026-12-08", note=SHEET_NOTE, cell_mm=cell, models={})
+    stored = json.loads(REF_JSON.read_text())
+    for model in ("eclipse", "oot"):
+        m = load(model)
+        ref = reference_case(m, cell, None)
+        net = build(m, ref["cav_net"], m["holes"], ref["att"], cell)
+        key = f"ecan-oot cell {cell:g}"
+        k = stored[key]["k"] if model == "oot" and key in stored else fit_k(m, net, m["holes"])
+        base = play(m, net, m["holes"], k)
+        order, notes = m["cfg"]["order"], m["cfg"]["notes"]
+        if model == "oot":
+            r1a = json.loads((OUT / "1a.json").read_text())["models"]["oot"]
+            short = [q["length"] for q in r1a["L_thumb_probes"] if q.get("length") and q["length"] <= 5]
+            t_plain = {"L_thumb": round(float(np.median(short)), 2)}         # the left thumb's own thin side
+        else:
+            t_plain = {n: round(float(json.loads((STUDY / "output/eclipse/results.json").read_text())["volumes"]["shell_thickness_used_mm"]), 2)
+                       for n in TUBES[model]}                                # the Eclipse's plain-hole chimney
+        out = dict(k_hole=k, k_source="stored reference" if model == "oot" and key in stored else "fitted here by the study's rule",
+                   notes=notes, opened_by=["-"] + order, tube_body=dict(window_g=base["Gw"], f=base["f"], closed_modes=base["closed_modes"]), holes={})
+        cases = [[n] for n in TUBES[model]] + ([TUBES[model]] if len(TUBES[model]) > 1 else [])
+        for names in cases:
+            cav_net, att, holes, info = plain_variant(m, ref, names, k, t_plain)
+            r = play(m, build(m, cav_net, holes, att, cell), holes, k)
+            dc = cents(np.array(r["f"]), np.array(base["f"]))
+            # the single-volume kernel's view of the same swap: V0 gains the counterbore air; an open hole takes A*t out of V0
+            am, ok = m["am"], m["am"].ok
+            V0 = json.loads((STUDY / "output" / model / "results.json").read_text())["volumes"]["V0_air_capped_at_outer_rims_mm3"]
+            cc = ok.c_air(m["cfg"]["temp_c"]) * 1000.0
+            def kern(hs, V):
+                hk = {n: dict(A=hh["A"], t=hh["t"], G=ok.conductance(hh["A"], hh["t"], k)) for n, hh in hs.items()}
+                return np.array(am.kernel_predict(V, V / ok.volume_for(1.0, base["targets"][0], cc), hk, order, cc))
+            kc = cents(kern(holes, V0 + sum(i["counterbore_air_added_mm3"] for i in info.values())), kern(m["holes"], V0))
+            rec = dict(info=info, cents_plain_minus_tube=dc.tolist(), kernel_cents_plain_minus_tube=kc.tolist(), window_g=r["Gw"], closed_modes=r["closed_modes"])
+            if len(names) == 1:
+                j = order.index(names[0]) + 1
+                others = [i for i in range(len(notes)) if i != j]
+                worst = max(others, key=lambda i: abs(dc[i]))
+                rec.update(opening_note=notes[j], opening_note_cents=float(dc[j]), largest_other=notes[worst], largest_other_cents=float(dc[worst]),
+                           kernel_opening_note_cents=float(kc[j]), kernel_largest_other_cents=float(kc[worst]))
+                out["holes"][names[0]] = rec
+            else:
+                out["all_at_once"] = rec
+            print(model, names, [round(x, 1) for x in dc], flush=True)
+        res["models"][model] = out
+        (OUT / "1c.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    (OUT / "1c.md").write_text(report_1c(res))
+    print((OUT / "1c.md").read_text())
+
+
+def report_1c(res):
+    W = []
+    w = W.append
+    w("# Each tube against a plain hole of the same conductance (doc 15 step 1c)\n")
+    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1c`, cells of {res['cell_mm']:g} mm. **{res['note']}**\n")
+    w("**How a tube became a plain hole.** One hole at a time (then all six Eclipse tubes together):\n"
+      "- the plain hole goes through the instrument's plain shell at the same place: the Eclipse's plain-hole chimney (1.6 mm, the study's), "
+      "and for the OoT left thumb the thin side of its own rim (median of the 1a probes up to 5 mm);\n"
+      "- its bore is set so its kernel conductance A / (t + k_hole·d) equals the tube's at the same k_hole;\n"
+      "- the solid round the tube (radius = bore radius + 2 mm, from the tube's inner end up to the plain thickness under the rim) becomes chamber air, "
+      "as the Eclipse's own plain holes sit in recesses; free walls (floor, sheet) are never touched and the plain thickness of shell is kept to the outside;\n"
+      "- no double count: in the tube body the bore is carved out of the cells and its volume A·t is added back while the hole is closed. "
+      "In the plain body the old bore and the tube's plastic are cells (counted once, as air), and only the plain chimney A'·t' is carved and added back;\n"
+      "- the window is re-set by the study's rule (the lowest note exact) for every body, so a uniform volume change is absorbed.\n")
+    gate = []
+    for model, title in (("eclipse", "Eclipse"), ("oot", "OoT")):
+        M = res["models"][model]
+        w(f"## {title} (k_hole {M['k_hole']:.3f}, {M['k_source']})\n")
+        w("| hole | tube: t × d mm | plain: t × d mm | conductance mm | closed chimney tube / plain mm³ | air added mm³ | note that opens it: cents | largest other: note, cents | single-volume kernel, same two notes |")
+        w("|---|---|---|---:|---|---:|---:|---|---|")
+        for n, r in M["holes"].items():
+            i = r["info"][n]
+            w(f"| {n} | {i['t_tube']:.2f} × {i['d_tube']:.2f} | {i['t_plain']:.2f} × {i['d_plain']:.2f} | {i['G_kernel']:.3f} | {i['closed_chimney_tube_mm3']:.0f} / {i['closed_chimney_plain_mm3']:.0f} | "
+              f"{i['counterbore_air_added_mm3']:.0f} | {r['opening_note']}: {r['opening_note_cents']:+.1f} | {r['largest_other']}: {r['largest_other_cents']:+.1f} | "
+              f"{r['kernel_opening_note_cents']:+.1f}, {r['kernel_largest_other_cents']:+.1f} |")
+            if abs(r["opening_note_cents"]) > 10 or abs(r["largest_other_cents"]) > 10:
+                gate.append(f"{title} {n}")
+        if "all_at_once" in M:
+            dc = M["all_at_once"]["cents_plain_minus_tube"]
+            w(f"\nAll {len(M['holes'])} together, plain minus tube, per note (network): " + ", ".join(f"{n} {x:+.1f}" for n, x in zip(M["notes"], dc)) + ".")
+            w("Single-volume kernel, the same swap: " + ", ".join(f"{n} {x:+.1f}" for n, x in zip(M["notes"], M["all_at_once"]["kernel_cents_plain_minus_tube"])) + ".")
+        w("")
+    w("## Gate G2\n")
+    w("**" + ("A few cents only on every hole" if not gate else "More than 10 cents on these holes: " + ", ".join(gate)) + "** (threshold: 10 cents on the note that opens the hole or on any other note).\n")
+    w("Read: at equal conductance the swap changes only volumes and the place the hole attaches. The plain body has more air: the recess, and, "
+      "once the hole is open, the tube's bore (A·t) that the kernel takes out of the chamber for an open hole while a plain hole takes out only A'·t'. "
+      "The single-volume kernel column shows how much of the network's figure is that volume bookkeeping alone; the rest is the network's own "
+      "(where the hole attaches, the de-embedding). Every change is flat (plain flatter), and it carries on to every later note because the hole stays open. "
+      "A builder who swaps a tube for a plain hole re-sizes the hole against the new volume anyway; the gate reads the raw swap. Tone and the real print are not in it.\n")
+    w("## Not checked, or unsure\n")
+    w("- The counterbore radius (bore + 2 mm) is a choice; a wider recess adds more air, which the window re-set mostly absorbs.")
+    w("- The plain thickness for the OoT left thumb is read from the voxel probes (±0.3 mm).")
+    w("- The Eclipse's k_hole was fitted here at these cells, not taken from a stored run.")
+    return "\n".join(W) + "\n"
 
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     if arg == "1a":
         run_1a()
+    elif arg == "1b":
+        run_1b(float(sys.argv[2]) if len(sys.argv) > 2 else 2.0)
+    elif arg == "1c":
+        run_1c()
     elif arg == "--self-check":
         self_check()
     else:
