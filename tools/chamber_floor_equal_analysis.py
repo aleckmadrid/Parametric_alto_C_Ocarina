@@ -4,6 +4,7 @@ per note: body against pitch, body against the same body with the free walls / f
 
     .venv/bin/python tools/chamber_floor_equal_analysis.py oot
     .venv/bin/python tools/chamber_floor_equal_analysis.py oot-floor-v638,oot-floor 0.938     # the OoT's fitted k_hole
+    .venv/bin/python tools/chamber_floor_equal_analysis.py oot-floor-thin-v638,oot-floor-v638 0.938 OUT.json   # elsewhere (2026-12-08)
 
 Writes floor-equal-*.json into addon_out/chamber-experiments-2026-12-06/. The study's stage 2 runs in a scratch copy:
 its own output folder is not touched."""
@@ -50,4 +51,4 @@ else:
                     vs_pitch=[ok.cents(x["modes_hz"][0], t) for x, t in zip(a, targets)],
                     vs_removed=[ok.cents(x["modes_hz"][0], y["modes_hz"][0]) for x, y in zip(a, b)])
                 print(name, k, cell, "done", flush=True)
-    (HERE / "floor-equal-ours.json").write_text(json.dumps(out, indent=1))
+    (Path(sys.argv[3]) if len(sys.argv) > 3 else HERE / "floor-equal-ours.json").write_text(json.dumps(out, indent=1))

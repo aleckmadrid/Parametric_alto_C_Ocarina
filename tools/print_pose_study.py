@@ -145,8 +145,8 @@ def outside_from_reference(body, label, reference):
     chamber, and the bowl left a raised pad; thumb_patch_bowl_clear, body.py.)"""
     c, _, _ = face_geometry(body["V"], body["F"])
     far = label == FEATURES.index("outside: body")
-    for hole in body["trial"]["holes"]:
-        to, axis = c - np.asarray(hole["centre"]), np.asarray(hole["axis"])
+    for hole in body["trial"]["holes"] + reference["trial"]["holes"]:     # the reference's holes too: a trial may move a
+        to, axis = c - np.asarray(hole["centre"]), np.asarray(hole["axis"])   # hole (a wider tubed subhole, 2026-12-08)
         far &= np.linalg.norm(to - (to @ axis)[:, None] * axis, axis=1) > 0.5 * hole["diameter_mm"] + 2.0
     tree = meshutil.bvh(reference["V"], reference["F"])
     return max(tree.find_nearest(Vector(p))[3] for p in c[far])

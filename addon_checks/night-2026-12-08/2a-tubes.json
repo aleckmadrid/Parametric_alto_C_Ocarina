@@ -7,7 +7,7 @@
    "built": true,
    "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-tubes6-all-review.blend",
    "voicing_hash": "ee4d2058d0a3",
-   "air_capped_cm3": 75.05314744552761,
+   "air_capped_cm3": 75.05260640781621,
    "checks": {
     "unexpected": [
      "hole_limits[print]",
@@ -23,10 +23,10 @@
      "ergo_thumbs"
     ],
     "messages": {
-     "hole_limits[print]": "L_pinky 10.13 mm above the 10 mm pad limit",
-     "hole_limits[nominal]": "R_thumb 12.51 mm above the 12 mm pad limit; L_pinky 10.78 mm above the 10 mm pad limit",
-     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.41 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
-     "inward_tubes": "sub1: length 6.000 mm (kernel 6.0), wall 1.197 mm, 24.4 mm to the opposite wall, 19.0 mm to the labium, 9.2 mm to the nearest other tube; sub2: length 6.000 mm (kernel 6.0), wall 1.198 mm, 25.6 mm to the opposite wall, 40.4 mm to the labium, 13.2 mm to the nearest other tube; R_pinky: length 6.000 mm (kernel 6.0), wall 1.197 mm, 6.5 mm to the opposite wall, 69.5 mm to the labium, 8.1 mm to the nearest other tube; R_ring: length 6.000 mm (kernel 6.0), wall 1.197 mm, 13.8 mm to the opposite wall, 54.6 mm to the labium, 8.1 mm to the nearest other tube; R_middle: length 6.000 mm (kernel 6.0), wall 1.197 mm, 24.2 mm to the opposite wall, 40.7 mm to the labium, 9.4 mm to the nearest other tube; L_pinky: length 6.000 mm (kernel 6.0), wall 1.195 mm, 21.7 mm to the opposite wall, 23.9 mm to the labium, 9.2 mm to the nearest other tube",
+     "hole_limits[print]": "L_pinky 10.10 mm above the 10 mm pad limit",
+     "hole_limits[nominal]": "R_thumb 12.51 mm above the 12 mm pad limit; L_pinky 10.76 mm above the 10 mm pad limit",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.30 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "inward_tubes": "sub1: length 6.000 mm (kernel 6.0), wall 1.197 mm, 24.4 mm to the opposite wall, 19.0 mm to the labium, 9.2 mm to the nearest other tube; sub2: length 6.000 mm (kernel 6.0), wall 1.198 mm, 25.6 mm to the opposite wall, 40.5 mm to the labium, 13.2 mm to the nearest other tube; R_pinky: length 6.000 mm (kernel 6.0), wall 1.197 mm, 6.5 mm to the opposite wall, 69.6 mm to the labium, 8.1 mm to the nearest other tube; R_ring: length 6.000 mm (kernel 6.0), wall 1.197 mm, 13.8 mm to the opposite wall, 54.6 mm to the labium, 8.1 mm to the nearest other tube; R_middle: length 6.000 mm (kernel 6.0), wall 1.197 mm, 24.2 mm to the opposite wall, 40.7 mm to the labium, 9.4 mm to the nearest other tube; L_pinky: length 6.000 mm (kernel 6.0), wall 1.195 mm, 21.7 mm to the opposite wall, 24.0 mm to the labium, 9.2 mm to the nearest other tube",
      "hole_layout": "record of moves: largest move from the layout position 5.50 mm (sub2; up to 2 mm allowed); layout 'template'; sub1 slides 9.15 mm from L_ring; sub2 slides 11.00 mm from R_middle; PROPORTIONAL LAYOUT (an ergonomic change): the hand template and its offsets are 0.9787 x the millimetre template (preset value layout_scale: the body of 80 cm3 scaled to this volume); MOVED HAND (an ergonomic change): the left hand's holes moved +3.23 mm along the body (+ toward the tail) and +2.54 mm across (+ toward the far side), and turned +3.4 deg (preset values hand_shift_mm, hand_turn_deg); MOVED HAND (an ergonomic change): the right hand's holes moved -1.08 mm along the body (+ toward the tail) and -3.62 mm across (+ toward the far side), and turned -0.7 deg (preset values hand_shift_mm, hand_turn_deg); MOVED THUMB HOLE (an ergonomic change): L_thumb moved -8.11061 mm along the hand axis (+ toward the tail) and +1.17446 mm across it (preset value thumb_offsets_mm); MOVED THUMB HOLE (an ergonomic change): R_thumb moved -5.51701 mm along the hand axis (+ toward the tail) and -0.440423 mm across it (preset value thumb_offsets_mm); sub1: the slide from L_ring was lengthened from 7.24251 to 9.15 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); sub2: the slide from R_middle was lengthened from 5.57869 to 11.00 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); the inward tubes of sub2 and R_middle are 1.73 mm apart, under 2 mm, after the allowed moves; the hole positions are those of the base; the diameters are sized for the wall measured at each hole of the edited shell; the finger pitch is never compressed: a deck that is too short shows in the ergo_* checks",
      "ergo_hand_span": "hand span out of range: left hand 49.3 mm. Measured: left 49.3 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
      "ergo_subholes": "sub2 is 11.0 mm from R_middle. Measured: sub1 from L_ring: 9.1 mm, +0\u00b0 off the normal of the left-hand line (+9.1 mm forward, +0.0 mm toward the index); at the outer skin 10.5 mm; sub2 from R_middle: 11.0 mm, +0\u00b0 off the normal of the right-hand line (+11.0 mm forward, +0.0 mm toward the index); at the outer skin 12.9 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
@@ -34,115 +34,115 @@
     }
    },
    "lumped": {
-    "scale_miss_cents": 9.848614443356596e-09,
+    "scale_miss_cents": 8.78206562317072e-09,
     "holes": {
      "sub1": {
       "opens": "B4",
-      "moved_mm": 1.9252500319776114,
-      "d_print_mm": 4.466074063714454,
-      "d_nominal_mm": 4.648030613849647,
+      "moved_mm": 1.9252391941943168,
+      "d_print_mm": 4.448983889581793,
+      "d_nominal_mm": 4.631133474869328,
       "tube_mm": 6.0,
-      "chimney_mm": 9.227747067809105,
-      "cents_per_0p1mm": 6.92427422237759
+      "chimney_mm": 9.141614899039268,
+      "cents_per_0p1mm": 6.945969324967464
      },
      "sub2": {
       "opens": "C5",
-      "moved_mm": 5.499803429918889,
-      "d_print_mm": 3.318321871040778,
-      "d_nominal_mm": 3.421990990921187,
+      "moved_mm": 5.499754576974277,
+      "d_print_mm": 3.301735369989921,
+      "d_nominal_mm": 3.4055366045881486,
       "tube_mm": 6.0,
-      "chimney_mm": 9.278679341077805,
-      "cents_per_0p1mm": 5.107705437738161
+      "chimney_mm": 9.170033246278763,
+      "cents_per_0p1mm": 5.129818751792869
      },
      "R_pinky": {
       "opens": "D5",
       "moved_mm": 0.0,
-      "d_print_mm": 5.467565204942391,
-      "d_nominal_mm": 5.72703203413243,
+      "d_print_mm": 5.440764100469249,
+      "d_nominal_mm": 5.700730884169034,
       "tube_mm": 6.0,
-      "chimney_mm": 9.2991244494915,
-      "cents_per_0p1mm": 5.529190990028644
+      "chimney_mm": 9.181751433759928,
+      "cents_per_0p1mm": 5.550153645067319
      },
      "R_ring": {
       "opens": "E5",
       "moved_mm": 0.0,
-      "d_print_mm": 6.245857747995892,
-      "d_nominal_mm": 6.573622545526814,
+      "d_print_mm": 6.219242069813916,
+      "d_nominal_mm": 6.547726502823097,
       "tube_mm": 6.0,
-      "chimney_mm": 9.269086923450232,
-      "cents_per_0p1mm": 4.760660856447919
+      "chimney_mm": 9.16200215741992,
+      "cents_per_0p1mm": 4.775493420467006
      },
      "R_middle": {
       "opens": "F5",
       "moved_mm": 0.0,
-      "d_print_mm": 4.568573341927461,
-      "d_nominal_mm": 4.752897615793454,
+      "d_print_mm": 4.5495077469231395,
+      "d_nominal_mm": 4.734224959605683,
       "tube_mm": 6.0,
-      "chimney_mm": 9.255591124296188,
-      "cents_per_0p1mm": 3.5838444683587145
+      "chimney_mm": 9.156094264239073,
+      "cents_per_0p1mm": 3.5957407909219743
      },
      "R_index": {
       "opens": "G5",
       "moved_mm": 0.0,
-      "d_print_mm": 5.496561383757612,
-      "d_nominal_mm": 6.046224731324542,
+      "d_print_mm": 5.457192325053742,
+      "d_nominal_mm": 6.009081483094961,
       "tube_mm": 0.0,
-      "chimney_mm": 3.356252085417509,
-      "cents_per_0p1mm": 4.668622212840322
+      "chimney_mm": 3.273713767528534,
+      "cents_per_0p1mm": 4.687408198524245
      },
      "L_ring": {
       "opens": "A5",
       "moved_mm": 0.0,
-      "d_print_mm": 6.394719101844798,
-      "d_nominal_mm": 7.105238045378247,
+      "d_print_mm": 6.345019559040601,
+      "d_nominal_mm": 7.059141525264593,
       "tube_mm": 0.0,
-      "chimney_mm": 3.236012700945139,
-      "cents_per_0p1mm": 3.8898515865141334
+      "chimney_mm": 3.1416614055633545,
+      "cents_per_0p1mm": 3.904970805865081
      },
      "L_middle": {
       "opens": "B5",
       "moved_mm": 0.0,
-      "d_print_mm": 7.556618789614172,
-      "d_nominal_mm": 8.466228891357401,
+      "d_print_mm": 7.500723831523423,
+      "d_nominal_mm": 8.415588058680644,
       "tube_mm": 0.0,
-      "chimney_mm": 3.2499991916120052,
-      "cents_per_0p1mm": 3.208728382314881
+      "chimney_mm": 3.1505956165492535,
+      "cents_per_0p1mm": 3.218922569600081
      },
      "L_index": {
       "opens": "C6",
       "moved_mm": 0.0,
-      "d_print_mm": 5.270591557357358,
-      "d_nominal_mm": 5.770867153058039,
+      "d_print_mm": 5.221685681520407,
+      "d_nominal_mm": 5.72507617621455,
       "tube_mm": 0.0,
-      "chimney_mm": 3.413924101740122,
-      "cents_per_0p1mm": 2.6084627271485425
+      "chimney_mm": 3.305375825613737,
+      "cents_per_0p1mm": 2.6219812832210168
      },
      "L_thumb": {
       "opens": "D6",
       "moved_mm": 0.0,
-      "d_print_mm": 8.885081019493,
-      "d_nominal_mm": 10.299004181402017,
+      "d_print_mm": 8.88843679004901,
+      "d_nominal_mm": 10.303609277495404,
       "tube_mm": 0.0,
-      "chimney_mm": 1.9928388688713314,
-      "cents_per_0p1mm": 2.4646663583629556
+      "chimney_mm": 1.9926614686846733,
+      "cents_per_0p1mm": 2.4635802184047466
      },
      "R_thumb": {
       "opens": "E6",
       "moved_mm": 0.0,
-      "d_print_mm": 10.717130756847403,
-      "d_nominal_mm": 12.509209539271364,
+      "d_print_mm": 10.721292783438212,
+      "d_nominal_mm": 12.514920831082996,
       "tube_mm": 0.0,
-      "chimney_mm": 1.992868421599269,
-      "cents_per_0p1mm": 1.9999367421993355
+      "chimney_mm": 1.992688465863466,
+      "cents_per_0p1mm": 1.9990443206757682
      },
      "L_pinky": {
       "opens": "F6",
       "moved_mm": 0.0,
-      "d_print_mm": 10.125754845195983,
-      "d_nominal_mm": 10.781658903280162,
+      "d_print_mm": 10.10147595663349,
+      "d_nominal_mm": 10.761670000993941,
       "tube_mm": 6.0,
-      "chimney_mm": 9.254706665873528,
-      "cents_per_0p1mm": 1.4878809778682331
+      "chimney_mm": 9.154310204088688,
+      "cents_per_0p1mm": 1.4887114117856888
      }
     }
    },
@@ -288,65 +288,65 @@
         "voxel_mm": 0.8,
         "cell_mm": 3.0,
         "cents_body_minus_control": {
-         "A4": -1.0701512275546377,
-         "B4": -1.7187982146978729,
-         "C5": -1.7830250247113506,
-         "D5": 0.6630182069589995,
-         "E5": 0.49661426146928467,
-         "F5": 1.8594563579013437,
-         "G5": 1.567250112305892,
-         "A5": 2.0965827798899634,
-         "B5": 0.4629216819275696,
-         "C6": 0.4633628289525124,
-         "D6": -0.2882116303955219,
-         "E6": -0.7200337469130014,
-         "F6": -0.5363865507752625
+         "A4": -0.9653657764837361,
+         "B4": -1.613686784040565,
+         "C5": -1.6768373512954238,
+         "D5": 0.8001248208430826,
+         "E5": 0.6908932379471537,
+         "F5": 2.1243212946020824,
+         "G5": 1.8380792666064931,
+         "A5": 2.2866975870589688,
+         "B5": 0.552631659120585,
+         "C6": 0.4848214375169257,
+         "D6": -0.40756312905778136,
+         "E6": -0.7354415803093738,
+         "F6": -0.6357396375441234
         },
         "cents_control_vs_scale": {
          "A4": -1.2494166788753802e-06,
-         "B4": -11.076646419484515,
+         "B4": -11.076646419484902,
          "C5": -0.8525874515833103,
-         "D5": 4.869627912162783,
+         "D5": 4.869627912162399,
          "E5": -9.415067044190065,
          "F5": -14.134832987823723,
-         "G5": -12.131235694632315,
+         "G5": -12.131235694632508,
          "A5": 3.1539890645083397,
          "B5": 6.2745144138049405,
          "C6": 3.6396643207812462,
          "D6": 4.271364515688588,
-         "E6": 23.07943828245409,
+         "E6": 23.079438282453705,
          "F6": 14.163864861322372
         },
         "next_mode_hz": {
          "control": [
-          2005.183085103682,
-          2013.454774678158,
-          2019.7196673464123,
+          2005.1830851036814,
+          2013.4547746781577,
+          2019.719667346413,
           2098.050711856725,
-          2157.8066617712616,
-          2172.6870561042206,
-          2180.4934170779366,
+          2157.806661771259,
+          2172.687056104221,
+          2180.493417077936,
           2206.2175464771894,
-          2210.2241932129,
+          2210.2241932128995,
           2216.3165388091857,
-          2331.0641081835374,
+          2331.064108183538,
           2343.8165908264427,
-          2419.937328649722
+          2419.9373286497225
          ],
          "body": [
-          1985.1455487496153,
-          1993.7494272583242,
-          1999.8332530614412,
-          2090.3354144823825,
-          2159.6885748128934,
-          2177.178987378271,
-          2184.8476424471223,
-          2210.3493294232317,
-          2214.39189177109,
-          2219.596806213485,
-          2334.521976475413,
-          2347.5594618883215,
-          2429.552981505765
+          1986.0492114532426,
+          1994.6429334174074,
+          2000.7169209940475,
+          2090.801117556426,
+          2159.8521475138336,
+          2176.879130689202,
+          2184.5082737188764,
+          2210.017805535692,
+          2214.080531971391,
+          2219.237947788769,
+          2334.220904592939,
+          2347.187743356699,
+          2429.071816836824
          ]
         }
        },
@@ -354,65 +354,65 @@
         "voxel_mm": 0.4,
         "cell_mm": 2.0,
         "cents_body_minus_control": {
-         "A4": 0.20692908180561212,
-         "B4": -0.2586462869829906,
-         "C5": -1.0391724892878356,
-         "D5": -0.5094233662900896,
-         "E5": -0.04249092955191768,
-         "F5": 1.949710294321765,
-         "G5": 1.2465260647756138,
-         "A5": 1.8070721067719757,
-         "B5": 0.7372219943697442,
-         "C6": 0.03534347579095831,
-         "D6": 1.4347463364879147,
-         "E6": 0.21939117036277783,
-         "F6": 1.3732374551037665
+         "A4": 0.05036158943705256,
+         "B4": -0.5203820559719057,
+         "C5": -1.2092636968030341,
+         "D5": 0.2808826940893468,
+         "E5": -0.17689802332084406,
+         "F5": 2.122539951736149,
+         "G5": 1.8788350208513218,
+         "A5": 1.636419005245372,
+         "B5": 0.9195547184478631,
+         "C6": -0.15827449846250516,
+         "D6": 1.3403375441103746,
+         "E6": 0.5872352928468346,
+         "F6": 2.4580202345576283
         },
         "cents_control_vs_scale": {
          "A4": -3.2674950338912197e-12,
          "B4": -11.605630604026045,
          "C5": -1.2066754039574414,
-         "D5": 3.9444011683607605,
-         "E5": -10.696142029287179,
-         "F5": -15.74360436431035,
+         "D5": 3.9444011683603772,
+         "E5": -10.696142029286792,
+         "F5": -15.743604364309768,
          "G5": -13.823994687769558,
          "A5": 2.6195538489749493,
-         "B5": 5.683807977999624,
-         "C6": 4.203796877734783,
-         "D6": 2.3059725243471485,
-         "E6": 21.217617934012438,
-         "F6": 12.5976746754857
+         "B5": 5.683807977998858,
+         "C6": 4.203796877734017,
+         "D6": 2.305972524346765,
+         "E6": 21.21761793401282,
+         "F6": 12.597674675486083
         },
         "next_mode_hz": {
          "control": [
           2007.0550361987005,
-          2015.6160573172992,
-          2022.1289708088104,
+          2015.6160573172997,
+          2022.1289708088098,
           2100.1993043628127,
-          2160.49682231097,
-          2176.3712298985984,
-          2184.3472516705333,
+          2160.4968223109704,
+          2176.3712298985993,
+          2184.3472516705338,
           2211.5652881675533,
-          2215.06689111729,
+          2215.0668911172893,
           2220.173721555977,
-          2334.808147515442,
-          2348.3528531689985,
-          2426.6535747747553
+          2334.8081475154427,
+          2348.3528531689994,
+          2426.653574774753
          ],
          "body": [
-          1986.0536361779912,
-          1995.4107725889946,
-          2000.8659483088002,
-          2093.48218353947,
-          2164.3027088745307,
-          2181.6782436242,
-          2189.765119147048,
-          2215.9789199602337,
-          2219.193102170164,
-          2224.4733843115905,
-          2339.62016102846,
-          2354.406268001991,
-          2439.308978110958
+          1986.9562245102295,
+          1996.3882885197536,
+          2001.8344595091878,
+          2093.3615812334956,
+          2164.771599018336,
+          2181.781991108373,
+          2189.259385364363,
+          2214.7532556448,
+          2217.574808025182,
+          2223.009866031855,
+          2337.839240905277,
+          2354.0088802884825,
+          2439.3033573678763
          ]
         }
        }
@@ -423,50 +423,50 @@
    "tubes": {
     "sub1": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.000001109147824,
-     "to_opposite_wall_mm": 24.418343353271485,
-     "to_other_tube_mm": 9.184246387865782,
-     "to_labium_mm": 19.01804016939827,
+     "length_measured_mm": 6.000001345667636,
+     "to_opposite_wall_mm": 24.424534606933594,
+     "to_other_tube_mm": 9.20594851268388,
+     "to_labium_mm": 19.032796217023513,
      "limit_wall_mm": 5.0
     },
     "sub2": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.00000156866541,
-     "to_opposite_wall_mm": 25.56398277282715,
-     "to_other_tube_mm": 13.182547734778401,
-     "to_labium_mm": 40.443942817807155,
+     "length_measured_mm": 6.000001284503153,
+     "to_opposite_wall_mm": 25.561592864990235,
+     "to_other_tube_mm": 13.204385774024816,
+     "to_labium_mm": 40.4561031789574,
      "limit_wall_mm": 5.0
     },
     "R_pinky": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.00000192619235,
-     "to_opposite_wall_mm": 6.491056251525879,
-     "to_other_tube_mm": 8.11728600718577,
-     "to_labium_mm": 69.5489587883721,
+     "length_measured_mm": 6.000001771195267,
+     "to_opposite_wall_mm": 6.501572895050049,
+     "to_other_tube_mm": 8.144205585900416,
+     "to_labium_mm": 69.56457762224137,
      "limit_wall_mm": 5.0
     },
     "R_ring": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.0000015474745485,
-     "to_opposite_wall_mm": 13.751210021972657,
-     "to_other_tube_mm": 8.11728600718577,
-     "to_labium_mm": 54.574483466721894,
+     "length_measured_mm": 6.000001726599127,
+     "to_opposite_wall_mm": 13.75990562438965,
+     "to_other_tube_mm": 8.144205585900416,
+     "to_labium_mm": 54.590299999881644,
      "limit_wall_mm": 5.0
     },
     "R_middle": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.000001454901362,
-     "to_opposite_wall_mm": 24.23416213989258,
-     "to_other_tube_mm": 9.398779951212555,
-     "to_labium_mm": 40.71858910139909,
+     "length_measured_mm": 6.000001618040666,
+     "to_opposite_wall_mm": 24.22337226867676,
+     "to_other_tube_mm": 9.42162904430531,
+     "to_labium_mm": 40.73159376422001,
      "limit_wall_mm": 5.0
     },
     "L_pinky": {
      "length_mm": 6.0,
-     "length_measured_mm": 6.000001585296527,
-     "to_opposite_wall_mm": 21.73181037902832,
-     "to_other_tube_mm": 9.184246387865782,
-     "to_labium_mm": 23.93966572613114,
+     "length_measured_mm": 6.000001886839127,
+     "to_opposite_wall_mm": 21.73838882446289,
+     "to_other_tube_mm": 9.20594851268388,
+     "to_labium_mm": 23.9572208400234,
      "limit_wall_mm": 5.0
     }
    }
@@ -475,7 +475,7 @@
    "built": true,
    "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-tubes8-all-review.blend",
    "voicing_hash": "ee4d2058d0a3",
-   "air_capped_cm3": 75.06205988253951,
+   "air_capped_cm3": 75.06132116201891,
    "checks": {
     "unexpected": [
      "hole_limits[print]",
@@ -492,9 +492,9 @@
      "ergo_thumbs"
     ],
     "messages": {
-     "hole_limits[print]": "L_pinky 10.58 mm above the 10 mm pad limit",
-     "hole_limits[nominal]": "R_thumb 12.45 mm above the 12 mm pad limit; L_pinky 11.16 mm above the 10 mm pad limit",
-     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.40 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "hole_limits[print]": "L_pinky 10.55 mm above the 10 mm pad limit",
+     "hole_limits[nominal]": "R_thumb 12.46 mm above the 12 mm pad limit; L_pinky 11.14 mm above the 10 mm pad limit",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.24 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
      "inward_tubes": "R_pinky ends 4.6 mm from the opposite wall",
      "hole_layout": "record of moves: largest move from the layout position 5.50 mm (sub2; up to 2 mm allowed); layout 'template'; sub1 slides 9.31 mm from L_ring; sub2 slides 11.00 mm from R_middle; PROPORTIONAL LAYOUT (an ergonomic change): the hand template and its offsets are 0.9787 x the millimetre template (preset value layout_scale: the body of 80 cm3 scaled to this volume); MOVED HAND (an ergonomic change): the left hand's holes moved +3.23 mm along the body (+ toward the tail) and +2.54 mm across (+ toward the far side), and turned +3.4 deg (preset values hand_shift_mm, hand_turn_deg); MOVED HAND (an ergonomic change): the right hand's holes moved -1.08 mm along the body (+ toward the tail) and -3.62 mm across (+ toward the far side), and turned -0.7 deg (preset values hand_shift_mm, hand_turn_deg); MOVED THUMB HOLE (an ergonomic change): L_thumb moved -8.11061 mm along the hand axis (+ toward the tail) and +1.17446 mm across it (preset value thumb_offsets_mm); MOVED THUMB HOLE (an ergonomic change): R_thumb moved -5.51701 mm along the hand axis (+ toward the tail) and -0.440423 mm across it (preset value thumb_offsets_mm); sub1: the slide from L_ring was lengthened from 7.24251 to 9.31 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); sub2: the slide from R_middle was lengthened from 5.57869 to 11.00 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); the inward tubes of sub2 and R_middle are 0.52 mm apart, under 2 mm, after the allowed moves; the hole positions are those of the base; the diameters are sized for the wall measured at each hole of the edited shell; the finger pitch is never compressed: a deck that is too short shows in the ergo_* checks",
      "ergo_hand_span": "hand span out of range: left hand 49.3 mm. Measured: left 49.3 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
@@ -503,115 +503,115 @@
     }
    },
    "lumped": {
-    "scale_miss_cents": 4.978124786921225e-09,
+    "scale_miss_cents": 1.3072671013778715e-08,
     "holes": {
      "sub1": {
       "opens": "B4",
-      "moved_mm": 2.0953071469265128,
-      "d_print_mm": 4.840472344669058,
-      "d_nominal_mm": 5.018260373052197,
+      "moved_mm": 2.0952890910741147,
+      "d_print_mm": 4.817912867432292,
+      "d_nominal_mm": 4.9959506324946625,
       "tube_mm": 8.0,
-      "chimney_mm": 11.225463170558214,
-      "cents_per_0p1mm": 6.4815748292548845
+      "chimney_mm": 11.09896831586957,
+      "cents_per_0p1mm": 6.506585770322067
      },
      "sub2": {
       "opens": "C5",
-      "moved_mm": 5.499447276018107,
-      "d_print_mm": 3.605240629702728,
-      "d_nominal_mm": 3.70655920725083,
+      "moved_mm": 5.499374337565717,
+      "d_print_mm": 3.5833810167409066,
+      "d_nominal_mm": 3.6848784654960474,
       "tube_mm": 8.0,
-      "chimney_mm": 11.274867106229067,
-      "cents_per_0p1mm": 4.753831032440349
+      "chimney_mm": 11.115155149251223,
+      "cents_per_0p1mm": 4.779024460441397
      },
      "R_pinky": {
       "opens": "D5",
       "moved_mm": 0.0,
-      "d_print_mm": 5.895105836781099,
-      "d_nominal_mm": 6.146390479380252,
+      "d_print_mm": 5.859984228565829,
+      "d_nominal_mm": 6.111939255425147,
       "tube_mm": 8.0,
-      "chimney_mm": 11.29480903223157,
-      "cents_per_0p1mm": 5.216594231237875
+      "chimney_mm": 11.122431017458439,
+      "cents_per_0p1mm": 5.240839459979054
      },
      "R_ring": {
       "opens": "E5",
       "moved_mm": 0.0,
-      "d_print_mm": 6.7100341625750906,
-      "d_nominal_mm": 7.024910267904542,
+      "d_print_mm": 6.67544448491637,
+      "d_nominal_mm": 6.991305912635206,
       "tube_mm": 8.0,
-      "chimney_mm": 11.265406776219606,
-      "cents_per_0p1mm": 4.517934790717078
+      "chimney_mm": 11.107928663492203,
+      "cents_per_0p1mm": 4.535024834644544
      },
      "R_middle": {
       "opens": "F5",
       "moved_mm": 0.0,
-      "d_print_mm": 4.926129968947439,
-      "d_nominal_mm": 5.10283705452824,
+      "d_print_mm": 4.9015493590697,
+      "d_nominal_mm": 5.078814430390536,
       "tube_mm": 8.0,
-      "chimney_mm": 11.252130504697561,
-      "cents_per_0p1mm": 3.3755001231877833
+      "chimney_mm": 11.10594306141138,
+      "cents_per_0p1mm": 3.3889478374681032
      },
      "R_index": {
       "opens": "G5",
       "moved_mm": 0.0,
-      "d_print_mm": 5.4759100363084725,
-      "d_nominal_mm": 6.021342017228482,
+      "d_print_mm": 5.418147386056918,
+      "d_nominal_mm": 5.966898614734571,
       "tube_mm": 0.0,
-      "chimney_mm": 3.3524390272796154,
-      "cents_per_0p1mm": 4.68828448635552
+      "chimney_mm": 3.2310382686555386,
+      "cents_per_0p1mm": 4.716022957057454
      },
      "L_ring": {
       "opens": "A5",
       "moved_mm": 0.0,
-      "d_print_mm": 6.370489572477207,
-      "d_nominal_mm": 7.075647695022154,
+      "d_print_mm": 6.29759867640264,
+      "d_nominal_mm": 7.008110055706827,
       "tube_mm": 0.0,
-      "chimney_mm": 3.2328825183212757,
-      "cents_per_0p1mm": 3.906461623186462
+      "chimney_mm": 3.094256442040205,
+      "cents_per_0p1mm": 3.928765548479456
      },
      "L_middle": {
       "opens": "B5",
       "moved_mm": 0.0,
-      "d_print_mm": 7.5273835164692535,
-      "d_nominal_mm": 8.430285580064806,
+      "d_print_mm": 7.44538326628564,
+      "d_nominal_mm": 8.356075127905985,
       "tube_mm": 0.0,
-      "chimney_mm": 3.246683292090893,
-      "cents_per_0p1mm": 3.222638820099865
+      "chimney_mm": 3.1006142646074295,
+      "cents_per_0p1mm": 3.2376621294534305
      },
      "L_index": {
       "opens": "C6",
       "moved_mm": 0.0,
-      "d_print_mm": 5.250651121644636,
-      "d_nominal_mm": 5.74711009168896,
+      "d_print_mm": 5.178794173848479,
+      "d_nominal_mm": 5.679874291692808,
       "tube_mm": 0.0,
-      "chimney_mm": 3.4091983549296856,
-      "cents_per_0p1mm": 2.619407009236066
+      "chimney_mm": 3.249680779874325,
+      "cents_per_0p1mm": 2.63943111363887
      },
      "L_thumb": {
       "opens": "D6",
       "moved_mm": 0.0,
-      "d_print_mm": 8.849667863580224,
-      "d_nominal_mm": 10.253529894199637,
+      "d_print_mm": 8.854980031523374,
+      "d_nominal_mm": 10.26075607223792,
       "tube_mm": 0.0,
-      "chimney_mm": 1.9928990174084902,
-      "cents_per_0p1mm": 2.4758519664314846
+      "chimney_mm": 1.9926359821110964,
+      "cents_per_0p1mm": 2.474121311909016
      },
      "R_thumb": {
       "opens": "E6",
       "moved_mm": 0.0,
-      "d_print_mm": 10.67349586812033,
-      "d_nominal_mm": 12.453107446623427,
+      "d_print_mm": 10.68006530486532,
+      "d_nominal_mm": 12.462053488017036,
       "tube_mm": 0.0,
-      "chimney_mm": 1.992940558120608,
-      "cents_per_0p1mm": 2.0090847225252415
+      "chimney_mm": 1.992653351277113,
+      "cents_per_0p1mm": 2.007663508364076
      },
      "L_pinky": {
       "opens": "F6",
       "moved_mm": 0.0,
-      "d_print_mm": 10.580020875224648,
-      "d_nominal_mm": 11.163362731640143,
+      "d_print_mm": 10.552571612851713,
+      "d_nominal_mm": 11.141711814839104,
       "tube_mm": 8.0,
-      "chimney_mm": 11.251391924917698,
-      "cents_per_0p1mm": 1.472115240744634
+      "chimney_mm": 11.103642120957375,
+      "cents_per_0p1mm": 1.4725356969858958
      }
     }
    },
@@ -757,65 +757,65 @@
         "voxel_mm": 0.8,
         "cell_mm": 3.0,
         "cents_body_minus_control": {
-         "A4": -1.3056709648059202,
-         "B4": -2.0397914849677306,
-         "C5": -2.1558850993214573,
-         "D5": 1.093340373285316,
-         "E5": 1.5906468760482175,
-         "F5": 3.0569298525776922,
-         "G5": 2.8820134930341257,
-         "A5": 2.563038172862552,
-         "B5": 0.9226434318534249,
-         "C6": -0.4313053053574938,
-         "D6": 0.8111922323559495,
-         "E6": -1.1357176318816482,
-         "F6": 0.4137654406378173
+         "A4": -1.3369740726090742,
+         "B4": -2.0738109550184736,
+         "C5": -2.189769429806431,
+         "D5": 1.107653585595824,
+         "E5": 1.7064064007646982,
+         "F5": 3.189994632261007,
+         "G5": 3.021472688337891,
+         "A5": 2.665071080539396,
+         "B5": 1.008502068239102,
+         "C6": -0.34481837749304933,
+         "D6": 1.0076039965262857,
+         "E6": -0.8681334313409579,
+         "F6": 0.4143404576344754
         },
         "cents_control_vs_scale": {
-         "A4": -1.2494166788753802e-06,
-         "B4": -11.076646419484902,
+         "A4": -1.2494178321089225e-06,
+         "B4": -11.07664641948645,
          "C5": -0.8525874515836949,
-         "D5": 4.869627912163166,
-         "E5": -9.415067044190065,
-         "F5": -14.134832987823723,
-         "G5": -12.131235694632315,
-         "A5": 3.1539890645087234,
+         "D5": 4.869627912162399,
+         "E5": -9.415067044190259,
+         "F5": -14.134832987823918,
+         "G5": -12.131235694633089,
+         "A5": 3.153989064507572,
          "B5": 6.2745144138049405,
-         "C6": 3.6396643207812462,
+         "C6": 3.6396643207808625,
          "D6": 4.271364515688588,
-         "E6": 23.07943828245409,
+         "E6": 23.079438282453705,
          "F6": 14.163864861322372
         },
         "next_mode_hz": {
          "control": [
           2005.183085103682,
-          2013.4547746781577,
+          2013.4547746781584,
           2019.7196673464127,
-          2098.0507118567243,
-          2157.806661771259,
+          2098.050711856725,
+          2157.8066617712584,
           2172.6870561042206,
-          2180.493417077936,
-          2206.21754647719,
-          2210.2241932129,
-          2216.3165388091857,
-          2331.0641081835383,
-          2343.816590826442,
-          2419.937328649723
+          2180.4934170779356,
+          2206.2175464771904,
+          2210.224193212899,
+          2216.3165388091847,
+          2331.0641081835374,
+          2343.8165908264414,
+          2419.937328649722
          ],
          "body": [
-          1974.899251375919,
-          1983.9699534347387,
-          1990.0525625466494,
-          2086.5613495707894,
-          2159.345442112546,
-          2177.485899932752,
-          2185.0172143271684,
-          2209.6255830967443,
-          2212.392779289584,
-          2217.556808680054,
-          2329.693815653521,
-          2343.0123032522392,
-          2428.2515058953873
+          1975.6573507975854,
+          1984.7125708056733,
+          1990.7519582997738,
+          2086.773761922254,
+          2159.110471280801,
+          2177.108302053735,
+          2184.5619033484386,
+          2209.182522757417,
+          2211.971588039256,
+          2217.058882424366,
+          2329.4841790707937,
+          2342.622590500954,
+          2427.4697607400462
          ]
         }
        },
@@ -823,19 +823,19 @@
         "voxel_mm": 0.4,
         "cell_mm": 2.0,
         "cents_body_minus_control": {
-         "A4": -0.09486268417626866,
-         "B4": -1.125569968393196,
-         "C5": -1.8413005875648574,
-         "D5": 0.15470937498062212,
-         "E5": 0.4342893686889598,
-         "F5": 2.530269236903765,
-         "G5": 2.0461335571751906,
-         "A5": 2.1716137940889713,
-         "B5": 1.1771338167068175,
-         "C6": 0.12482441425347332,
-         "D6": 2.906866050444959,
-         "E6": 0.30254493630428864,
-         "F6": 2.1612732965856094
+         "A4": -0.44176695011557476,
+         "B4": -0.815309183255224,
+         "C5": -1.355482286604947,
+         "D5": 1.5385596707339781,
+         "E5": 2.0897507348734856,
+         "F5": 3.878250854244234,
+         "G5": 3.44792779089891,
+         "A5": 3.1326003423149507,
+         "B5": 1.7800144000297913,
+         "C6": 0.6570847294357032,
+         "D6": 2.5331982963329462,
+         "E6": 0.774984955140516,
+         "F6": 2.6767698288364654
         },
         "cents_control_vs_scale": {
          "A4": -3.2674950338912197e-12,
@@ -848,13 +848,13 @@
          "A5": 2.6195538489749493,
          "B5": 5.683807977999624,
          "C6": 4.203796877734783,
-         "D6": 2.3059725243463807,
-         "E6": 21.21761793401282,
-         "F6": 12.59767467548532
+         "D6": 2.3059725243471485,
+         "E6": 21.217617934013198,
+         "F6": 12.5976746754857
         },
         "next_mode_hz": {
          "control": [
-          2007.055036198701,
+          2007.0550361986998,
           2015.616057317299,
           2022.12897080881,
           2100.1993043628127,
@@ -862,26 +862,26 @@
           2176.371229898599,
           2184.347251670534,
           2211.565288167553,
-          2215.06689111729,
+          2215.066891117291,
           2220.173721555977,
           2334.808147515442,
-          2348.352853168999,
-          2426.6535747747535
+          2348.352853168998,
+          2426.6535747747544
          ],
          "body": [
-          1975.1254925311132,
-          1984.8447377558475,
-          1990.2387336832487,
-          2088.940670565373,
-          2164.1875383742317,
-          2182.704860032296,
-          2190.714259231718,
-          2215.474112802076,
-          2218.1573115702677,
-          2223.83181113164,
-          2338.594289217704,
-          2353.5760954875454,
-          2441.7128535000406
+          1977.266900828549,
+          1986.349990316995,
+          1992.058520832841,
+          2088.697223590148,
+          2162.430572119649,
+          2180.730414484597,
+          2188.316709716468,
+          2213.280117000429,
+          2216.2158672674364,
+          2221.712759699893,
+          2336.060557825775,
+          2351.4935066666853,
+          2438.4904226101326
          ]
         }
        }
@@ -892,50 +892,50 @@
    "tubes": {
     "sub1": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001154526782,
-     "to_opposite_wall_mm": 22.48524169921875,
-     "to_other_tube_mm": 8.34171680577368,
-     "to_labium_mm": 16.975687533977336,
+     "length_measured_mm": 8.000001684242282,
+     "to_opposite_wall_mm": 22.494543838500977,
+     "to_other_tube_mm": 8.368656945665657,
+     "to_labium_mm": 16.996253213312414,
      "limit_wall_mm": 5.0
     },
     "sub2": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000002023500048,
-     "to_opposite_wall_mm": 23.617705154418946,
-     "to_other_tube_mm": 12.569518664741258,
-     "to_labium_mm": 39.05706576787685,
+     "length_measured_mm": 8.000001457043659,
+     "to_opposite_wall_mm": 23.614441680908204,
+     "to_other_tube_mm": 12.598112948728149,
+     "to_labium_mm": 39.07359394289383,
      "limit_wall_mm": 5.0
     },
     "R_pinky": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000000910756523,
-     "to_opposite_wall_mm": 4.567913818359375,
-     "to_other_tube_mm": 7.551226221175883,
-     "to_labium_mm": 68.53537712687252,
+     "length_measured_mm": 8.000001526780208,
+     "to_opposite_wall_mm": 4.583705234527588,
+     "to_other_tube_mm": 7.58652346609413,
+     "to_labium_mm": 68.5561405999626,
      "limit_wall_mm": 5.0
     },
     "R_ring": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001500307212,
-     "to_opposite_wall_mm": 11.814817237854005,
-     "to_other_tube_mm": 7.551226221175883,
-     "to_labium_mm": 53.452662710223166,
+     "length_measured_mm": 8.000001338782052,
+     "to_opposite_wall_mm": 11.827897834777833,
+     "to_other_tube_mm": 7.58652346609413,
+     "to_labium_mm": 53.47347984345918,
      "limit_wall_mm": 5.0
     },
     "R_middle": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001423926632,
-     "to_opposite_wall_mm": 22.255669403076173,
-     "to_other_tube_mm": 8.8960620119778,
-     "to_labium_mm": 39.45556349982711,
+     "length_measured_mm": 8.000001190094164,
+     "to_opposite_wall_mm": 22.24033432006836,
+     "to_other_tube_mm": 8.925635810911228,
+     "to_labium_mm": 39.472801477474064,
      "limit_wall_mm": 5.0
     },
     "L_pinky": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001504213309,
-     "to_opposite_wall_mm": 19.769043731689454,
-     "to_other_tube_mm": 8.34171680577368,
-     "to_labium_mm": 22.09833775153613,
+     "length_measured_mm": 8.000001385331469,
+     "to_opposite_wall_mm": 19.77897529602051,
+     "to_other_tube_mm": 8.368656945665657,
+     "to_labium_mm": 22.120194518284144,
      "limit_wall_mm": 5.0
     }
    }
@@ -944,7 +944,7 @@
    "built": true,
    "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-tubes8-sub-review.blend",
    "voicing_hash": "ee4d2058d0a3",
-   "air_capped_cm3": 75.00815629762657,
+   "air_capped_cm3": 75.00810852718966,
    "checks": {
     "unexpected": [
      "hole_layout"
@@ -960,124 +960,124 @@
     ],
     "messages": {
      "hole_limits[nominal]": "R_thumb 12.58 mm above the 12 mm pad limit",
-     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.42 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.37 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
      "inward_tubes": "sub1: length 8.000 mm (kernel 8.0), wall 1.197 mm, 22.4 mm to the opposite wall, 16.9 mm to the labium, 33.9 mm to the nearest other tube; sub2: length 8.000 mm (kernel 8.0), wall 1.198 mm, 23.0 mm to the opposite wall, 39.4 mm to the labium, 33.9 mm to the nearest other tube",
      "hole_layout": "record of moves: largest move from the layout position 2.12 mm (sub1; up to 2 mm allowed); layout 'template'; sub1 slides 9.34 mm from L_ring; sub2 slides 6.95 mm from R_middle; PROPORTIONAL LAYOUT (an ergonomic change): the hand template and its offsets are 0.9787 x the millimetre template (preset value layout_scale: the body of 80 cm3 scaled to this volume); MOVED HAND (an ergonomic change): the left hand's holes moved +3.23 mm along the body (+ toward the tail) and +2.54 mm across (+ toward the far side), and turned +3.4 deg (preset values hand_shift_mm, hand_turn_deg); MOVED HAND (an ergonomic change): the right hand's holes moved -1.08 mm along the body (+ toward the tail) and -3.62 mm across (+ toward the far side), and turned -0.7 deg (preset values hand_shift_mm, hand_turn_deg); MOVED THUMB HOLE (an ergonomic change): L_thumb moved -8.11061 mm along the hand axis (+ toward the tail) and +1.17446 mm across it (preset value thumb_offsets_mm); MOVED THUMB HOLE (an ergonomic change): R_thumb moved -5.51701 mm along the hand axis (+ toward the tail) and -0.440423 mm across it (preset value thumb_offsets_mm); sub1: the slide from L_ring was lengthened from 7.24251 to 9.34 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); sub2: the slide from R_middle was lengthened from 5.57869 to 6.95 mm to keep the 3.4 mm edge gap, or 2 mm between two inward tubes (largest slide 11 mm); the hole positions are those of the base; the diameters are sized for the wall measured at each hole of the edited shell; the finger pitch is never compressed: a deck that is too short shows in the ergo_* checks",
      "ergo_hand_span": "hand span out of range: left hand 49.3 mm. Measured: left 49.3 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
-     "ergo_subholes": "sub2 is 7.0 mm from R_middle. Measured: sub1 from L_ring: 9.3 mm, +0\u00b0 off the normal of the left-hand line (+9.3 mm forward, +0.0 mm toward the index); at the outer skin 10.7 mm; sub2 from R_middle: 7.0 mm, +0\u00b0 off the normal of the right-hand line (+6.9 mm forward, +0.0 mm toward the index); at the outer skin 8.2 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_subholes": "sub2 is 7.0 mm from R_middle. Measured: sub1 from L_ring: 9.3 mm, +0\u00b0 off the normal of the left-hand line (+9.3 mm forward, +0.0 mm toward the index); at the outer skin 10.7 mm; sub2 from R_middle: 7.0 mm, -0\u00b0 off the normal of the right-hand line (+6.9 mm forward, -0.0 mm toward the index); at the outer skin 8.2 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
      "ergo_thumbs": "R thumb -11.0 mm from R middle; L thumb +0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -11.0 mm from R middle (ok -8 to +3), L thumb +0.1 mm from L pinky (ok +4 to +10)"
     }
    },
    "lumped": {
-    "scale_miss_cents": 2.75507493033879e-09,
+    "scale_miss_cents": 2.550952593516016e-09,
     "holes": {
      "sub1": {
       "opens": "B4",
-      "moved_mm": 2.123980703271699,
-      "d_print_mm": 4.841861709775394,
-      "d_nominal_mm": 5.019634356308237,
+      "moved_mm": 2.123975907484937,
+      "d_print_mm": 4.835511389803306,
+      "d_nominal_mm": 5.013354339975493,
       "tube_mm": 8.0,
-      "chimney_mm": 11.233279805630445,
-      "cents_per_0p1mm": 6.480041058902585
+      "chimney_mm": 11.197577457875013,
+      "cents_per_0p1mm": 6.4870576125643
      },
      "sub2": {
       "opens": "C5",
-      "moved_mm": 1.3886634060604652,
-      "d_print_mm": 3.6047839275693905,
-      "d_nominal_mm": 3.7061051540676804,
+      "moved_mm": 1.3886603999075762,
+      "d_print_mm": 3.5988025263148433,
+      "d_nominal_mm": 3.7001728639444975,
       "tube_mm": 8.0,
-      "chimney_mm": 11.2715855948627,
-      "cents_per_0p1mm": 4.754357413175433
+      "chimney_mm": 11.227753859013319,
+      "cents_per_0p1mm": 4.76122509578807
      },
      "R_pinky": {
       "opens": "D5",
       "moved_mm": 0.0,
-      "d_print_mm": 3.7277174784445317,
-      "d_nominal_mm": 4.023030003884898,
+      "d_print_mm": 3.7089570570451404,
+      "d_nominal_mm": 4.004823921625414,
       "tube_mm": 0.0,
-      "chimney_mm": 3.306504126638174,
-      "cents_per_0p1mm": 7.3225905907101625
+      "chimney_mm": 3.2578450217843056,
+      "cents_per_0p1mm": 7.347470414476608
      },
      "R_ring": {
       "opens": "E5",
       "moved_mm": 0.0,
-      "d_print_mm": 4.328560760889512,
-      "d_nominal_mm": 4.709822941535599,
+      "d_print_mm": 4.309631567350673,
+      "d_nominal_mm": 4.691607097412821,
       "tube_mm": 0.0,
-      "chimney_mm": 3.2757596261799335,
-      "cents_per_0p1mm": 6.142479488055174
+      "chimney_mm": 3.2313684597611427,
+      "cents_per_0p1mm": 6.159510228021912
      },
      "R_middle": {
       "opens": "F5",
       "moved_mm": 0.0,
-      "d_print_mm": 3.0713701995042046,
-      "d_nominal_mm": 3.284579622242252,
+      "d_print_mm": 3.057440149653971,
+      "d_nominal_mm": 3.2709985031013478,
       "tube_mm": 0.0,
-      "chimney_mm": 3.2610366344451904,
-      "cents_per_0p1mm": 4.852712689670877
+      "chimney_mm": 3.2197620943188667,
+      "cents_per_0p1mm": 4.868398278381398
      },
      "R_index": {
       "opens": "G5",
       "moved_mm": 0.0,
-      "d_print_mm": 5.522634943691495,
-      "d_nominal_mm": 6.078365131320779,
+      "d_print_mm": 5.506167274352218,
+      "d_nominal_mm": 6.062789707821354,
       "tube_mm": 0.0,
-      "chimney_mm": 3.3622597940266132,
-      "cents_per_0p1mm": 4.644314527925212
+      "chimney_mm": 3.3279790692031384,
+      "cents_per_0p1mm": 4.652146068956718
      },
      "L_ring": {
       "opens": "A5",
       "moved_mm": 0.0,
-      "d_print_mm": 6.425261270445942,
-      "d_nominal_mm": 7.1434124510501285,
+      "d_print_mm": 6.404492522836822,
+      "d_nominal_mm": 7.124099156870676,
       "tube_mm": 0.0,
-      "chimney_mm": 3.241172354668379,
-      "cents_per_0p1mm": 3.86936362332152
+      "chimney_mm": 3.2019802890717983,
+      "cents_per_0p1mm": 3.875669196331664
      },
      "L_middle": {
       "opens": "B5",
       "moved_mm": 0.0,
-      "d_print_mm": 7.593432247799679,
-      "d_nominal_mm": 8.512547441562853,
+      "d_print_mm": 7.570074356556922,
+      "d_nominal_mm": 8.491322420422502,
       "tube_mm": 0.0,
-      "chimney_mm": 3.2554854787886143,
-      "cents_per_0p1mm": 3.191603479961147
+      "chimney_mm": 3.214199498295784,
+      "cents_per_0p1mm": 3.1958701926964106
      },
      "L_index": {
       "opens": "C6",
       "moved_mm": 0.0,
-      "d_print_mm": 5.295871112018505,
-      "d_nominal_mm": 5.801637124326466,
+      "d_print_mm": 5.275498242877669,
+      "d_nominal_mm": 5.782527473711857,
       "tube_mm": 0.0,
-      "chimney_mm": 3.4213246889412403,
-      "cents_per_0p1mm": 2.594905114206095
+      "chimney_mm": 3.3762508928775787,
+      "cents_per_0p1mm": 2.6004996574024766
      },
      "L_thumb": {
       "opens": "D6",
       "moved_mm": 0.0,
-      "d_print_mm": 8.928647297813578,
-      "d_nominal_mm": 10.356707936784556,
+      "d_print_mm": 8.929792061885118,
+      "d_nominal_mm": 10.358307800003244,
       "tube_mm": 0.0,
-      "chimney_mm": 1.9927205312997103,
-      "cents_per_0p1mm": 2.45103087848563
+      "chimney_mm": 1.992665749043226,
+      "cents_per_0p1mm": 2.4506652136603515
      },
      "R_thumb": {
       "opens": "E6",
       "moved_mm": 0.0,
-      "d_print_mm": 10.770868366066889,
-      "d_nominal_mm": 12.580445785613033,
+      "d_print_mm": 10.772285417619479,
+      "d_nominal_mm": 12.582427181111255,
       "tube_mm": 0.0,
-      "chimney_mm": 1.9927957467734814,
-      "cents_per_0p1mm": 1.9887842136526164
+      "chimney_mm": 1.9927376620471475,
+      "cents_per_0p1mm": 1.988483999614954
      },
      "L_pinky": {
       "opens": "F6",
       "moved_mm": 0.0,
-      "d_print_mm": 7.820068379190895,
-      "d_nominal_mm": 8.747417347105223,
+      "d_print_mm": 7.7976221636398,
+      "d_nominal_mm": 8.727776358912761,
       "tube_mm": 0.0,
-      "chimney_mm": 3.261133909225464,
-      "cents_per_0p1mm": 1.6409865947597526
+      "chimney_mm": 3.2195136696100235,
+      "cents_per_0p1mm": 1.6426652192245697
      }
     }
    },
@@ -1223,65 +1223,65 @@
         "voxel_mm": 0.8,
         "cell_mm": 3.0,
         "cents_body_minus_control": {
-         "A4": -0.5657597073417063,
-         "B4": -1.5773192914951422,
-         "C5": -1.3563119195042606,
-         "D5": -0.8780808783020899,
-         "E5": -0.26296540273879665,
-         "F5": 0.1838978017260744,
-         "G5": 0.20549211325949576,
-         "A5": 1.987848921211044,
-         "B5": 1.1316116975014443,
-         "C6": 1.1197143556069817,
-         "D6": 0.18700274750874185,
-         "E6": 0.020908011902788296,
-         "F6": -0.772445454923697
+         "A4": -0.5677332699970868,
+         "B4": -1.576938211834953,
+         "C5": -1.358390877876295,
+         "D5": -0.867161168686719,
+         "E5": -0.244135693565742,
+         "F5": 0.20632274427629485,
+         "G5": 0.23111241303379576,
+         "A5": 2.0170085777904867,
+         "B5": 1.1601587926097239,
+         "C6": 1.1512641985769885,
+         "D6": 0.21120893779403757,
+         "E6": 0.042436976718938965,
+         "F6": -0.6562464912575297
         },
         "cents_control_vs_scale": {
-         "A4": -1.2494166788753802e-06,
+         "A4": -1.2494172554921512e-06,
          "B4": -11.076646419484902,
-         "C5": -0.8525874515833103,
-         "D5": 4.869627912162399,
+         "C5": -0.8525874515829256,
+         "D5": 4.869627912162783,
          "E5": -9.415067044190065,
          "F5": -14.134832987823723,
-         "G5": -12.131235694632508,
+         "G5": -12.131235694632315,
          "A5": 3.1539890645083397,
-         "B5": 6.2745144138049405,
-         "C6": 3.6396643207812462,
-         "D6": 4.271364515688972,
-         "E6": 23.07943828245409,
+         "B5": 6.274514413804558,
+         "C6": 3.63966432078163,
+         "D6": 4.271364515688588,
+         "E6": 23.079438282453705,
          "F6": 14.163864861322372
         },
         "next_mode_hz": {
          "control": [
-          2005.1830851036825,
+          2005.183085103682,
           2013.4547746781577,
-          2019.7196673464114,
-          2098.050711856725,
-          2157.8066617712593,
-          2172.6870561042215,
+          2019.7196673464127,
+          2098.0507118567243,
+          2157.806661771259,
+          2172.6870561042206,
           2180.4934170779356,
-          2206.2175464771894,
+          2206.21754647719,
           2210.224193212899,
-          2216.316538809185,
+          2216.3165388091843,
           2331.0641081835374,
-          2343.8165908264427,
+          2343.816590826443,
           2419.937328649722
          ],
          "body": [
-          1990.3460700005755,
-          2000.2092875245146,
-          2006.9955723506328,
-          2085.510259853267,
-          2145.6385591643075,
-          2161.044710964995,
-          2168.6364538312523,
-          2195.5292590101944,
-          2199.378849423916,
-          2205.1573222291076,
-          2320.6208775012715,
-          2332.825854400446,
-          2409.7062029878653
+          1990.4889677511242,
+          2000.3461412392096,
+          2007.1190674939005,
+          2085.6466669654596,
+          2145.74604272702,
+          2161.13460699761,
+          2168.7076120610272,
+          2195.607157122029,
+          2199.463030022158,
+          2205.2274054579666,
+          2320.605500474704,
+          2332.7670762677644,
+          2408.0072591307267
          ]
         }
        },
@@ -1289,65 +1289,65 @@
         "voxel_mm": 0.4,
         "cell_mm": 2.0,
         "cents_body_minus_control": {
-         "A4": 0.08600165109966669,
-         "B4": -0.5831725224450289,
-         "C5": -0.7755663180411648,
-         "D5": -1.0403848712192918,
-         "E5": -0.5251271098886933,
-         "F5": 0.4126330502468112,
-         "G5": 0.20499800758228776,
-         "A5": 1.9520099878643196,
-         "B5": 0.7766618854865913,
-         "C6": 0.4337197923431231,
-         "D6": -0.2669696427343404,
-         "E6": 0.20667984339884082,
-         "F6": 0.290756329561157
+         "A4": -0.34212530681142284,
+         "B4": -1.216688743435366,
+         "C5": -1.1668323613177276,
+         "D5": -0.16382193293133204,
+         "E5": -0.41665816989147536,
+         "F5": 0.21021382150887472,
+         "G5": 0.0684431063175042,
+         "A5": 2.453741008013744,
+         "B5": 1.5414545749480388,
+         "C6": 1.5382713921117157,
+         "D6": 0.5311047195656028,
+         "E6": 0.2694392841051408,
+         "F6": -0.46063639137485257
         },
         "cents_control_vs_scale": {
-         "A4": -3.2674950338912197e-12,
-         "B4": -11.605630604025656,
-         "C5": -1.206675403957826,
+         "A4": -2.8830838534334285e-12,
+         "B4": -11.605630604026045,
+         "C5": -1.2066754039574414,
          "D5": 3.9444011683607605,
          "E5": -10.6961420292866,
-         "F5": -15.743604364310158,
-         "G5": -13.823994687769558,
-         "A5": 2.6195538489745656,
+         "F5": -15.743604364309768,
+         "G5": -13.823994687769366,
+         "A5": 2.6195538489749493,
          "B5": 5.683807977999624,
-         "C6": 4.2037968777344,
+         "C6": 4.203796877734783,
          "D6": 2.3059725243471485,
-         "E6": 21.21761793401282,
+         "E6": 21.217617934013198,
          "F6": 12.59767467548532
         },
         "next_mode_hz": {
          "control": [
-          2007.0550361987011,
-          2015.6160573172992,
+          2007.0550361986993,
+          2015.6160573172997,
           2022.12897080881,
-          2100.1993043628127,
+          2100.1993043628117,
           2160.49682231097,
-          2176.371229898599,
+          2176.3712298985984,
           2184.3472516705347,
-          2211.5652881675533,
+          2211.5652881675524,
           2215.06689111729,
-          2220.173721555977,
+          2220.1737215559774,
           2334.808147515442,
-          2348.352853168999,
-          2426.6535747747535
+          2348.3528531689985,
+          2426.6535747747544
          ],
          "body": [
-          1992.7117826472852,
-          2002.812231702244,
-          2009.3513039082331,
-          2088.1971667303833,
-          2149.508967684537,
-          2165.2365043872815,
-          2172.7135053384372,
-          2200.161973185256,
-          2203.5631254508544,
-          2208.203590942233,
-          2323.573241048509,
-          2337.894732176989,
-          2416.9917929637327
+          1992.5639119466443,
+          2002.6521395326035,
+          2009.4681041368167,
+          2087.426290252984,
+          2148.7580093644942,
+          2164.8637171539644,
+          2172.6737001470797,
+          2201.112453982625,
+          2204.639385444937,
+          2209.417304413777,
+          2324.5014315396547,
+          2337.373808930474,
+          2416.724407051572
          ]
         }
        }
@@ -1358,18 +1358,18 @@
    "tubes": {
     "sub1": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001221089992,
-     "to_opposite_wall_mm": 22.385508346557618,
-     "to_other_tube_mm": 33.92023064188066,
-     "to_labium_mm": 16.86457280167023,
+     "length_measured_mm": 8.000001008725505,
+     "to_opposite_wall_mm": 22.387905883789063,
+     "to_other_tube_mm": 33.92650466265608,
+     "to_labium_mm": 16.87013966782355,
      "limit_wall_mm": 5.0
     },
     "sub2": {
      "length_mm": 8.0,
-     "length_measured_mm": 8.000001049903775,
-     "to_opposite_wall_mm": 23.01553421020508,
-     "to_other_tube_mm": 33.92023064188066,
-     "to_labium_mm": 39.434193067862296,
+     "length_measured_mm": 8.00000143199776,
+     "to_opposite_wall_mm": 23.01359634399414,
+     "to_other_tube_mm": 33.92650466265608,
+     "to_labium_mm": 39.43854959402792,
      "limit_wall_mm": 5.0
     }
    }
@@ -1379,34 +1379,34 @@
    "error": "the build stopped before export, twice (one retry): GeometryError, Boolean 'tube R_middle': the solid volume changed by +276.73 mm\u00b3; expected +332.15 \u00b1 28.57 mm\u00b3 (the tube runs into the sheet)",
    "estimate_tubes8_all_tubes_against_eclipse_sheet": {
     "sub1": {
-     "share_of_tube_in_sheet": 0.018728222996515678,
+     "share_of_tube_in_sheet": 0.018220092915214866,
      "axial_mm": 0.30000000000000004,
      "least_from_rim_mm": 0.0
     },
     "sub2": {
-     "share_of_tube_in_sheet": 0.011033681765389082,
+     "share_of_tube_in_sheet": 0.010670731707317074,
      "axial_mm": null,
      "least_from_rim_mm": 0.0
     },
     "R_pinky": {
      "share_of_tube_in_sheet": 0.0,
      "axial_mm": null,
-     "least_from_rim_mm": 20.23157760986159
+     "least_from_rim_mm": 20.24704621598022
     },
     "R_ring": {
      "share_of_tube_in_sheet": 0.0,
      "axial_mm": null,
-     "least_from_rim_mm": 3.790890897032629
+     "least_from_rim_mm": 3.8015015969651174
     },
     "R_middle": {
-     "share_of_tube_in_sheet": 0.19621080139372823,
+     "share_of_tube_in_sheet": 0.1951219512195122,
      "axial_mm": 0.0,
      "least_from_rim_mm": 0.0
     },
     "L_pinky": {
      "share_of_tube_in_sheet": 0.0,
      "axial_mm": null,
-     "least_from_rim_mm": 1.9048131549195153
+     "least_from_rim_mm": 1.9215425004164657
     }
    }
   }

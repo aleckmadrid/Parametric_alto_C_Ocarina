@@ -93,6 +93,12 @@ CHAMBER_TRIALS["tubes6-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dic
 CHAMBER_TRIALS["tubes8-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 8.0))
 CHAMBER_TRIALS["tubes8-sub"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(("sub1", "sub2"), 8.0))
 CHAMBER_TRIALS["eclipse-sheet-tubes8"] = dict(CHAMBER_TRIALS["eclipse-sheet"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 8.0))
+# A thinner, longer body under the floor, after the OoT's thin chamber (docs/15 step 2c, 2026-12-08): the seed's depth
+# stations times 0.65 and nothing else; the volume solve makes it longer and wider. Build it with --volume 63.8. One factor
+# cannot reach both targets (19.5 to 20 mm deep at the floor, 4,150 mm² in plan): 0.65 misses each by 5 to 10 % on the
+# loft. Only the chamber's shape changes, not the window: not in the voicing hash (the volume sets the window).
+THIN_DEPTH = 0.65
+CHAMBER_TRIALS["oot-floor-thin"] = dict(CHAMBER_TRIALS["oot-floor"], height=[THIN_DEPTH * x for x in base_preset()["height"]])
 TO_OWNER_VIEW = Matrix(((-1, 0, 0, 0), (0, 0, -1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
