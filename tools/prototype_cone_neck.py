@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ocarina_addon.cone_neck import (OVERSHOOT_MM, COLLAR_HEIGHT_MM, COLLAR_START_MM, COLLAR_THICKNESS_MM, NECK_BEVEL_MM, POINTS, SUBSURF_LEVELS,
-                                    TOP_COVER_MM, TOP_SIDE_WALL_MM, Cone, bowl_keep_out, bevel_cut_edge, collar_piece, collar_rings, cone_rings, frustum_object)
+                                    TOP_COVER_MM, TOP_SIDE_WALL_MM, Cone, bowl_keep_out, cap_groove_at, bevel_cut_edge, collar_piece, collar_rings, cone_rings, frustum_object)
 from ocarina_addon import api, body as body_mod, bowl_cut, checks_geo, export, kernel_bridge, meshutil, presets, report, shell_edit, voicing_geo
 from tools.prototype_neck_collar import BODY_COLOR, COLLAR_COLOR, base_preset
 
@@ -185,7 +185,7 @@ def mouth_face_plastic(base):
     return float(min(np.linalg.norm(rim - np.array(c), axis=1).min() for c in ((a, hh), (a, 0.0), (0.0, hh))))
 
 
-def save_blend(path, base, shell, window, finished, cone, collar, piece, layout, soft=()):
+def save_blend(path, base, shell, window, finished, cone, collar, piece, layout, soft=(), groove_at=None):
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob, do_unlink=True)
     scene = bpy.context.scene
@@ -206,7 +206,7 @@ def save_blend(path, base, shell, window, finished, cone, collar, piece, layout,
 
     edit = collection("Edit these (kept separate)")
     add("Shell", shell, edit, color=BODY_COLOR).data.shade_smooth()
-    frustum_object("Cone neck", cone.neck(), edit, cone.placing)[0].color = BODY_COLOR
+    frustum_object("Cone neck", cone.neck(groove_at), edit, cone.placing)[0].color = BODY_COLOR
     if collar is not None:
         frustum_object("Collar", collar, edit, cone.placing, soft)[0].color = COLLAR_COLOR
     cutters = collection("Voicing cutters")
@@ -251,6 +251,7 @@ def main(argv):
     parser.add_argument("--collar-thickness", type=float, default=COLLAR_THICKNESS_MM, help="the collar's wall, mm")
     parser.add_argument("--collar-rim", choices=("cut", "above", "trim", "blend"), default="above", help="a fitted collar's lower rim (see cone_neck.collar_rings)")
     parser.add_argument("--collar-plain", action="store_true", help="a flat lower rim: do not fit it to the body")
+    parser.add_argument("--cap-groove", action="store_true", help="a groove round the neck below the mouth end, for the snap of tools/prototype_mouth_cap.py")
     parser.add_argument("--renders", action="store_true")
     parser.add_argument("--chamber-trial", choices=CHAMBER_TRIALS, help="build a chamber experiment with the 3.4 mm test gap (75 cm³ unless --volume)")
     parser.add_argument("--volume", type=float, default=75.0, help="air volume, cm³; another volume gives another window, so a new voicing hash (a chamber trial only)")
@@ -259,6 +260,8 @@ def main(argv):
     variant = dict(VARIANTS[args.variant])
     variant.update({k: x for k, x in (("yaw", args.yaw), ("shift", args.shift), ("thumbs", args.thumbs)) if x is not None})
     body_id = f"{BASE_ID}-{args.variant}" + ("" if args.ellipse_mm is None else f"-e{round(100 * args.ellipse_mm)}")
+    if args.cap_groove:
+        body_id += "-capgroove"
     if args.chamber_trial:
         body_id += f"-exp-{args.chamber_trial}" + ("" if args.volume == 75.0 else f"-v{round(10 * args.volume)}")
     out = (args.out or ROOT / "addon_out" / body_id).resolve()
@@ -279,7 +282,8 @@ def main(argv):
 
     scratch = bpy.data.collections.new("scratch")
     bpy.context.scene.collection.children.link(scratch)       # in the scene: the reading at the finish levels needs the depsgraph
-    _, neck = frustum_object("neck", cone.neck(), scratch, cone.placing)
+    groove_at = cap_groove_at(cone) if args.cap_groove else None
+    _, neck = frustum_object("neck", cone.neck(groove_at), scratch, cone.placing)
     envelope = body_mod.join_user_shell((shell, neck), meshutil.BooleanLog())       # the collar is not part of the body
     least, at = plastic_around_pipe(envelope, base, (v.window_length_mm, base.voicing.windway_frame()))
     face = mouth_face_plastic(base)
@@ -341,7 +345,7 @@ def main(argv):
         parts = [(*finished, BODY_COLOR)] + ([(*piece, COLLAR_COLOR)] if piece is not None else [])
         render.render_views(parts, str(out), views=("bottom", "iso_bottom", "top"), size_px=1100)
     save_blend(out / f"{body_id}.blend", base, shell, window, finished, cone, collar, piece, body.layout if body is not None else base.layout,
-               result.get("collar", {}).get("soft_rings", ()))
+               result.get("collar", {}).get("soft_rings", ()), groove_at)
     bad_piece = piece is not None and not (result["collar"]["piece"]["closed"] and result["collar"]["piece"]["pieces"] == 1)
     return int(min(least, face) < voicing_geo.NECK_MIN_WALL_MM or bool(result.get("body_unexpected_failures")) or bad_piece)
 

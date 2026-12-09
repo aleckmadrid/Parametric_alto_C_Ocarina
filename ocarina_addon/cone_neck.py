@@ -36,6 +36,13 @@ COLLAR_BEVEL_MM = 0.6          # chamfer of its outer edges
 COLLAR_SINK_MM = 0.6           # a fitted rim ends this far inside the body (the body is cut out of the piece)
 COLLAR_BOWL_CLEAR_MM = 0.5     # a fitted rim stays this far outside the bowl's rim
 COLLAR_FIT_SMOOTH = 2          # passes of smoothing of the fitted rim along the ring
+# The cap groove (2026-12-09): a shallow round groove round the neck 1 mm below the mouth end's chamfer, for the bead of a
+# snap-on part (the pressure cap of tools/prototype_mouth_cap.py; owner's reference "captured TPU seal"). The lips reach
+# it when the instrument is played without the part. Off unless Cone.neck is asked for it.
+CAP_GROOVE_FROM_FACE_MM = 4.4  # from the mouth face (the cone's sharp top) down to the groove's lower edge
+# Its section, (mm along the neck from its lower edge, depth): an arc of 2.2 mm radius, 2.4 mm wide and 0.35 mm deep. Its
+# sides are 27 degrees at the edge: steeper, and a soft bead would lock in it.
+CAP_GROOVE_PROFILE_MM = ((0.0, 0.0), (0.4, 0.20), (0.8, 0.31), (1.2, 0.35), (1.6, 0.31), (2.0, 0.20), (2.4, 0.0))
 RIMS = ("cut", "above", "blend")   # a fitted collar's lower rim, see collar_rings
 RIM_GAP_MM = 0.25
 RIM_FLARE_MM = 2.5
@@ -100,11 +107,13 @@ class Cone:
         low, high = ring_points(self.rings[0], self.placing, proud), ring_points(self.rings[1], self.placing, proud)
         return low + (np.broadcast_to(np.asarray(s, float), (POINTS,)) / self.length)[:, None] * (high - low)
 
-    def neck(self):
-        """The neck's rings: base, the chamfer's shoulder, the flat mouth face."""
+    def neck(self, groove_at=None):
+        """The neck's rings: base, the chamfer's shoulder, the flat mouth face.
+        groove_at: mm from the base ring to the lower edge of a cap groove (cap_groove_at), a ring for each point of its section."""
+        groove = [] if groove_at is None else [self.at(groove_at + x, -depth) for x, depth in CAP_GROOVE_PROFILE_MM]
         if NECK_BEVEL_MM <= 0:
-            return [self.at(0.0), self.at(self.length)]
-        return [self.at(0.0), self.at(self.length - NECK_BEVEL_MM), self.at(self.length, -NECK_BEVEL_MM)]
+            return [self.at(0.0), *groove, self.at(self.length)]
+        return [self.at(0.0), *groove, self.at(self.length - NECK_BEVEL_MM), self.at(self.length, -NECK_BEVEL_MM)]
 
     def leaves_body(self, shell, proud=0.0):
         """Along each line (`proud` off the cone): how far (mm along the axis, as at() counts) it is still inside the shell."""
@@ -163,6 +172,16 @@ def bowl_keep_out(base):
     return over
 
 
+def collar_upper_rim(cone, start=COLLAR_START_MM, height=COLLAR_HEIGHT_MM):
+    """mm from the base ring to the collar's upper rim: it stops short of the mouth end's chamfer."""
+    return min(start + height, cone.length - NECK_BEVEL_MM - 2.0)
+
+
+def cap_groove_at(cone):
+    """mm from the base ring to the cap groove's lower edge."""
+    return cone.length - CAP_GROOVE_FROM_FACE_MM
+
+
 def collar_rings(cone, inside, start=COLLAR_START_MM, height=COLLAR_HEIGHT_MM, fitted=True, thickness=COLLAR_THICKNESS_MM,
                  bevel=COLLAR_BEVEL_MM, keep_out=None, rim="above", shell=None):
     """The collar's outside as a stack of rings (body coordinates) and a record. inside: Cone.leaves_body's distances.
@@ -176,7 +195,7 @@ def collar_rings(cone, inside, start=COLLAR_START_MM, height=COLLAR_HEIGHT_MM, f
     above, flare = fitted and rim == "above", RIM_FLARE_MM if fitted and rim == "blend" else 0.0
     proud = COLLAR_CLEARANCE_MM + thickness
     bevel = min(bevel, 0.6 * thickness)
-    top = min(start + height, cone.length - NECK_BEVEL_MM - 2.0)
+    top = collar_upper_rim(cone, start, height)
     if top - start < 2.0 * bevel + 1.0:
         raise ValueError(f"the collar would be {top - start:.1f} mm high: start it lower or make the neck longer")
     s = np.full(POINTS, float(start))
