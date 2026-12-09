@@ -166,7 +166,7 @@
    "status": "pass",
    "value": 3.9999938735961913,
    "limit": 4.0,
-   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2322 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.36 mm (it must be at least 0.4 mm, one extrusion line)",
+   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2322 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.18 mm (it must be at least 0.4 mm, one extrusion line)",
    "expected": false
   },
   {
@@ -927,13 +927,13 @@
    "shell_min_mm": 3.9999938735961913,
    "shell_median_mm": 3.999999834060669,
    "shell_samples": 2322,
-   "final_min_thickness_mm": 1.362174530029297,
+   "final_min_thickness_mm": 1.1823557806015015,
    "final_min_thickness_at": [
-    4.5004777908325195,
-    -35.44300333658854,
-    4.826727390289307
+    4.916991551717122,
+    -36.489705403645836,
+    5.235984484354655
    ],
-   "final_samples": 6000
+   "final_samples": 67375
   },
   "ergonomics": {
    "inner": {
@@ -1421,14 +1421,14 @@
      "cells": 23726,
      "voxel_cm3": 80.07525,
      "f1_hz": 1961.4658985082237,
-     "f2_hz": 3347.1688323277795
+     "f2_hz": 3347.1688323277776
     },
     {
      "grid_mm": 2.0,
      "cells": 10028,
      "voxel_cm3": 80.224,
-     "f1_hz": 1951.8379689908925,
-     "f2_hz": 3327.82436563476
+     "f1_hz": 1951.837968990892,
+     "f2_hz": 3327.824365634761
     }
    ],
    "mesh_cm3": 80.00588214850252,
@@ -1436,10 +1436,10 @@
    "cells": 23726,
    "voxel_cm3": 80.07525,
    "f1_hz": 1961.4658985082237,
-   "f2_hz": 3347.1688323277795,
+   "f2_hz": 3347.1688323277776,
    "f_top_hz": 1396.9129257320155,
    "ratio": 1.4041432807849272,
-   "seconds": 1.8294148445129395,
+   "seconds": 1.8914592266082764,
    "solver": "numpy 2.5.5, scipy 1.18.1, python 3.12.16",
    "computed": true,
    "python": "/Volumes/Projects_SS/Parametric_alto_C_Ocarina/.venv/bin/python",

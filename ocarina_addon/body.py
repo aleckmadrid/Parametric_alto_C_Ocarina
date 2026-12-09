@@ -728,6 +728,12 @@ def bowl_plastic(vs, v, patch_mm: float):
 def _pocket_depth(env_tree, p, n, patch_mm: float) -> float:
     """How far the chamber must move out at p (along n) to leave patch_mm of plastic to the envelope."""
     hit = meshutil.ray_hits(env_tree, p + n * 1e-3, n, 60.0, limit=1)
+    if not hit:
+        # p is inside the envelope, so the ray must meet it. The shell is the loft moved out along these same normals: the ray
+        # can run exactly through a shell vertex and slip between its triangles (2026-12-09: one loft point stayed unpushed
+        # and left a 0.16 mm spike beside the left thumb pocket). Start it again a tenth of a micrometre to one side.
+        side = np.cross(n, (0.0, 0.0, 1.0) if abs(n[2]) < 0.9 else (1.0, 0.0, 0.0))
+        hit = meshutil.ray_hits(env_tree, p + n * 1e-3 + 1e-4 * side / np.linalg.norm(side), n, 60.0, limit=1)
     return max(hit[0][0] + 1e-3 - patch_mm, 0.0) if hit else 0.0
 
 

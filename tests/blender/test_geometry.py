@@ -408,6 +408,26 @@ class TestPrintPoseRule(unittest.TestCase):
         self.assertLess(lean[1], 0.0)                                                          # leaned toward the mouth end
 
 
+class TestCleanupKeepsItsBestRound(unittest.TestCase):
+    """The last repair of meshutil.cleanup (needles at the spacing of single-precision numbers) can swing from round to
+    round: on the cone-neck prefab of 2026-12-09 the crossings went 1, then 3, 0, 3, 0, and the cleanup kept the 1
+    because it stopped at the first round that did not help. The round with the fewest crossings is kept."""
+
+    def test_a_worse_round_does_not_end_the_repair(self):
+        from unittest import mock
+        V, F = meshutil.box_local(0.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+        crossings = {0.0: 1, 1.0: 3, 2.0: 0, 3.0: 3}                # by how far the mesh was shifted: one shift per round
+
+        def repair(V, F, height_mm=meshutil.NEEDLE_HEIGHT_MM, line_tol_mm=1e-5):
+            if height_mm != meshutil.SINGLE_PRECISION_STEP_MM:
+                return V, F, 0                                      # the first repair finds no needle
+            return V + 1.0, F, 1
+        with mock.patch.object(meshutil, "repair_collinear_rows", repair), \
+                mock.patch.object(meshutil, "self_intersections", lambda V, F, eps=1e-7: crossings[round(float(V.min()), 6)]):
+            out, _ = meshutil.cleanup(V, F, no_self_intersection=True)
+        self.assertEqual(float(out.min()), 2.0)                     # the round with no crossing, not the first mesh
+
+
 class TestEllipseWindowCut(unittest.TestCase):
     """The "ellipse" window cut (the owner's choice among the prototypes, 2026-11-17; the rule since 2026-11-18): one
     surface from the window outline to an ellipse at the outer face. It changes how the window looks from outside. It

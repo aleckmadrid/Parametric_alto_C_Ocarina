@@ -632,6 +632,33 @@ class TestShellOverHolesFold(unittest.TestCase):
         self.assertAlmostEqual(body_mod.shell_over_holes(cav, [hole], prism(outside), wall)["h"]["wall_mean_mm"], wall, delta=0.05)
 
 
+class TestSpikeBesideThumbPocket(unittest.TestCase):
+    """2026-12-09: a 0.16 mm spike of plastic beside the left thumb pocket of the cone-neck bodies. The ray that sets one loft
+    point's pocket depth ran exactly through a shell vertex and missed, so that point was not pushed. The wall check probed
+    6000 random faces and found the spike on one body only."""
+
+    def test_a_ray_that_slips_through_a_shell_vertex_still_finds_the_shell(self):
+        from mathutils import Vector
+
+        class CrackedPlane:                     # the plane z = 5 as a BVH sees it; a ray starting on the z axis slips through
+            def ray_cast(self, o, d, dist):
+                t = (5.0 - o.z) / d.z
+                if (abs(o.x) < 1e-9 and abs(o.y) < 1e-9) or not 0.0 < t <= dist:
+                    return None, None, None, None
+                return o + d * t, Vector((0.0, 0.0, -1.0)), 0, t
+        self.assertAlmostEqual(body_mod._pocket_depth(CrackedPlane(), np.zeros(3), np.array([0.0, 0.0, 1.0]), 2.0), 3.0, delta=1e-6)
+
+    def test_the_wall_probe_reaches_every_face(self):
+        V, F = meshutil.cylinder((0.0, 0.0, 0.0), (0.0, 0.0, 1.0), 20.0, 0.0, 10.0, 30000, area_true=False)    # 120000 faces, all thick
+        pV, pF = meshutil.box_local(30.0, 35.0, 0.0, 5.0, 0.0, 0.16)          # a plate: 4 of its 12 faces read 0.16 mm
+        V, F = np.concatenate([V, pV]), np.concatenate([F, pF + len(V)])
+        thin, at = checks_geo.thinnest_plastic(V, F, meshutil.bvh(V, F), np.arange(len(F)))
+        self.assertGreater(len(F), 20 * 6000)                                 # a sample of 6000 faces would miss all four in 4 builds of 5
+        self.assertAlmostEqual(thin, 0.16, delta=1e-3)
+        self.assertTrue(30.0 < at[0] < 35.0)
+        self.assertLess(thin, checks_geo.MIN_PLASTIC_MM)
+
+
 class TestShellEditConeNeck(unittest.TestCase):
     """The low-poly cone neck and its collar (cone_neck.py) as the base's neck: leaned, never edited."""
 

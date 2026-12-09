@@ -743,7 +743,7 @@ def measure_seal(body, holes, tree) -> dict:
 
 def measure_wall(body, V, F, tree) -> dict:
     """Wall thickness. (1) Cavity to envelope along the cavity normals (the plain wall, before any cut).
-    (2) Thinnest plastic in the final mesh away from the voicing and the tubes, by rays through the plastic."""
+    (2) Thinnest plastic in the final mesh away from the voicing and the tubes: one ray through the plastic from every face."""
     cav = body.cavity
     env_tree = meshutil.bvh(*body.envelope)
     N = meshutil.vertex_normals(cav.V, cav.F)
@@ -760,7 +760,6 @@ def measure_wall(body, V, F, tree) -> dict:
     o, fx, fy, fz = vs.frame
     L, W = v.window_length_mm, v.window_width_mm
     reach = vs.info["ramp_reach_mm"]
-    FN = meshutil.face_normals(V, F)
     FC = V[F].mean(axis=1)
     Pv = (FC - o) @ np.stack([fx, fy, fz], axis=1)
     in_voicing = ((Pv[:, 0] > -L - v.windway_length_mm - 1.0) & (Pv[:, 0] < reach + 2.0)
@@ -777,19 +776,27 @@ def measure_wall(body, V, F, tree) -> dict:
     a_, b_, c_ = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
     big = 0.5 * np.linalg.norm(np.cross(b_ - a_, c_ - a_), axis=1) > 2e-3      # skip sliver triangles: their normals are noise
     cand = np.nonzero(~in_voicing & ~near_tube & big)[0]
-    rng = np.random.default_rng(3)
-    pick = cand if len(cand) <= 6000 else rng.choice(cand, 6000, replace=False)
+    thin, where = thinnest_plastic(V, F, tree, cand)
+    out["final_min_thickness_mm"] = float(thin)
+    out["final_min_thickness_at"] = [float(x) for x in where] if where is not None else None
+    out["final_samples"] = int(len(cand))
+    return out
+
+
+def thinnest_plastic(V, F, tree, faces) -> tuple:
+    """The thinnest plastic under the given faces of (V, F), tree its BVH: from each face's centre, the way along the inward
+    normal to the next surface. Every face given is probed (one ray each, about 2 s for a body). Until 2026-12-09 it was 6000
+    faces at random, and the verdict hung on the sample: one 0.16 mm spike failed one body and was missed on its twin.
+    Returns (thickness mm, the face centre), or (inf, None) when no ray meets a wall."""
+    FN, FC = meshutil.face_normals(V, F), V[F].mean(axis=1)
     thin, where = float("inf"), None
-    for i in pick:
-        hits = meshutil.ray_hits(tree, FC[i] - FN[i] * 0.02, -FN[i], 80.0)
+    for i in faces:
+        hits = meshutil.ray_hits(tree, FC[i] - FN[i] * 0.02, -FN[i], 80.0, limit=1)
         # A wall has two faces that look away from each other. Next to an edge (a hole rim) a ray leaves
         # through the neighbouring face after a very short way; that is not a thin wall, so it is skipped.
         if hits and float(np.dot(FN[i], hits[0][1])) < -0.5 and hits[0][0] + 0.02 < thin:
             thin, where = hits[0][0] + 0.02, FC[i]
-    out["final_min_thickness_mm"] = float(thin)
-    out["final_min_thickness_at"] = [float(x) for x in where] if where is not None else None
-    out["final_samples"] = int(len(pick))
-    return out
+    return thin, where
 
 
 def _reach(S, sign: float, gap_mm: float = 1.0) -> float:

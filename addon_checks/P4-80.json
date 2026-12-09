@@ -166,7 +166,7 @@
    "status": "pass",
    "value": 3.999992919921875,
    "limit": 4.0,
-   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2323 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.27 mm (it must be at least 0.4 mm, one extrusion line)",
+   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2323 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.18 mm (it must be at least 0.4 mm, one extrusion line)",
    "expected": false
   },
   {
@@ -927,13 +927,13 @@
    "shell_min_mm": 3.999992919921875,
    "shell_median_mm": 3.999999834060669,
    "shell_samples": 2323,
-   "final_min_thickness_mm": 1.2695906352996826,
+   "final_min_thickness_mm": 1.1823562574386597,
    "final_min_thickness_at": [
-    4.774450937906901,
-    -21.01264762878418,
-    3.630187670389811
+    5.116364161173503,
+    -36.003431955973305,
+    7.788882255554199
    ],
-   "final_samples": 6000
+   "final_samples": 66066
   },
   "ergonomics": {
    "inner": {
@@ -1421,14 +1421,14 @@
      "cells": 23715,
      "voxel_cm3": 80.038125,
      "f1_hz": 1905.68732389021,
-     "f2_hz": 3193.7216535722496
+     "f2_hz": 3193.721653572248
     },
     {
      "grid_mm": 2.0,
      "cells": 10004,
      "voxel_cm3": 80.032,
-     "f1_hz": 1895.8218914627182,
-     "f2_hz": 3171.4486177563303
+     "f1_hz": 1895.82189146272,
+     "f2_hz": 3171.44861775633
     }
    ],
    "mesh_cm3": 80.00922031908839,
@@ -1436,10 +1436,10 @@
    "cells": 23715,
    "voxel_cm3": 80.038125,
    "f1_hz": 1905.68732389021,
-   "f2_hz": 3193.7216535722496,
+   "f2_hz": 3193.721653572248,
    "f_top_hz": 1396.9129257320155,
    "ratio": 1.3642133942540369,
-   "seconds": 1.44840407371521,
+   "seconds": 1.8075001239776611,
    "solver": "numpy 2.5.5, scipy 1.18.1, python 3.12.16",
    "computed": true,
    "python": "/Volumes/Projects_SS/Parametric_alto_C_Ocarina/.venv/bin/python",

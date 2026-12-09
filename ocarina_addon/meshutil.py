@@ -714,18 +714,19 @@ def cleanup(V, F, merge_mm: float = 1e-3, volume_tol_mm3: float = 0.05, no_self_
         # mouth end of the neck, where the pipe's roof meets the end face). The same repair, with the needle height
         # set to that spacing, removes it. It is kept only if it leaves fewer crossings; this path is reached only by
         # a mesh that would otherwise fail the topology check.
-        before = self_intersections(V32, F1)
+        # A round can clear one row and leave a near-needle that the next round clears, so the count swings (2026-12-09, the
+        # windway's mouth end on the cone-neck prefab: 1, then 3, 0, 3, 0). Stopping at the first round that did not help
+        # kept the 1. Every round is tried; the one with the fewest crossings is kept.
+        before, Vr, Fr, v_in = self_intersections(V32, F1), V32, F1, volume(V32, F1)
         for _ in range(4):
-            V2, F2, removed = repair_collinear_rows(V32, F1, height_mm=SINGLE_PRECISION_STEP_MM, line_tol_mm=SINGLE_PRECISION_STEP_MM)
-            if not removed:
+            Vr, Fr, removed = repair_collinear_rows(Vr, Fr, height_mm=SINGLE_PRECISION_STEP_MM, line_tol_mm=SINGLE_PRECISION_STEP_MM)
+            if not removed or not manifold_report(Vr, Fr)["manifold"] or abs(volume(Vr, Fr) - v_in) > volume_tol_mm3:
                 break
-            rep = manifold_report(V2, F2)
-            after = self_intersections(V2, F2)
-            if not rep["manifold"] or abs(volume(V2, F2) - volume(V32, F1)) > volume_tol_mm3 or after >= before:
-                break
-            V1, V32, F1, before = V2, V2, F2, after
-            if after == 0:
-                break
+            after = self_intersections(Vr, Fr)
+            if after < before:
+                V1, V32, F1, before = Vr, Vr, Fr, after
+                if after == 0:
+                    break
     return V1, F1
 
 
