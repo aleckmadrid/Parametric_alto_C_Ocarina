@@ -8,6 +8,7 @@ Every body is built once, written to a temporary folder, read back from disk and
 (ocarina_addon.api.build_checked_body, the path the stage commands use). Nothing in the repository is
 written.
 """
+import copy
 import json
 import math
 import pathlib
@@ -22,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ocarina_addon import api, checks_geo, export, kernel_bridge, meshutil, presets, report, stages, stub  # noqa: E402
+from ocarina_addon import api, checks_geo, export, kernel_bridge, meshutil, presets, report, stages  # noqa: E402
 from tools import geometry_check  # noqa: E402
 
 K = kernel_bridge.kernel()
@@ -156,7 +157,8 @@ class BodyCase(unittest.TestCase):
                 self.assertAlmostEqual(a, b, places=3, msg=f"{r['name']}: the hole moved against the committed layout")
 
     def test_pictures(self):
-        for name in ("top.png", "bottom.png", "sheet_views.png", "sheet_sections.png", "voicing.png"):
+        for name in ("top.png", "bottom.png", "sheet_views.png", "sheet_sections.png", "voicing.png", "cut_thumb_half.png",
+                     "cut_deck_half.png"):
             self.assertGreater((self.out / "renders" / name).stat().st_size, 2000, name)
 
     def test_report_text(self):
@@ -172,13 +174,13 @@ class TestBodyP1(BodyCase):
 
     def test_subholes_follow_the_owner_decision(self):
         e = self.m["ergonomics"]["inner"]
-        self.assertEqual((e["sub1"]["parent"], e["sub2"]["parent"]), ("L_ring", "R_middle"))
-        self.assertAlmostEqual(e["sub1"]["dist_3d"], 10.0, delta=0.01)             # 10 mm since 2026-11-18 (owner decision 1)
+        self.assertEqual((e["sub1"]["parent"], e["sub2"]["parent"]), ("L_middle", "R_middle"))
+        self.assertAlmostEqual(e["sub1"]["dist_3d"], 11.0, delta=0.01)             # 11 mm since 2026-12-09 (decision 29 a); 10 from 2026-11-18
         self.assertAlmostEqual(e["sub2"]["dist_3d"], 7.5, delta=0.01)
         self.assertLess(abs(e["sub1"]["off_normal_deg"]), 1.0)
         self.assertLess(abs(e["sub2"]["off_normal_deg"]), 1.0)
         by = {r["name"]: r for r in self.m["holes"]}
-        self.assertLess(by["sub1"]["centre"][1], by["L_ring"]["centre"][1])           # toward the player (-Y)
+        self.assertLess(by["sub1"]["centre"][1], by["L_middle"]["centre"][1])         # toward the player (-Y)
         self.assertGreater(by["sub2"]["centre"][1], by["R_middle"]["centre"][1])      # away from the player
         self.assertEqual(self.checks["ergo_subholes"]["status"], "pass")
         self.assertFalse(self.m["ergonomics"]["taped"])
@@ -276,91 +278,60 @@ class TestBodyP0(BodyCase):
         self.assertEqual(self.body.voicing_hash, "8533277752bf")                      # P0-65, rules of version 3 (2026-11-19)
         self.assertEqual({c["name"] for c in self.body.checks if c["status"] == "fail"}, {"hole_limits[nominal]"})
 
+    def test_no_inward_tube(self):
+        # Owner, 2026-12-06: the floor is 2.0 mm. The least bore of this body is sub2 at 2.15 mm, so no hole has a tube
+        # (sub1 had 0.5 mm and sub2 5.0 mm under the 3.0 mm floor). TestInwardTubes builds them.
+        self.assertEqual([r["name"] for r in self.m["holes"] if r["tube_kernel_mm"] > 0], [])
+        self.assertNotIn("inward_tubes", self.checks)
+        self.assertAlmostEqual(min(r["d_kernel_mm"] for r in self.m["holes"]), 2.15, delta=0.01)
+
+
+class TestInwardTubes(unittest.TestCase):
+    """The tube rule stays for a bore sized under the floor (owner, 2026-12-06). P0 at 65 cm3 sized with the 3.0 mm
+    floor used until that day has two: sub1 0.5 mm and sub2 5.0 mm."""
+
+    @classmethod
+    def setUpClass(cls):
+        p3 = copy.deepcopy(P)
+        p3["constraints"]["hole_min_d_mm"] = 3.0
+        cls.body = api.build_checked_body("P0", 65.0, str(TMP / "P0-65-floor3"), params=p3, cavity_mode_step=False, root=TMP)
+        cls.m = cls.body.measurements
+
     def test_two_inward_tubes(self):
         tubes = {r["name"]: r for r in self.m["holes"] if r["tube_kernel_mm"] > 0}
         self.assertEqual(sorted(tubes), ["sub1", "sub2"])
         self.assertAlmostEqual(tubes["sub1"]["tube_length_measured_mm"], 0.5, delta=0.05)
         self.assertAlmostEqual(tubes["sub2"]["tube_length_measured_mm"], 5.0, delta=0.05)
         self.assertAlmostEqual(tubes["sub2"]["tube_wall_measured_mm"], 1.2, delta=0.05)
+        self.assertEqual(checks_of(self.body)["inward_tubes"]["status"], "pass")
+        self.assertEqual([c["name"] for c in checks_geo.unexpected_failures(self.body) if c["name"] != "cavity_mode_computed"], [])
 
 
 class TestStages(unittest.TestCase):
+    CAL = ROOT / "calibration" / "synthetic-fitted-constants.toml"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.st = stages.run_stage3(TMP / "stage3", cls.CAL, renders=False, params=P, root=TMP, only=["P0-65-r2"])
+
     def test_stage_lists_of_the_plan(self):
         self.assertEqual([b[2] for b in stages.STAGE2_BODIES],
                          ["P0-65", "P0-80", "P0-95", "P1-80", "P2-80", "P4-80", "P0-80-b", "P0-80-c"])
         self.assertNotIn("P3", [b[0] for b in stages.STAGE2_BODIES])            # stashed since 2026-11-17 (docs/08)
         self.assertNotIn("P3", [b[0] for b in stages.STAGE3_BODIES])
-        self.assertEqual(stages.STAGE1_STUBS, ["V-a", "V-af", "V-b", "V-d", "V-a0", "V-a35"])
-        self.assertEqual([s for s in stages.STAGE1_STUBS if stub.RECIPES[s][6] == "plain"], ["V-af", "V-b"])   # the plain builds
         self.assertEqual([(p, v) for p, v, printed in stages.STAGE3_BODIES if not printed], [("P0", 88.0)])
         self.assertEqual(len(stages.STAGE3_BODIES), 7)
 
-    def test_stage1_builds_every_stub_even_when_one_fails(self):
-        """V-a is made to fail; V-b (the forced rounded rectangle) must still be built, and the stage must fail."""
-        real = api.build_checked_body
-
-        def flaky(preset, v0, out_dir, **kwargs):
-            if kwargs.get("body_id") == "V-a":
-                raise RuntimeError("made to fail by the test")
-            return real(preset, v0, out_dir, **kwargs)
-
-        out = TMP / "stage1"
-        api.build_checked_body = flaky
-        try:
-            st = stages.run_stage1(out, renders=False, params=P, root=TMP, only=["V-a", "V-b"])
-        finally:
-            api.build_checked_body = real
-        by = {it.body_id: it for it in st.items}
-        self.assertEqual(sorted(by), ["V-a", "V-b"])
-        self.assertIsNone(by["V-a"].body)
-        self.assertIn("made to fail", by["V-a"].error)
-        self.assertEqual((st.ok, st.exit_code), (False, 1))
-        b = by["V-b"].body
-        self.assertEqual(checks_geo.unexpected_failures(b), [])
-        self.assertFalse(by["V-b"].failed)
-        c = checks_of(b)
-        self.assertEqual(b.kind, "stub")
-        self.assertEqual(b.sizing.voicing.shape, "rounded_rectangle")
-        self.assertEqual(c["stub_volume"]["status"], "pass")
-        self.assertLess(abs(b.measurements["volume"]["capped_air_measured_cm3"] / 25.0 - 1.0), 0.005)
-        self.assertEqual(c["voicing_orientation"]["status"], "pass")
-        self.assertEqual(c["stub_pitch_predicted"]["status"], "info")
-        self.assertNotIn("pocket_blend", c)                                 # the plain build has no pocket blend
-        self.assertEqual(b.measurements["holes"], [])
-        self.assertEqual(b.measurements["topology"]["genus"], 1)             # the window and the windway, no holes
-        self.assertFalse([x for x in b.checks if x["name"].startswith("ergo_")])
-        # the same window area as V-a, another shape, another hash
-        va = stub.stub_sizing("V-a", P, 25.0).voicing
-        self.assertAlmostEqual(b.sizing.voicing.window_area_mm2, va.window_area_mm2, places=6)
-        self.assertNotEqual(b.sizing.voicing.version_hash, va.version_hash)
-        self.assertEqual(va.version_hash, K.sizing.size_body(80.0, params=P).voicing.version_hash)
-        self.assertTrue(b.sizing.voicing.is_plain_build)                      # V-b has the plain build: the ellipse cut is made for the teardrop
-        # V-af: the same window with the plain build, so another hash, which no body carries
-        vaf = stub.stub_sizing("V-af", P, 25.0).voicing
-        self.assertTrue(vaf.is_plain_build)
-        self.assertAlmostEqual(vaf.window_area_mm2, va.window_area_mm2, places=9)
-        self.assertEqual(vaf.version_hash, K.voicing.with_build(va, **K.voicing.PLAIN_BUILD).version_hash)
-        self.assertNotIn(vaf.version_hash, report.stub_body_hashes(P))
-        # the blank measurement template of the stub
-        template = out / "V-b" / "V-b_measurement.toml"
-        m = K.measurements.load_stub(template, allow_incomplete=True)
-        self.assertEqual((m.id, m.voicing_hash, m.target_volume_cm3), ("V-b", b.voicing_hash, 25.0))
-        with self.assertRaises(K.measurements.MeasurementIncomplete):
-            K.measurements.load_stub(template)
-        text = st.report_path.read_text(encoding="utf-8")
-        for needle in ("# Stage 1", "## Unexpected failures", "## Expected failures", "## Warnings", "V-a: the build failed", "made to fail"):
-            self.assertIn(needle, text)
-
     def test_stage3_keeps_the_round_1_tubes_and_positions(self):
-        cal_path = ROOT / "calibration" / "synthetic-fitted-constants.toml"
-        st = stages.run_stage3(TMP / "stage3", cal_path, renders=False, params=P, root=TMP, only=["P0-65-r2"])
+        cal_path, st = self.CAL, self.st
+        self.assertTrue(st.ok)
         self.assertEqual(len(st.items), 1)
         it = st.items[0]
         self.assertIsNotNone(it.body, it.error)
         self.assertTrue(st.synthetic)
         b, round1 = it.body, K.sizing.size_body(65.0, params=P)
         cal = K.calibration.load_calibration(cal_path)
-        self.assertEqual(list(b.sizing.holes.tubes_mm), list(round1.holes.tubes_mm))          # sub1 0.5 mm, sub2 5.0 mm, kept
+        self.assertEqual(list(b.sizing.holes.tubes_mm), list(round1.holes.tubes_mm))          # kept (none since the 2.0 mm floor, 2026-12-06)
         self.assertEqual(b.voicing_hash, round1.voicing.version_hash)                         # the printed window is kept
         self.assertAlmostEqual(b.sizing.v0_cm3, 65.0, places=9)                               # the printed volume is kept (default)
         fitted = {h.name: h.d_mm for h in b.sizing.holes.solutions["fitted"]}
@@ -385,6 +356,76 @@ class TestStages(unittest.TestCase):
         self.assertIn("Round-hole verdict", text)
         m = K.measurements.load_measurement(TMP / "stage3" / "P0-65-r2" / "P0-65-r2_measurement.toml", allow_incomplete=True)
         self.assertEqual(m.voicing_hash, b.voicing_hash)
+
+    def test_a_failure_after_the_build_fails_the_stage_and_the_next_body_still_runs(self):
+        # Until 2026-12-07 a measurement template that could not be written left the stage "OK" with exit code 0: the
+        # body existed and its geometry had no failure. Two jobs, the body of the run above handed to both; the first
+        # template write raises.
+        from unittest import mock
+        out = TMP / "stage3-template-error"
+        (out / "P0-65-r2").mkdir(parents=True)
+        write, calls = K.measurements.write_measurement_file, []
+
+        def failing_once(path, *a, **kw):
+            calls.append(path)
+            if len(calls) == 1:
+                raise OSError("disk full")
+            return write(path, *a, **kw)
+
+        with mock.patch.object(stages, "STAGE3_BODIES", [("P0", 65.0, True), ("P0", 65.0, True)]), \
+                mock.patch.object(stages.api, "build_checked_body", return_value=self.st.items[0].body), \
+                mock.patch.object(K.measurements, "write_measurement_file", failing_once):
+            st = stages.run_stage3(out, self.CAL, renders=False, params=P, root=TMP)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual([it.failed for it in st.items], [True, False])
+        self.assertIsNotNone(st.items[0].body)
+        self.assertEqual(st.items[0].error, "OSError: disk full")
+        self.assertFalse(st.ok)
+        self.assertEqual(st.exit_code, 1)
+        text = st.report_path.read_text(encoding="utf-8")
+        self.assertIn("**P0-65-r2: a step after the build failed.** OSError: disk full", text)
+        self.assertIn("1 of 2 bodies have no unexpected failure", text)
+
+
+class TestPrintPoseRule(unittest.TestCase):
+    """tools/print_pose_study.py (docs/14): which faces hang. The study's areas (hand-over decisions 17 and 20) rest on
+    this rule; the body-wide numbers need the trial builds and are not tested."""
+
+    def test_a_face_hangs_past_47_degrees_from_vertical(self):
+        from tools import print_pose_study as pose
+        V = np.array([(0, 0, 0), (2, 0, 0), (0, 3, 0)], float)
+        centre, normal, area = pose.face_geometry(V, np.array([(0, 2, 1), (0, 1, 2)]))      # facing -z, then +z
+        self.assertTrue(np.allclose(normal, [(0, 0, -1), (0, 0, 1)]) and np.allclose(area, 3.0) and np.allclose(centre[0], (2 / 3, 1, 0)))
+        up = np.array([0.0, 0.0, 1.0])
+        tilt = lambda deg: np.array([math.cos(math.radians(deg)), 0.0, -math.sin(math.radians(deg))])   # this far past vertical
+        normals = np.array([normal[0], normal[1], tilt(0.0), tilt(45.0), tilt(50.0)])
+        self.assertEqual(pose.hanging(normals, up).tolist(), [True, False, False, False, True])   # 45 degrees prints, 50 hangs
+        frame = dict(jet=np.array([0.3, -1.0, 0.2]))
+        self.assertTrue(np.allclose(pose.up_vector(frame, 0.0), (1, 0, 0)))                    # upright: the tail end up
+        lean = pose.up_vector(frame, 24.0)
+        self.assertAlmostEqual(float(np.linalg.norm(lean)), 1.0)
+        self.assertAlmostEqual(math.degrees(math.acos(lean[0])), 24.0)
+        self.assertLess(lean[1], 0.0)                                                          # leaned toward the mouth end
+
+
+class TestCleanupKeepsItsBestRound(unittest.TestCase):
+    """The last repair of meshutil.cleanup (needles at the spacing of single-precision numbers) can swing from round to
+    round: on the cone-neck prefab of 2026-12-09 the crossings went 1, then 3, 0, 3, 0, and the cleanup kept the 1
+    because it stopped at the first round that did not help. The round with the fewest crossings is kept."""
+
+    def test_a_worse_round_does_not_end_the_repair(self):
+        from unittest import mock
+        V, F = meshutil.box_local(0.0, 1.0, 0.0, 1.0, 0.0, 1.0)
+        crossings = {0.0: 1, 1.0: 3, 2.0: 0, 3.0: 3}                # by how far the mesh was shifted: one shift per round
+
+        def repair(V, F, height_mm=meshutil.NEEDLE_HEIGHT_MM, line_tol_mm=1e-5):
+            if height_mm != meshutil.SINGLE_PRECISION_STEP_MM:
+                return V, F, 0                                      # the first repair finds no needle
+            return V + 1.0, F, 1
+        with mock.patch.object(meshutil, "repair_collinear_rows", repair), \
+                mock.patch.object(meshutil, "self_intersections", lambda V, F, eps=1e-7: crossings[round(float(V.min()), 6)]):
+            out, _ = meshutil.cleanup(V, F, no_self_intersection=True)
+        self.assertEqual(float(out.min()), 2.0)                     # the round with no crossing, not the first mesh
 
 
 class TestEllipseWindowCut(unittest.TestCase):
@@ -494,6 +535,19 @@ class TestEllipseWindowCut(unittest.TestCase):
         self.assertGreater(seen[True][2], 0.05)                                 # the rule did act on this window
         self.assertEqual(seen[False][0], "fail")
         self.assertLess(seen[False][1] / record, 0.99)
+
+    def test_exit_side_opening_narrows_only_the_windway_half(self):
+        from ocarina_addon import voicing_geo
+        frame = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+        wide = voicing_geo.build(self.v, frame, cut_style="ellipse", cone_widen_mm=6.0)
+        kept = voicing_geo.build(self.v, frame, cut_style="ellipse", cone_widen_mm=6.0, cone_widen_exit_mm=3.0)
+        out = kept.outline
+        n, lab = len(out), out[:, 0] >= out[np.argmax(out[:, 1]), 0]             # the labium half, from the widest points on
+        rw, rk = (np.asarray(s.window[0])[:len(s.window[0]) // n * n].reshape(-1, n, 3) for s in (wide, kept))
+        np.testing.assert_allclose(rk[:, lab], rw[:, lab], atol=1e-9)           # the labium half and the widest points are unchanged
+        self.assertLess(float(np.abs(rk[-1, ~lab, 1]).max()), float(np.abs(rw[-1, ~lab, 1]).max()) - 1.0)   # the windway half is narrower
+        self.assertEqual(kept.info["cone"]["ellipse_width_exit_mm"], self.v.window_width_mm + 6.0)
+        self.assertEqual(wide.info["cone"]["ellipse_width_exit_mm"], wide.info["cone"]["ellipse_width_mm"])
 
     def test_no_preset_uses_an_experimental_setting(self):
         from ocarina_addon import voicing_geo

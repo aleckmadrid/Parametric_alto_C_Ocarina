@@ -1,5 +1,7 @@
 # 03 · Parametric and mathematical findings
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 These are the equations, derived identities and computed results for the 12-hole alto C (A4..F6). Every number in this file is produced by `python kernel/alto_c_study.py` from [`params/alto_c_12hole.toml`](../params/alto_c_12hole.toml). The full output is in [`generated/study-output.md`](generated/study-output.md). If a parameter changes, rerun the script and refresh the tables.
 
 All results are **pre-calibration**: η_w = 0.90, k = 0.80, 27 °C. Treat absolute volumes and diameters as starting values. The ratios, sensitivities and design rules transfer.
@@ -140,11 +142,11 @@ The α = 1.2 curve stays inside the plan's bands (0.2–0.3 low, 0.3–0.4 high)
 
 | # | Hole | Step | Finger (typical) | G mm | **d mm** | Chimney cm³ | Check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | sub1 | A4→B4 | subhole 1 (left) | 1.017 | 2.56 | 0.015 | below 3 mm |
-| 2 | sub2 | B4→C5 | subhole 2 (right) | 0.604 | 1.86 | 0.008 | below 3 mm |
+| 1 | sub1 | A4→B4 | subhole 1 (left) | 1.017 | 2.56 | 0.015 | ok (below 3 mm until 2026-12-06) |
+| 2 | sub2 | B4→C5 | subhole 2 (right) | 0.604 | 1.86 | 0.008 | below 2 mm |
 | 3 | R_pinky | C5→D5 | right pinky | 1.437 | 3.19 | 0.024 | ok |
 | 4 | R_ring | D5→E5 | right ring | 1.809 | 3.71 | 0.032 | ok |
-| 5 | R_middle | E5→F5 | right middle | 1.073 | 2.64 | 0.016 | below 3 mm |
+| 5 | R_middle | E5→F5 | right middle | 1.073 | 2.64 | 0.016 | ok (below 3 mm until 2026-12-06) |
 | 6 | R_index | F5→G5 | right index | 2.553 | 4.68 | 0.052 | ok |
 | 7 | L_ring | G5→A5 | left ring | 3.208 | 5.50 | 0.071 | ok |
 | 8 | L_middle | A5→B5 | left middle | 4.029 | 6.48 | 0.099 | ok |
@@ -179,6 +181,8 @@ V0 and every G_i scale linearly with η_w. An uncalibrated 10 % error in η_w is
 **Update 2026-11-17** (amendment A15): the realistic band is **0.85–0.95**, from three real instruments (ECAN3 V0N3 0.86, Eclipse 0.89, Miracle about 0.9). The 0.5–0.8 rows rested mainly on the LES study, which turned out to be a weak data point ([01 §5](01-source-review.md#5-second-source-review-2026-11-17-heuer-chart-re-read-les-paper-read-in-full)). The table is kept as the full sweep that `kernel/alto_c_study.py` reproduces. Inside the band, V0 is about 58–65 cm³ for this baseline.
 
 ### 6.2 Chimney height and the subhole problem
+
+> **2026-12-06 (owner):** the print floor is 2.0 mm for every hole (a 2 mm subhole prints correctly on a 0.4 mm nozzle). The kernel adds an inward tube only to a bore sized under 2.0 mm, or to one that proves unreliable in print. The 3.0 mm targets below are the rule until that day; this section's 3 mm chimney baseline still puts sub2 under the floor, but the generated bodies, with their thicker walls and larger volumes, do not (2.15 mm at 65 cm³).
 
 | Chimney mm | sub1 | sub2 | R_index | L_thumb | R_thumb | L_pinky | Core cm³ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -304,7 +308,7 @@ These are the actionable results. Each one becomes a solver constraint, an add-o
 | R3 | Windway exit height = a whole number of layers. Default **1.20 mm**. | §3 |
 | R4 | The window throat is neck, excluded from V0. Chimneys of open holes are neck; chimneys of closed holes are cavity. | §1 |
 | R5 | Always size with the chimney-volume fixed point. Ignoring it costs up to 12.5 cents at F6. | §5 |
-| R6 | Hole floor: 3.0 mm for finger holes. Bring subholes to 3.0 mm with inward bosses (sub1 4.5 mm, sub2 9.3 mm chimney), or validate 1.9–2.6 mm subholes on a coupon. | §6.2 |
+| R6 | Hole floor: 3.0 mm for finger holes. Bring subholes to 3.0 mm with inward bosses (sub1 4.5 mm, sub2 9.3 mm chimney), or validate 1.9–2.6 mm subholes on a coupon. **Update 2026-12-06 (owner):** 2.0 mm for every hole; an inward tube only under it. | §6.2 |
 | R7 | Print sub1, sub2, R_pinky and R_ring 0.2–0.3 mm undersize and ream to pitch. | §7 |
 | R8 | Repeatability budget: volume plus window scatter ≤ 0.9 % combined. Otherwise add a volume-trim plug (±1 cm³ ≈ ∓14 cents). | §7 |
 | R9 | Chamber shape: L_int ≤ 75 mm (≈ 2.2:1.5:1) for Phase 3. A longer chamber needs Tier 2 FEM, and L_int must never exceed 95 mm at 61 cm³. **Decided 2026-11-15 (doc 02 A12, [06 §3.10](06-ergonomics-challenge.md#310-chamber-length-and-the-cavity-mode-gap-g1)):** for the generated test bodies the verdict no longer comes from the length. It comes from the computed first mode of the capped air mesh: ok at 1.3 × F6 or more, `needs_fem` from 1.0 to 1.3 × F6, fail below 1.0 × F6. c/(2L) stays as a reported estimate. *Superseded proposal:* hard stop at 124 mm, FEM or measurement beyond 75 mm. | §8, [05 §5](05-ergonomics.md#5-the-body-shape-where-ergonomics-and-acoustics-pull-apart) |
@@ -314,4 +318,4 @@ These are the actionable results. Each one becomes a solver constraint, an add-o
 | R13 | Use 64-segment cutters, or compensate the radius (32-gon: −0.64 % area). | §2 (build plan) |
 | R14 | Design at 27 °C internal air. Log room temperature, which carries about 0.9 cents/°C. | §9 |
 | R15 | Hand layout: each hand's holes follow the fingertip arch (pitch 14–20 mm, ring and middle +1 to +7 mm off the pinky–index line toward the fingertips), with at least 12 mm of rest space at the bulb and 20 mm at the tail. Soft checks: they warn, never fail. Fix the layout before calibration prints. | [05 §2–3](05-ergonomics.md#3-soft-rules-proposed) |
-| R16 | A subhole sits a forward slide from its parent, along the normal of that hand's pinky → index line, on the side its fingertips point to: left subhole toward the player, right subhole toward the far side, 7–11 mm from the parent and within 20° of the normal. Defaults, decided 2026-11-15: left subhole 9.5 mm from L ring, right subhole 7.5 mm from R middle. Since 2026-11-18 the left subhole slides 10 mm (owner decision 1 of that day; the edge gap then holds with the round-2 diameters too). *Superseded:* 5–16 mm "along that hand's fingertips". | [06 §3.2 and §5](06-ergonomics-challenge.md#32-subholes-straight-forward-of-the-parent-710-mm), [05 §2](05-ergonomics.md#2-what-well-played-instruments-share) |
+| R16 | A subhole sits a forward slide from its parent, along the normal of that hand's pinky → index line, on the side its fingertips point to: left subhole toward the player, right subhole toward the far side, 7–11 mm from the parent and within 20° of the normal. Defaults, decided 2026-11-15: left subhole 9.5 mm from L ring, right subhole 7.5 mm from R middle. Since 2026-11-18 the left subhole slides 10 mm (owner decision 1 of that day; the edge gap then holds with the round-2 diameters too). Since 2026-12-09 it slides 11 mm from L middle on the P presets (decision 29 a: after the left-hand rename the hole beside it is the larger B5 hole). *Superseded:* 5–16 mm "along that hand's fingertips". | [06 §3.2 and §5](06-ergonomics-challenge.md#32-subholes-straight-forward-of-the-parent-710-mm), [05 §2](05-ergonomics.md#2-what-well-played-instruments-share) |

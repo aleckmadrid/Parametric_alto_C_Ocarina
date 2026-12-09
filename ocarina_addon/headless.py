@@ -2,10 +2,8 @@
 
     blender -b --factory-startup --python ocarina_addon/headless.py -- cavity --preset P0 --volume 78.11 --out out/P0.stl
     blender -b --factory-startup --python ocarina_addon/headless.py -- body --preset P1 --v0 80 --out out/P1-80
-    blender -b --factory-startup --python ocarina_addon/headless.py -- body --preset P0 --v0 95 --window-wall 3 --out out/P0-95-w3
     blender -b --factory-startup --python ocarina_addon/headless.py -- body --preset P4-bowl --v0 80 --calibration calibration/synthetic-fitted-constants.toml --out out/P4-bowl-80-cal
 
-    blender -b --factory-startup --python ocarina_addon/headless.py -- stage1
     blender -b --factory-startup --python ocarina_addon/headless.py -- stage2
     blender -b --factory-startup --python ocarina_addon/headless.py -- stage3 --calibration calibration/synthetic-fitted-constants.toml
 
@@ -13,7 +11,6 @@
     body     a full test body (cavity, wall, voicing, holes): STL of the body, STL of the air domain,
              the check results as JSON, and a blank measurement template. Add --renders for the review pictures and
              --blend to save the scene; --calibration sizes it from a fitted-constants file (holes "fitted").
-    stage1   the voicing stubs of docs/04 (V-a, V-b, V-d and the optional V-a0, V-a35)
     stage2   the round-1 bodies (P0 at 65, 80, 95 cm3; P1, P2, P4 at 80 cm3; P0-80-b and P0-80-c)
     stage3   the round-2 bodies, sized from a fitted-constants file, and P0 at 88 cm3 (the prediction body)
 
@@ -24,8 +21,8 @@ when one fails. The exit code is 1 only when a body has an unexpected failure; e
 warnings are listed in the report and leave the exit code at 0.
 
 Where a stage writes (all can be changed with --out, --reports, --renders-dir):
-    stage1, stage2   STL files and templates   addon_out/stage1/<id>/, addon_out/stage2/<id>/   (not in git)
-                     reports                   addon_checks/stage1.md, addon_checks/stage2.md, addon_checks/<id>.md
+    stage2           STL files and templates   addon_out/stage2/<id>/   (not in git)
+                     reports                   addon_checks/stage2.md, addon_checks/<id>.md
                      pictures                  addon_renders/<id>/
     stage3           everything                addon_out/stage3-<calibration file name>/        (not in git)
                      stage report              addon_checks/stage3-<calibration file name>.md
@@ -57,8 +54,8 @@ def main(argv) -> int:
     b.add_argument("--v0", type=float, default=80.0, help="capped air volume V0 in cm3 (the acoustic target)")
     b.add_argument("--rating", default=None, choices=["soft", "medium", "loud"],
                    help="voice rating (default: the preset's own, e.g. soft for P4-bowl; else the rules' medium)")
-    b.add_argument("--window-wall", type=float, default=None, choices=[3.0, 4.0],
-                   help="wall at the window in mm: 4.0 (default) or 3.0 (narrower window at the same V0)")
+    b.add_argument("--window-wall", type=float, default=None, choices=[4.0],
+                   help="wall at the window in mm: 4.0, the only one of [voicing_rules] window_wall_options_mm")
     b.add_argument("--out", required=True, help="folder for the STL files and the check results")
     b.add_argument("--renders", action="store_true", help="also write the review pictures")
     b.add_argument("--blend", action="store_true", help="also save a .blend file with the procedural cavity")
@@ -69,7 +66,7 @@ def main(argv) -> int:
     b.add_argument("--specimen", action="store_true",
                    help="a specimen to print and measure: checks on the STL read back, the report, the annotated inspection, "
                         "the blank measurement template, the specimen record and PRINT-AND-MEASURE.md")
-    for name, text in (("stage1", "build the Stage 1 voicing stubs"), ("stage2", "build the Stage 2 round-1 bodies"),
+    for name, text in (("stage2", "build the Stage 2 round-1 bodies"),
                        ("stage3", "build the Stage 3 round-2 bodies from a fitted-constants file")):
         s = sub.add_parser(name, help=text)
         s.add_argument("--out", help="folder for the STL files and measurement templates")
@@ -108,7 +105,9 @@ def main(argv) -> int:
     if body.kind == "body":                 # the blank template names the voicing and the holes that were built
         from ocarina_addon import presets
         t = k.measurements.template_from_sizing(body.sizing, body.body_id, shape=body.preset_id, key="fitted" if cal else "print",
-                                                context=presets.calibration_context(presets.get_preset(args.preset)))
+                                                # the built body's context (2026-12-09): the preset's own is unscaled, and on a proportional
+                                                # preset fitted position factors would never match the body
+                                                context=body.info.get("calibration_context") or presets.calibration_context(presets.get_preset(args.preset)))
         k.measurements.write_measurement_file(pathlib.Path(args.out) / f"{body.body_id}_measurement.toml", t, blank=True)
     bad = [c for c in body.checks if c["status"] == "fail" and not c.get("expected")]
     return 1 if (bad and args.strict) else 0
@@ -129,8 +128,7 @@ def run_stage(args) -> int:
     out = pathlib.Path(args.out) if args.out else ROOT / "addon_out" / args.command
     reports = pathlib.Path(args.reports) if args.reports else ROOT / "addon_checks"
     renders_dir = pathlib.Path(args.renders_dir) if args.renders_dir else ROOT / "addon_renders"
-    run = stages.run_stage1 if args.command == "stage1" else stages.run_stage2
-    stage = run(out, report_path=reports / f"{args.command}.md", body_report_dir=reports, render_root=renders_dir,
+    stage = stages.run_stage2(out, report_path=reports / f"{args.command}.md", body_report_dir=reports, render_root=renders_dir,
                 renders=not args.no_renders, **common)
     return stage.exit_code
 

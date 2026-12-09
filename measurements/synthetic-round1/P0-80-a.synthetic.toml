@@ -37,78 +37,78 @@ d_measured_mm = 3.2
 [[hole]]
 name = "sub2"
 opens = "C5"
-chimney_mm = 7.0  # wall + inward tube
-d_design_mm = 3.057454  # drawn in CAD
-d_measured_mm = 2.95
+chimney_mm = 4.0  # wall + inward tube
+d_design_mm = 2.429937  # drawn in CAD
+d_measured_mm = 2.3000000000000003
 
 [[hole]]
 name = "R_pinky"
 opens = "D5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 4.16084  # drawn in CAD
+d_design_mm = 4.161945  # drawn in CAD
 d_measured_mm = 4.05
 
 [[hole]]
 name = "R_ring"
 opens = "E5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 4.834637  # drawn in CAD
+d_design_mm = 4.835952  # drawn in CAD
 d_measured_mm = 4.7
 
 [[hole]]
 name = "R_middle"
 opens = "F5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 3.451799  # drawn in CAD
+d_design_mm = 3.452688  # drawn in CAD
 d_measured_mm = 3.35
 
 [[hole]]
 name = "R_index"
 opens = "G5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 6.094131  # drawn in CAD
-d_measured_mm = 5.95
+d_design_mm = 6.095851  # drawn in CAD
+d_measured_mm = 6.0
 
 [[hole]]
 name = "L_ring"
 opens = "A5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 7.141104  # drawn in CAD
+d_design_mm = 7.143172  # drawn in CAD
 d_measured_mm = 7.0
 
 [[hole]]
 name = "L_middle"
 opens = "B5"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 8.394913  # drawn in CAD
-d_measured_mm = 8.25
+d_design_mm = 8.397405  # drawn in CAD
+d_measured_mm = 8.3
 
 [[hole]]
 name = "L_index"
 opens = "C6"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 5.804632  # drawn in CAD
+d_design_mm = 5.806251  # drawn in CAD
 d_measured_mm = 5.7
 
 [[hole]]
 name = "L_thumb"
 opens = "D6"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 10.757596  # drawn in CAD
+d_design_mm = 10.760901  # drawn in CAD
 d_measured_mm = 10.65
 
 [[hole]]
 name = "R_thumb"
 opens = "E6"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 12.714644  # drawn in CAD
+d_design_mm = 12.718625  # drawn in CAD
 d_measured_mm = 12.600000000000001
 
 [[hole]]
 name = "L_pinky"
 opens = "F6"
 chimney_mm = 4.0  # wall + inward tube
-d_design_mm = 8.562812  # drawn in CAD
+d_design_mm = 8.565327  # drawn in CAD
 d_measured_mm = 8.450000000000001
 
 # Notes in fingering order, A4 (all closed) to F6 (all open). Three takes each.
@@ -132,65 +132,65 @@ p_pa = [173.0, 175.3, 173.7]
 [[note]]
 name = "C5"
 target_hz = 523.2511306011972
-hz = [508.4, 508.5, 509.3]
+hz = [507.6, 507.7, 508.4]
 p_pa = [184.7, 187.8, 186.5]
 
 [[note]]
 name = "D5"
 target_hz = 587.3295358348151
-hz = [554.6, 554.9, 554.6]
+hz = [553.8, 554.1, 553.9]
 p_pa = [209.8, 218.0, 214.6]
 
 [[note]]
 name = "E5"
 target_hz = 659.2551138257398
-hz = [613.5, 611.4, 612.5]
+hz = [612.8, 610.7, 611.8]
 p_pa = [224.9, 245.5, 245.4]
 
 [[note]]
 name = "F5"
 target_hz = 698.4564628660078
-hz = [645.5, 646.0, 647.6]
+hz = [644.8, 645.4, 647.0]
 p_pa = [266.3, 257.1, 263.9]
 
 [[note]]
 name = "G5"
 target_hz = 783.9908719634985
-hz = [724.7, 725.0, 722.9]
+hz = [724.1, 724.4, 722.3]
 p_pa = [299.1, 299.4, 295.6]
 
 [[note]]
 name = "A5"
 target_hz = 880.0
-hz = [817.1, 816.1, 817.0]
+hz = [812.5, 811.5, 812.3]
 p_pa = [332.5, 354.5, 360.0]
 
 [[note]]
 name = "B5"
 target_hz = 987.7666025122483
-hz = [911.1, 912.5, 914.0]
+hz = [911.5, 912.9, 914.4]
 p_pa = [391.7, 403.3, 364.0]
 
 [[note]]
 name = "C6"
 target_hz = 1046.5022612023945
-hz = [971.8, 971.3, 970.7]
+hz = [974.2, 973.7, 973.2]
 p_pa = [405.8, 405.3, 439.5]
 
 [[note]]
 name = "D6"
 target_hz = 1174.6590716696303
-hz = [1080.0, 1081.2, 1080.1]
+hz = [1082.2, 1083.4, 1082.3]
 p_pa = [490.1, 489.4, 509.8]
 
 [[note]]
 name = "E6"
 target_hz = 1318.5102276514797
-hz = [1216.6, 1219.0, 1216.4]
+hz = [1218.6, 1221.0, 1218.4]
 p_pa = [554.9, 540.6, 555.4]
 
 [[note]]
 name = "F6"
 target_hz = 1396.9129257320155
-hz = [1294.0, 1294.1, 1291.5]
+hz = [1293.2, 1293.3, 1290.7]
 p_pa = [612.7, 611.5, 572.8]

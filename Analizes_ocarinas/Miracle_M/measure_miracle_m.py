@@ -82,7 +82,7 @@ def main():
     Hpx = ((bt[3] - bt[2]) + (bb[3] - bb[2])) / 2
     s_len, s_h = LENGTH_MM / Lpx, HEIGHT_MM / Hpx
     s = (s_len + s_h) / 2
-    print(f"top bbox {bt}, back bbox {bb}")
+    print(f"top bbox {tuple(map(int, bt))}, back bbox {tuple(map(int, bb))}")
     print(f"scale from length {s_len:.4f} mm/px, from height {s_h:.4f} mm/px -> using {s:.4f} "
           f"(spread {100*(s_len-s_h)/s:.1f} %)")
 
@@ -171,17 +171,23 @@ def top_diams(rows):
     return {r[0]: r[5] for r in rows}
 
 
-# opening order A4 -> F6 for the "bulb = left hand" reading (T = top-face index, see printout)
-ORDER_LEFT_BULB = ["T4", "T6", "T9", "T8", "T7", "T5", "T0", "T1", "T2", "T3", "Bc", "Bb"]
-FINGER = ["sub 1", "sub 2", "R pinky", "R ring", "R middle", "R index",
-          "L pinky", "L ring", "L middle", "L index", "thumb (centre)", "thumb (bulb)"]
+# opening order A4 -> F6 for the "bulb = left hand" reading (T = top-face index, see printout).
+# 2026-12-09 (owner): the Miracle uses the Japanese-style (also called Korean-style) 12-hole fingering. Both
+# subholes are on the right hand: the one by R index (T4) opens B4, the one by R middle (T6) C5. Above G5 it is the
+# Asian order: L ring, L middle, L index, left thumb (bulb, Bb) D6, right thumb (centre, Bc) E6, L pinky last (F6).
+# Left-hand names are by place (bulb end to centre: index, middle, ring, pinky); before 2026-12-09 they were reversed.
+# Until 2026-12-09 the guess was ... T0, T1, T2, T3, Bc, Bb (A5 at the bulb end, the thumbs last).
+ORDER_LEFT_BULB = ["T4", "T6", "T9", "T8", "T7", "T5", "T2", "T1", "T0", "Bb", "Bc", "T3"]
+FINGER = ["sub (R index)", "sub (R middle)", "R pinky", "R ring", "R middle", "R index",
+          "L ring", "L middle", "L index", "L thumb (bulb)", "R thumb (centre)", "L pinky"]
 
 
 def fit(rows, thumb_center, thumb_bulb):
     d = top_diams(rows)
     maps = {
-        "bulb = left hand": [d[4], d[6], d[9], d[8], d[7], d[5], d[0], d[1], d[2], d[3], thumb_center, thumb_bulb],
-        "bulb = left hand, thumbs swapped": [d[4], d[6], d[9], d[8], d[7], d[5], d[0], d[1], d[2], d[3], thumb_bulb, thumb_center],
+        "Japanese chart (owner 2026-12-09)": [d[4], d[6], d[9], d[8], d[7], d[5], d[2], d[1], d[0], thumb_bulb, thumb_center, d[3]],
+        "old guess (until 2026-12-09)": [d[4], d[6], d[9], d[8], d[7], d[5], d[0], d[1], d[2], d[3], thumb_center, thumb_bulb],
+        "old guess, thumbs swapped": [d[4], d[6], d[9], d[8], d[7], d[5], d[0], d[1], d[2], d[3], thumb_bulb, thumb_center],
         "bulb = right hand": [d[4], d[6], d[0], d[1], d[2], d[5], d[9], d[8], d[7], d[3], thumb_bulb, thumb_center],
     }
     print("\n## Helmholtz back-fit (k = 0.80, 27 C)")
@@ -191,9 +197,9 @@ def fit(rows, thumb_center, thumb_bulb):
             rms = math.sqrt(sum(r * r for r in res) / len(res))
             print(f"{name:34s} t {t} mm: V0 {V0*1e6:5.1f} cm3  Gw_eff {Gw*1e3:5.2f} mm  "
                   f"rms {rms:5.1f} c  max {max(res, key=abs):+6.1f} c")
-    best = maps["bulb = left hand"]
+    best = maps["Japanese chart (owner 2026-12-09)"]
     V0, Gw, res, G = fit_design(best, 3.0)
-    print("\nper note, bulb = left hand, t = 3.0 mm:")
+    print("\nper note, Japanese chart, t = 3.0 mm:")
     for j, n in enumerate(NOTES):
         hole = "-" if j == 0 else f"d {best[j-1]:4.2f} G {G[j-1]*1e3:5.3f}"
         print(f"  {n:3s} {res[j]:+6.1f} c   opened hole: {hole}")

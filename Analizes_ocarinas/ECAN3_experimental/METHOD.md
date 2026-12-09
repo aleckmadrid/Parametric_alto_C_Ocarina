@@ -1,5 +1,7 @@
 # ECAN3 analysis: method and validation
 
+**Correction, 2026-12-09.** The left-hand hole names were back to front: bulb end to centre the fingers are index, middle, ring, pinky. `config/models.toml` now names the holes by place and uses the Taiwanese order (subholes, right hand from the pinky, then L_ring A5, L_middle B5, L_index C6, L_thumb D6, R_thumb E6, L_pinky F6); for the 10-hole V0N3 the same order without the subholes is assumed. The "Fingering assumption" in §5 below is the old order and is superseded; the method itself is unchanged.
+
 This page explains how the numbers in [ECAN3_experimental.md](ECAN3_experimental.md) are produced and how far they can be trusted. The tools are separate from the main kernel/add-on on purpose: they are research tooling for testing chamber-shape ideas (open question Q6 in [docs/02](../../docs/02-unified-plan.md)) before anything moves into the parametric design.
 
 ## 1. Toolchain
@@ -58,6 +60,8 @@ Higher eigenvalues are the cavity (standing-wave) modes, used for the lumped-mod
 - the half-space spreading conductance S = 2π R_eff of that region is removed: 1/G_net = 1/G − 1/S.
 
 **Fitting.** The window conductance is always fitted so the all-closed note is exact; the window geometry of these printed voicings is not reliable enough to predict it. The end-correction coefficient k is then fitted per model (and separately for each acoustic model) to minimise the RMS cents of the whole scale. With the window fitted and k fitted, the only remaining freedom is the geometry, so the residual pattern is what each model fails to explain.
+
+Added 2026-12-06: `tools/measure_walls.py` measures each free wall as a sheet (thickness, size, attached and free edge, the air on each side, the holes on each side) and writes `output/<model>/free_walls.json`. The table is in [docs/14](../../docs/14-chamber-experiments.md#wall-dimensions).
 
 ## 4. Validation (`tools/test_cellnet.py`, all passing)
 

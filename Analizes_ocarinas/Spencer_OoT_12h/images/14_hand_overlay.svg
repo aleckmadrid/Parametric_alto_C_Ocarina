@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="480" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="white"/>
+<polygon points="46.6,178.5 55.4,166.6 64.1,159.5 72.9,153.4 81.7,148.1 90.4,143.9 99.2,142.1 108.0,139.2 116.7,138.0 125.5,135.9 134.3,135.0 143.0,134.1 151.8,133.2 160.6,132.4 169.3,131.6 178.1,130.3 186.9,129.8 195.6,129.4 204.4,129.2 213.2,129.3 221.9,129.5 230.7,129.8 239.5,130.3 248.2,130.8 257.0,131.4 265.8,132.1 274.5,133.0 283.3,134.0 292.1,135.2 309.6,136.5 318.4,138.0 327.1,139.5 335.9,141.2 344.7,142.9 353.4,144.7 362.2,146.6 371.0,148.6 379.7,150.6 388.5,152.6 397.3,154.6 406.0,156.7 414.8,158.7 423.6,160.8 432.3,165.0 441.1,167.1 449.9,169.2 458.6,171.3 467.4,173.3 476.2,175.4 484.9,179.6 493.7,181.6 502.5,185.4 511.2,187.3 520.0,190.8 528.8,194.0 537.5,196.9 546.3,199.5 555.1,203.0 563.8,210.0 563.8,210.0 555.1,216.9 546.3,220.4 537.5,223.1 528.8,226.0 520.0,229.1 511.2,232.6 502.5,234.5 493.7,238.4 484.9,240.4 476.2,244.5 467.4,246.6 458.6,248.7 449.9,250.8 441.1,252.9 432.3,255.0 423.6,259.1 414.8,261.2 406.0,263.3 397.3,265.3 388.5,267.3 379.7,269.4 371.0,271.4 362.2,273.3 353.4,275.2 344.7,277.0 335.9,278.8 327.1,280.4 318.4,282.0 309.6,283.4 292.1,284.7 283.3,285.9 274.5,286.9 265.8,287.8 257.0,288.6 248.2,289.2 239.5,289.7 230.7,290.1 221.9,290.5 213.2,290.7 204.4,290.8 195.6,290.6 186.9,290.2 178.1,289.7 169.3,288.4 160.6,287.6 151.8,286.8 143.0,285.9 134.3,285.1 125.5,284.1 116.7,282.1 108.0,280.9 99.2,278.0 90.4,276.2 81.7,272.0 72.9,266.8 64.1,260.6 55.4,253.6 46.6,241.7" fill="#f2f2f2" stroke="#888"/>
+<polygon points="30.0,223.0 85.0,282.4 140.1,303.1 195.1,320.4 250.2,320.1 305.2,310.4 360.3,299.7 415.3,286.7 470.4,267.0 525.4,242.0 580.4,215.3 580.4,206.7 525.4,178.6 470.4,160.0 415.3,146.3 360.3,141.3 305.2,128.6 250.2,131.9 195.1,129.9 140.1,133.9 85.0,150.0 30.0,202.0" fill="none" stroke="#c0392b" stroke-dasharray="6 4"/>
+<line x1="120.6" y1="218.6" x2="310.7" y2="146.3" stroke="#7f8c8d" stroke-width="1"/>
+<line x1="315.4" y1="274.0" x2="510.1" y2="219.3" stroke="#7f8c8d" stroke-width="1"/>
+<circle cx="199.7" cy="246.9" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="369.1" cy="201.6" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="510.1" cy="219.3" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="444.5" cy="218.9" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="376.3" cy="234.0" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="315.4" cy="274.0" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="255.4" cy="186.7" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="188.0" cy="208.9" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="120.6" cy="218.6" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<circle cx="310.7" cy="146.3" r="5" fill="none" fill-opacity="0.6" stroke="#7f8c8d" stroke-width="1.5"/>
+<line x1="120.7" y1="218.4" x2="310.9" y2="146.2" stroke="#1f6fb2" stroke-width="1"/>
+<line x1="315.5" y1="274.0" x2="510.1" y2="219.3" stroke="#1f6fb2" stroke-width="1"/>
+<circle cx="199.9" cy="246.7" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="369.1" cy="201.7" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="510.1" cy="219.3" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="444.5" cy="219.0" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="376.4" cy="234.1" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="315.5" cy="274.0" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="255.6" cy="186.5" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="188.1" cy="208.7" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="120.7" cy="218.4" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<circle cx="310.9" cy="146.2" r="5" fill="#1f6fb2" fill-opacity="0.6" stroke="#1f6fb2" stroke-width="1.5"/>
+<line x1="127.4" y1="202.7" x2="304.2" y2="135.6" stroke="#c0392b" stroke-width="1"/>
+<line x1="322.6" y1="278.4" x2="503.0" y2="227.7" stroke="#c0392b" stroke-width="1"/>
+<circle cx="127.4" cy="202.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="193.5" cy="199.3" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="259.2" cy="183.0" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="304.2" cy="135.6" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="322.6" cy="278.4" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="384.3" cy="240.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="441.7" cy="226.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="503.0" cy="227.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="196.1" cy="233.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<circle cx="382.3" cy="215.7" r="7" fill="none" fill-opacity="0.6" stroke="#c0392b" stroke-width="1.5"/>
+<text x="136.4" y="194.7" fill="#c0392b">L_index</text>
+<text x="202.5" y="191.3" fill="#c0392b">L_middle</text>
+<text x="268.2" y="175.0" fill="#c0392b">L_ring</text>
+<text x="313.2" y="127.6" fill="#c0392b">L_pinky</text>
+<text x="331.6" y="270.4" fill="#c0392b">R_index</text>
+<text x="393.3" y="232.7" fill="#c0392b">R_middle</text>
+<text x="450.7" y="218.7" fill="#c0392b">R_ring</text>
+<text x="512.0" y="219.7" fill="#c0392b">R_pinky</text>
+<text x="205.1" y="225.7" fill="#c0392b">sub1</text>
+<text x="391.3" y="207.7" fill="#c0392b">sub2</text>
+<text x="30.0" y="360">Plan view of the finger deck, bulb end left, the player at the bottom.</text>
+<text x="30.0" y="378">Grey: our chamber at 75 cm³ (outside 137.6 mm; the walls are 3 to 6 mm outside it).</text>
+<text x="30.0" y="396">Dashed red: the Spencer outline (photo 03, apparent) scaled x 0.834. Red rings: Spencer holes.</text>
+<text x="30.0" y="414">Grey rings: ours now. Blue: ours with each hand shifted and turned onto the Spencer hand line.</text>
+<text x="30.0" y="432">Turn L +3.4°, R -0.7° (in the template). Shift along / across at 75 cm³ (+ toward the tail / toward the player):</text>
+<text x="30.0" y="450">L +3.3 / -2.6 mm, R -1.1 / +3.6 mm. Reached the sideways limit (0.6 of the half section): L, R.</text>
+</svg>

@@ -88,7 +88,7 @@ def write_checklist(body, folder):
         "- Orientation, layer height and nozzle: not specified in docs/04. Write down what was used, in `comment` of the measurement file.",
         "- The first print of a layout freezes the hole positions for the later rounds (docs/04 D10).", "",
         "## What you need", "",
-        "- A tuner app or a recording, a water manometer (clear tubing, a ruler, a tee into a mouthpiece tube), a scale reading to 0.1 g, "
+        "- A tuner app or a recording, a manometer (the digital gauge through the pressure cap, prompts/print_handover_cap.md, since 2026-12-09; or a water column: clear tubing, a ruler, a tee into a mouthpiece tube), a scale reading to 0.1 g, "
         "drill-bit shanks as hole gauges, a thermometer, tape.", "",
         "## Measure", "",
         "1. Hole diameters: the largest drill shank that enters each hole (`d_measured_mm`).",

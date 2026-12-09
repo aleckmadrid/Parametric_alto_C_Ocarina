@@ -61,7 +61,7 @@ def build_checked_body(preset, v0_cm3: float, out_dir: str, *, params=None, rend
     V, F = export.read_stl(body.files["stl"])
     file_report = meshutil.manifold_report(V, F)
     from . import presets
-    P_body = presets.params_for(presets.get_preset(preset) if isinstance(preset, str) else preset, P)
+    P_body = presets.params_for(presets.at_volume(presets.get_preset(preset) if isinstance(preset, str) else preset, v0_cm3), P)
     checks_geo.run_all(body, P_body, V, F, cavity_mode_step=cavity_mode_step)
     path = pathlib.Path(body.files["stl"]).resolve()
     try:

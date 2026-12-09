@@ -26,11 +26,11 @@ The player-side row near the neck (s 0.3–0.45) includes the band skirt.
 
 | Hole | s, photo 03 (split) | s, photo 06 (single hand) | s, photo 05 (single hand) | X mm (03) | Y mm (03, apparent) |
 |---|---|---|---|---|---|
-| L_pinky | 0.177 | 0.092 | 0.249 | 29.2 | -2.2 |
-| L_ring | 0.297 | 0.191 | 0.402 | 49.0 | -3.2 |
+| L_index | 0.177 | 0.092 | 0.249 | 29.2 | -2.2 |
+| L_middle | 0.297 | 0.191 | 0.402 | 49.0 | -3.2 |
 | sub_L | 0.302 | – | – | 49.8 | 7.1 |
-| L_middle | 0.416 | 0.297 | 0.528 | 68.7 | -8.1 |
-| L_index | 0.498 | 0.400 | 0.602 | 82.2 | -22.3 |
+| L_ring | 0.416 | 0.297 | 0.528 | 68.7 | -8.1 |
+| L_pinky | 0.498 | 0.400 | 0.602 | 82.2 | -22.3 |
 | R_index | 0.531 | 0.441 | 0.620 | 87.7 | 20.5 |
 | sub_Ri | – | 0.418 | 0.630 | – | – |
 | R_middle | 0.644 | 0.539 | 0.738 | 106.2 | 9.2 |
@@ -47,11 +47,11 @@ Long axis of the unglazed opening (rim and bore), mm. Photo 03 uses the 165 mm s
 
 | Hole | Photo 03 | Photo 06 | Photo 05 | Mean | Mean / body length |
 |---|---|---|---|---|---|
-| L_pinky | – | 7.4 | 8.9 | **8.2** | 0.0496 |
-| L_ring | 9.7 | 9.5 | 10.2 | **9.8** | 0.0593 |
+| L_index | – | 7.4 | 8.9 | **8.2** | 0.0496 |
+| L_middle | 9.7 | 9.5 | 10.2 | **9.8** | 0.0593 |
 | sub_L | 4.1 | – | – | **4.1** | 0.0248 |
-| L_middle | 7.8 | 9.1 | 9.1 | **8.7** | 0.0526 |
-| L_index | 8.0 | 9.3 | – | **8.6** | 0.0524 |
+| L_ring | 7.8 | 9.1 | 9.1 | **8.7** | 0.0526 |
+| L_pinky | 8.0 | 9.3 | – | **8.6** | 0.0524 |
 | R_index | 8.0 | 8.3 | 11.3 | **9.2** | 0.0556 |
 | sub_Ri | – | 3.9 | 7.6 | **5.7** | 0.0348 |
 | R_middle | 5.4 | 5.4 | 6.7 | **5.8** | 0.0354 |
@@ -66,12 +66,12 @@ Long axis of the unglazed opening (rim and bore), mm. Photo 03 uses the 165 mm s
 |---|---|
 | Angle between the hand lines | 5.0° |
 | Right line nearer the player by | 42.4 mm (apparent) |
-| Pinky to pinky | 112.9 mm |
-| L pitches P→R→M→I | 19.8 / 20.3 / 19.6 |
+| L index to R pinky (end holes) | 112.9 mm |
+| L pitches I→M→R→P (bulb end first) | 19.8 / 20.3 / 19.6 |
 | R pitches P→R→M→I | 18.4 / 17.7 / 21.8 |
 | L span / R span | 56.6 / 56.3 mm |
-| Index holes: across / along | 42.4 / -8.2 mm |
-| sub_L | from L_ring, 10.3 mm, -16° off the hand line's normal |
+| L pinky to R index: across / along | 42.4 / -8.2 mm |
+| sub_L | from L_middle, 10.3 mm, -16° off the hand line's normal |
 | sub_R | from R_middle, 7.5 mm, -11° off the hand line's normal |
 
 ## 5. Mouthpiece against the holes (photo 03)
@@ -80,10 +80,10 @@ Distance along the hand axis from each hole centre to the mouthpiece neck root (
 
 | From | mm | in mean finger pitches (19.6 mm) |
 |---|---|---|
-| L_pinky | +18.3 | +0.93 |
-| L_ring | -0.9 | -0.04 |
-| L_middle | -21.1 | -1.08 |
-| L_index | -38.3 | -1.96 |
+| L_index | +18.3 | +0.93 |
+| L_middle | -0.9 | -0.04 |
+| L_ring | -21.1 | -1.08 |
+| L_pinky | -38.3 | -1.96 |
 | R_index | -30.2 | -1.54 |
 
 ## 6. Thumb face (photo 04, strongly oblique: rough)

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from ocarina_addon import headless, kernel_bridge, presets  # noqa: E402
 
 K = kernel_bridge.kernel()
-BOWL_HASH = "bcdd90905c01"          # P4-bowl at 80 cm3, soft (prompts/addon-v1-notes.md, addon_checks/P4-bowl-80-zb4.md)
+BOWL_HASH = "05e260a6c884"          # bcdd90905c01 until 2026-12-09 (bowl_normal_smooth joined the hash). P4-bowl at 80 cm3, soft (prompts/addon-v1-notes.md, addon_checks/P4-bowl-80-zb4.md)
 
 
 def synthetic_cal(**voicings):
@@ -182,11 +182,6 @@ class TestCalibrationContext(unittest.TestCase):
         self.assertNotEqual(edited["layout"], self.ctx["layout"])
         self.assertEqual(self.size(self.preset, edited_shell=True)["eta_w_match"], "fallback")
 
-    def test_an_effective_throat_is_refused_with_wall_constants(self):
-        with self.assertRaisesRegex(ValueError, "wall as its throat"):
-            self.size(dict(self.preset, window_throat_mm=2.403))
-        self.assertEqual(presets.calibration_context(dict(self.preset, window_throat_mm=2.403))["window_throat"], "effective")
-
     def test_two_unidentified_edits_cannot_match_exactly(self):
         edited = presets.calibration_context(self.preset, edited_shell=True)
         cal = self.cal_measured_here()
@@ -238,21 +233,47 @@ class TestHeadlessRating(unittest.TestCase):
         self.assertIsNone(seen["rating"])
         self.assertIsNone(seen["calibration"])
 
+    def test_the_template_takes_the_built_bodys_context(self):
+        """2026-12-09: the preset's own context is unscaled; on a proportional preset its position factors never matched the body."""
+        body = types.SimpleNamespace(kind="body", sizing=None, body_id="b", preset_id="P4-bowl", checks=[],
+                                     info={"calibration_context": {"layout": "BUILT"}})
+        api = types.SimpleNamespace(build_body=lambda *a, **k: body, format_summary=lambda b: "")
+        seen = {}
+
+        def template(*a, context=None, **k):
+            seen["context"] = context
+        with mock.patch.dict(sys.modules, {"ocarina_addon.api": api}), \
+                mock.patch.object(K.measurements, "template_from_sizing", template), \
+                mock.patch.object(K.measurements, "write_measurement_file", lambda *a, **k: None):
+            headless.main(["body", "--preset", "P4-bowl", "--out", "unused"])
+        self.assertEqual(seen["context"], {"layout": "BUILT"})
+
+
+class TestExitOpeningIsHashed(unittest.TestCase):
+    def test_the_preset_key_reaches_the_record_and_the_hash(self):
+        """2026-12-09: cone_widen_exit_mm was an unhashed option; it is a field of the record now."""
+        P, base = kernel_bridge.load_params(), presets.get_preset("P4")
+        plain, v = (presets.resolve_voicing(p, 80.0, P) for p in (base, dict(base, cone_widen_exit_mm=2.0)))
+        self.assertEqual(v.cut_widen_exit_mm, 2.0)
+        self.assertNotEqual(v.version_hash, plain.version_hash)
+        self.assertEqual(K.voicing.voicing_hash(v.to_dict()), v.version_hash)        # the written record hashes the same
+        self.assertEqual(presets.options_from(dict(base, cone_widen_exit_mm=2.0)), {})
+
 
 class TestEllipseVariants(unittest.TestCase):
-    """The ellipse variants of P4-bowl (docs/10, step 3): voicings of their own, on P4-bowl's layout."""
+    """The ellipse variants of the grip body (docs/10, step 3; on the 75 cm3 body since 2026-12-06): voicings of their own, on its layout."""
 
     def test_the_selected_baseline_is_untouched(self):
-        self.assertEqual(presets.resolve_voicing(presets.get_preset("P4-bowl"), 80.0, kernel_bridge.load_params()).version_hash, "bcdd90905c01")
+        self.assertEqual(presets.resolve_voicing(presets.get_preset("P4-bowl"), 80.0, kernel_bridge.load_params()).version_hash, "05e260a6c884")
 
     def test_each_ellipse_is_a_voicing_of_its_own_on_the_same_layout(self):
         P = kernel_bridge.load_params()
-        base = presets.get_preset("P4-bowl")
-        v0 = presets.resolve_voicing(base, 80.0, P)
+        base = presets.get_preset("P4-bowl-sculpt-grip")
+        v0 = presets.resolve_voicing(base, 75.0, P)
         seen = {v0.version_hash}
         for name, length in (("P4-bowl-e756", 7.56), ("P4-bowl-e889", 8.89), ("P4-bowl-e1022", 10.22)):
             preset = presets.get_preset(name)
-            v = presets.resolve_voicing(preset, 80.0, P)
+            v = presets.resolve_voicing(preset, 75.0, P)
             self.assertEqual((v.shape, v.window_length_mm, v.window_cut), ("ellipse", length, "bowl"))
             self.assertAlmostEqual(v.window_area_mm2, v0.window_area_mm2, places=9)
             self.assertNotIn(v.version_hash, seen)

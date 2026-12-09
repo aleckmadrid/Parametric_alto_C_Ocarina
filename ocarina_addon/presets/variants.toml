@@ -12,14 +12,24 @@
 # and the option keys of the add-on (all off by default):
 #   wall_front_less_mm, wall_back_more_mm, wall_refine_mm   the uneven wall (shell_edit.py): thinner on the finger deck,
 #                                                           thicker on the thumb face, the skin refined near the window
+#   thumb_patch_wall_mm, thumb_patch_radius_mm              thin patches around the thumb holes, made on the INSIDE: the chamber is
+#                                                           pushed out so that this wall is left within the radius (default: the
+#                                                           hole's radius + 1.5 mm) of each thumb hole's centre, back to the loft
+#                                                           over 4 mm (body.py); the
+#                                                           outside is not touched and the loft gives the pockets' air back (V0)
+#   thumb_patch_balance = 1                                 with the patches: the loft keeps the shell's scale and the air is taken
+#                                                           back by thickening the wall inside, clear of every hole and the window
+#   thumb_partitions = 1, thumb_partition_mm,               with the patches: the partial partitions of US 7,799,980 B1 / the Spencer
+#   thumb_partition_fillet_mm                               photos take the air back instead: a wall across the thumb-face half between
+#                                                           each thumb hole and the window (a 3 mm round crest on 6 mm concave flanks,
+#                                                           carved round the labium's keep-out and the thumb holes), height solved
+#                                                           for V0 (partitions.py)
 #   neck_tilt_deg                                           the neck's outside turned toward the thumb face (not hashed)
 #   window_cut = "bowl", bowl_*                             the round bowl around the window (bowl_cut.py; in the hash)
 #   thumb_offsets_mm = { L_thumb = [ds, dw] }               a thumb hole moved in the template's deck coordinates (mm;
 #                                                           ds along the hand axis, + toward the tail): an ergonomic change
 #   pocket_back_margin_mm                                   the voicing pocket's back edge follows the window at this margin
 #                                                           (not hashed): no flat ceiling under the windway's exit corners
-#   window_throat_mm                                        the window's conductance taken with this effective throat (the
-#                                                           kernel's t_eff) instead of the wall; V0 is solved again (not hashed)
 
 schema = "ocarina-preset-variants-v1"
 
@@ -27,7 +37,7 @@ schema = "ocarina-preset-variants-v1"
 # Round_b4_log.md), chosen by the owner on 2026-11-25: "s3-yH7 (xw 22)", "Keep yH7's flow", "Keep it level".
 # Decided by the owner on 2026-11-26: the left thumb hole moves 4 mm toward the bulb with the bowl unchanged ("s3-zB4",
 # Round_h7_log.md; an ergonomic change, marked in every report); the window keeps the 4 mm wall as its throat, V0 80 cm3
-# ("Keep 4.0 mm wall"; window_throat_mm stays unused); the bowl stays this variant, off by default ("Keep as option").
+# ("Keep 4.0 mm wall"; the effective-throat option was removed on 2026-12-06); the bowl stays this variant, off by default ("Keep as option").
 # Not decided: only that the body is unprinted and no eta_w is known for its voicing hash (doc 04, R11).
 [P4-bowl]
 base = "P4"
@@ -49,21 +59,67 @@ pocket_back_margin_mm = 0.05       # no pocket ceiling under the windway's exit 
 window_cut = "bowl"                # the bowl's numbers are the record's defaults (kernel voicing.BOWL_BUILD), s3-yH7's
 thumb_offsets_mm = { L_thumb = [-4.0, 0.0] }   # the owner's pick s3-zB4 (2026-11-26): 4 mm toward the bulb
 
-# True elliptical apertures (docs/10, step 3): P4-bowl with the aperture an ellipse of the same area, at three lengths
-# along the jet (-15 %, 0, +15 % of the soft length; the width follows, W = 4A/(pi L)). The bowl around the window is
-# P4-bowl's, unchanged. GEOMETRY ONLY: nothing is printed, equal area does not make them acoustically equal to the
-# teardrop, and each has a voicing hash of its own with no eta_w.
-[P4-bowl-e756]
+# P4-bowl with the 2 mm thumb pockets and partition walls (docs/11, docs/12: the body
+# P4-bowl-80-sculpt-neck-pw20, until now built from command-line overrides), as a PROPORTIONAL body (owner, 2026-11-28:
+# "relative proportions rather than hard spacing", "the new max would be kept at 75 cm3 for now").
+#   proportional_ref_cm3   the lengths of this variant are those of the body at this air volume, 80 cm3: the body the
+#                          owner reviewed in the renders ("the more extensively tested visually"). At another volume the
+#                          hand template, its offsets, the subhole slides and the neck (pipe length, base, walls) are
+#                          that body's times (V0 / ref) ** (1/3) (presets.at_volume): 0.979 at 75 cm3, 0.956 at 70 cm3.
+#                          Only the 80 cm3 body would have the Miracle finger spacing in millimetres; every body that
+#                          can be built has less.
+#   v0_max_cm3             a larger volume is refused: at k_hole 1.0 the right thumb hole is 12.6 mm at 75 cm3 already
+#                          (pad limit 12 mm, docs/12 section 8). The reference body itself is therefore not built.
+# Unprinted, no eta_w; the voicing hash changes with the volume (the window and the pipe's length follow it).
+[P4-bowl-sculpt]
 base = "P4-bowl"
+proportional_ref_cm3 = 80.0
+v0_max_cm3 = 75.0
+# The pipe as set on the 80 cm3 body (docs/11); the 75 cm3 body has it x 0.979 (48.9 mm). The rough-sculpt neck's own
+# sizes (docs/11: base 38 x 26 mm, exponents 1.5, cover and floor 3.3 mm, no tilt) were removed on 2026-12-06 (owner):
+# the neck of these bodies is the low-poly cone (cone_neck.py). Without it they get P4-bowl's neck of the rules.
+windway_length_mm = 50.0
+# The left subhole nearer its parent (owner, 2026-11-28: "reduce the distance of the sub holes"): 9.0 mm from its parent (L_ring
+# until 2026-12-09, now L_middle: the same place) at 80 cm3 (P4: 10, 11 since 2026-12-09), 8.8 mm at 75 cm3. 8.6 mm is the least that keeps the 3.4 mm edge gap at the k_hole 1.0 diameters
+# at 75 cm3. The right subhole stays at 7.5 mm asked: the layout already lengthens it to 7.8-8.0 mm, the least that
+# keeps 2 mm between its inward tube and R_middle's.
+sub1_slide_mm = 9.0
+thumb_patch_wall_mm = 2.0
+thumb_partitions = 1
+# The hands placed and turned after the Spencer OoT (owner, 2026-11-28; Analizes_ocarinas/Spencer_OoT_12h/hand_overlay.py
+# and images/14_hand_overlay.svg): its holes scaled to our body length, each hand fitted on the angle and the middle of
+# its pinky -> index line. The rows sit further apart, so the sideways limit is 60 % of the half section (35 % elsewhere);
+# both hands reach it. The left thumb hole does NOT follow its hand's 3.3 mm toward the tail: it stays where the owner
+# put it on 2026-11-26 (4 mm toward the bulb from the template), clear of the window: -4.0 - 3.3 = -7.3.
+hand_turn_deg = { L = 3.4, R = -0.7 }
+hand_shift_mm = { L = [3.3, 2.6], R = [-1.1, -3.7] }
+side_limit = 0.6
+thumb_offsets_mm = { L_thumb = [-7.3, 0.0] }
+
+# Phase 2 grip mock-up, docs/12. Both hands follow the station move in full.
+# Offsets are in the 80 cm³ template frame, then scaled by presets.at_volume.
+[P4-bowl-sculpt-grip]
+base = "P4-bowl-sculpt"
+port_u = 0.31
+thumb_offsets_mm = { L_thumb = [-4.2, 1.2], R_thumb = [-1.55, -0.45] }
+
+# True elliptical apertures (docs/10, step 3; owner, 2026-12-06: "keep and rebuild for the 75 cm3"): the grip body with
+# the aperture an ellipse of the same area, at three lengths along the jet (-15 %, 0, +15 % of the soft length; the
+# width follows, W = 4A/(pi L)). The bowl around the window is the base's, unchanged. GEOMETRY ONLY: nothing is printed,
+# equal area does not make them acoustically equal to the teardrop, and each has a voicing hash of its own with no eta_w.
+# Until 2026-12-06 they stood on P4-bowl at 80 cm3 (docs/10, the table of A7). On the cone-neck body they are built by
+# tools/prototype_cone_neck.py --ellipse-mm <length>.
+[P4-bowl-e756]
+base = "P4-bowl-sculpt-grip"
 window_shape = "ellipse"
 window_length_mm = 7.56
 
 [P4-bowl-e889]
-base = "P4-bowl"
+base = "P4-bowl-sculpt-grip"
 window_shape = "ellipse"
 window_length_mm = 8.89
 
 [P4-bowl-e1022]
-base = "P4-bowl"
+base = "P4-bowl-sculpt-grip"
 window_shape = "ellipse"
 window_length_mm = 10.22

@@ -1,0 +1,871 @@
+{
+ "model": "eclipse",
+ "voxel_mm": 0.33,
+ "frame": "x body length, y thickness between the playing faces, z height above the mouthpiece tip",
+ "cavity": {
+  "volume_cm3": 76.8,
+  "bounds_mm": {
+   "x": [
+    -188.2,
+    -71.3
+   ],
+   "y": [
+    -19.1,
+    18.8
+   ],
+   "z": [
+    38.8,
+    124.0
+   ]
+  },
+  "finger_holes_mean_mm": [
+   -131.0,
+   15.9,
+   85.2
+  ],
+  "window_mm": [
+   -126.5,
+   -11.2,
+   43.9
+  ]
+ },
+ "free_walls_mm3": 2725.4,
+ "walls": [
+  {
+   "volume_mm3": 2362.1,
+   "centre_mm": [
+    -122.8,
+    4.0,
+    70.3
+   ],
+   "bounds_mm": {
+    "x": [
+     -147.2,
+     -95.4
+    ],
+    "y": [
+     0.7,
+     6.9
+    ],
+    "z": [
+     47.1,
+     93.6
+    ]
+   },
+   "length_mm": 55.4,
+   "height_mm": 31.0,
+   "bow_mm": 4.1,
+   "normal": [
+    -0.084,
+    0.987,
+    -0.136
+   ],
+   "normal_nearest_axis": "y",
+   "length_direction": [
+    -0.838,
+    0.004,
+    0.546
+   ],
+   "thickness_mm_p10_50_90": [
+    1.52,
+    1.61,
+    1.65
+   ],
+   "thickness_mm_mean": 1.59,
+   "footprint_mm2": 1480.7,
+   "share_of_chamber_plan": 0.322,
+   "free_edge_to_chamber_wall_mm_p10_50_90": [
+    6.53,
+    13.88,
+    15.84
+   ],
+   "air_depth_mm_minus_side_p10_50_90": [
+    12.54,
+    16.83,
+    20.46
+   ],
+   "air_depth_mm_plus_side_p10_50_90": [
+    2.97,
+    6.27,
+    10.89
+   ],
+   "air_under_footprint_cm3": {
+    "minus": 24.8,
+    "plus": 9.08
+   },
+   "edge_mm": {
+    "attached": 48.2,
+    "free": 96.4
+   },
+   "attached_edge_bounds_mm": {
+    "x": [
+     -143.28,
+     -126.29,
+     -103.35
+    ],
+    "z": [
+     47.08,
+     52.03,
+     65.56
+    ]
+   },
+   "free_edge_bounds_mm": {
+    "x": [
+     -147.24,
+     -124.97,
+     -95.43
+    ],
+    "z": [
+     51.37,
+     79.75,
+     93.61
+    ]
+   },
+   "section_share_along_x": {
+    "x_mm": [
+     -147.2,
+     -95.4
+    ],
+    "p50": 0.0471,
+    "max": 0.0597
+   },
+   "window": {
+    "to_wall_mm": 16.4,
+    "over_footprint": false,
+    "side": null
+   },
+   "holes": {
+    "L_index": {
+     "to_wall_mm": 8.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_middle": {
+     "to_wall_mm": 10.2,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "L_ring": {
+     "to_wall_mm": 10.4,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_pinky": {
+     "to_wall_mm": 11.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_L": {
+     "to_wall_mm": 4.3,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "R_index": {
+     "to_wall_mm": 8.9,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "R_middle": {
+     "to_wall_mm": 4.1,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "R_ring": {
+     "to_wall_mm": 15.1,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_pinky": {
+     "to_wall_mm": 34.2,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_R": {
+     "to_wall_mm": 4.4,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "L_thumb": {
+     "to_wall_mm": 21.4,
+     "over_footprint": true,
+     "side": "minus"
+    },
+    "R_thumb": {
+     "to_wall_mm": 19.6,
+     "over_footprint": false,
+     "side": null
+    }
+   },
+   "finger_face_side": "plus"
+  },
+  {
+   "volume_mm3": 151.0,
+   "centre_mm": [
+    -143.0,
+    -9.7,
+    83.8
+   ],
+   "bounds_mm": {
+    "x": [
+     -160.1,
+     -135.7
+    ],
+    "y": [
+     -15.2,
+     -4.6
+    ],
+    "z": [
+     56.7,
+     100.5
+    ]
+   },
+   "length_mm": 40.8,
+   "height_mm": 24.9,
+   "bow_mm": 5.4,
+   "normal": [
+    0.401,
+    0.916,
+    0.014
+   ],
+   "normal_nearest_axis": "y",
+   "length_direction": [
+    -0.232,
+    0.087,
+    0.969
+   ],
+   "thickness_mm_p10_50_90": [
+    0.7,
+    1.17,
+    1.8
+   ],
+   "thickness_mm_mean": 1.2,
+   "footprint_mm2": 167.7,
+   "share_of_chamber_plan": 0.036,
+   "free_edge_to_chamber_wall_mm_p10_50_90": [
+    3.97,
+    11.21,
+    18.44
+   ],
+   "air_depth_mm_minus_side_p10_50_90": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "air_depth_mm_plus_side_p10_50_90": [
+    9.24,
+    16.17,
+    23.43
+   ],
+   "air_under_footprint_cm3": {
+    "minus": 0.0,
+    "plus": 2.73
+   },
+   "edge_mm": {
+    "attached": 95.4,
+    "free": 79.5
+   },
+   "attached_edge_bounds_mm": {
+    "x": [
+     -160.11,
+     -143.94,
+     -135.69
+    ],
+    "z": [
+     56.65,
+     80.74,
+     100.54
+    ]
+   },
+   "free_edge_bounds_mm": {
+    "x": [
+     -158.79,
+     -142.95,
+     -136.02
+    ],
+    "z": [
+     56.98,
+     79.75,
+     99.22
+    ]
+   },
+   "section_share_along_x": {
+    "x_mm": [
+     -160.1,
+     -135.7
+    ],
+    "p50": 0.0047,
+    "max": 0.0283
+   },
+   "window": {
+    "to_wall_mm": 18.1,
+    "over_footprint": false,
+    "side": null
+   },
+   "holes": {
+    "L_index": {
+     "to_wall_mm": 54.0,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_middle": {
+     "to_wall_mm": 43.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_ring": {
+     "to_wall_mm": 33.0,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_pinky": {
+     "to_wall_mm": 21.8,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_L": {
+     "to_wall_mm": 35.8,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_index": {
+     "to_wall_mm": 21.1,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_middle": {
+     "to_wall_mm": 18.9,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_ring": {
+     "to_wall_mm": 14.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_pinky": {
+     "to_wall_mm": 27.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_R": {
+     "to_wall_mm": 19.0,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "L_thumb": {
+     "to_wall_mm": 43.0,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_thumb": {
+     "to_wall_mm": 10.7,
+     "over_footprint": false,
+     "side": null
+    }
+   },
+   "finger_face_side": "plus"
+  },
+  {
+   "volume_mm3": 52.2,
+   "centre_mm": [
+    -133.1,
+    6.8,
+    98.3
+   ],
+   "bounds_mm": {
+    "x": [
+     -141.0,
+     -125.8
+    ],
+    "y": [
+     0.3,
+     12.9
+    ],
+    "z": [
+     89.0,
+     104.8
+    ]
+   },
+   "length_mm": 17.3,
+   "height_mm": 15.3,
+   "bow_mm": 3.0,
+   "normal": [
+    0.245,
+    0.723,
+    0.646
+   ],
+   "normal_nearest_axis": "y",
+   "length_direction": [
+    0.389,
+    0.537,
+    -0.749
+   ],
+   "thickness_mm_p10_50_90": [
+    0.58,
+    0.75,
+    0.95
+   ],
+   "thickness_mm_mean": 0.75,
+   "footprint_mm2": 65.9,
+   "share_of_chamber_plan": 0.014,
+   "free_edge_to_chamber_wall_mm_p10_50_90": [
+    2.64,
+    6.2,
+    12.0
+   ],
+   "air_depth_mm_minus_side_p10_50_90": [
+    4.29,
+    16.83,
+    23.43
+   ],
+   "air_depth_mm_plus_side_p10_50_90": [
+    0.0,
+    0.0,
+    6.93
+   ],
+   "air_under_footprint_cm3": {
+    "minus": 0.99,
+    "plus": 0.11
+   },
+   "edge_mm": {
+    "attached": 63.4,
+    "free": 23.1
+   },
+   "attached_edge_bounds_mm": {
+    "x": [
+     -140.97,
+     -134.37,
+     -125.79
+    ],
+    "z": [
+     88.99,
+     95.59,
+     104.83
+    ]
+   },
+   "free_edge_bounds_mm": {
+    "x": [
+     -138.99,
+     -131.9,
+     -127.11
+    ],
+    "z": [
+     90.97,
+     99.39,
+     104.17
+    ]
+   },
+   "section_share_along_x": {
+    "x_mm": [
+     -141.0,
+     -125.8
+    ],
+    "p50": 0.0026,
+    "max": 0.0079
+   },
+   "window": {
+    "to_wall_mm": 51.9,
+    "over_footprint": false,
+    "side": null
+   },
+   "holes": {
+    "L_index": {
+     "to_wall_mm": 47.0,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_middle": {
+     "to_wall_mm": 29.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_ring": {
+     "to_wall_mm": 11.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_pinky": {
+     "to_wall_mm": 6.9,
+     "over_footprint": true,
+     "side": "plus"
+    },
+    "sub_L": {
+     "to_wall_mm": 29.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_index": {
+     "to_wall_mm": 20.2,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_middle": {
+     "to_wall_mm": 10.1,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_ring": {
+     "to_wall_mm": 18.2,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_pinky": {
+     "to_wall_mm": 35.8,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_R": {
+     "to_wall_mm": 4.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_thumb": {
+     "to_wall_mm": 49.3,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_thumb": {
+     "to_wall_mm": 28.6,
+     "over_footprint": false,
+     "side": null
+    }
+   },
+   "finger_face_side": "plus"
+  },
+  {
+   "volume_mm3": 45.7,
+   "centre_mm": [
+    -105.2,
+    -10.2,
+    64.6
+   ],
+   "bounds_mm": {
+    "x": [
+     -109.3,
+     -97.1
+    ],
+    "y": [
+     -12.2,
+     -8.2
+    ],
+    "z": [
+     50.4,
+     77.1
+    ]
+   },
+   "length_mm": 25.1,
+   "height_mm": 12.3,
+   "bow_mm": 2.6,
+   "normal": [
+    -0.147,
+    0.989,
+    0.001
+   ],
+   "normal_nearest_axis": "y",
+   "length_direction": [
+    -0.211,
+    -0.03,
+    -0.977
+   ],
+   "thickness_mm_p10_50_90": [
+    0.61,
+    0.9,
+    0.97
+   ],
+   "thickness_mm_mean": 0.82,
+   "footprint_mm2": 65.1,
+   "share_of_chamber_plan": 0.014,
+   "free_edge_to_chamber_wall_mm_p10_50_90": [
+    3.54,
+    11.15,
+    17.2
+   ],
+   "air_depth_mm_minus_side_p10_50_90": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "air_depth_mm_plus_side_p10_50_90": [
+    17.16,
+    19.8,
+    25.84
+   ],
+   "air_under_footprint_cm3": {
+    "minus": 0.0,
+    "plus": 1.36
+   },
+   "edge_mm": {
+    "attached": 41.9,
+    "free": 24.4
+   },
+   "attached_edge_bounds_mm": {
+    "x": [
+     -109.29,
+     -105.0,
+     -97.08
+    ],
+    "z": [
+     50.38,
+     63.91,
+     77.11
+    ]
+   },
+   "free_edge_bounds_mm": {
+    "x": [
+     -106.65,
+     -104.67,
+     -97.74
+    ],
+    "z": [
+     51.37,
+     64.08,
+     76.12
+    ]
+   },
+   "section_share_along_x": {
+    "x_mm": [
+     -109.3,
+     -97.1
+    ],
+    "p50": 0.0027,
+    "max": 0.0195
+   },
+   "window": {
+    "to_wall_mm": 23.3,
+    "over_footprint": false,
+    "side": null
+   },
+   "holes": {
+    "L_index": {
+     "to_wall_mm": 24.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_middle": {
+     "to_wall_mm": 25.8,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_ring": {
+     "to_wall_mm": 32.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_pinky": {
+     "to_wall_mm": 44.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_L": {
+     "to_wall_mm": 20.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_index": {
+     "to_wall_mm": 34.2,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_middle": {
+     "to_wall_mm": 45.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_ring": {
+     "to_wall_mm": 62.4,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_pinky": {
+     "to_wall_mm": 80.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_R": {
+     "to_wall_mm": 42.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_thumb": {
+     "to_wall_mm": 11.3,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_thumb": {
+     "to_wall_mm": 45.1,
+     "over_footprint": false,
+     "side": null
+    }
+   },
+   "finger_face_side": "plus"
+  },
+  {
+   "volume_mm3": 35.5,
+   "centre_mm": [
+    -119.8,
+    11.2,
+    86.1
+   ],
+   "bounds_mm": {
+    "x": [
+     -128.1,
+     -112.3
+    ],
+    "y": [
+     5.0,
+     14.2
+    ],
+    "z": [
+     76.8,
+     93.9
+    ]
+   },
+   "length_mm": 16.0,
+   "height_mm": 13.7,
+   "bow_mm": 4.1,
+   "normal": [
+    0.192,
+    0.881,
+    0.433
+   ],
+   "normal_nearest_axis": "y",
+   "length_direction": [
+    -0.545,
+    -0.271,
+    0.793
+   ],
+   "thickness_mm_p10_50_90": [
+    0.33,
+    0.66,
+    1.32
+   ],
+   "thickness_mm_mean": 0.65,
+   "footprint_mm2": 54.7,
+   "share_of_chamber_plan": 0.012,
+   "free_edge_to_chamber_wall_mm_p10_50_90": [
+    7.18,
+    12.84,
+    18.92
+   ],
+   "air_depth_mm_minus_side_p10_50_90": [
+    14.52,
+    24.09,
+    26.4
+   ],
+   "air_depth_mm_plus_side_p10_50_90": [
+    0.0,
+    0.0,
+    4.95
+   ],
+   "air_under_footprint_cm3": {
+    "minus": 1.22,
+    "plus": 0.05
+   },
+   "edge_mm": {
+    "attached": 50.8,
+    "free": 32.3
+   },
+   "attached_edge_bounds_mm": {
+    "x": [
+     -128.1,
+     -119.36,
+     -112.26
+    ],
+    "z": [
+     76.78,
+     86.52,
+     93.94
+    ]
+   },
+   "free_edge_bounds_mm": {
+    "x": [
+     -125.46,
+     -119.69,
+     -113.25
+    ],
+    "z": [
+     77.77,
+     86.02,
+     93.28
+    ]
+   },
+   "section_share_along_x": {
+    "x_mm": [
+     -128.1,
+     -112.3
+    ],
+    "p50": 0.0019,
+    "max": 0.0068
+   },
+   "window": {
+    "to_wall_mm": 41.6,
+    "over_footprint": false,
+    "side": null
+   },
+   "holes": {
+    "L_index": {
+     "to_wall_mm": 28.9,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_middle": {
+     "to_wall_mm": 11.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_ring": {
+     "to_wall_mm": 6.7,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_pinky": {
+     "to_wall_mm": 11.8,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_L": {
+     "to_wall_mm": 12.3,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_index": {
+     "to_wall_mm": 15.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_middle": {
+     "to_wall_mm": 17.3,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_ring": {
+     "to_wall_mm": 33.3,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_pinky": {
+     "to_wall_mm": 52.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "sub_R": {
+     "to_wall_mm": 11.5,
+     "over_footprint": false,
+     "side": null
+    },
+    "L_thumb": {
+     "to_wall_mm": 38.6,
+     "over_footprint": false,
+     "side": null
+    },
+    "R_thumb": {
+     "to_wall_mm": 35.5,
+     "over_footprint": false,
+     "side": null
+    }
+   },
+   "finger_face_side": "plus"
+  }
+ ],
+ "small_pieces_mm3": 78.8
+}

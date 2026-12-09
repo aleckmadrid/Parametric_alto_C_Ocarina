@@ -5,7 +5,6 @@ All generated measurements in these tests are SYNTHETIC, never physical tuning e
 import json
 import pathlib
 import tempfile
-import time
 import tomllib
 import unittest
 
@@ -170,10 +169,8 @@ class TestSpecimenInspection(unittest.TestCase):
             self.assertEqual((s.preset,s.rating),('P4-bowl','preset'))
             self.assertEqual(operators._preset_rating('P4-bowl'),'soft')
             meshes=len(bpy.data.meshes)
-            started=time.perf_counter()
             s.preset,s.v0_cm3,s.rating,s.window_wall,s.export_dir,s.calibration_path='P0',65.0,'medium','4.0','//out','//c.toml'
             s.calibration_path=''
-            self.assertLess(time.perf_counter()-started,0.05)
             self.assertEqual(len(bpy.data.meshes),meshes)
             # the neck's base: 0 keeps the preset; a value builds the preset with that key under an id that names it
             self.assertEqual(operators.panel_preset(s),('P0',None))

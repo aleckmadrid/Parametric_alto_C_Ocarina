@@ -74,20 +74,20 @@ def hand_layout_section(m: dict) -> list:
     row("Left hand, pinky → ring → middle → index, straight 3D distance", lambda m_: " / ".join(_f(x) for x in m_["pitches_3d"]["L"]) + " mm")
     row("Right hand, pinky → ring → middle → index, straight 3D distance", lambda m_: " / ".join(_f(x) for x in m_["pitches_3d"]["R"]) + " mm")
     row("Hand span pinky to index, left / right (plan view)", lambda m_: f"{_f(m_['L']['span'])} / {_f(m_['R']['span'])} mm")
-    row("Pinky to pinky (plan view)", lambda m_: f"{_f(m_['pinky_span'])} mm")
+    row("End hole to end hole, L index to R pinky (plan view)", lambda m_: f"{_f(m_['pinky_span'])} mm")
     row("Arch, ring and middle: left / right", lambda m_: f"{', '.join(_f(x) for x in m_['L']['arch'])} / {', '.join(_f(x) for x in m_['R']['arch'])} mm")
     row("Angle between the hand lines", lambda m_: f"{_f(m_['hands_angle'])}°")
     row("Right-hand line nearer the player by", lambda m_: f"{_f(m_['line_offset'])} mm")
-    row("R index from L index: across / along the hand axis", lambda m_: f"{_f(m_['index_across'])} / {_f(m_['index_along'])} mm")
+    row("R index from L pinky (the two centre holes): across / along the hand axis", lambda m_: f"{_f(m_['index_across'])} / {_f(m_['index_along'])} mm")
     for sub in ergonomics.SUBHOLES:
         if sub in a:
             row(f"{sub}: nearest finger hole, distance, off the normal of that hand line",
                 lambda m_, s=sub: f"{m_[s]['parent']}, {_f(m_[s].get('dist_3d', m_[s]['dist']), 2)} mm, {_f(m_[s]['off_normal_deg'], 0)}°")
-    row("L thumb from L pinky / R thumb from R middle, along the hand axis",
-        lambda m_: f"{_f(m_['L_thumb']['rel']['L_pinky'])} / {_f(m_['R_thumb']['rel']['R_middle'])} mm")
+    row("L thumb from L index / R thumb from R middle, along the hand axis",
+        lambda m_: f"{_f(m_['L_thumb']['rel']['L_index'])} / {_f(m_['R_thumb']['rel']['R_middle'])} mm")
     d = a.get("d_mm", {})
     out.append(f"| Body end from the pinky hole centre, bulb / tail (plan view, along the hand axis) | {_f(rest['bulb'])} / {_f(rest['tail'])} mm | – |")
-    out.append(f"| The same from the hole edge (the rest space) | {_f(rest['bulb'] - 0.5 * d.get('L_pinky', 0))} / "
+    out.append(f"| The same from the hole edge (the rest space) | {_f(rest['bulb'] - 0.5 * d.get('L_index', 0))} / "
                f"{_f(rest['tail'] - 0.5 * d.get('R_pinky', 0))} mm | – |")
     lean = a.get("lean", {})
     if lean:
@@ -422,13 +422,14 @@ def stage_report(stage) -> str:
 
     # ---- the three blocks
     out += ["", "## Unexpected failures", ""]
-    lines = [f"- **{it.body_id}: the build failed.** {it.error}" for it in broken]
+    lines = [f"- **{it.body_id}: {'the build failed' if it.body is None else 'a step after the build failed'}.** {it.error}"
+             for it in stage.items if it.body is None or it.error]
     lines += [f"- **{it.body_id}** `{c['name']}`: {c['message']}" for it in built for c in check_blocks(it.body.checks)["unexpected"]]
     out += lines or ["None."]
     if stage.number == 3 and any(c["name"] == "hole_spacing" for it in built for c in check_blocks(it.body.checks)["unexpected"]):
         out += ["", "**Why `hole_spacing` fails here.** The hole positions of a printed body are frozen at the round-1 layout (doc 04 D10), and "
                 "the corrected holes are larger than the round-1 holes. A hole that was just clear of its neighbour in round 1 is then too close. "
-                "The tightest pair of the hand layout is the left subhole and L_ring (the gaps are in the list above; the limit is 3.4 mm). "
+                "The tightest pair of the hand layout is the left subhole and L_middle (the gaps are in the list above; the limit is 3.4 mm). "
                 "The build is correct; the rules conflict. The owner has to choose before the layout is frozen: a longer slide in round 1, a "
                 "smaller edge gap in round 2, or a subhole that may move in round 2 (see the build notes, \"Questions for the owner\")."]
     out += ["", "## Expected failures", "",
@@ -458,17 +459,6 @@ def stage_report(stage) -> str:
     out += [""] + (lines or ["None."])
 
     out += _doc04_table(stage)
-    if stage.number == 1 and built:
-        out += ["", "## Sizes against doc 04", "",
-                "The stub table of [docs/04](../docs/04-testing-phase.md), Stage 1, with the generated numbers.", "",
-                "| Stub | Window (generated) | Windway exit | Labium offset | Voicing hash | Same hash as | Stub volume on the STL | Predicted pitch | Tests | Build |",
-                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-        hashes = stub_body_hashes(stage.params)
-        for it in built:
-            sz, v = it.body.sizing, it.body.sizing.voicing
-            out.append(f"| {it.body_id} | {_window_text(v)} | {v.windway_exit_height_mm:.2f} × {v.windway_width_mm:.2f} mm | {_offset_text(v.labium_offset_mm)} mm | "
-                       f"`{v.version_hash}` | {hashes.get(v.version_hash, 'no body')} | {it.body.measurements['volume']['capped_air_measured_cm3']:.3f} cm³ | "
-                       f"{sz.predicted_pitch_hz:.0f} Hz | {sz.purpose} | {'plain' if v.is_plain_build else 'of the rules'} |")
     out += ["", "## Per body", ""]
     for it in stage.items:
         if it.body is None:
@@ -496,15 +486,88 @@ def option_lines(body) -> list:
                        f"{t['rim_z_mm']:.2f} mm); the rule's ellipse cut alone {t['rule_cut_t_eff_outer_face_mm']:.3f} mm; the kernel takes "
                        f"the wall, {t['wall_mm']:g} mm. The kernel's V0 for this window with each: {t['v0_for_t_eff_outer_face_cm3']:.2f}, "
                        f"{t['v0_for_t_eff_rim_cm3']:.2f}, {t['v0_for_rule_cut_t_eff_outer_face_cm3']:.2f} and {t['v0_for_wall_cm3']:.2f} cm³.")
-    if body.info.get("window_throat_mm") is not None:
-        out.append(f"- **Sized with the window's throat {body.info['window_throat_mm']:g} mm** (preset value `window_throat_mm`) instead of "
-                   "the wall: the window is the rule's, V0 solved again so that A4 is on pitch with that conductance.")
     uw = body.info.get("uneven_wall")
     if uw:
         out.append(f"- **Uneven wall (an option of the shell-edit build):** {uw['wall_least_mm']:.2f} mm on the finger deck to "
                    f"{uw['wall_most_mm']:.2f} mm on the thumb face (wall_front_less_mm {uw['front_less_mm']:g}, wall_back_more_mm "
                    f"{uw['back_more_mm']:g}" + (f", refined within {', '.join(f'{r:g}' for r in uw['refine_mm'])} mm of the window" if uw["refine_mm"] else "")
                    + f"); shell {uw['shell_cm3']:.2f} cm³ solid ({uw['plain_shell_cm3']:.2f} cm³ with the rule's wall).")
+    tp = body.info.get("thumb_patches")
+    if tp:
+        depths = ", ".join(f"{n} {d:.2f} mm" for n, d in tp["depth_mm"].items())
+        pt = tp.get("partitions")
+        if pt:
+            share = pt.get("target_blocked_share")
+            height = (f"The heights are set to block {100 * share:g} % of each section." if share is not None else
+                      f"The height is set to {100 * pt['beta']:.1f} % of the chamber's height to balance the pockets.")
+            walls_txt = " ".join(
+                f"The wall beside {n} at x {w['x_mm']:+.1f} mm blocks {100 * w['blocked_share']:.0f} % of the section. "
+                f"Its crest is at {w['top_z_mm']:.1f} mm (floor {w['floor_z_mm']:.1f}, roof {w['roof_z_mm']:.1f}) "
+                f"with {w.get('flank_mm', 0):.1f} mm flanks and {w['to_labium_mm']:.1f} mm clearance to the labium."
+                for n, w in pt["walls"].items())
+            out.append(f"- **Partitions (thumb_partitions, after US 7,799,980 B1 and the Spencer workshop photos):** two walls across "
+                       f"the thumb-face half where the pockets meet: a round crest {pt['thickness_mm']:g} mm thick at the top and "
+                       f"{pt.get('base_mm', pt['thickness_mm']):g} mm at the floor, on concave flanks "
+                       f"(radius {pt.get('flank_per_height', 0.65):g} × the wall's height, at most {pt['fillet_mm']:g} mm) sweeping into the floor and up the side "
+                       f"walls, a round bowl rising from each thumb hole's rim and one from the labium's keep-out to the crest, "
+                       f"blended smoothly. " + (f"The face toward the bulb is a ramp at {pt['underside_deg']:g}° from the body's axis "
+                                              f"(thumb_partition_underside_deg), for printing bulb down. " if pt.get("underside_deg") else "")
+                       + f"{height} The walls displace {pt['removed_cm3']:.3f} cm³. "
+                       f"The section share includes the wall and its flanks on the centre plane. {walls_txt}")
+        out.append(f"- **Thumb patches inside (an option of the shell-edit build):** the chamber pushed out around each thumb hole so that "
+                   f"{tp['wall_mm']:g} mm of plastic is left within "
+                   + (", ".join(f"{n} {r:.1f}" for n, r in tp["radius_mm"].items()) + " mm of the hole's centre"
+                      + (" (the hole's radius and 1.5 mm)" if tp.get("radius_rule") else "") if isinstance(tp["radius_mm"], dict)
+                      else f"{tp['radius_mm']:g} mm of the hole's centre")
+                   + f", fading back over "
+                   f"{tp['fade_mm']:g} mm; the outside is not touched (thumb_patch_wall_mm, thumb_patch_radius_mm). "
+                   + ("Under the window's bowl and its rim the pockets leave the plastic the bowl needs (thumb_patch_bowl_clear). "
+                      if tp.get("bowl_clear") else "") + "The chamber's change "
+                   f"{tp['pocket_cm3']:+.3f} cm³, pockets deepest at the holes ({depths}); "
+                   + (f"balance walls (thumb_patch_balance) {tp['balance']['mm']:.3f} mm thicker from the inside over "
+                      f"{tp['balance']['area_mm2'] / 100.0:.1f} cm² clear of the holes and the window ({tp['balance']['cm3']:.3f} cm³), "
+                      f"the loft held at the shell's scale" if tp.get("balance") else
+                      "the partitions took that air back, the loft held at the shell's scale" if pt else "the loft gave that air back")
+                   + f", so the capped air stays V0 (loft scale {tp['loft_scale']:.5f}, internal length {tp['loft_length_mm']:.2f} mm).")
+    cs = body.info.get("chamber_sheet")
+    if cs:
+        over = lambda side: ", ".join(f"{n} {100 * h['share_of_bore']:.0f} %" for n, h in cs["holes_over"].items() if h["side"] == side) or "none"
+        out.append(f"- **Chamber sheet (chamber_sheet_mm, a trial after the ECAN3 Eclipse, docs/14):** a {'floor at one share of the chamber depth (chamber_sheet_follow, after the ECAN3 Ocarina of Time)' if cs.get('follows_depth') else 'flat sheet'} "
+                   f"{cs['thickness_mm']:g} mm thick along the body, at z {cs['z_mm']:.2f} mm"
+                   + (f" (from {cs['z_range_mm'][0]:.1f} to {cs['z_range_mm'][1]:.1f} mm)" if cs.get('follows_depth') else "")
+                   + f", from {cs['start_mm']:+g} to {cs['end_mm']:+g} mm past the labium. It grows from the neck-side wall and stops "
+                   + (f"{cs['edge_gap_mm']:g} mm short of the far wall (chamber_sheet_edge_gap_mm)" if cs.get('edge_gap_mm') is not None else
+                      f"{cs['edge_mm']:g} mm past the labium's line across the body") + f"; the end toward the "
+                   f"bulb leaves the wall at {cs['lead_deg']:g}°. Plan {cs['plan_mm2']:.0f} mm², {cs['removed_cm3']:.3f} cm³ of plastic, "
+                   f"which the loft gave back. Air over the sheet: {cs['air_cm3']['finger']:.2f} cm³ on the finger side "
+                   f"({100 * cs['finger_side_share']:.0f} %), {cs['air_cm3']['thumb']:.2f} cm³ on the thumb side. Bores over the sheet, "
+                   f"finger side: {over('finger')}; thumb side: {over('thumb')}. "
+                   + (f"A bay in the sheet keeps it clear of {', '.join('{} ({:.1f} mm radius)'.format(n, b['radius_mm']) for n, b in cs['bays'].items())}: "
+                      f"no thumb bore is half behind the sheet. " if cs.get("bays") else "")
+                   + ("".join(f"The end toward the bulb starts {d:.1f} mm later to clear {n}. " for n, d in (cs.get("start_moved_for") or {}).items()))
+                   + f"Nearest point to the labium {cs['to_labium_mm']:.1f} mm. "
+                   f"The lumped model does not see the sheet; only the capped-mode check does.")
+    off = body.info.get("note_offsets_cents")
+    if off:
+        out.append("- **HOLES AIMED OFF PITCH (note_offsets_cents, a trial, docs/14):** the holes are sized for "
+                   + ", ".join(f"{n} {c:+g}" for n, c in off.items()) + " cents, to cancel what the cell network says the sheet in the "
+                   "chamber does to each note. The lumped model of this report does not see the sheet: by its own numbers these "
+                   "holes play that much off pitch. Not a body for a calibration print.")
+    tubes = body.info.get("hole_tubes_mm")
+    if tubes:
+        out.append("- **FIXED INWARD TUBES (hole_tubes_mm, a trial, docs/15 step 2a):** "
+                   + ", ".join(f"{n} {t:g} mm" for n, t in tubes.items()) + ", after the ECAN3 Eclipse; the bores are sized for "
+                   "them. Decision 1 allows a tube only under the 2.0 mm print floor: this body sets it aside (decision 23).")
+    bp = body.info.get("chamber_bypass")
+    if bp:                                                       # 2026-12-08, bypass.py; not in the voicing hash
+        shape = (f"a pocket {bp['length_mm']:.1f} mm long, {bp['inner_width_mm']:g} mm wide, {bp['depth_mm']:g} mm deep over the face, "
+                 f"open only through a slot {bp['neck_slot_mm']['across']:g} × {bp['neck_slot_mm']['height_above_floor']:g} mm on the "
+                 f"floor through its near wall ({bp['neck_area_mm2']:.1f} mm²)" if bp["kind"] == "pocket" else
+                 f"a trunk {bp['length_mm']:g} mm long, {bp['inner_width_mm']:.2f} mm wide, {bp['depth_mm']:g} mm deep over the face, "
+                 f"roofed {'over the hole' if bp['roof_covers_hole'] else 'beyond the hole'}, closed at its far end")
+        out.append(f"- **CHAMBER BYPASS (chamber_bypass, a trial, docs/15 step 2c):** beside {bp['hole']}, {shape}; walls "
+                   f"{bp['wall_mm']:g} mm. Its air {bp['device_air_cm3']:.2f} cm³ is part of the capped air; its plastic "
+                   f"({bp['removed_cm3']:.2f} cm³) was given back by the loft. The lumped model of this report does not see it.")
     for n, (ds, dw) in (body.info.get("thumb_offsets_mm") or {}).items():
         out.append(f"- **MOVED THUMB HOLE (an ergonomic change):** {n} moved {ds:+g} mm along the hand axis (+ toward the tail) and "
                    f"{dw:+g} mm across it (preset value `thumb_offsets_mm`).")
@@ -515,18 +578,14 @@ def build_text(v) -> str:
     """The build of a voicing (the record's build fields) as one sentence."""
     if getattr(v, "is_plain_build", True):
         return "Build: plain (fan cut, level windway, box stub, no pocket blend). The build is not in this hash."
-    cut = {"fan": "fan cut", "cone": f"cone cut, {v.cut_widen_mm:g} mm per side", "ellipse": f"ellipse cut, {v.cut_widen_mm:g} mm per side",
+    cut = {"fan": "fan cut", "ellipse": f"ellipse cut, {v.cut_widen_mm:g} mm per side",
            "bowl": (f"ellipse cut, {v.cut_widen_mm:g} mm per side, opened into a round bowl {2 * v.bowl_half_width_mm:.2f} x "
                     f"{2 * v.bowl_half_length_mm:.2f} mm (xw {v.bowl_centre_xw_mm - v.bowl_half_length_mm:g} to "
                     f"{v.bowl_centre_xw_mm + v.bowl_half_length_mm:g}), set {v.bowl_depth_mm:g} mm deep")}[v.window_cut]
     if v.window_cut != "fan":
         cut += f", shelf {v.shelf_angle_deg:g}°"
     pitch = "level windway" if not v.windway_pitch_deg else f"windway {v.windway_pitch_deg:+g}° against the body"
-    if v.stub_style == "neck":
-        stub = f"neck standing {v.stub_pitch_deg:g}° off the body" if v.stub_pitch_deg else "neck along the body"
-        if abs(v.stub_pitch_deg - v.windway_pitch_deg) > 1e-9:
-            stub += f", the pipe lowered {v.stub_pitch_deg - v.windway_pitch_deg:g}° inside it"
-    elif v.stub_style == "cone":
+    if v.stub_style == "cone":
         stub = "cone neck, its outer flank " + ("along the pipe" if abs(v.stub_pitch_deg - v.windway_pitch_deg) < 1e-9 else
                                                 f"{v.stub_pitch_deg:g}° off the window face, the pipe lowered "
                                                 f"{v.stub_pitch_deg - v.windway_pitch_deg:g}° inside it")
@@ -540,12 +599,6 @@ def _offset_text(x: float) -> str:
     """A labium offset with one decimal, or two when it needs them (the -0.35 mm coupon): -0.2, +0.0, -0.35."""
     s = f"{x:+.2f}"
     return s[:-1] if s.endswith("0") else s
-
-
-def stub_body_hashes(params) -> dict:
-    """voicing hash -> the body that carries the same voicing (P0 ladder), for the stub table."""
-    k = kernel_bridge_kernel()
-    return {k.voicing.make_voicing(v0, params=params).version_hash: f"the {v0:g} cm³ bodies" for v0 in (65.0, 80.0, 88.0, 95.0)}
 
 
 def stage_density() -> float:

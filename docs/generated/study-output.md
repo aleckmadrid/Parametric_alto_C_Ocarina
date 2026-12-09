@@ -85,11 +85,11 @@ sum G_i = 35.03 mm; range ratio sum G / (eta G_w) = 8.94 (ceiling 10.0); window 
 
 | # | hole | step | finger | G mm | d mm | 64-gon circum-d mm | chimney cm³ | check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | sub1 | A4→B4 | subhole 1 | 1.017 | 2.56 | 2.559 | 0.015 | below 3 mm floor |
-| 2 | sub2 | B4→C5 | subhole 2 | 0.604 | 1.86 | 1.859 | 0.008 | below 3 mm floor |
+| 1 | sub1 | A4→B4 | subhole 1 | 1.017 | 2.56 | 2.559 | 0.015 | ok |
+| 2 | sub2 | B4→C5 | subhole 2 | 0.604 | 1.86 | 1.859 | 0.008 | below 2 mm floor |
 | 3 | R_pinky | C5→D5 | right pinky | 1.437 | 3.19 | 3.190 | 0.024 | ok |
 | 4 | R_ring | D5→E5 | right ring | 1.809 | 3.71 | 3.710 | 0.032 | ok |
-| 5 | R_middle | E5→F5 | right middle | 1.073 | 2.64 | 2.646 | 0.016 | below 3 mm floor |
+| 5 | R_middle | E5→F5 | right middle | 1.073 | 2.64 | 2.646 | 0.016 | ok |
 | 6 | R_index | F5→G5 | right index | 2.553 | 4.68 | 4.686 | 0.052 | ok |
 | 7 | L_ring | G5→A5 | left ring | 3.208 | 5.50 | 5.502 | 0.071 | ok |
 | 8 | L_middle | A5→B5 | left middle | 4.029 | 6.48 | 6.484 | 0.099 | ok |

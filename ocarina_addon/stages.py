@@ -1,7 +1,6 @@
-"""The three stages of the test plan (docs/04-testing-phase.md), each as one call.
+"""Stages 2 and 3 of the test plan (docs/04-testing-phase.md), each as one call. Stage 1, the voicing stubs, was
+retired on 2026-12-06 (owner): the stubs carried the voicing of the rules, which no body under work has.
 
-    run_stage1(out_dir)                 the voicing stubs V-a, V-af (the plain build), V-b, V-d and the optional
-                                        V-a0, V-a35
     run_stage2(out_dir)                 the round-1 bodies: P0 at 65, 80 and 95 cm3, P1, P2 and P4 at 80 cm3,
                                         and two more copies of P0-80 (P0-80-b, P0-80-c)
     run_stage3(out_dir, calibration)    the round-2 bodies, sized from a fitted-constants file, and P0 at 88 cm3
@@ -23,7 +22,7 @@ import time
 import traceback
 from dataclasses import dataclass, field
 
-from . import api, body as body_mod, checks_geo, kernel_bridge, presets as presets_mod, report, stub
+from . import api, body as body_mod, checks_geo, kernel_bridge, presets as presets_mod, report
 
 PREDICTION_V0_CM3 = 88.0       # never printed in round 1: sized from the fitted model alone (doc 04, Stage 3)
 # (preset, V0 cm3, body id, the body it is a copy of or None)
@@ -34,15 +33,13 @@ STAGE2_BODIES = [("P0", 65.0, "P0-65", None), ("P0", 80.0, "P0-80", None), ("P0"
 # Ladder since 2026-11-17: 65 / 80 / 95 cm3; P0 at 88 cm3 is the prediction body (110 and 125 cm3 were dropped).
 STAGE3_BODIES = [("P0", 65.0, True), ("P0", 80.0, True), ("P0", 95.0, True),
                  ("P1", 80.0, True), ("P2", 80.0, True), ("P4", 80.0, True), ("P0", PREDICTION_V0_CM3, False)]
-STAGE1_STUBS = list(stub.RECIPES)
 
 PLA_DENSITY_G_CM3 = 1.24
 # docs/04 "Filament budget": mass of each print in grams (solid 4 mm walls plus about 12 % for supports and a brim)
 DOC04_MASS_G = {"P0-65": 77, "P0-80": 84, "P0-88": 88, "P0-95": 91, "P1-80": 91, "P2-80": 97, "P3-80": 91, "P4-80": 99,
                 "stub": "50–54"}
 # docs/04 "Filament budget": mass of each stage
-DOC04_STAGE_BUDGET = {1: "200 g for the four stubs, and about 100 g more for the optional V-a0 and V-a35",
-                      2: "707 g", 3: "627 g"}
+DOC04_STAGE_BUDGET = {2: "707 g", 3: "627 g"}
 
 
 @dataclass
@@ -64,7 +61,8 @@ class Item:
 
     @property
     def failed(self) -> bool:
-        return self.body is None or bool(self.unexpected)
+        # an error with a body: a step after the build raised (the measurement template, the body report), 2026-12-07
+        return self.body is None or bool(self.error) or bool(self.unexpected)
 
 
 @dataclass
@@ -133,7 +131,7 @@ def _run(stage: Stage, jobs, body_report_dir, render_root, renders: bool, only=N
         except Exception as exc:                       # noqa: BLE001 - one body must not stop the stage
             traceback.print_exc()
             item.error = f"{type(exc).__name__}: {exc}"
-            print(f"[stage {stage.number}] {item.body_id}: BUILD FAILED: {item.error}", flush=True)
+            print(f"[stage {stage.number}] {item.body_id}: {'BUILD FAILED' if item.body is None else 'FAILED AFTER THE BUILD'}: {item.error}", flush=True)
         item.seconds = time.time() - t0
     stage.seconds = time.time() - t_stage
     stage.report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,44 +146,6 @@ def _same_triangles(path_a, path_b) -> bool:
     """Two binary STL files hold the same triangles (the 80-byte header carries the body id and may differ)."""
     with open(path_a, "rb") as fa, open(path_b, "rb") as fb:
         return fa.read()[80:] == fb.read()[80:]
-
-
-# ---------------------------------------------------------------------------------------------- stage 1
-
-def run_stage1(out_dir, *, report_path=None, body_report_dir=None, render_root=None, renders: bool = True, params=None,
-               root=None, only=None, command: str = "ocarina_addon/headless.py -- stage1") -> Stage:
-    """Stage 1: the voicing stubs. A stub has the voicing, the wall and no holes."""
-    k = kernel_bridge.kernel()
-    P = params if params is not None else kernel_bridge.load_params()
-    out_dir = pathlib.Path(out_dir)
-    preset = presets_mod.get_preset(stub.STUB_PRESET)
-    volume = float(preset["stub_volume_cm3"])
-    stage = Stage(1, "Stage 1 · Voicing stubs", command, out_dir, pathlib.Path(report_path) if report_path else out_dir / "stage1.md",
-                  [], P, root)
-    stage.header = [f"A stub is a small egg ({volume:g} cm³ of capped air, preset `{stub.STUB_PRESET}`) with a generated voicing, the "
-                    f"{P['hole_rules']['wall_at_holes_mm']:g} mm wall and no holes. Its pitch at a known volume gives η_w·G_w for that voicing. "
-                    "A stub with the window of a body has the voicing hash of that body.",
-                    "The predicted pitch uses the prior η_w. It is a prediction, not a measurement.",
-                    "Every stub has the build of the bodies (the ellipse cut, the neck that stands off the body, the pipe lowered inside it, "
-                    "the pocket blend; owner decisions of 2026-11-18), except V-af and V-b. V-af is the same window as V-a with the plain build "
-                    "(fan cut, level windway, box stub). The build is part of the hash, so V-af has a hash that no body carries. "
-                    "V-a against V-af says what the build is worth and whether it speaks. V-b, the rounded rectangle, has the plain build "
-                    "too (the ellipse cut is made for the teardrop), so the shape pair is V-b against V-af."]
-    jobs = []
-    for sid in STAGE1_STUBS:
-        purpose, optional = stub.RECIPES[sid][3], stub.RECIPES[sid][4]
-        item = Item(sid, "stub", stub.STUB_PRESET, volume, note=purpose + (" (optional stub of doc 04)" if optional else ""))
-
-        def after(it):
-            sz = it.body.sizing
-            t = k.measurements.stub_template(sz.voicing, it.body_id, sz.v0_cm3, predicted_hz=sz.predicted_pitch_hz)
-            path = out_dir / it.body_id / f"{it.body_id}_measurement.toml"
-            k.measurements.write_stub_file(path, t, blank=True)
-            it.files["measurement_template"] = _shown(path, root)
-
-        jobs.append((item, preset, dict(kind="stub", sizing_fn=lambda L, sid=sid: stub.stub_sizing(sid, P, volume),
-                                        info=dict(stage=1)), after))
-    return _run(stage, jobs, body_report_dir, render_root, renders, only)
 
 
 # ---------------------------------------------------------------------------------------------- stage 2

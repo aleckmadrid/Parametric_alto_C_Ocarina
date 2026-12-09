@@ -40,7 +40,8 @@ RUN_OUT_MM = 3.3               # the cutter runs on this far beyond the rim's en
 CAST_FROM_MM = 40.0            # rays from this far above the window's inner plane
 EDGE_LOW_MM = 1.2              # the bowl may not reach below this on the window's wall
 FLOW_FACETS, BOWL_FACETS, FLARE_FACETS, RIM_FACETS = 48, 30, 8, 16   # rings of the round-over (even in arc), the bowl, the flare, the rim
-NORMAL_SMOOTH = 6              # passes of smoothing of the hole edge's normals
+# NORMAL_SMOOTH (passes of smoothing of the hole edge's normals; 14 since 2026-12-06, when the rim folded beside the exit of a
+# 10.22 mm ellipse) is the record's bowl_normal_smooth since 2026-12-09, so it is in the voicing hash.
 WALL_DIRECTION_MM = 0.4        # the wall's direction at the round-over's start, over +-0.4 mm of arc
 FLOW_HANDLE = 0.22             # the quintic's control points, as a share of its chord
 BOWL_SLOPE_MM = 0.15           # the step of the bowl's slope where the round-over meets it
@@ -137,13 +138,14 @@ def _fine_rings(vs, v, rings, step, extra=FINE_EXTRA_MM):
     ex_c, ex_a, ex_b = float(cone["ellipse_centre_xw_mm"]), 0.5 * float(cone["ellipse_length_mm"]), 0.5 * float(cone["ellipse_width_mm"])
     zl = rings[:, 0, 2]
     roof = float(vs.info["windway_roof_at_exit_plane_z_mm"])
-    z_shelf = float(zl[np.argmin(np.abs(zl - min(max(roof + voicing_geo.SHELF_LAND_DEFAULT_MM, e + 0.2), wall - 0.2)))])
+    z_shelf = float(cone["start_shelf_z_mm"])               # the add-on's own level (shelf_land_mm may have moved it)
     nx, ny = np.cos(out[:, 2]), np.sin(out[:, 2])
     xb = float(out[np.argmax(out[:, 1]), 0])
     psi = np.arctan2(out[:, 1], out[:, 0] - xb)
-    qx, qy = ex_c + ex_a * np.cos(psi), ex_b * np.sin(psi)
     uu = np.clip((np.degrees(np.abs(psi)) - 90.0) / voicing_geo.ELLIPSE_START_BLEND_DEG, 0.0, 1.0)
-    z0 = e + (z_shelf - e) * (uu * uu * (3.0 - 2.0 * uu))
+    uu = uu * uu * (3.0 - 2.0 * uu)
+    qx, qy = ex_c + ex_a * np.cos(psi), (ex_b + (0.5 * float(cone["ellipse_width_exit_mm"]) - ex_b) * uu) * np.sin(psi)
+    z0 = e + (z_shelf - e) * uu
     dx, dy = qx - out[:, 0], qy - out[:, 1]
 
     def ring_at(zz):
@@ -289,7 +291,7 @@ def _bowl(vs, v, rings, frame, L, wall, ts, envelope, air):
     u /= np.maximum(np.linalg.norm(u, axis=1), 1e-12)[:, None]
     if (u * (Exy - Exy.mean(axis=0))).sum() < 0:
         u = -u
-    for _ in range(NORMAL_SMOOTH):
+    for _ in range(int(v.bowl_normal_smooth)):
         u = (np.roll(u, 1, axis=0) + 2.0 * u + np.roll(u, -1, axis=0)) / 4.0
         u /= np.maximum(np.linalg.norm(u, axis=1), 1e-12)[:, None]
     reach = bm.ellipse_reach(Exy, u, a_, xc, b_)
@@ -367,6 +369,11 @@ def _bowl(vs, v, rings, frame, L, wall, ts, envelope, air):
         rim.append(np.column_stack([xy, bm.interp(Sx_r, xs, ys, xy[:, 0], xy[:, 1]) + RIM_RISE * dd * dd]))
     endr = rim[-1]
     z_cap = max(float(vs.info["z_top_mm"]), float(np.max([r_[:, 2].max() for r_ in bowl + rim])) + 0.6)
+    # a domed thumb face stands higher over the window than at the rim: the cap must clear it, or a flake of the skin is
+    # left floating over the labium (seen with wall_back_more_mm above 2, 2026-11-29)
+    inside = ((xs[None, :] - xc) / a_) ** 2 + (ys[:, None] / b_) ** 2 <= 1.0
+    assert S.shape == inside.shape, (S.shape, inside.shape)
+    z_cap = max(z_cap, float(np.nanmax(S[inside])) + 0.6)
     flat = np.column_stack([endr[:, :2] + 0.3 * u, endr[:, 2]])
     cap = flat.copy()
     cap[:, 2] = z_cap

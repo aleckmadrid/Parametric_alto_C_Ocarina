@@ -11,6 +11,8 @@ import tomllib
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import copy  # noqa: E402
+
 import calibration as cal_mod  # noqa: E402
 import config  # noqa: E402
 import fitter  # noqa: E402
@@ -220,11 +222,14 @@ class TestRecoveryNoiseFree(TmpDirTest):
         self.assertLess(rel(fit.bodies[0].X_w_mm, X_true), 1e-3)
 
     def test_eight_bodies_with_awkward_truth(self):
-        # per-hole psi, tubes (65 cm3 needs them), measured diameters and V0 that differ from the design,
-        # a different room temperature per body, three shapes
+        # per-hole psi, tubes, measured diameters and V0 that differ from the design, a different room temperature
+        # per body, three shapes. The bodies are sized with the 3.0 mm floor used until 2026-12-06, which puts tubes on
+        # the subholes; the rule's 2.0 mm floor puts none, and the fitter must still handle a body that has one.
         truth = sy.make_truth()
+        p3 = copy.deepcopy(P)
+        p3["constraints"]["hole_min_d_mm"] = 3.0
         bodies = sy.round1_set(truth=truth, noise_cents=0.0, hole_scatter_mm=0.04, volume_scatter_rel=0.004,
-                               window_scatter_rel=0.006)
+                               window_scatter_rel=0.006, params=p3)
         self.assertTrue(any(h.chimney_m / MM > 4.5 for h in bodies[0].holes))          # a tube is in play
         self.assertGreater(len({round(b.room_temp_c, 1) for b in bodies}), 4)
         fit, loaded = self._fit_through_files(bodies)
@@ -367,7 +372,7 @@ class TestKHoleProfile(TmpDirTest):
 
     def test_noise_free_recovery_when_the_convention_is_broken(self):
         # psi scaled by 1.2 and by 0.8: the convention estimate is off by 28 % and 43 %, the profile is exact
-        for scale, conv_expected in ((1.2, 0.769), (0.8, 1.526)):
+        for scale, conv_expected in ((1.2, 0.772), (0.8, 1.521)):
             t = self._truth(scale)
             bodies = sy.round1_set(truth=t, noise_cents=0.0)
             loaded = [sy.roundtrip_through_file(b, self.tmp / f"{b.id}-{scale}.toml") for b in bodies]
@@ -378,8 +383,9 @@ class TestKHoleProfile(TmpDirTest):
             self.assertLess(rel(fit.k_hole, t["k_hole"]), 1e-4, scale)
             self.assertLess(pr.lo, t["k_hole"])
             self.assertGreater(pr.hi, t["k_hole"])
-            # 5.1 % (psi x 1.2) and 6.2 % (psi x 0.8) with the 65 / 80 / 95 ladder; it was under 5 % while the
-            # ladder reached 125 cm3. Still well inside the 15 % rule that lets the profile drive.
+            # 5.6 % (psi x 1.2) and 6.6 % (psi x 0.8) with the 65 / 80 / 95 ladder and no tube (2.0 mm floor, 2026-12-06);
+            # 5.2 and 6.2 % while sub2 had a tube, under 5 % while the ladder reached 125 cm3. Still well inside the 15 %
+            # rule that lets the profile drive.
             self.assertLess(pr.rel_halfwidth, 0.08)
             self.assertLess(pr.chi2_min, 1e-6)
             self.assertAlmostEqual(fit.k_hole_convention, conv_expected, delta=0.003)
@@ -431,8 +437,8 @@ class TestKHoleProfile(TmpDirTest):
 
     def test_with_noise_the_profile_stays_near_the_truth(self):
         # +-5 cents uniform per take, 3 takes, eight bodies, psi scaled by 1.2, six seeds.
-        # Tolerance: the one-sigma interval of the profile estimate is about 5 % here (4.8 % median, 5.4 %
-        # worst over 12 seeds). The test allows 3 sigma = 15 %, which is also the limit of the rule that lets
+        # Tolerance: the profile's half-width is 9.9 % median, 11.5 % worst over 12 seeds with no tube (2.0 mm floor,
+        # 2026-12-06; 9.1 and 10.6 % while sub2 had a tube). The k error allows 15 %, the limit of the rule that lets
         # the profile drive. The convention estimate is off by 28 % in the same runs, whatever the noise.
         t = self._truth(1.2)
         worst = 0.0
@@ -443,7 +449,7 @@ class TestKHoleProfile(TmpDirTest):
             self.assertEqual(fit.k_hole_source, "profile", seed)
             self.assertLess(rel(fit.k_hole, t["k_hole"]), 0.15, seed)
             self.assertGreater(rel(fit.k_hole_convention, t["k_hole"]), 0.20, seed)
-            self.assertLess(pr.rel_halfwidth, 0.10, seed)
+            self.assertLess(pr.rel_halfwidth, 0.12, seed)
             self.assertGreater(pr.rel_halfwidth, 0.02, seed)                       # the noise is seen by the interval
             self.assertLess(self._p0_88_worst_cents(t, bodies, fit), 6.0, seed)   # Gate 3 allows 20 cents for P0-88
             worst = max(worst, rel(fit.k_hole, t["k_hole"]))
@@ -766,9 +772,16 @@ class TestCalibrationFile(TmpDirTest):
         self.assertTrue(any("R_ring" in w for w in info["warnings"]))
 
     def test_fixed_tubes_can_be_passed_to_stage3(self):
-        round1 = sizing.size_body(65.0)
+        # Round 1 as it was printed under the 3.0 mm floor: tubes on sub1 and sub2. Under today's 2.0 mm floor the
+        # sizing would choose none, so a tube here can only be the one passed in (2026-12-07; with round 1 sized at
+        # 2.0 mm both lists were all zero and the test passed without the argument).
+        p3 = copy.deepcopy(P)
+        p3["constraints"]["hole_min_d_mm"] = 3.0
+        round1 = sizing.size_body(65.0, params=p3)
+        self.assertEqual(sum(t > 0 for t in round1.holes.tubes_mm), 2)
+        self.assertFalse(any(cal_mod.size_body_from_calibration(self.cal, 65.0, shape="P0", params=P)[0].holes.tubes_mm))
         body, info = cal_mod.size_body_from_calibration(self.cal, 65.0, shape="P0", params=P, tubes_mm=round1.holes.tubes_mm)
-        self.assertEqual(body.holes.tubes_mm, round1.holes.tubes_mm)
+        self.assertEqual(list(body.holes.tubes_mm), list(round1.holes.tubes_mm))
 
     def test_stage3_sizing_known_hash_keeps_the_window(self):
         v0 = 80.0
@@ -811,6 +824,33 @@ class TestCalibrationFile(TmpDirTest):
         pred = hl.predict_scale(X, V0, d_printed, chim, truth["k_hole"], body.c_m_s, psi_true)
         for p, t in zip(pred[1:], body.f_targets_hz[1:]):
             self.assertLess(abs(ok.cents(p, t)), 0.1)
+
+
+class TestHoleOrder(unittest.TestCase):
+    def test_a_file_for_another_hole_order_is_refused(self):
+        """2026-12-09: a file whose hole names or notes differ from the params' fingering is not fitted."""
+        P = config.load_params()
+        b = sy.round1_set(noise_cents=0.0, truth=sy.make_truth())[0]
+        fitter.fit_bodies([b], P)                                            # the generator's own order: accepted
+        h = b.holes
+        h[6], h[8] = (meas.HoleMeas(h[8].name, h[6].opens, h[6].chimney_m, h[6].d_design_m, h[6].d_measured_m),
+                      meas.HoleMeas(h[6].name, h[8].opens, h[8].chimney_m, h[8].d_design_m, h[8].d_measured_m))
+        with self.assertRaisesRegex(ValueError, r"hole 7 is \('L_index', 'A5'\) in the file, \('L_ring', 'A5'\)"):
+            fitter.fit_bodies([b], P)
+
+
+class TestExampleFilesAreCurrent(TmpDirTest):
+    def test_the_files_in_git_are_what_the_generator_writes(self):
+        """The examples in measurements/ and calibration/ describe the bodies as sized now. 2026-12-09: they had kept
+        sub2's old tube for three days, and the left-hand names had moved, while every shape test still passed."""
+        for d in ("measurements/synthetic-round1", "calibration"):
+            (self.tmp / d).mkdir(parents=True)
+        written = sy.write_examples(self.tmp)
+        self.assertEqual(len(written), 11)
+        for p in written:
+            rel = pathlib.Path(p).relative_to(self.tmp)
+            self.assertEqual((ROOT / rel).read_text().splitlines(), pathlib.Path(p).read_text().splitlines(),
+                             f"{rel}: rerun python kernel/synthetic.py --write-examples")
 
 
 if __name__ == "__main__":

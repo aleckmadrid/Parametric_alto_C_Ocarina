@@ -14,6 +14,9 @@ Written to addon_renders/<body id>/ (or the folder given):
     section_row_left.png, section_row_right.png  sections through the left-hand and right-hand finger rows
     section_thumbs.png                           section through the two thumb holes
     section_hole_<name>.png                      section along the axis of each hole with an inward tube
+    cut_thumb_half.png, cut_deck_half.png        the body sliced in half through the chamber's middle, each half seen
+                                                 from inside (cut faces darker): the thumb face with its pockets, and
+                                                 the finger deck with its holes and inward tubes
     sheet_views.png, sheet_sections.png          the pictures above, side by side
 
 A body with the taped test layout (the P0 control egg) carries the caption "taped test body, not a hand
@@ -26,10 +29,11 @@ import pathlib
 
 import numpy as np
 
-from . import ergonomics, render
+from . import ergonomics, meshutil, render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BODY_COLOR = (0.78, 0.74, 0.62, 1.0)
+CUT_COLOR = (0.42, 0.40, 0.36, 1.0)        # the cut faces of the cut-away views
 AIR_RGB = (0.35, 0.62, 1.0)
 
 
@@ -39,6 +43,24 @@ def _fit_plane(points):
     c = P.mean(axis=0)
     _, _, vt = np.linalg.svd(P - c)
     return c, vt[-1]
+
+
+def cutaway(V, F, z_cut: float, out_dir, size_px: int = 760) -> dict:
+    """The body (V, F) sliced in half by the plane z = z_cut, parallel to the finger deck, and each half seen from inside
+    at an angle, the cut faces darker so the wall reads: cut_thumb_half.png looks down into the thumb face (the thumb
+    holes and their pockets, the window), cut_deck_half.png looks up into the finger deck (the finger holes, the tubes)."""
+    out, files = pathlib.Path(out_dir), {}
+    lo, hi = V.min(axis=0) - 5.0, V.max(axis=0) + 5.0
+    for key, z0, z1, look in (("thumb", lo[2], z_cut, ((0.3, 0.5, -1.0), (0, 1, 0))),
+                              ("deck", z_cut, hi[2], ((0.3, 0.5, 1.0), (0, -1, 0)))):
+        hV, hF, _ = meshutil.boolean((V, F), meshutil.box_local(lo[0], hi[0], lo[1], hi[1], z0, z1), "INTERSECT")
+        cap = np.all(np.abs(hV[hF][:, :, 2] - z_cut) < 1e-4, axis=1)
+        render.VIEWS[f"_cut_{key}"] = look
+        p = render.render_views([(hV, hF[~cap], BODY_COLOR), (hV, hF[cap], CUT_COLOR)], str(out), views=(f"_cut_{key}",),
+                                size_px=size_px)[0]
+        files[f"cut_{key}_half"] = str(out / f"cut_{key}_half.png")
+        os.replace(p, files[f"cut_{key}_half"])
+    return files
 
 
 def render_all(body, out_dir: str | None = None, size_px: int = 760) -> dict:
@@ -73,6 +95,8 @@ def render_all(body, out_dir: str | None = None, size_px: int = 760) -> dict:
     target = str(out / "voicing.png")
     os.replace(p, target)
     files["voicing"] = target
+    cz = np.asarray(body.cavity.V, float)[:, 2]
+    files.update(cutaway(V, F, 0.5 * float(cz.min() + cz.max()), out, size_px))
 
     air = [(body.air_capped[0], body.air_capped[1], AIR_RGB)]
     lab = [((0.0, 0.0), (1.0, 0.1, 0.1))]
@@ -90,7 +114,7 @@ def render_all(body, out_dir: str | None = None, size_px: int = 760) -> dict:
 
     # sections through the hole rows: a plane fitted through the hole axes of the row
     by = body.layout.by_name()
-    rows = {"row_left": ["L_pinky", "L_ring", "L_middle", "L_index"], "row_right": ["R_index", "R_middle", "R_ring", "R_pinky"],
+    rows = {"row_left": ["L_index", "L_middle", "L_ring", "L_pinky"], "row_right": ["R_index", "R_middle", "R_ring", "R_pinky"],
             "thumbs": ["L_thumb", "R_thumb"]}
     for key, names in rows.items():
         hs = [by[n] for n in names if n in by]
@@ -118,7 +142,7 @@ def render_all(body, out_dir: str | None = None, size_px: int = 760) -> dict:
     if body.layout.holes and body.layout.kind == "relative":
         for pth in files.values():
             render.add_caption(str(pth), f"{body.body_id}: {ergonomics.TAPED_MESSAGE}")
-    view_keys = ["top", "bottom", "front", "end", "iso", "iso_bottom", "voicing"]
+    view_keys = ["top", "bottom", "front", "end", "iso", "iso_bottom", "voicing", "cut_thumb_half", "cut_deck_half"]
     files["sheet_views"] = render.contact_sheet([files[k] for k in view_keys], str(out / "sheet_views.png"), cols=4, cell_px=440)
     sec_keys = [k for k in files if k.startswith("section_")]
     files["sheet_sections"] = render.contact_sheet([files[k] for k in sec_keys], str(out / "sheet_sections.png"), cols=3, cell_px=520)

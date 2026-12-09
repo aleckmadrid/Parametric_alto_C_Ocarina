@@ -52,10 +52,12 @@ BACK = dict(tail=(60, 130), bulb=(1178, 465), neck_root=(790, 595), tip=(720, 88
 # Seeds (pixel x, y) read off the photo; the code snaps each to the nearest opening.
 SEEDS = {
     "R_pinky": (226, 767), "R_ring": (340, 768), "R_middle": (449, 741), "sub_R": (463, 797), "R_index": (559, 670),
-    "L_index": (735, 889), "L_middle": (856, 837), "L_ring": (985, 812), "sub_L": (970, 739), "L_pinky": (1125, 805),
+    "L_pinky": (735, 889), "L_ring": (856, 837), "L_middle": (985, 812), "sub_L": (970, 739), "L_index": (1125, 805),
 }
-ORDER = ("sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_pinky", "L_ring", "L_middle", "L_index")
+ORDER = ("sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_ring", "L_middle", "L_index", "L_pinky")   # Taiwanese, 2026-12-09
 
+
+# 2026-12-09: left-hand names are by place (bulb end to centre: index, middle, ring, pinky), as in ocarina_addon/ergonomics.py.
 
 def feret(points):
     """Longest chord of a point set: (p, q, length)."""
@@ -303,7 +305,7 @@ def main():
     md += ["", "## 3. Hand layout (ocarina_addon/ergonomics.py, plan view) at candidate body lengths", "",
            "The layout is one measurement; only the scale changes. 152.4 mm = 6 in (the first number of the retail listing the owner "
            "quoted), 165 mm = the Spencer, 170 mm = the estimate used here, 181 mm = the inside of the maker's chest, 203.2 mm = the Tenor A.", "",
-           "| Body length | Pinky to pinky | L pitches P→R→M→I | R pitches P→R→M→I | L span / R span | Rows apart, across | Index holes along | sub_L from L ring | sub_R from R middle |",
+           "| Body length | L index to R pinky (end holes) | L pitches I→M→R→P (bulb end first) | R pitches P→R→M→I | L span / R span | Rows apart, across | L pinky to R index, along | sub_L from L middle | sub_R from R middle |",
            "|---|---|---|---|---|---|---|---|---|"]
     for Lc in CANDIDATE_LENGTHS_MM:
         c = Lc / L

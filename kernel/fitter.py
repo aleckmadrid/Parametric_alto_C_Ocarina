@@ -304,9 +304,16 @@ def fit_bodies(bodies, params: dict | None = None, *, share: str = "shape", refe
         raise ValueError("no bodies to fit")
     temp = (params or {}).get("temperature", {"design_internal_c": 27.0, "reference_room_c": 22.0, "room_coupling": 0.31})
     messages = []
+    order = [(h["name"], h["opens"]) for h in (params or {}).get("fingering", {}).get("holes", [])]
     for b in bodies:
         if any(h.d_measured_m is None for h in b.holes):
             raise meas.MeasurementIncomplete([f"{b.id}: hole diameters not measured"])
+        # 2026-12-09: a file written for another hole order (the left-hand names were put right that day) is refused
+        got = [(h.name, h.opens) for h in b.holes]
+        if order and got and got != order:
+            i = next((i for i, (a, c) in enumerate(zip(got, order)) if a != c), min(len(got), len(order)))
+            raise ValueError(f"{b.id}: hole {i + 1} is {got[i] if i < len(got) else 'missing'} in the file, "
+                             f"{order[i] if i < len(order) else 'none'} in the params' fingering: write the file again from the build")
 
     # --- per body: effective conductances
     per = []

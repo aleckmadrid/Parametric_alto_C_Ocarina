@@ -1,5 +1,7 @@
 # 02 · Unified plan: parametric 3D-printed alto C ocarina
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 This plan merges the [build plan](../references/build-plan-original.md) (main document), the two Chris Heuer analyses ([Video #2 tolerances](../references/heuer-video2-alto-c-tolerances.md), [series overview](../references/heuer-series-overview.md)) and the extended research in [01 · Source review](01-source-review.md). The supporting math and computed numbers are in [03 · Parametric findings](03-parametric-findings.md). The parameter values live in [`params/alto_c_12hole.toml`](../params/alto_c_12hole.toml).
 
 ## Scope
@@ -27,7 +29,7 @@ The original architecture stands. Pitch depends only on chamber **volume** and t
 | A1 | Widen the η_w prior to 0.5–1.0 and gate all volume targets on Phase 2 | The plan's priors contradict each other, and the LES study implies 0.48–0.78 | [01 §1.2](01-source-review.md#12-issues-found-in-the-build-plan), [03 §6.1](03-parametric-findings.md#61-window-efficiency-the-largest-unknown) |
 | A2 | Recast λ/3 as a chamber-shape rule: L_int ≤ 75 mm for Phase 3; FEM required beyond; hard stop at 95 mm | Most transverse alto shapes fail λ/3 | [03 §8](03-parametric-findings.md#8-lumped-model-validity-chamber-shape) |
 | A3 | Window throat = neck, excluded from V0 | Avoids counting it twice | [03 §1](03-parametric-findings.md#1-notation-and-conventions) |
-| A4 | Explicit subhole rule: inward bosses (sub2 needs a 9.3 mm chimney), or validated 1.9–2.6 mm holes | The solver output violates the 3 mm floor | [03 §6.2](03-parametric-findings.md#62-chimney-height-and-the-subhole-problem) |
+| A4 | Explicit subhole rule: inward bosses (sub2 needs a 9.3 mm chimney), or validated 1.9–2.6 mm holes. **2026-12-06 (owner):** a 2.0 mm floor for every hole; a tube only under it | The solver output violates the 3 mm floor | [03 §6.2](03-parametric-findings.md#62-chimney-height-and-the-subhole-problem) |
 | A5 | Windway exit height 1.20 mm (a whole number of layers) instead of 1.14 mm | Printability; still inside W/h 7–10 | [03 §3](03-parametric-findings.md#3-voicing-scaling-from-heuers-chart) |
 | A6 | Window coupons at 8.9 / 9.3 / 9.65 mm, each with its own V0 | Resolves Heuer's "medium" against the plan's "soft"; window variants change V0 by about 5 % | [03 §6.3](03-parametric-findings.md#63-window-length-across-heuers-band) |
 | A7 | Calibration fits by **error fingerprint** (uniform / decaying / stepped) and adds a repeatability test of three identical prints | Makes the fitted constants identifiable and measures the scatter budget | [03 §2](03-parametric-findings.md#identity-4-error-fingerprints-what-makes-calibration-identifiable), [§7](03-parametric-findings.md#7-sensitivities-and-tolerance-budget) |

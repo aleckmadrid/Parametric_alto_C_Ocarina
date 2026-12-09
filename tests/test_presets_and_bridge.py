@@ -30,12 +30,13 @@ class TestPresets(unittest.TestCase):
         self.assertEqual(s0["stub_volume_cm3"], 25.0)
 
     def test_subhole_rule_of_the_owner_decision(self):
-        # 2026-11-15: sub1 from L_ring, sub2 from R_middle, 7.5 mm (doc 02 Q8, doc 04 D5); sub1 slides 10 mm since 2026-11-18 (9.5 before)
+        # 2026-11-15: sub1 from L_middle, sub2 from R_middle, 7.5 mm (doc 02 Q8, doc 04 D5); sub1 slides 10 mm since 2026-11-18
+        # (9.5 before) and 11 mm in the P presets since 2026-12-09 (decision 29 a); the module default stays 10
         for name in ("P1", "P2", "P3", "P4"):
             p = presets.get_preset(name)
-            self.assertEqual((p["sub1_parent"], p["sub1_slide_mm"]), ("L_ring", 10.0), name)
+            self.assertEqual((p["sub1_parent"], p["sub1_slide_mm"]), ("L_middle", 11.0), name)
             self.assertEqual((p["sub2_parent"], p["sub2_slide_mm"]), ("R_middle", 7.5), name)
-        self.assertEqual(holes_layout.SUBHOLE_DEFAULTS, {"sub1": ("L_ring", 10.0), "sub2": ("R_middle", 7.5)})
+        self.assertEqual(holes_layout.SUBHOLE_DEFAULTS, {"sub1": ("L_middle", 10.0), "sub2": ("R_middle", 7.5)})
 
     def test_layout_values(self):
         self.assertEqual(presets.get_preset("P2")["layout_centre_from_port_mm"], 23.0)       # the accepted slide (doc 06 3.11)
@@ -46,6 +47,14 @@ class TestPresets(unittest.TestCase):
         p4 = presets.get_preset("P4")                                                        # the seed (docs/08, 2026-11-17)
         self.assertEqual((p4["port_u"], p4["layout_centre_from_port_mm"], p4["hand_overlap_mm"]), (0.35, 20.0, 0.0))
         self.assertEqual((p4["exponent"], p4["bend_deg"]), (2.0, 0.0))
+
+    def test_a_misspelt_build_override_is_refused(self):
+        # tools/geometry_check_variant.py updates the preset dict, so an unknown key would be dropped in silence.
+        presets.check_override_keys({"bowl_half_length_mm": 7.9, "port_u": 0.31, "thumb_offsets_mm": {"L_thumb": [-4, 0]}})
+        for keys in ({"bowl_half_lenght_mm": 7.9}, {"port_u": 0.31, "bowl_depth": 2.5}):
+            with self.assertRaises(ValueError) as caught:
+                presets.check_override_keys(keys)
+            self.assertIn("changes nothing", str(caught.exception))
 
     def test_unknown_preset(self):
         with self.assertRaises(ValueError) as cm:
@@ -124,7 +133,7 @@ class TestKernelBridge(unittest.TestCase):
         sz = k.sizing.size_body(80.0, params=kernel_bridge.load_params())
         self.assertEqual(sz.voicing.version_hash, "312011ec9f0e")           # rules of version 3 (2026-11-19)
         self.assertEqual([h.name for h in sz.holes.solutions["print"]][:2], ["sub1", "sub2"])
-        self.assertAlmostEqual(sz.cavity_volume_for_mesh_cm3, 78.11, delta=0.01)
+        self.assertAlmostEqual(sz.cavity_volume_for_mesh_cm3, 78.07, delta=0.01)    # 78.11 with the tube on sub2 (3.0 mm floor, until 2026-12-06)
 
 
 if __name__ == "__main__":

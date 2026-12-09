@@ -29,14 +29,8 @@ Solids (all closed meshes)
 Window cut styles (the record's `window_cut`; since 2026-11-18 the rule is "ellipse", and "fan" is the plain build)
     "fan"    every outline point on the labium side is pushed outward along its own normal. The ramp has its full
              angle within RAMP_FULL_DEG of the jet, so on a round window it also opens far to the sides.
-    "cone"   EXPERIMENTAL (Analizes_ocarinas/Window_cutout/Window_cutout.md, owner's idea of 2026-11-17). First the
-             sharp outline goes straight through the wall; then a second surface smooths the labium side. It passes
-             through the outline at the top of the labium edge and runs along the jet at the ramp angle (a cone with
-             its apex far upstream). So the edge keeps its thickness along the whole labium and the ramp has the
-             record's angle. Sideways it opens by `cone_widen_mm` at the outer face, gently near the lip and faster
-             near the surface, so the cut reads as a dish. The two halves meet in a fold at the widest points of
-             the window; the owner found the sides rough in every variation (2026-11-17). Kept for comparison.
-    "ellipse" EXPERIMENTAL, the owner's choice of 2026-11-17 among the prototypes (Window_cutout.md sections 11, 12).
+    "ellipse" the owner's choice of 2026-11-17 among the prototypes (Window_cutout.md sections 11, 12; the "cone" cut
+             it replaced was removed on 2026-12-06, its record is Window_cutout.md sections 8, 9).
              One surface, lofted from the window outline to an ellipse at the outer face, so there is no fold. The
              labium half starts at the top of the edge: the edge keeps its thickness, and the ramp has the record's
              angle at the tip. The windway half starts at the shelf level. The ellipse reaches from the back edge of
@@ -46,7 +40,7 @@ Window cut styles (the record's `window_cut`; since 2026-11-18 the rule is "elli
 
 The build settings (prototypes of 2026-11-17; since the owner's decisions of 2026-11-18 they are fields of the
 kernel's voicing record, [voicing_rules] gives their values, and they are hashed: see RECORD_KEYS. No preset sets them)
-    shelf_angle_deg     "cone" and "ellipse" cuts: the wall of the window above the windway exit is cut back at this angle from
+    shelf_angle_deg     "ellipse" cut: the wall of the window above the windway exit is cut back at this angle from
                         the normal, starting shelf_land_mm above the windway roof ("the top shelf"). 0 = vertical.
     windway_pitch_deg   the windway cutter is turned about the across axis through the labium edge, so the jet still
                         aims at the edge. Positive: the mouth end is raised away from the body and the jet reaches the
@@ -79,6 +73,10 @@ kernel's voicing record, [voicing_rules] gives their values, and they are hashed
     cone_flare_exponent   shape of the dish: how fast the sides open toward the surface.
     cone_widen_share    the sideways opening as a share of the window width (per side), instead of cone_widen_mm, so
                         that the dish follows the window from one volume to the next. It wins over cone_widen_mm.
+    cone_widen_exit_mm  "ellipse" cut (an option, 2026-11-29; in the record and the hash since 2026-12-09): the sideways opening on the windway half
+                        of the window, where the cut stands on the windway's roof beside the exit. The opening changes
+                        from cone_widen_mm at the widest points to this over ELLIPSE_START_BLEND_DEG of the outline, so
+                        a strong side flare does not thin the roof over the windway's exit corners.
 
 Conventions that the record does not fix (recorded in the notes; change them here if the owner decides)
     labium offset  the mid-height of the labium edge is `labium_offset_mm` above the windway centre line
@@ -177,8 +175,8 @@ def windway_half_height(v, xw: float) -> float:
     return 0.5 * (he + (hi - he) * (-xw / Lw))
 
 
-CUT_STYLES = ("fan", "cone", "ellipse", "bowl")      # "bowl": the "ellipse" cut here; body.build_body replaces it by bowl_cut.py
-from .presets import CONE_WIDEN_DEFAULT_MM  # noqa: E402  (the "cone" cut: how far each side opens at the outer face)
+CUT_STYLES = ("fan", "ellipse", "bowl")      # "bowl": the "ellipse" cut here; body.build_body replaces it by bowl_cut.py
+from .presets import CONE_WIDEN_DEFAULT_MM  # noqa: E402  (the "ellipse" cut: how far each side opens at the outer face)
 ELLIPSE_START_BLEND_DEG = 50.0  # "ellipse" cut: the start height of the flare rises from the lip level to the shelf level over this arc
 ELLIPSE_NO_OVERHANG = True     # "ellipse" cut: no point moves inward across its own normal (False only to test the window check)
 CONE_FLARE_EXPONENT = 1.6      # the sideways opening grows as (height above the lip) ** exponent: a dish, not a tube
@@ -190,7 +188,7 @@ CONE_FLARE_EXPONENT = 1.6      # the sideways opening grows as (height above the
 from .presets import RECORD_KEYS, UNHASHED_KEYS, options_from, record_overrides  # noqa: E402,F401
 
 
-STUB_STYLES = ("box", "neck", "cone")
+STUB_STYLES = ("box", "cone")
 # The "cone" neck, rule version 3 (owner's choice of trial tb-d1, 2026-11-19; Analizes_ocarinas/Neck_volume/Neck_volume.md
 # section 8). It is the neck of neck_solid with these values; a setting of the same name still replaces one for a trial.
 FLANK_UNDER_FACE_MM = 0.05           # at the exit plane the flank of a neck with a cover is this far under the window's outer face
@@ -201,7 +199,6 @@ CONE_CORNER_COVER_MM = 1.3           # plastic kept over the upper corners of th
 CONE_BASE_DEPTH_FACTOR = 2.78        # depth where it meets the body / window width (24.5 mm at the 80 cm3 window)
 NECK_SIDE_WALL_DEFAULT_MM = 2.5      # plastic beside the windway at the mouth end (the owner's sample: 2.5 mm)
 NECK_BASE_WIDTH_FACTOR = 4.8         # width of the neck where it meets the body / window width (sample: 48.5 / 10)
-NECK_BASE_DEPTH_FACTOR = 2.4         # depth there / window width (sample: 24.5 / 10)
 NECK_WIDTH_EXPONENT = 1.7            # the bell: width and depth grow as (distance from the mouth end) ** exponent
 NECK_DEPTH_EXPONENT = 1.4
 NECK_TAIL_MM = 4.0                   # the neck ends this far beyond the labium, under the skin
@@ -411,11 +408,12 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
           windway_pitch_deg: float | None = None, stub_pitch_deg: float | None = None, stub_style: str | None = None,
           neck_base_width_mm: float | None = None, neck_base_depth_mm: float | None = None,
           neck_side_wall_mm: float = NECK_SIDE_WALL_DEFAULT_MM, pocket_blend_radius_mm: float | None = None,
-          cone_flare_exponent: float | None = None, cone_widen_share: float | None = None,
+          cone_flare_exponent: float | None = None, cone_widen_share: float | None = None, windway_overshoot_mm: float | None = None,
           cavity_height=None, neck_cover_mm: float | None = None, neck_cover_exit_mm: float | None = None,
           neck_depth_exponent: float | None = None, neck_width_exponent: float | None = None,
           neck_floor_mm: float | None = None, neck_corner_cover_mm: float | None = None,
-          neck_tilt_deg: float | None = None, pocket_back_margin_mm: float | None = None) -> VoicingSolids:
+          neck_tilt_deg: float | None = None, pocket_back_margin_mm: float | None = None,
+          cone_widen_exit_mm: float | None = None) -> VoicingSolids:
     """All voicing solids for the Voicing record `v`, placed at the port frame.
 
     The cut, its opening, the shelf, the two pitches, the stub style and the pocket blend come from the record
@@ -430,6 +428,8 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
     direct_pitch = windway_pitch_deg is not None
     cut_style = getattr(v, "window_cut", "fan") if cut_style is None else cut_style
     stub_style = getattr(v, "stub_style", "box") if stub_style is None else stub_style
+    if cone_widen_exit_mm is None:
+        cone_widen_exit_mm = getattr(v, "cut_widen_exit_mm", None)
     if cone_widen_mm is None:
         cone_widen_mm = getattr(v, "cut_widen_mm", 0.0) or CONE_WIDEN_DEFAULT_MM
     if shelf_angle_deg is None:
@@ -447,13 +447,13 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
         stub_pitch = float(stub_pitch_deg)
     elif not direct_pitch:
         stub_pitch = float(getattr(v, "stub_pitch_deg", 0.0))
-    elif stub_style in ("neck", "cone"):
+    elif stub_style == "cone":
         stub_pitch = max(pitch, 0.0)                     # a direct call: the neck hides a lowered windway and follows a raised one
     else:
         stub_pitch = pitch
     shelf = float(shelf_angle_deg)
     if shelf and cut_style == "fan":
-        raise ValueError("shelf_angle_deg needs window_cut = cone or ellipse")
+        raise ValueError("shelf_angle_deg needs window_cut = ellipse")
     if stub_style not in STUB_STYLES:
         raise ValueError(f"unknown stub style {stub_style!r}; known: {', '.join(STUB_STYLES)}")
     experimental = bool(pitch or stub_pitch or shelf or stub_style != "box" or cut_style != "fan")
@@ -489,41 +489,9 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
     ring_lo = np.column_stack([out[:, 0], out[:, 1], np.full(n, -CUT_BELOW_MM)])
     ring_edge = np.column_stack([out[:, 0], out[:, 1], np.full(n, e)])
     cone = None
-    if base_cut == "cone":
-        # The labium half of the outline is pushed along the jet by (z - e) / tan(ramp): a slanted cylinder, which is
-        # a cone with its apex far upstream. So the surface passes through the outline at the top of the edge (the lip
-        # keeps its thickness) and the ramp has the record's angle everywhere. Sideways the cut opens by
-        # cone_widen_mm at the outer face, and faster near the surface than near the lip (CONE_FLARE_EXPONENT), so it
-        # meets the skin at a shallow angle: a dish, not a tube (owner, 2026-11-17, after the Songbird's window).
-        # The windway half stays vertical up to z_shelf. Above it, it opens sideways in the same way, and leans back
-        # along its own normal by the shelf angle (full within RAMP_FULL_DEG of upstream, nothing at the widest points).
-        tan_r = math.tan(math.radians(v.labium_ramp_angle_deg))
-        tan_s = math.tan(math.radians(shelf))
-        widen = max(float(cone_widen_mm), 0.0) / a
-        flare_p = CONE_FLARE_EXPONENT if cone_flare_exponent is None else float(cone_flare_exponent)
-        labium = out[:, 0] > xb + 1e-9
-        g = np.array([ramp_reach_factor(math.pi - abs(t)) for t in out[:, 2]])
-        g[labium] = 0.0
-
-        def ring_at(z):
-            x, y = out[:, 0].copy(), out[:, 1].copy()
-            x[labium] += (z - e) / tan_r
-            y[labium] *= 1.0 + widen * ((z - e) / (wall - e)) ** flare_p
-            if z > z_shelf:
-                up = ~labium
-                y[up] *= 1.0 + widen * ((z - z_shelf) / (wall - z_shelf)) ** flare_p
-                back = g * (z - z_shelf) * tan_s
-                x[up] += (back * nx)[up]
-                y[up] += (back * ny)[up]
-            return np.column_stack([x, y, np.full(n, z)])
-
-        levels = [z for z in np.linspace(e, z_top, 10)[1:] if abs(z - z_shelf) > 0.15] + [z_shelf]
-        rings_w = [ring_lo, ring_edge] + [ring_at(float(z)) for z in sorted(levels)]
-        cone = dict(widen_mm=float(cone_widen_mm), flare_exponent=flare_p, opening_width_at_outer_face_mm=W + 2.0 * float(cone_widen_mm),
-                    rim_length_beyond_tip_mm=(wall - e) / tan_r)
-    elif base_cut == "ellipse":
-        # One surface, lofted from the window outline to an ellipse at the outer face, so the two halves of the
-        # "cone" cut do not meet in a crease (the owner's choice among the prototypes, 2026-11-17). The ellipse reaches from the shelf's back edge to the
+    if base_cut == "ellipse":
+        # One surface, lofted from the window outline to an ellipse at the outer face, so there is no crease at the
+        # widest points (the owner's choice among the prototypes, 2026-11-17). The ellipse reaches from the shelf's back edge to the
         # end of the ramp along the jet, and cone_widen_mm beyond the window on each side. Each outline point goes to
         # the ellipse point at the same angle about the centre. The labium half starts at the top of the edge (the lip
         # keeps its thickness; at the tip the ramp has the record's angle). The windway half starts at z_shelf, and
@@ -534,9 +502,11 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
         x_far = L + (wall - e) / tan_r
         ex_c, ex_a, ex_b = 0.5 * (x_far - back), 0.5 * (x_far + back), a + max(float(cone_widen_mm), 0.0)
         psi = np.arctan2(out[:, 1], out[:, 0] - xb)                        # angle about the middle of the widest chord
-        qx, qy = ex_c + ex_a * np.cos(psi), ex_b * np.sin(psi)
         u = np.clip((np.degrees(np.abs(psi)) - 90.0) / ELLIPSE_START_BLEND_DEG, 0.0, 1.0)
-        z0 = e + (z_shelf - e) * (u * u * (3.0 - 2.0 * u))
+        u = u * u * (3.0 - 2.0 * u)
+        ex_b_exit = ex_b if cone_widen_exit_mm is None else a + max(float(cone_widen_exit_mm), 0.0)   # the windway half
+        qx, qy = ex_c + ex_a * np.cos(psi), (ex_b + (ex_b_exit - ex_b) * u) * np.sin(psi)
+        z0 = e + (z_shelf - e) * u
 
         dx, dy = qx - out[:, 0], qy - out[:, 1]
         inward = [0.0]
@@ -556,7 +526,7 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
         levels = [z for z in np.linspace(e, z_top, 12)[1:] if abs(z - z_shelf) > 0.12] + [z_shelf]
         rings_w = [ring_lo, ring_edge] + [ring_at(float(z)) for z in sorted(levels)]
         cone = dict(style="ellipse", widen_mm=float(cone_widen_mm), flare_exponent=flare_p, ellipse_length_mm=2 * ex_a, ellipse_width_mm=2 * ex_b,
-                    ellipse_centre_xw_mm=ex_c, shelf_back_mm=back, rim_length_beyond_tip_mm=(wall - e) / tan_r,
+                    ellipse_centre_xw_mm=ex_c, shelf_back_mm=back, ellipse_width_exit_mm=2 * ex_b_exit, start_shelf_z_mm=z_shelf, rim_length_beyond_tip_mm=(wall - e) / tan_r,
                     inward_move_removed_max_mm=inward[0])
     else:
         ring_top = np.column_stack([out[:, 0] + f * reach * nx, out[:, 1] + f * reach * ny, np.full(n, z_top)])
@@ -675,7 +645,8 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
     # further out: far enough that the whole start face is 0.1 mm beyond the end plane of the stub.
     rel = math.radians(abs(stub_pitch - pitch))
     hh_in = 0.5 * v.windway_inlet_height_mm
-    x0 = -Lw - max(WINDWAY_OVERSHOOT_MM, (L + Lw + 0.1 + hh_in * math.sin(rel)) / math.cos(rel) - (L + Lw))
+    # windway_overshoot_mm: a neck of the user's whose mouth face is not square to the pipe (cone_neck.py) asks for more
+    x0 = -Lw - max(windway_overshoot_mm or WINDWAY_OVERSHOOT_MM, (L + Lw + 0.1 + hh_in * math.sin(rel)) / math.cos(rel) - (L + Lw))
     c = min(0.5, 0.3 * xb)                                                   # the nose starts this far before the widest point
     x_nose = xb + 1.0
     y_nose = 0.6 * _half_width_at(out, x_nose)
@@ -694,17 +665,16 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
     z_bot = zc - 0.5 * v.windway_inlet_height_mm - STUB_FLOOR_MM
     half_w = a + STUB_SIDE_WALL_MM
     neck = None
-    if stub_style in ("neck", "cone"):
+    if stub_style == "cone":
         if pitch > stub_pitch + 1e-9:
             raise ValueError("the windway is raised above the roof line of the neck: give stub_pitch_deg at least the windway pitch")
-        cone_neck = stub_style == "cone"
 
-        def given(value, cone_value):                    # a setting that was given, else the cone's value, else the bell's default
-            return float(value) if value is not None else (cone_value if cone_neck else None)
+        def given(value, cone_value):                    # a setting that was given, else the cone's value
+            return float(value) if value is not None else cone_value
 
         nV, nF, neck = neck_solid(v, wall, zc, xb, float(neck_side_wall_mm),
                                   NECK_BASE_WIDTH_FACTOR * W if neck_base_width_mm is None else float(neck_base_width_mm),
-                                  (CONE_BASE_DEPTH_FACTOR if cone_neck else NECK_BASE_DEPTH_FACTOR) * W if neck_base_depth_mm is None
+                                  CONE_BASE_DEPTH_FACTOR * W if neck_base_depth_mm is None
                                   else float(neck_base_depth_mm),
                                   pipe_lowered_deg=stub_pitch - pitch, stance_deg=stub_pitch,
                                   cover=given(neck_cover_mm, CONE_COVER_MM), cover_exit=given(neck_cover_exit_mm, CONE_COVER_EXIT_MM),

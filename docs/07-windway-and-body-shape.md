@@ -1,5 +1,7 @@
 # 07 — The base shapes challenged, and where the windway sits on the body
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-16, after checkpoint C6. The owner supplied photos of two well-rated ceramic 12-hole ocarinas with the mouthpiece in line with the body (Songbird, Spencer) and asked three things: where the windway sits along the body on every reference, whether the base shapes P0–P3 hold up against these bodies, and to add both instruments to the hole analysis. Tilt of the mouthpiece is a lower priority: it is a preference of the player.
 
 Everything below is a finding or a proposal. **No preset, no layout rule and no limit was changed.** One tool gained an option (section 6), and one test body was built with it.

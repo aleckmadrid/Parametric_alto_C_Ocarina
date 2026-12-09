@@ -6,15 +6,15 @@ synthetic = true
 
 [acoustics]
 k_window = 0.8   # fixed
-k_hole = 1.1722778764793444
-k_hole_sigma = 0.08855442979950778
+k_hole = 1.1890504910660733
+k_hole_sigma = 0.10803235723840787
 k_hole_source = "profile"   # which estimate k_hole is: profile (k compared against the data) or convention (mean psi = 1)
-k_hole_profile = 1.1722778764793444
-k_hole_profile_interval = [1.0877221398929695, 1.264830999491985]
-k_hole_convention = 1.0692386629346053
-psi_geomean_reference = 1.0569260318822589   # geometric mean of the reference-shape psi at k_hole
+k_hole_profile = 1.1890504910660733
+k_hole_profile_interval = [1.0872139508798644, 1.3032786653566801]
+k_hole_convention = 1.0688353083935223
+psi_geomean_reference = 1.0671239928529543   # geometric mean of the reference-shape psi at k_hole
 eta_w_fallback = 0.8601279154703629   # for a voicing hash that was never printed
-hole_offset_mm = -0.12230556249999969   # printed minus designed diameter
+hole_offset_mm = -0.11846316666666641   # printed minus designed diameter
 volume_factor = 0.9853588513622972   # printed / designed capped volume
 
 [temperature]   # internal-air rule used by the fit; sizing must use the same rule
@@ -49,66 +49,69 @@ wall_at_window_mm = 4.0
 bodies = ["P0-95"]
 
 [position_factors.P0]
-sub1 = 1.0977267447633636
-sub2 = 1.0124791587264461
-R_pinky = 0.8710346738330905
-R_ring = 0.9334707297892375
-R_middle = 0.9720201090965717
-R_index = 1.0963268365131207
-L_ring = 1.1327647163065133
-L_middle = 1.0751563802264128
-L_index = 1.1549893792006392
-L_thumb = 1.0307190190817002
-R_thumb = 1.1577361153011303
-L_pinky = 1.2021651767416301
+sub1 = 1.1073439177782096
+sub2 = 1.0362821777785969
+R_pinky = 0.8779760392749949
+R_ring = 0.9413800765189908
+R_middle = 0.9801905135126875
+R_index = 1.0996611253394037
+L_ring = 1.0897014324907084
+L_middle = 1.1361951522492584
+L_index = 1.2089462344588933
+L_thumb = 1.042146666969811
+R_thumb = 1.171249245590888
+L_pinky = 1.1674960458659789
 
 [position_factors.P1]
-sub1 = 1.1078531530153597
-sub2 = 1.003793885892339
-R_pinky = 0.8687749345451173
-R_ring = 0.9376362255744998
-R_middle = 0.9782034910178569
-R_index = 1.0893560441845112
-L_ring = 1.133032955569132
-L_middle = 1.0811700974944418
-L_index = 1.1442488202548613
-L_thumb = 1.0367985790274044
-R_thumb = 1.1521429658531734
-L_pinky = 1.2233052669695168
+sub1 = 1.1155242770158917
+sub2 = 1.030893797085332
+R_pinky = 0.8757513474881108
+R_ring = 0.946235561335404
+R_middle = 0.984437921816304
+R_index = 1.087002451961191
+L_ring = 1.0899913187539734
+L_middle = 1.1382274987401562
+L_index = 1.1973010901487589
+L_thumb = 1.048744299227878
+R_thumb = 1.165204032728509
+L_pinky = 1.193385169575151
 
 [position_factors.P2]
-sub1 = 1.0389772658091097
-sub2 = 0.9551605439651171
-R_pinky = 0.8221971565439868
-R_ring = 0.9013320079369681
-R_middle = 0.9138340885042603
-R_index = 1.0348282448002972
-L_ring = 1.0885275993608825
-L_middle = 1.0269645511674277
-L_index = 1.056968085140765
-L_thumb = 0.992482071984389
-R_thumb = 1.0968813512681035
-L_pinky = 1.140195994267724
+sub1 = 1.0461714714834467
+sub2 = 0.9824165430911096
+R_pinky = 0.827658680801557
+R_ring = 0.9096300885200729
+R_middle = 0.9206327262626867
+R_index = 1.0331367702194159
+L_ring = 1.046991351711215
+L_middle = 1.08150029480528
+L_index = 1.1082651570366178
+L_thumb = 1.0035864402413004
+R_thumb = 1.1092644362410538
+L_pinky = 1.110887050272882
 
 [position_factors.P3]
-sub1 = 1.1112933111351868
-sub2 = 1.0023656679662136
-R_pinky = 0.8622122376522496
-R_ring = 0.9479987283401237
-R_middle = 0.9736683526513873
-R_index = 1.0984341596185179
-L_ring = 1.1337610955503135
-L_middle = 1.0793723429734996
-L_index = 1.1581797377364127
-L_thumb = 1.0258967544991158
-R_thumb = 1.160324535051806
-L_pinky = 1.1995465353306827
+sub1 = 1.1189882558735547
+sub2 = 1.0279709877919199
+R_pinky = 0.8697395067507809
+R_ring = 0.9560933634505105
+R_middle = 0.9808249551594795
+R_index = 1.0965429656173071
+L_ring = 1.0907219330783815
+L_middle = 1.1361205446568268
+L_index = 1.2121224826343597
+L_thumb = 1.0373838352646
+R_thumb = 1.173806994096314
+L_pinky = 1.1682967224693266
+
+[model]   # the conventions the constants were fitted under
+window_throat = "wall"
 
 [fit]
 bodies = ["P0-65", "P0-80-a", "P0-80-b", "P0-80-c", "P0-95", "P1-80", "P2-80", "P3-80"]
 reference_shape = "P0"
 share = "shape"
-pooled_psi1_rms_cents = 20.724787685449773
-pooled_psi1_k_hole = 1.0869190297149425
+pooled_psi1_rms_cents = 21.157092595079238
+pooled_psi1_k_hole = 1.086347977435671
 n_notes = 104
 sigma_mode = "pooled"

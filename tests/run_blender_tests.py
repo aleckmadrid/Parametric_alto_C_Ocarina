@@ -1,11 +1,12 @@
-"""Runs the headless Blender tests (tests/blender/test_*.py) inside Blender 5.1.
+"""Runs the headless Blender tests (tests/blender/test_*.py) inside Blender (5.1 or 5.2).
 
 From the repository root:
 
-    blender -b --factory-startup --python tests/run_blender_tests.py
-    blender -b --factory-startup --python tests/run_blender_tests.py -- TestBodyP1 TestStages     (only these classes)
+    blender -b --factory-startup --python-exit-code 1 --python tests/run_blender_tests.py
+    blender -b --factory-startup --python-exit-code 1 --python tests/run_blender_tests.py -- TestBodyP1 TestStages     (only these classes)
 
-The exit code is 0 when every test passes, 1 otherwise. The suite takes about 5 minutes. It builds each
+The exit code is 0 when every test passes, 1 otherwise or when no test ran. --python-exit-code covers a crash of this
+script itself: without it Blender exits 0 (2026-12-07). The suite takes about 15 minutes. It builds each
 body once, writes into a temporary folder and changes nothing in the repository.
 The plain-Python tests (tests/test_*.py) do not need Blender:  python -m unittest discover -s tests
 """

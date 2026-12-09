@@ -1,5 +1,7 @@
 # Songbird "Ocarina of Time" 12-hole, Alto C and Tenor A: photo analysis
 
+**Correction, 2026-12-09.** The left-hand hole names were back to front: from the bulb end to the centre the fingers are index, middle, ring, pinky. Section 6 and `measure_output.md` / `.json` now name them by place (regenerated 2026-12-09 by `measure_songbird.py`; positions and sizes did not change). The left subhole sits beside the left middle finger, so the owner's rule of 2026-11-15 ("forward of L ring") means the hole called L middle today. The instrument is read as playing the Taiwanese fingering (left row C6, B5, A5, F6 from the bulb end); no chart of this maker was seen.
+
 The maker sells one hand-made ceramic design, with the mouthpiece in line with the body, in two sizes:
 
 | Model | Tuning | Size | Rating |
@@ -89,11 +91,11 @@ The outline is one smooth convex curve from the blunt bulb end to a pointed tail
 
 | Hole | Station | Across / length (+ = player) | Rim Ø / length | Rim Ø at 170 mm | Dark core at 170 mm |
 | --- | --- | --- | --- | --- | --- |
-| L pinky | 0.087 | −0.037 | 0.046 | 7.7 | 5.7 |
-| L ring | 0.204 | −0.040 | 0.064 | 10.9 | 9.6 |
+| L index | 0.087 | −0.037 | 0.046 | 7.7 | 5.7 |
+| L middle | 0.204 | −0.040 | 0.064 | 10.9 | 9.6 |
 | sub L | 0.215 | +0.022 | 0.032 | 5.5 | 3.6 |
-| L middle | 0.312 | −0.058 | 0.062 | 10.5 | 8.8 |
-| L index | 0.415 | −0.099 | 0.068 | 11.6 | 7.4 |
+| L ring | 0.312 | −0.058 | 0.062 | 10.5 | 8.8 |
+| L pinky | 0.415 | −0.099 | 0.068 | 11.6 | 7.4 |
 | R index | 0.557 | +0.087 | 0.060 | 10.3 | 7.5 |
 | R middle | 0.650 | +0.030 | 0.036 | 6.1 | 4.5 |
 | sub R | 0.640 | −0.018 | 0.026 | 4.5 | 3.2 |
@@ -106,18 +108,18 @@ Layout in the frame of the hands (`ocarina_addon/ergonomics.py`):
 | --- | --- | --- | --- |
 | Angle between the two hand lines | −4.2° | −4.2° | within ±10° |
 | Rows apart, across | **36 mm** | 44 mm | 18–28 mm |
-| Index holes, along | +16.6 mm (no overlap of the hands) | +19.8 mm | −22 to +5 mm |
-| Left pitches, pinky → index | 20.0 / 18.6 / 18.8 mm | 23.9 / 22.2 / 22.4 mm | 16.5–20.5 mm |
+| L pinky to R index, along | +16.6 mm (no overlap of the hands) | +19.8 mm | −22 to +5 mm |
+| Left pitches, index → pinky (bulb end first) | 20.0 / 18.6 / 18.8 mm | 23.9 / 22.2 / 22.4 mm | 16.5–20.5 mm |
 | Right pitches, pinky → index | 16.3 / 15.9 / 18.6 mm | 19.5 / 19.1 / 22.2 mm | 16.5–20.5 mm |
 | Left span / right span | 56.8 / 49.4 mm | 67.9 / 59.0 mm | 50–60 mm |
-| Left subhole | from L ring, 10.6 mm, 1° off the normal | 12.7 mm | 7–11 mm, within 20° |
+| Left subhole | from L middle, 10.6 mm, 1° off the normal | 12.7 mm | 7–11 mm, within 20° |
 | Right subhole | from R middle, 8.3 mm, 2° off the normal | 9.9 mm | 7–11 mm, within 20° |
 
 Readings:
 
-1. **One subhole per hand, straight forward of L ring and R middle**, within 2° of the hand line's normal. This is the rule the owner fixed on 2026-11-15.
+1. **One subhole per hand, straight forward of L middle and R middle**, within 2° of the hand line's normal. This is the rule the owner fixed on 2026-11-15.
 2. **The two rows of holes are far apart across the body**: 0.21 of the body length, 36 mm at 170 mm, against 19–26 mm on the Miracle and the ECAN3 models. The left row runs along the far flank, the right row along the player flank.
-3. **The hands do not overlap along the body.** The R index hole is 0.10 of the length tailward of the L index hole.
+3. **The hands do not overlap along the body.** The R index hole is 0.10 of the length tailward of the L pinky hole (the left row's centre end).
 4. The left hand has the larger holes and the larger pitch, as on every other reference.
 
 ## 7. Thumb face of the Alto C (M, rough)

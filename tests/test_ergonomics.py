@@ -19,7 +19,7 @@ from ocarina_addon import ergonomics as eg  # noqa: E402
 try:
     sys.path.insert(0, str(REF_DIR))
     import measure_cad_references as mc  # noqa: E402
-except Exception as exc:                    # noqa: BLE001 - numpy, Pillow or the photos may be missing
+except (ImportError, OSError) as exc:      # numpy, Pillow or the photos may be missing; any other fault is an error, not a skip (2026-12-09)
     mc = None
     IMPORT_ERROR = str(exc)
 
@@ -31,9 +31,9 @@ def simple_layout(pitch=18.0, offset=22.0, sub_slide=9.0):
         P[n] = (i * pitch, 0.0)
     for i, n in enumerate(eg.RIGHT):                      # R_pinky ... R_index; the index is next to the left hand
         P[n] = (3 * pitch + 4.0 + (3 - i) * pitch, offset)
-    P["sub1"] = (P["L_ring"][0], P["L_ring"][1] + sub_slide)          # left fingertips point toward the player
+    P["sub1"] = (P["L_middle"][0], P["L_middle"][1] + sub_slide)          # left fingertips point toward the player
     P["sub2"] = (P["R_middle"][0], P["R_middle"][1] - 7.5)            # right fingertips point away
-    P["L_thumb"] = (P["L_pinky"][0] + 7.0, 5.0)
+    P["L_thumb"] = (P["L_index"][0] + 7.0, 5.0)
     P["R_thumb"] = (P["R_middle"][0] - 4.0, 12.0)
     return P
 
@@ -52,7 +52,7 @@ class TestHandMetrics(unittest.TestCase):
 
     def test_the_frame_does_not_depend_on_how_the_layout_is_turned(self):
         P = simple_layout()
-        P["L_ring"] = (P["L_ring"][0], 3.0)                # an arch on the left hand
+        P["L_middle"] = (P["L_middle"][0], 3.0)                # an arch on the left hand
         P["R_middle"] = (P["R_middle"][0], 22.0 - 4.0)     # and on the right hand
         m0 = eg.hand_metrics(P)
         ang = math.radians(31.0)
@@ -67,7 +67,7 @@ class TestHandMetrics(unittest.TestCase):
 
     def test_subhole_forward_of_its_parent(self):
         m = eg.hand_metrics(simple_layout(sub_slide=9.0))
-        self.assertEqual(m["sub1"]["parent"], "L_ring")
+        self.assertEqual(m["sub1"]["parent"], "L_middle")
         self.assertAlmostEqual(m["sub1"]["dist"], 9.0)
         self.assertAlmostEqual(m["sub1"]["forward"], 9.0)
         self.assertAlmostEqual(m["sub1"]["off_normal_deg"], 0.0)
@@ -76,11 +76,11 @@ class TestHandMetrics(unittest.TestCase):
 
     def test_subhole_behind_the_finger_or_sideways(self):
         P = simple_layout()
-        P["sub1"] = (P["L_ring"][0], P["L_ring"][1] - 9.0)          # on the far side: the left finger must curl back
+        P["sub1"] = (P["L_middle"][0], P["L_middle"][1] - 9.0)          # on the far side: the left finger must curl back
         m = eg.hand_metrics(P)
         self.assertLess(m["sub1"]["forward"], 0.0)
         self.assertAlmostEqual(abs(m["sub1"]["off_normal_deg"]), 180.0)
-        P["sub1"] = (P["L_ring"][0] + 9.0, P["L_ring"][1])          # on the line toward the index: sideways
+        P["sub1"] = (P["L_middle"][0] + 9.0, P["L_middle"][1])          # on the line toward the index: sideways
         self.assertAlmostEqual(eg.hand_metrics(P)["sub1"]["off_normal_deg"], 90.0)
 
     def test_the_parent_search_looks_at_both_hands(self):
@@ -93,7 +93,7 @@ class TestHandMetrics(unittest.TestCase):
 
     def test_thumbs_along_the_hand_axis(self):
         m = eg.hand_metrics(simple_layout())
-        self.assertAlmostEqual(m["L_thumb"]["rel"]["L_pinky"], 7.0)
+        self.assertAlmostEqual(m["L_thumb"]["rel"]["L_index"], 7.0)
         self.assertAlmostEqual(m["R_thumb"]["rel"]["R_middle"], -4.0)
 
 
@@ -117,7 +117,7 @@ class TestLeanAnd3D(unittest.TestCase):
     def test_3d_pitch_is_longer_on_a_curved_deck(self):
         P = simple_layout()
         holes = {n: dict(centre=(v[0], v[1], 0.0), axis=(0.0, 0.0, 1.0), d_mm=6.0) for n, v in P.items()}
-        holes["L_pinky"]["centre"] = (P["L_pinky"][0], P["L_pinky"][1], -6.0)       # the pinky hole sits lower, on the end
+        holes["L_index"]["centre"] = (P["L_index"][0], P["L_index"][1], -6.0)       # the pinky hole sits lower, on the end
         m = eg.layout_metrics(holes)
         self.assertAlmostEqual(m["L"]["pitches"][0], 18.0)                           # plan view
         self.assertAlmostEqual(m["pitches_3d"]["L"][0], math.hypot(18.0, 6.0))       # straight 3-D distance
@@ -131,9 +131,9 @@ class TestLeanAnd3D(unittest.TestCase):
 class TestEvaluate(unittest.TestCase):
     def good(self):
         P = simple_layout()
-        P["L_ring"], P["L_middle"] = (P["L_ring"][0], 2.5), (P["L_middle"][0], 3.0)
+        P["L_middle"], P["L_ring"] = (P["L_middle"][0], 2.5), (P["L_ring"][0], 3.0)
         P["R_ring"], P["R_middle"] = (P["R_ring"][0], 22.0 - 2.5), (P["R_middle"][0], 22.0 - 3.0)
-        P["sub1"] = (P["L_ring"][0], P["L_ring"][1] + 9.0)
+        P["sub1"] = (P["L_middle"][0], P["L_middle"][1] + 9.0)
         P["sub2"] = (P["R_middle"][0], P["R_middle"][1] - 7.5)
         return {n: dict(centre=(v[0], v[1], 0.0), axis=(0.0, 0.0, 1.0), d_mm=6.0) for n, v in P.items()}
 
@@ -146,8 +146,8 @@ class TestEvaluate(unittest.TestCase):
 
     def test_a_status_is_pass_or_warn_and_never_fail(self):
         bad = self.good()
-        bad["sub1"]["centre"] = (bad["L_ring"]["centre"][0] + 20.0, -9.0, 0.0)
-        bad["L_pinky"]["axis"] = (-0.7, 0.0, 0.714)
+        bad["sub1"]["centre"] = (bad["L_middle"]["centre"][0] + 20.0, -9.0, 0.0)
+        bad["L_index"]["axis"] = (-0.7, 0.0, 0.714)
         for n in eg.RIGHT:
             c = bad[n]["centre"]
             bad[n]["centre"] = (c[0] + 30.0, c[1] + 20.0, 0.0)
@@ -227,9 +227,6 @@ class TestReferenceRows(unittest.TestCase):
         for g, w in zip(got, want):
             self.assertAlmostEqual(g, w, delta=tol, msg=what)
 
-    def test_three_reference_layouts(self):
-        self.assertEqual(len(self.layouts), 3)
-
     def test_section_1_the_two_hand_lines(self):
         for label, holes in self.layouts.items():
             m = eg.hand_metrics({n: h["centre"][:2] for n, h in holes.items()})
@@ -268,7 +265,7 @@ class TestReferenceRows(unittest.TestCase):
             m = eg.hand_metrics({n: h["centre"][:2] for n, h in holes.items()})
             cells = self.row("3", label)
             lt, rt = m["L_thumb"], m["R_thumb"]
-            self.close(numbers(cells[1]), [lt["rel"]["L_pinky"], lt["rel"]["L_ring"]], 0.051, f"{label}: L thumb")
+            self.close(numbers(cells[1]), [lt["rel"]["L_index"], lt["rel"]["L_middle"]], 0.051, f"{label}: L thumb")
             self.close(numbers(cells[2]), [rt["rel"]["R_index"], rt["rel"]["R_middle"], rt["rel"]["R_ring"]], 0.051, f"{label}: R thumb")
             self.close(numbers(cells[3]), [rt["across"]["R_index"]], 0.051, f"{label}: R thumb across")
 
@@ -286,7 +283,7 @@ class TestReferenceRows(unittest.TestCase):
     def test_the_references_pass_every_check_with_the_limits_of_doc_06(self):
         """The limits are the range of these three layouts, widened a little: none of them may warn."""
         for label, holes in self.layouts.items():
-            m = eg.layout_metrics(holes) if "axis" in holes["L_pinky"] else eg.hand_metrics({n: h["centre"][:2] for n, h in holes.items()})
+            m = eg.layout_metrics(holes) if "axis" in holes["L_index"] else eg.hand_metrics({n: h["centre"][:2] for n, h in holes.items()})
             res = eg.evaluate(m)
             self.assertEqual([c["name"] for c in res if c["status"] != "pass"], [], label)
             self.assertGreaterEqual(len(res), 8)

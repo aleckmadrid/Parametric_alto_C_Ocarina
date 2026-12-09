@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -94,7 +95,7 @@ def base_parts(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     P = params if params is not None else kernel_bridge.load_params()
     if isinstance(preset, str):
         preset = presets_mod.get_preset(preset)
-    preset = dict(preset)
+    preset = dict(presets_mod.at_volume(preset, v0_cm3))
     P = presets_mod.params_for(preset, P)
     rating = rating or preset.get("rating")
     pid = preset.get("id", "custom")
@@ -104,7 +105,9 @@ def base_parts(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     log = (lambda *a: print(f"[{body_id} base]", *a, flush=True)) if verbose else (lambda *a: None)
 
     sz = presets_mod.resolve_sizing(preset, sizing_fn(None) if sizing_fn is not None else
-                                    k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P, throat_mm=preset.get("window_throat_mm")))
+                                    k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P))
+    # not presets_mod.size_body: the base (the shell the user edits) ignores a trial's hole_tubes_mm, whose plastic would
+    # grow the base chamber and the shell around it by about 0.1 mm; body.build_body sizes the tubes (2026-12-08)
     v = sz.voicing
     wall = float(P["hole_rules"]["wall_at_holes_mm"])
     segments = int(P["constraints"].get("mesh_hole_segments", body_mod.HOLE_SEGMENTS_DEFAULT))
@@ -316,16 +319,29 @@ def _far(points, tree) -> float:
     return max((tree.find_nearest(Vector(p))[3] for p in points), default=0.0)
 
 
-def build_base(preset, v0_cm3: float, *, collection=None, **kwargs) -> BaseResult:
-    """Step 1: make the base objects in the scene (see the module text). kwargs go to base_parts."""
+def build_base(preset, v0_cm3: float, *, collection=None, cone_neck: dict | None = None, **kwargs) -> BaseResult:
+    """Step 1: make the base objects in the scene (see the module text). kwargs go to base_parts.
+    cone_neck: None for the rules' neck, or the low-poly cone of cone_neck.py as a dict: lean_deg (the voicing turned
+    sideways with the neck, the preset's port_yaw_deg), base_mm (width, depth of the base ring), collar (None, or a dict
+    of start_mm, height_mm, thickness_mm, fitted: a separate object, printed as a part of its own)."""
+    cone = None
+    if cone_neck is not None:
+        from . import cone_neck as cone_mod
+        preset = dict(presets_mod.get_preset(preset) if isinstance(preset, str) else preset, port_yaw_deg=float(cone_neck.get("lean_deg", 0.0)),
+                      windway_overshoot_mm=cone_mod.OVERSHOOT_MM)
     base = base_parts(preset, v0_cm3, **kwargs)
+    if cone_neck is not None:
+        cone = cone_mod.Cone(*cone_mod.cone_rings(base, cone_neck.get("base_mm") or cone_mod.BASE_MM))
     bid = base.body_id
     col = collection or bpy.data.collections.new(f"OCA {bid}")
     if collection is None:
         bpy.context.scene.collection.children.link(col)
     names = {}
     for key, (V, F) in (("shell", base.shell), ("neck", base.neck), ("chamber", base.air), ("cuts", base.cuts)):
-        ob = meshutil.object_from_arrays(f"OCA_{bid}_{key}", V, F, collection=col)
+        if key == "neck" and cone is not None:
+            ob = cone_mod.frustum_object(f"OCA_{bid}_neck", cone.neck(), col, cone.placing)[0]
+        else:
+            ob = meshutil.object_from_arrays(f"OCA_{bid}_{key}", V, F, collection=col)
         names[key] = ob.name
         if key in ("chamber", "cuts"):                      # reference objects: seen through the shell, not selectable
             ob.display_type = "WIRE"
@@ -337,6 +353,15 @@ def build_base(preset, v0_cm3: float, *, collection=None, **kwargs) -> BaseResul
     shell_ob = bpy.data.objects[names["shell"]]
     shell_ob[BASE_PROPERTY] = json.dumps(state)
     bpy.data.objects[names["neck"]]["oca_shell"] = shell_ob.name
+    collar = (cone_neck or {}).get("collar")
+    if collar:
+        rings, _ = cone_mod.collar_rings(cone, cone.leaves_body(base.shell), collar.get("start_mm", cone_mod.COLLAR_START_MM),
+                                         collar.get("height_mm", cone_mod.COLLAR_HEIGHT_MM), collar.get("fitted", True),
+                                         collar.get("thickness_mm", cone_mod.COLLAR_THICKNESS_MM), keep_out=cone_mod.bowl_keep_out(base), shell=base.shell)
+        ob = cone_mod.frustum_object(f"OCA_{bid}_collar", rings, col, cone.placing)[0]
+        ob["oca_role"], ob["oca_body_id"], ob["oca_shell"] = "collar", bid, shell_ob.name
+        names["collar"] = state["collar"] = ob.name
+        shell_ob[BASE_PROPERTY] = json.dumps(state)
     base.state, base.object_names, base.collection_name = state, names, col.name
     return base
 
@@ -369,10 +394,10 @@ def user_meshes(shell_ob, neck_ob=None) -> tuple:
     for ob in (shell_ob, neck_ob):                          # an object that is switched off is not evaluated: its
         if ob is not None and ob.hide_viewport:             # modifiers would be left out (finish() hides the base)
             ob.hide_viewport = False
-    sV, sF, _ = meshutil.evaluated_arrays(shell_ob)
+    sV, sF, _ = meshutil.evaluated_arrays(shell_ob, meshutil.FINISH_SUBSURF_LEVELS)
     neck = None
     if neck_ob is not None and neck_ob.type == "MESH" and len(neck_ob.data.polygons):
-        nV, nF, _ = meshutil.evaluated_arrays(neck_ob)
+        nV, nF, _ = meshutil.evaluated_arrays(neck_ob, meshutil.FINISH_SUBSURF_LEVELS)
         neck = (nV, nF)
     return (sV, sF), neck
 
@@ -395,7 +420,7 @@ def finish(shell_ob, neck_ob=None, *, export_dir: str | None = None, body_id: st
         if body_id is None:                   # an exported specimen is named by its edit: two edits of one base differ
             bid = plain_id + "-" + identity_tag(kwargs["shell_identity"])
         specimen.require_new_export(export_dir, bid)
-    earlier = (f"OCA_{bid}", f"OCA_{bid}_air", f"OCA_{bid}_cavity")
+    earlier = (f"OCA_{bid}", f"OCA_{bid}_air", f"OCA_{bid}_cavity", f"OCA_{bid}_collar_piece")
     for old in [o for o in bpy.data.objects if o.name in earlier or o.name.startswith(f"OCA_{plain_id}")]:   # an earlier finish
         mesh = old.data
         bpy.data.objects.remove(old, do_unlink=True)
@@ -413,6 +438,19 @@ def finish(shell_ob, neck_ob=None, *, export_dir: str | None = None, body_id: st
     if result.voicing_hash != state["voicing_hash"]:
         raise meshutil.GeometryError(f"the finished body has the voicing {result.voicing_hash}, the base had {state['voicing_hash']}: "
                                      "the rules changed since the base was built. Build the base again")
+    collar_ob = bpy.data.objects.get(state.get("collar") or "")
+    if collar_ob is not None and outer[1] is not None:       # the collar is a part of its own: never joined with the body
+        from . import cone_neck as cone_mod, export
+        collar_ob.hide_viewport = False                      # an object that is switched off is not evaluated
+        piece, result.info["collar"] = cone_mod.collar_piece(meshutil.evaluated_arrays(collar_ob, meshutil.FINISH_SUBSURF_LEVELS)[:2], outer[1], outer[0],
+                                                                 None if result.sizing.voicing.window_cut == "bowl" else result.voicing.window)
+        if not (result.info["collar"]["closed"] and result.info["collar"]["pieces"] == 1):
+            raise meshutil.GeometryError(f"the collar is not one closed piece ({result.info['collar']}): move it or make it thicker")
+        if export_dir:
+            result.files["collar_stl"] = os.path.join(export_dir, f"{bid}_collar.stl")
+            export.write_stl(result.files["collar_stl"], *piece)
+        if keep_objects:
+            result.object_names["collar"] = meshutil.object_from_arrays(f"OCA_{bid}_collar_piece", *piece).name
     if export_dir:
         from . import report
         if result.measurements:
@@ -428,7 +466,7 @@ def finish(shell_ob, neck_ob=None, *, export_dir: str | None = None, body_id: st
     if keep_objects:
         bpy.data.objects[result.object_names["body"]]["oca_shell"] = shell_ob.name
     if keep_objects and hide_base:
-        for name in (shell_ob.name, state.get("neck"), state.get("chamber"), state.get("cuts")):
+        for name in (shell_ob.name, state.get("neck"), state.get("chamber"), state.get("cuts"), state.get("collar")):
             ob = bpy.data.objects.get(name or "")
             if ob is not None:
                 ob.hide_viewport = True

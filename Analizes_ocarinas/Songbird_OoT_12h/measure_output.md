@@ -39,16 +39,16 @@ Rim = the whole unglazed opening (white rim and dark bore), long axis of the equ
 | R_ring | 0.742 | +0.009 | 0.0482 | **8.2** | 5.5 | 9.8 |
 | R_middle | 0.650 | +0.030 | 0.0360 | **6.1** | 4.5 | 7.3 |
 | R_index | 0.557 | +0.087 | 0.0603 | **10.3** | 7.5 | 12.3 |
-| L_pinky | 0.087 | -0.037 | 0.0455 | **7.7** | 5.7 | 9.2 |
-| L_ring | 0.204 | -0.040 | 0.0644 | **10.9** | 9.6 | 13.1 |
-| L_middle | 0.312 | -0.058 | 0.0615 | **10.5** | 8.8 | 12.5 |
-| L_index | 0.415 | -0.099 | 0.0680 | **11.6** | 7.4 | 13.8 |
+| L_ring | 0.312 | -0.058 | 0.0615 | **10.5** | 8.8 | 12.5 |
+| L_middle | 0.204 | -0.040 | 0.0644 | **10.9** | 9.6 | 13.1 |
+| L_index | 0.087 | -0.037 | 0.0455 | **7.7** | 5.7 | 9.2 |
+| L_pinky | 0.415 | -0.099 | 0.0680 | **11.6** | 7.4 | 13.8 |
 
 ## 3. Hand layout (ocarina_addon/ergonomics.py, plan view) at candidate body lengths
 
 The layout is one measurement; only the scale changes. 152.4 mm = 6 in (the first number of the retail listing the owner quoted), 165 mm = the Spencer, 170 mm = the estimate used here, 181 mm = the inside of the maker's chest, 203.2 mm = the Tenor A.
 
-| Body length | Pinky to pinky | L pitches P→R→M→I | R pitches P→R→M→I | L span / R span | Rows apart, across | Index holes along | sub_L from L ring | sub_R from R middle |
+| Body length | L index to R pinky (end holes) | L pitches I→M→R→P (bulb end first) | R pitches P→R→M→I | L span / R span | Rows apart, across | L pinky to R index, along | sub_L from L middle | sub_R from R middle |
 |---|---|---|---|---|---|---|---|---|
 | 152.4 mm | 114.7 | 17.9 / 16.7 / 16.8 | 14.6 / 14.3 / 16.7 | 50.9 / 44.2 | 32.7 | +14.8 | 9.5 | 7.5 |
 | 165.0 mm | 124.2 | 19.4 / 18.0 / 18.2 | 15.8 / 15.5 / 18.0 | 55.1 / 47.9 | 35.4 | +16.1 | 10.3 | 8.1 |

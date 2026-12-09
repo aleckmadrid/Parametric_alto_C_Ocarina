@@ -1,8 +1,8 @@
-"""Plain-Python tests of the committed stage reports (addon_checks/stage1.md, stage2.md, stage3-*.md).
+"""Plain-Python tests of the committed stage reports (addon_checks/stage2.md, stage3-*.md).
 
 They check that the reports the stage commands wrote agree with docs/04-testing-phase.md and with the
 kernel. They read files only; run a stage command again to refresh the reports
-(ocarina_addon/headless.py -- stage1 | stage2 | stage3). A missing report skips its tests.
+(ocarina_addon/headless.py -- stage2 | stage3). A missing report skips its tests.
 """
 import pathlib
 import re
@@ -75,7 +75,10 @@ class TestStage2Report(unittest.TestCase):
             self.assertAlmostEqual(a1, a2, delta=1.0, msg=f"{v0}: window area (doc 04 rounds 46.5 to 47)")
             for col, name, tol in ((2, "windway", 0.05), (3, "sub2", 0.05), (4, "D6 thumb", 0.05), (5, "E6 thumb", 0.05),
                                    (6, "P0 length", 0.5), (7, "area ratio", 0.0005)):
-                for got, exp in zip(numbers(row[col]), numbers(want[col])):
+                got_all, exp_all = numbers(row[col]), numbers(want[col])
+                self.assertTrue(exp_all, f"{v0} cm3: {name}: doc 04 has no number")
+                self.assertEqual(len(got_all), len(exp_all), f"{v0} cm3: {name}: {row[col]!r} against {want[col]!r}")   # zip() alone passed a blank cell
+                for got, exp in zip(got_all, exp_all):
                     self.assertAlmostEqual(got, exp, delta=tol, msg=f"{v0} cm3: {name}")
 
     def test_three_separate_blocks_and_no_unexpected_failure(self):
@@ -134,73 +137,15 @@ class TestStage2Report(unittest.TestCase):
         self.assertEqual(len(thin), 8)
         self.assertGreaterEqual(min(thin), 1.15)            # the roof of the cone neck over the pipe: 1.2 mm by rule (owner, 2026-11-17)
 
-    def test_the_left_subhole_slide_is_10_mm(self):
-        """Owner decision 1 of 2026-11-18. The smallest edge gap of the hand bodies is then the right subhole's."""
+    def test_the_left_subhole_slide_is_11_mm(self):
+        """Owner decisions of 2026-11-18 (10 mm) and 2026-12-09 (11 mm, decision 29 a: the B5 hole beside it is larger)."""
         for body in ("P1-80", "P2-80", "P4-80"):
             section = self.text.split(f"### {body}\n")[1].split("\n### ")[0]
-            self.assertIn("sub1 slides 10.00 mm from L_ring", section, body)
+            self.assertIn("sub1 slides 11.00 mm from L_middle", section, body)
 
     def test_the_copies(self):
         self.assertIn("`P0-80-b` has the same triangles as `P0-80`", self.text)
         self.assertIn("`P0-80-c` has the same triangles as `P0-80`", self.text)
-
-
-class TestStage1Report(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.text = read("stage1.md")
-
-    def test_the_stubs_of_doc_04(self):
-        rows = {r[0]: r for r in table_after(self.text, "## Sizes against doc 04")}
-        self.assertEqual(list(rows), ["V-a", "V-af", "V-b", "V-d", "V-a0", "V-a35"])       # V-a3 (3 mm wall) was dropped on 2026-11-26
-        # doc 04, Stage 1: teardrop 63 mm2; rounded rectangle 63 mm2; teardrop 47 mm2
-        for stub, shape, area, tol in (("V-a", "Teardrop", 63.0, 0.5), ("V-af", "Teardrop", 63.0, 0.5), ("V-b", "Rounded rectangle", 63.0, 0.5),
-                                       ("V-d", "Teardrop", 47.0, 0.6)):
-            self.assertTrue(rows[stub][1].startswith(shape), stub)
-            self.assertAlmostEqual(numbers(rows[stub][1])[2], area, delta=tol, msg=stub)
-        # the labium offset: -0.2 mm by default, the coupons 0 and -0.35 mm; never positive
-        for stub, offset in (("V-a", -0.2), ("V-af", -0.2), ("V-b", -0.2), ("V-d", -0.2), ("V-a0", 0.0), ("V-a35", -0.35)):
-            self.assertAlmostEqual(numbers(rows[stub][3])[0], offset, msg=stub)
-        for stub in rows:                                    # the capped air of every stub is the stub volume
-            self.assertAlmostEqual(numbers(rows[stub][6])[0], 25.0, delta=0.125)
-        # the build (owner decisions of 2026-11-18): every stub has the build of the rules except V-af and V-b (plain)
-        self.assertEqual({stub: rows[stub][9] for stub in rows},
-                         {"V-a": "of the rules", "V-af": "plain", "V-b": "plain", "V-d": "of the rules", "V-a0": "of the rules",
-                          "V-a35": "of the rules"})
-        for stub, mouth_end in (("V-a", 3.0), ("V-af", 3.0)):                    # 3 mm at the mouth end on both builds (decision 4)
-            section = self.text.split(f"### {stub}\n")[1].split("\n### ")[0]
-            self.assertIn(f"inlet height {mouth_end:.2f} mm", section)
-        self.assertIn("Build (in the hash): ellipse cut, 3 mm per side, shelf 0°; windway +8° against the body; cone neck, its outer flank along the pipe; pocket blend 12 mm.", self.text.split("### V-a\n")[1].split("\n### ")[0])
-        self.assertIn("Build: plain (fan cut, level windway, box stub, no pocket blend).", self.text.split("### V-af\n")[1].split("\n### ")[0])
-
-    def test_stub_hashes_are_those_of_the_bodies(self):
-        rows = {r[0]: r for r in table_after(self.text, "## Sizes against doc 04")}
-        for stub, v0 in (("V-a", 80.0), ("V-d", 65.0)):
-            self.assertEqual(rows[stub][4].strip("`"), K.sizing.size_body(v0, params=P).voicing.version_hash, stub)
-            self.assertIn(f"{v0:g} cm³ bodies", rows[stub][5])
-        self.assertEqual(len({rows[s][4] for s in rows}), 6)             # six voicings, six hashes
-        self.assertEqual(rows["V-b"][5], "no body")
-        # V-af: the window of V-a with the plain build. The build is in the hash, so no body carries this one.
-        self.assertEqual(rows["V-af"][5], "no body")
-        self.assertEqual(rows["V-af"][1], rows["V-a"][1])
-        self.assertEqual(rows["V-af"][4].strip("`"), K.voicing.make_voicing(80.0, params=P, build="plain").version_hash)
-
-    def test_blocks_and_result(self):
-        for heading in ("## Unexpected failures", "## Expected failures", "## Warnings"):
-            self.assertEqual(self.text.count(heading + "\n"), 1, heading)
-        # The four stubs of the plan and the two labium coupons have no unexpected failure. The stub V-a3 (3 mm window
-        # wall) failed its outside keep-out under every neck (open problem 22) and was dropped on 2026-11-26.
-        self.assertIn("6 of 6 bodies have no unexpected failure", self.text)
-        block = self.text.split("## Unexpected failures")[1].split("## Expected failures")[0]
-        self.assertEqual(block.strip(), "None.")
-        self.assertEqual(self.text.count("| `stub_volume` | pass |"), 6)
-        # the pocket blend: on the four stubs with the build of the rules, and with no sliver on the small egg
-        self.assertEqual(self.text.count("| `pocket_blend` | pass |"), 4)
-        thin = thinnest_plastic(self.text)
-        self.assertEqual(len(thin), 6)
-        self.assertGreaterEqual(min(thin), 1.15)            # the roof of the cone neck over the pipe: 1.2 mm by rule (owner, 2026-11-17)
-        self.assertIn(report.SUBHOLE_NAMING, self.text)
-        self.assertIn("a prediction, not a measurement", self.text)
 
 
 class TestStage3Report(unittest.TestCase):
@@ -223,13 +168,14 @@ class TestStage3Report(unittest.TestCase):
         for h, tube in zip(round1.holes.solutions["print"], round1.holes.tubes_mm):
             self.assertAlmostEqual(numbers(rows[h.name][3])[0], tube, delta=0.051, msg=h.name)
             self.assertAlmostEqual(numbers(rows[h.name][7])[0], h.d_mm, delta=0.006, msg=f"{h.name}: round 1 print d")
-        self.assertEqual([t for t in round1.holes.tubes_mm if t > 0], [0.5, 5.0])
+        self.assertEqual([t for t in round1.holes.tubes_mm if t > 0], [])          # [0.5, 5.0] under the 3.0 mm floor, until 2026-12-06
 
     def test_blocks_and_verdict(self):
         for heading in ("## Unexpected failures", "## Expected failures", "## Warnings", "### Round-hole verdict (doc 04, Gate 2)"):
             self.assertEqual(self.text.count(heading + "\n"), 1, heading)
-        # Open problem 19 closed (2026-11-18): with the 10 mm slide no round-2 body fails the edge gap, even with the
-        # synthetic constants (k_hole 1.18, invented).
+        # Open problem 19 closed (2026-11-18): with the 10 mm slide no round-2 body failed the edge gap, even with the
+        # synthetic constants (k_hole 1.18, invented). Reopened by the left-hand rename and closed again on 2026-12-09
+        # (decision 29 a): the 11 mm slide on the hand bodies, the 2026-11-18 places on P0.
         self.assertIn("7 of 7 bodies have no unexpected failure", self.text)
         self.assertNotIn("Why `hole_spacing` fails here", self.text)
         self.assertEqual(self.text.count("| `pocket_blend` | pass |"), 7)

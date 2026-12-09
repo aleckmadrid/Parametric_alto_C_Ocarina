@@ -76,7 +76,7 @@ class TestRoundBowl(unittest.TestCase):
         self.assertEqual({c["name"] for c in checks_geo.warnings(self.body)}, {"shell_hole_walls", "ergo_finger_pitch", "ergo_hole_lean_side"})
 
     def test_its_voicing_hash(self):
-        self.assertEqual(self.body.voicing_hash, "bcdd90905c01")
+        self.assertEqual(self.body.voicing_hash, "05e260a6c884")
         self.assertEqual(self.checks["voicing_hash"]["status"], "pass")
         self.assertEqual((self.v.window_cut, self.v.rating, self.v.windway_length_mm), ("bowl", "soft", 57.0))
         self.assertEqual({k: getattr(self.v, k) for k in K.voicing.BOWL_FIELDS}, K.voicing.BOWL_BUILD)
@@ -139,7 +139,9 @@ class TestRoundBowl(unittest.TestCase):
             f = fine["regions"][n]
             self.assertEqual(f["wide_thin_plate_probes"], 0, n)                               # the verdict holds when finer
             if r["least_plate_mm"] is not None and f["least_plate_mm"] is not None:
-                self.assertAlmostEqual(f["least_plate_mm"], r["least_plate_mm"], delta=checks_geo.TOL_MM, msg=n)
+                # 0.08 mm, not TOL_MM: the default probes read a sloped plate 0.02 to 0.07 mm thick (2026-12-06, the roof in
+                # the window 2.541 against 2.489 at 0.12 and 2.490 at 0.08 mm, once the 2.0 mm floor took the tube off sub2)
+                self.assertAlmostEqual(f["least_plate_mm"], r["least_plate_mm"], delta=0.08, msg=n)
         # an edge's least value moves toward its tip with finer probes (the labium: 0.46 mm at 0.25, its 0.40 mm edge at 0.12);
         # the labium's stays over its limit
         self.assertGreaterEqual(fine["regions"]["labium"]["least_mm"], reg["labium"]["limit_mm"])
@@ -229,7 +231,7 @@ class TestRoundBowl(unittest.TestCase):
         self.assertIn("**Round bowl (an option, not the rule", text)
         self.assertIn("**Uneven wall (an option of the shell-edit build):**", text)
         self.assertIn("ergo_thumbs", self.checks)
-        self.assertIn("L thumb +5.9 mm from L pinky", self.checks["ergo_thumbs"]["message"])
+        self.assertIn("L thumb +5.9 mm from L index", self.checks["ergo_thumbs"]["message"])
 
     def test_the_records_of_the_options(self):
         bc, uw = self.body.info["bowl_cut"], self.body.info["uneven_wall"]
@@ -302,7 +304,7 @@ class TestCalibratedBowl(unittest.TestCase):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="oca_bowl_cal_"))
         cls.preset = presets.get_preset("P4-bowl")
         cls.cal = K.calibration.load_calibration(ROOT / "calibration" / "synthetic-fitted-constants.toml")
-        cls.cal.voicings = {"bcdd90905c01": {"eta_w": 0.88}}   # 0.77 fails range_ratio (10.3 > 10): a true verdict
+        cls.cal.voicings = {"05e260a6c884": {"eta_w": 0.88}}   # 0.77 fails range_ratio (10.3 > 10): a true verdict
         cls.body = api.build_checked_body(cls.preset, 80.0, str(cls.tmp / "P4-bowl-80-cal"), params=P, cavity_mode_step=False,
                                           body_id="P4-bowl-80-cal", root=cls.tmp, calibration=cls.cal)
 
@@ -312,7 +314,7 @@ class TestCalibratedBowl(unittest.TestCase):
 
     def test_the_bowls_constants_and_its_window(self):
         info = self.body.info["calibration_info"]
-        self.assertEqual((self.body.voicing_hash, info["eta_w"], info["eta_w_source"]), ("bcdd90905c01", 0.88, "measured"))
+        self.assertEqual((self.body.voicing_hash, info["eta_w"], info["eta_w_source"]), ("05e260a6c884", 0.88, "measured"))
         self.assertTrue(self.body.info["synthetic"])
         self.assertEqual(self.body.params["hole_key"], "fitted")
         designed = presets.resolve_voicing(self.preset, 80.0, P)          # a measured window is kept, not solved again
@@ -335,7 +337,7 @@ class TestCalibratedBowl(unittest.TestCase):
 
     def test_the_template_names_what_was_built(self):
         t = K.measurements.template_from_sizing(self.body.sizing, self.body.body_id, shape="P4-bowl", key="fitted")
-        self.assertEqual(t.voicing_hash, "bcdd90905c01")
+        self.assertEqual(t.voicing_hash, "05e260a6c884")
         drawn = {h.name: h.d_mm for h in self.body.layout.holes}
         for h in t.holes:
             self.assertAlmostEqual(h.d_design_m * 1000.0, drawn[h.name], delta=1e-9, msg=h.name)
@@ -372,12 +374,12 @@ class TestOptionsOff(unittest.TestCase):
 
 
 class TestEllipseAperture(unittest.TestCase):
-    """P4-bowl with a true elliptical aperture (docs/10, step 3): the cut window is the kernel's outline. Geometry only."""
+    """The grip body at 75 cm3 with a true elliptical aperture (docs/10, step 3): the cut window is the kernel's outline. Geometry only."""
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="oca-ellipse-"))
-        cls.body = api.build_checked_body("P4-bowl-e1022", 80.0, str(cls.tmp), params=P, cavity_mode_step=False, verbose=False)
+        cls.body = api.build_checked_body("P4-bowl-e1022", 75.0, str(cls.tmp), params=P, cavity_mode_step=False, verbose=False)
 
     @classmethod
     def tearDownClass(cls):
@@ -395,4 +397,4 @@ class TestEllipseAperture(unittest.TestCase):
         skip = ("cavity_mode_computed",)                       # not run here
         self.assertEqual([c["name"] for c in checks_geo.unexpected_failures(self.body) if c["name"] not in skip], [])
         self.assertEqual(sum(r["wide_thin_plate_probes"] for r in self.body.measurements["bowl_local"]["regions"].values()), 0)
-        self.assertNotEqual(self.body.voicing_hash, "bcdd90905c01")
+        self.assertNotEqual(self.body.voicing_hash, "05e260a6c884")

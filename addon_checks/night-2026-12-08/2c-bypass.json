@@ -1,0 +1,606 @@
+{
+ "synthetic": true,
+ "written": "2026-12-08",
+ "control": "pockets",
+ "pad_limit_mm": 12.0,
+ "note": "network figures: the uncalibrated ECAN3 cell network; capped mode: the build's own desk check (holes closed)",
+ "control_figures": {
+  "r_thumb": {
+   "d_print_mm": 10.805246207084686,
+   "d_nominal_mm": 12.62,
+   "chimney_mm": 1.9927508775144813,
+   "centre": [
+    26.79483036540445,
+    7.663713588006067,
+    -4.4865836247901605
+   ],
+   "moved_mm": 0.0
+  },
+  "capped_mode": {
+   "hz": 1957.0,
+   "x_f6": 1.4,
+   "screen": 1.3,
+   "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-grip-75-cone-neck-lean-exp-pockets_air_capped.stl; holes and window closed): 1957 Hz = 1.40 \u00d7 F6 on a 1.5 mm grid of 22250 cells (2 mm grid: 1948 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test"
+  },
+  "checks": {
+   "unexpected": [],
+   "expected": [
+    "hole_limits[nominal]"
+   ],
+   "warn": [
+    "shell_hole_walls",
+    "ergo_hand_span",
+    "ergo_subholes",
+    "ergo_thumbs"
+   ],
+   "messages": {
+    "hole_limits[nominal]": "R_thumb 12.62 mm above the 12 mm pad limit",
+    "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.42 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+    "ergo_hand_span": "hand span out of range: left hand 49.2 mm. Measured: left 49.2 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
+    "ergo_subholes": "sub2 is 6.3 mm from R_middle. Measured: sub1 from L_ring: 8.5 mm, +0\u00b0 off the normal of the left-hand line (+8.4 mm forward, +0.0 mm toward the index); at the outer skin 9.7 mm; sub2 from R_middle: 6.3 mm, -0\u00b0 off the normal of the right-hand line (+6.2 mm forward, -0.0 mm toward the index); at the outer skin 7.4 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+    "ergo_thumbs": "R thumb -11.0 mm from R middle; L thumb +0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -11.0 mm from R middle (ok -8 to +3), L thumb +0.1 mm from L pinky (ok +4 to +10)"
+   }
+  },
+  "voicing_hash": "ee4d2058d0a3",
+  "air_capped_cm3": 75.00319818073683,
+  "poses": {
+   "outside_from_reference_mm": 0.021629521623253822,
+   "upright": {
+    "lean_deg": 0.0,
+    "inside_mm2": 396.1986433903253,
+    "added_hanging_mm2": 0.0,
+    "added_level_mm2": 0.0,
+    "added_reach_mm": null,
+    "added_area_mm2": null,
+    "pockets_hanging_mm2": 124.64366093274356
+   },
+   "lean": {
+    "lean_deg": 24.07578311223915,
+    "inside_mm2": 386.03064732929056,
+    "added_hanging_mm2": 0.0,
+    "added_level_mm2": 0.0,
+    "added_reach_mm": null,
+    "added_area_mm2": null,
+    "pockets_hanging_mm2": 125.33549706350628
+   }
+  }
+ },
+ "trials": {
+  "bypass-pocket2": {
+   "built": true,
+   "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-bypass-pocket2-review.blend",
+   "voicing_hash": "ee4d2058d0a3",
+   "air_capped_cm3": 75.00307006985659,
+   "loft": {
+    "scale": 1.289311170578003,
+    "control_scale": 1.2825901508331299,
+    "length_mm": 128.9311170578003
+   },
+   "checks": {
+    "unexpected": [],
+    "expected": [
+     "hole_limits[nominal]"
+    ],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "hole_limits[nominal]": "R_thumb 12.63 mm above the 12 mm pad limit",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.24 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "ergo_hand_span": "hand span out of range: left hand 49.3 mm. Measured: left 49.3 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
+     "ergo_subholes": "sub2 is 6.3 mm from R_middle. Measured: sub1 from L_ring: 8.5 mm, +0\u00b0 off the normal of the left-hand line (+8.4 mm forward, +0.0 mm toward the index); at the outer skin 9.7 mm; sub2 from R_middle: 6.3 mm, -0\u00b0 off the normal of the right-hand line (+6.2 mm forward, -0.0 mm toward the index); at the outer skin 7.4 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -11.0 mm from R middle; L thumb +0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -11.0 mm from R middle (ok -8 to +3), L thumb +0.1 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "same_check_fails_on_pockets": {},
+   "r_thumb": {
+    "d_print_mm": 10.81020021906524,
+    "d_nominal_mm": 12.63,
+    "chimney_mm": 1.9925254788249733,
+    "centre": [
+     26.790253141135434,
+     7.6973208334081225,
+     -4.486352851822605
+    ],
+    "moved_mm": 0.0,
+    "under_pad_limit": false,
+    "control_nominal_mm": 12.62,
+    "control_print_mm": 10.805246207084686
+   },
+   "bypass": {
+    "kind": "pocket",
+    "hole": "R_thumb",
+    "hole_d_mm": 10.81020021906524,
+    "bore_gap_mm": 0.15,
+    "centre_from_layout_mm": [
+     0.4493695701330438,
+     0.15032997316508823,
+     -4.479584688565919
+    ],
+    "direction_deg": 0.0,
+    "wall_mm": 1.2,
+    "inner_width_mm": 14.0,
+    "depth_mm": 10.0,
+    "frame": {
+     "origin": [
+      26.79025427554983,
+      7.697321212909756,
+      -4.486364160343925
+     ],
+     "along": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "across": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "into_chamber": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "near_wall_s_mm": 5.555100109532621,
+    "pocket_inner_s_mm": [
+     6.755100109532621,
+     19.946835758020374
+    ],
+    "length_mm": 13.191735648487752,
+    "neck_slot_mm": {
+     "across": 4.0,
+     "height_above_floor": 3.0,
+     "through_wall": 1.2
+    },
+    "neck_area_mm2": 12.000000000000009,
+    "device_air_cm3": 1.9000000000000004,
+    "bypass_air_cm3": 1.9000000000000004,
+    "roof_clear_least_mm": 6.063666530451837,
+    "face_at_hole_mm": 3.705807093375607,
+    "face_rise_mm": 3.8621835344923197,
+    "box_s_mm": [
+     5.555100109532621,
+     21.146835758020373
+    ],
+    "to_labium_mm": 32.34785606841271,
+    "own_bore_clear_mm": 0.6084168602382842,
+    "removed_cm3": 1.0599356949833745,
+    "plastic_shells": 1,
+    "sealed": false,
+    "face_z_at_hole_build_frame_mm": -0.780557066968318
+   },
+   "neck": {
+    "neck_conductance_mm": 2.773248090326912,
+    "hole_conductance_mm": 8.625568794954424,
+    "ratio": 0.32151480745816313
+   },
+   "capped_mode": {
+    "hz": 1849.0,
+    "x_f6": 1.32,
+    "screen": 1.3,
+    "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-grip-75-cone-neck-lean-exp-bypass-pocket2_air_capped.stl; holes and window closed): 1849 Hz = 1.32 \u00d7 F6 on a 1.5 mm grid of 22237 cells (2 mm grid: 1819 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test"
+   },
+   "network": {
+    "file": "addon_out/night-2026-12-08/bypass-pocket2-network-vs-pockets.json",
+    "synthetic": true,
+    "uncalibrated": true,
+    "grids": [
+     {
+      "voxel_mm": 0.8,
+      "cell_mm": 3.0,
+      "cents_body_minus_control": {
+       "A4": -2.3632387105392074,
+       "B4": -3.0721946802959357,
+       "C5": -2.879778233238948,
+       "D5": -5.406109188413271,
+       "E5": -12.321517664610656,
+       "F5": -14.30214070655985,
+       "G5": -13.898265737710798,
+       "A5": -13.176210692512004,
+       "B5": -14.767070883176647,
+       "C6": -17.13079263302038,
+       "D6": -23.064480413420583,
+       "E6": -4.3932926023811625,
+       "F6": -4.799508103966289
+      },
+      "e6_change_cents": -4.3932926023811625,
+      "d6_e6_step_change_cents": 18.67118781103942,
+      "next_mode_all_closed_hz": {
+       "control": 2005.1830851036825,
+       "body": 1711.9388453686065
+      },
+      "next_mode_all_closed_x_f6": {
+       "control": 1.435438774715163,
+       "body": 1.2255157231471154
+      }
+     },
+     {
+      "voxel_mm": 0.4,
+      "cell_mm": 2.0,
+      "cents_body_minus_control": {
+       "A4": -0.64244155502963,
+       "B4": -1.1018471198141613,
+       "C5": -1.4530437600362,
+       "D5": -3.2334090539381037,
+       "E5": -11.23336474815664,
+       "F5": -12.557533824941181,
+       "G5": -12.795515370944141,
+       "A5": -11.713693186113865,
+       "B5": -12.224791982325202,
+       "C6": -14.188966447738446,
+       "D6": -17.676992966331614,
+       "E6": -6.086839887666091,
+       "F6": -7.241052493787861
+      },
+      "e6_change_cents": -6.086839887666091,
+      "d6_e6_step_change_cents": 11.590153078665523,
+      "next_mode_all_closed_hz": {
+       "control": 2007.0550361987011,
+       "body": 1787.918364966788
+      },
+      "next_mode_all_closed_x_f6": {
+       "control": 1.4367788374785697,
+       "body": 1.2799067407682425
+      }
+     }
+    ]
+   },
+   "poses": {
+    "outside_from_reference_mm": 0.02170795015990734,
+    "upright": {
+     "lean_deg": 0.0,
+     "inside_mm2": 752.440794227671,
+     "added_hanging_mm2": 352.9942395763632,
+     "added_level_mm2": 340.60033633796445,
+     "added_reach_mm": 6.3307929039001465,
+     "added_area_mm2": null,
+     "pockets_hanging_mm2": 130.34874776299208
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "inside_mm2": 725.2688354636318,
+     "added_hanging_mm2": 346.3858418529819,
+     "added_level_mm2": 3.849257781447751,
+     "added_reach_mm": 6.181321144104004,
+     "added_area_mm2": null,
+     "pockets_hanging_mm2": 120.02628141410507
+    }
+   },
+   "desk": {
+    "geometry": {
+     "kind": "pocket",
+     "near_wall_s_mm": 5.402623103542343,
+     "pocket_inner_s_mm": [
+      6.602623103542343,
+      19.40262310354235
+     ],
+     "length_mm": 12.800000000000008,
+     "inner_width_mm": 14.0,
+     "depth_mm": 10.0,
+     "neck_slot_mm": {
+      "across": 4.0,
+      "height_above_floor": 3.0,
+      "through_wall": 1.2
+     },
+     "neck_area_voxels_mm2": 12.800000000000002,
+     "neck_conductance_formula_mm": 2.8896451548581226,
+     "wall_mm": 1.2,
+     "plastic_cm3": 1.0571520000000003,
+     "device_air_cm3": 1.8994560000000003,
+     "bypass_air_cm3": 1.8840960000000004,
+     "face_z_at_hole_mm": -0.7464962108843459
+    },
+    "e6_change_cents": -4.918688240605217,
+    "d6_e6_step_change_cents": 10.801228150070887,
+    "cents_vs_control": {
+     "A4": -1.7987961867510525,
+     "B4": -2.1061063332694863,
+     "C5": -1.9665043583632627,
+     "D5": -3.337777404590197,
+     "E5": -11.282950796278534,
+     "F5": -13.707622215202942,
+     "G5": -13.495336089716373,
+     "A5": -11.72451812570165,
+     "B5": -11.875982353933672,
+     "C6": -13.309401169471796,
+     "D6": -15.719916390676104,
+     "E6": -4.918688240605217,
+     "F6": -6.094439295952583
+    },
+    "next_closed_x_f6": 1.3146038573693009,
+    "tuned_twin_d_nominal_mm": 12.088165468430363,
+    "thumb_g_mm": 8.620693130516605,
+    "verifier_confined_note": "verify-N4: with the hole's attachment kept out of the pocket, the pocket's step is +3.2 c (not +10.8) and E6 -12.4 c; trunk35 E6 -29.6 c (not -19.1)"
+   },
+   "bypass_hang": {
+    "lean_deg": 24.07578311223915,
+    "faces_mm2": 1952.707490631157,
+    "upright": {
+     "roof underside": 0.0,
+     "roof top or floor": 0.0,
+     "end faces (along)": 393.8123818145809,
+     "side faces (across)": 0.0,
+     "all": 393.8123818145809
+    },
+    "lean": {
+     "roof underside": 0.0,
+     "roof top or floor": 0.997362301476657,
+     "end faces (along)": 377.7287809906508,
+     "side faces (across)": 3.4679701500375235,
+     "all": 382.1941134421651
+    },
+    "area_by_kind_mm2": {
+     "roof underside": 199.5285410117291,
+     "roof top or floor": 416.5302943961425,
+     "end faces (along)": 742.6193733782333,
+     "side faces (across)": 594.0292818450523
+    }
+   }
+  },
+  "bypass-trunk35": {
+   "built": true,
+   "review_blend": "P4-bowl-sculpt-grip-75-cone-neck-lean-exp-bypass-trunk35-review.blend",
+   "voicing_hash": "ee4d2058d0a3",
+   "air_capped_cm3": 75.00297753692774,
+   "loft": {
+    "scale": 1.292711853981018,
+    "control_scale": 1.2825901508331299,
+    "length_mm": 129.2711853981018
+   },
+   "checks": {
+    "unexpected": [],
+    "expected": [
+     "hole_limits[nominal]"
+    ],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "hole_limits[nominal]": "R_thumb 12.64 mm above the 12 mm pad limit",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.15 mm (R_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "ergo_hand_span": "hand span out of range: left hand 49.3 mm. Measured: left 49.3 mm, right 50.0 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 51.6, right 51.1 mm",
+     "ergo_subholes": "sub2 is 6.3 mm from R_middle. Measured: sub1 from L_ring: 8.5 mm, +0\u00b0 off the normal of the left-hand line (+8.4 mm forward, +0.0 mm toward the index); at the outer skin 9.7 mm; sub2 from R_middle: 6.3 mm, +0\u00b0 off the normal of the right-hand line (+6.2 mm forward, +0.0 mm toward the index); at the outer skin 7.4 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -11.0 mm from R middle; L thumb +0.2 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -11.0 mm from R middle (ok -8 to +3), L thumb +0.2 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "same_check_fails_on_pockets": {},
+   "r_thumb": {
+    "d_print_mm": 10.812638632511103,
+    "d_nominal_mm": 12.64,
+    "chimney_mm": 1.9923853743821383,
+    "centre": [
+     26.787965450301776,
+     7.7143335046006545,
+     -4.486233465572664
+    ],
+    "moved_mm": 0.0,
+    "under_pad_limit": false,
+    "control_nominal_mm": 12.62,
+    "control_print_mm": 10.805246207084686
+   },
+   "bypass": {
+    "kind": "trunk",
+    "hole": "R_thumb",
+    "hole_d_mm": 10.812638632511103,
+    "bore_gap_mm": 0.15,
+    "centre_from_layout_mm": [
+     0.44683006363140976,
+     0.14962953823225167,
+     -4.472441851175013
+    ],
+    "direction_deg": 0.0,
+    "wall_mm": 1.2,
+    "inner_width_mm": 11.112638632511104,
+    "depth_mm": 9.0,
+    "frame": {
+     "origin": [
+      26.787966390646954,
+      7.714333819493107,
+      -4.486242877739533
+     ],
+     "along": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "across": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "into_chamber": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "mouth_s_mm": -5.406319316255551,
+    "roof_from_s_mm": -5.406319316255551,
+    "closed_end_inner_s_mm": 29.59368068374445,
+    "length_mm": 35.0,
+    "roof_covers_hole": true,
+    "mouth_mm2": 146.78615404320564,
+    "device_air_cm3": 4.053534374288865,
+    "bypass_air_cm3": 2.5217245413213667,
+    "roof_clear_least_mm": 4.520059558070795,
+    "face_at_hole_mm": 3.700675169006667,
+    "face_rise_mm": 5.855272481184507,
+    "box_s_mm": [
+     -5.406319316255551,
+     30.793680683744448
+    ],
+    "to_labium_mm": 21.414932245359893,
+    "own_bore_clear_mm": 0.09190925743262746,
+    "removed_cm3": 1.601582124404449,
+    "plastic_shells": 1,
+    "sealed": false,
+    "face_z_at_hole_build_frame_mm": -0.7855677087328665
+   },
+   "neck": null,
+   "capped_mode": {
+    "hz": 1906.0,
+    "x_f6": 1.36,
+    "screen": 1.3,
+    "message": "first cavity mode of the capped air mesh (P4-bowl-sculpt-grip-75-cone-neck-lean-exp-bypass-trunk35_air_capped.stl; holes and window closed): 1906 Hz = 1.36 \u00d7 F6 on a 1.5 mm grid of 22313 cells (2 mm grid: 1885 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test"
+   },
+   "network": {
+    "file": "addon_out/night-2026-12-08/bypass-trunk35-network-vs-pockets.json",
+    "synthetic": true,
+    "uncalibrated": true,
+    "grids": [
+     {
+      "voxel_mm": 0.8,
+      "cell_mm": 3.0,
+      "cents_body_minus_control": {
+       "A4": 3.064785195364647,
+       "B4": 3.195638397059677,
+       "C5": 3.054492959685942,
+       "D5": -0.09659050975820631,
+       "E5": -11.008980924349274,
+       "F5": -12.208532151200851,
+       "G5": -12.82433205294125,
+       "A5": -7.133861784726051,
+       "B5": -6.6677812405350165,
+       "C6": -7.5651740582462725,
+       "D6": -7.466207266370471,
+       "E6": -17.871556288675144,
+       "F6": -16.697738462755773
+      },
+      "e6_change_cents": -17.871556288675144,
+      "d6_e6_step_change_cents": -10.405349022304673,
+      "next_mode_all_closed_hz": {
+       "control": 2005.1830851036814,
+       "body": 1930.6632477041653
+      },
+      "next_mode_all_closed_x_f6": {
+       "control": 1.4354387747151622,
+       "body": 1.3820926913158982
+      }
+     },
+     {
+      "voxel_mm": 0.4,
+      "cell_mm": 2.0,
+      "cents_body_minus_control": {
+       "A4": 1.1955616230188233,
+       "B4": 1.0113787354874901,
+       "C5": 0.47236559384383675,
+       "D5": -3.9651198647790653,
+       "E5": -15.266801493080315,
+       "F5": -17.140856473905174,
+       "G5": -17.751290825043828,
+       "A5": -14.803690471039333,
+       "B5": -13.776550088984182,
+       "C6": -15.74656715801662,
+       "D6": -12.322466304424625,
+       "E6": -26.487626780026055,
+       "F6": -23.06955111135747
+      },
+      "e6_change_cents": -26.487626780026055,
+      "d6_e6_step_change_cents": -14.16516047560143,
+      "next_mode_all_closed_hz": {
+       "control": 2007.055036198701,
+       "body": 1931.552817115928
+      },
+      "next_mode_all_closed_x_f6": {
+       "control": 1.4367788374785695,
+       "body": 1.3827295022066
+      }
+     }
+    ]
+   },
+   "poses": {
+    "outside_from_reference_mm": 0.02174200303852558,
+    "upright": {
+     "lean_deg": 0.0,
+     "inside_mm2": 525.3367281883422,
+     "added_hanging_mm2": 143.3504432278451,
+     "added_level_mm2": 133.69912832514808,
+     "added_reach_mm": 6.53818416595459,
+     "added_area_mm2": null,
+     "pockets_hanging_mm2": 117.5604069337551
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "inside_mm2": 512.9311996537979,
+     "added_hanging_mm2": 143.83256233566945,
+     "added_level_mm2": 8.79096290896296,
+     "added_reach_mm": 6.504703044891357,
+     "added_area_mm2": null,
+     "pockets_hanging_mm2": 115.51351033657653
+    }
+   },
+   "desk": {
+    "geometry": {
+     "kind": "trunk",
+     "mouth_s_mm": -5.402623103542343,
+     "roof_from_s_mm": -5.402623103542343,
+     "closed_end_inner_s_mm": 29.597376896457657,
+     "length_mm": 35.0,
+     "inner_width_mm": 10.805246207084686,
+     "depth_mm": 9.0,
+     "hole_centre_s_mm": 0.0,
+     "hole_from_mouth_mm": 5.402623103542343,
+     "roof_covers_hole": true,
+     "wall_mm": 1.2,
+     "plastic_cm3": 1.5981440000000005,
+     "device_air_cm3": 4.003008000000001,
+     "bypass_air_cm3": 2.4817280000000004,
+     "face_z_at_hole_mm": -0.7464962108843459
+    },
+    "e6_change_cents": -19.103958080390058,
+    "d6_e6_step_change_cents": -8.12697676913521,
+    "cents_vs_control": {
+     "A4": -0.1125853641374254,
+     "B4": 0.19277548693259658,
+     "C5": 0.08660104126569448,
+     "D5": -4.892636799587102,
+     "E5": -16.700734344653934,
+     "F5": -19.481153953985643,
+     "G5": -20.02568235509631,
+     "A5": -15.727991291121148,
+     "B5": -13.69559808171568,
+     "C6": -15.188183621079066,
+     "D6": -10.976981311254848,
+     "E6": -19.103958080390058,
+     "F6": -16.59300243601768
+    },
+    "next_closed_x_f6": 1.3775631025030257,
+    "tuned_twin_d_nominal_mm": 13.456995913384553,
+    "thumb_g_mm": 8.620693130516605,
+    "verifier_confined_note": "verify-N4: with the hole's attachment kept out of the pocket, the pocket's step is +3.2 c (not +10.8) and E6 -12.4 c; trunk35 E6 -29.6 c (not -19.1)"
+   },
+   "bypass_hang": {
+    "lean_deg": 24.07578311223915,
+    "faces_mm2": 2960.2452949599287,
+    "upright": {
+     "roof underside": 0.0,
+     "roof top or floor": 0.0,
+     "end faces (along)": 182.01675412468566,
+     "side faces (across)": 0.0,
+     "all": 182.01675412468566
+    },
+    "lean": {
+     "roof underside": 0.0,
+     "roof top or floor": 0.8035332268161987,
+     "end faces (along)": 173.7363906763748,
+     "side faces (across)": 1.27504066917347,
+     "all": 175.81496457236452
+    },
+    "area_by_kind_mm2": {
+     "roof underside": 449.87830453471395,
+     "roof top or floor": 746.1643972194142,
+     "end faces (along)": 323.60406976866113,
+     "side faces (across)": 1440.5985234371392
+    }
+   }
+  }
+ }
+}

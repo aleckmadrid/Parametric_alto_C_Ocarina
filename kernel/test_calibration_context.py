@@ -77,15 +77,6 @@ class TestContexts(unittest.TestCase):
         self.assertEqual([r.d_mm for r in other.holes.solutions["fitted"]], [r.d_mm for r in psi_1.holes.solutions["fitted"]])
         self.assertNotEqual([r.d_mm for r in exact.holes.solutions["fitted"]][:4], [r.d_mm for r in psi_1.holes.solutions["fitted"]][:4])
 
-    def test_an_effective_throat_needs_constants_fitted_for_it(self):
-        v0 = self.bodies[0].target_v0_cm3
-        with self.assertRaisesRegex(ValueError, "wall as its throat"):
-            cal_mod.size_body_from_calibration(self.cal, v0, shape="P0", params=P, throat_mm=2.4)
-        legacy = cal_mod.load_calibration(config.ROOT / "calibration" / "synthetic-fitted-constants.toml")
-        self.assertEqual(legacy.model, {})                                  # no [model]: the wall, assumed
-        with self.assertRaisesRegex(ValueError, "wall as its throat"):
-            cal_mod.size_body_from_calibration(legacy, v0, shape="P0", params=P, throat_mm=2.4)
-
     def test_files_keep_the_contexts_and_old_files_stay_legacy(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "c.toml"

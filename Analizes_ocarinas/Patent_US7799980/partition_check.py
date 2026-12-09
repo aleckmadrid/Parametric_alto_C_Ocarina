@@ -8,7 +8,8 @@ thumb-hole side of the chamber to a little above the mid-line. This script takes
 at the stations read on the maker's mould photo, and computes on a voxel grid:
 
   closed            the first standing-wave mode with every hole closed (the add-on's desk check)
-  one thumb open    the lowest resonance with the right thumb hole open and nothing else (window closed)
+  one thumb open    the lowest resonance with the left thumb hole open and nothing else (window closed); the left
+                    thumb opens first in the Taiwanese fingering (D6, before the right thumb at E6; 2026-12-09)
   both thumbs open  the same with both thumb holes open
 
 An open hole is a column of air through the wall whose outer end is held at zero pressure. That leaves out the
@@ -108,7 +109,7 @@ def main():
         air = icc.biggest(air)
         v = air.sum() * H ** 3 / 1000.0
         f_closed = modes(air)[0]
-        f_r = modes(air | hr, er)
+        f_r = modes(air | hl, el)                                                  # one thumb: the left (D6)
         f_b = modes(air | hr | hl, er | el)
         rows.append(dict(name=name, v=v, blocked=blocked, f_closed=f_closed, f_r=f_r, f_b=f_b))
 
@@ -120,7 +121,7 @@ def main():
           "*Blocked* is the share of the chamber's cross-section the larger partition closes. *Conductance left* is "
           "(f / f0)² × (V / V0) against the chamber without partitions: what remains of the open holes' effect on the pitch. "
           "The open-hole frequencies leave out the window and the outer end correction; they only serve the comparison.", "",
-          "| Partitions | Air cm³ | Blocked | Closed: first cavity mode ÷ F6 | Right thumb open: lowest resonance, Hz | Conductance left | Both thumbs open: Hz | Conductance left | Both thumbs open: next mode ÷ F6 |",
+          "| Partitions | Air cm³ | Blocked | Closed: first cavity mode ÷ F6 | Left thumb open: lowest resonance, Hz | Conductance left | Both thumbs open: Hz | Conductance left | Both thumbs open: next mode ÷ F6 |",
           "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         gr = (r["f_r"][0] / r0["f_r"][0]) ** 2 * r["v"] / r0["v"]

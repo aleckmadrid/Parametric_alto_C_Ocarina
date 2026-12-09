@@ -32,8 +32,10 @@ CM3 = 1e-6
 DEFAULT_TRUTH = dict(
     eta_w=0.86, k_hole=1.07, hole_offset_mm=-0.12, volume_factor=0.985,
     # Position factors by hole name. Bulb-end holes a little strong, tail holes weaker. Geometric mean 1 (normalised below).
+    # 2026-12-09: the four left-hand names follow the hand layout's places (index at the bulb end), so each place keeps its
+    # invented value: L_pinky 1.12, L_ring 1.05, L_middle 1.00, L_index 1.08 until then.
     psi={"sub1": 1.04, "sub2": 0.97, "R_pinky": 0.82, "R_ring": 0.88, "R_middle": 0.93, "R_index": 1.02,
-         "L_pinky": 1.12, "L_ring": 1.05, "L_middle": 1.00, "L_index": 1.08, "L_thumb": 0.96, "R_thumb": 1.06},
+         "L_index": 1.12, "L_middle": 1.05, "L_ring": 1.00, "L_pinky": 1.08, "L_thumb": 0.96, "R_thumb": 1.06},
     breath_p0_pa=150.0, breath_alpha=1.2,
 )
 

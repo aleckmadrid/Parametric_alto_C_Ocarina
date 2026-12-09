@@ -1,5 +1,7 @@
 # 05 — Hand ergonomics of the 12-hole alto C: hole layout and body shape
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-15, after the C4 renders showed odd hole placement and odd chamber shapes.
 
 > **Challenged the same day in [06](06-ergonomics-challenge.md).** Read it before acting on sections 2, 3, 5 and 7 below. In short: the Miracle's "left subhole" is a right-index subhole, two CAD references with a true scale were not used here, several limits of section 3 would warn on the references themselves, and the chamber-length conflict of section 5 is smaller than stated. The P2 column of section 4 shows the C4 layout; the P2 preset has since moved 7 mm toward the tail (06 §3.11).

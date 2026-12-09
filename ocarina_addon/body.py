@@ -24,7 +24,7 @@ import json
 import math
 import os
 import types
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -53,6 +53,24 @@ SHELL_RINGS, SHELL_SPOKES = 4, 16   # rays per hole: rings of equal area over th
 # of Bambu Studio and OrcaSlicer for a 0.4 mm nozzle that is 0.42 (outer wall) + 2 x 0.45 (inner walls) = 1.32 mm.
 # PrusaSlicer's 0.20 mm profiles use 0.45 mm for every wall: 1.35 mm, the figure the notes use for the voicing block.
 SHELL_MIN_WALL_MM = 1.32       # an edited shell may not leave less plastic than this over the chamber
+# Thumb patches (thumb_patch_wall_mm, an option of the shell-edit build; owner, 2026-11-28: "the thumb wall sweep should be
+# on the inside"): the chamber is pushed out around each thumb hole, the outside stays as it is.
+THUMB_PATCH_RIM_MM = 1.5       # the patch wall holds this far beyond each thumb hole's edge (owner, 2026-11-28: the pockets no
+                               # larger than the hole needs); thumb_patch_radius_mm, when set, gives one radius for both instead
+THUMB_PATCH_FADE_MM = 4.0      # beyond that the chamber returns to the loft over this width (smoothstep)
+THUMB_PATCH_BOWL_BLEND_MM = 2.0   # thumb_patch_bowl_clear: the pocket's wall grows to the bowl's plastic over this width outside the
+                               # bowl's rim. 2026-12-06: on a body without the left wall the left pocket ran under the rim of the
+                               # window's bowl; the bowl keeps bowl_under_mm of plastic, so it stopped short there and left a
+                               # raised pad with a 0.8 mm step on the outside, between the thumb hole and the window
+THUMB_PATCH_HOLE_RIM_MM = 0.3  # ... and the hole keeps the patch wall to this far beyond its edge
+POCKET_REFINE_ROUNDS = 2       # the chamber's triangles round each thumb pocket are split in four this many times before the
+                               # pocket is pushed out (1.4 mm triangles left 10-46 deg creases on the 4 mm fade; 0.35 mm do not)
+# With thumb_patch_balance the loft keeps the scale the shell was made on, and the pockets' air is taken back by
+# thickening the wall from the inside where no hole and not the window is: the "balance walls" (PROVISIONAL margins).
+BALANCE_HOLE_CLEAR_MM = 3.0    # no balance wall within a hole's surround (its radius + this; a thumb: its whole pocket)
+BALANCE_WINDOW_CLEAR_MM = 30.0 # nor within this of the window's centre (the bowl reads the chamber under it; the keep-out)
+BALANCE_END_CLEAR_MM = 12.0    # nor within this of the loft's two ends: it closes to a point there and an inward push folds it
+BALANCE_FADE_MM = 5.0          # the balance wall starts over this width beyond each clear zone (smoothstep)
 SHELL_WALL_WARN_MM = 1.0       # PROVISIONAL: a hole whose wall is this far from the rule's wall is outside what the test prints measure
 SHELL_RIM_WARN_MM = 0.5        # PROVISIONAL: relief across the rim of a hole above this may keep a finger from sealing it
 SHELL_SELF_INTERSECTION_MAX_TRIANGLES = 600_000   # the self-intersection test of a user mesh is skipped above this size
@@ -90,7 +108,7 @@ class BodyResult:
 
 def default_body_id(preset_id: str, v0_cm3: float, wall_at_window_mm: float | None = None,
                     default_wall_mm: float = 4.0) -> str:
-    """P0-80, or P0-95-w3 for a body built with the 3 mm window wall option."""
+    """P0-80, or P0-95-w3.5 for a body built with another wall at the window than the default."""
     base = f"{preset_id}-{v0_cm3:g}"
     if wall_at_window_mm is not None and abs(float(wall_at_window_mm) - default_wall_mm) > 1e-9:
         base += f"-w{float(wall_at_window_mm):g}"
@@ -129,13 +147,13 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                  the preset. The wall at each hole is measured on the given shell and the holes are sized for it; the
                  chamber is solved again so that the capped air stays V0. See shell_edit.py for the two steps.
 
-    wall_at_window_mm  wall at the window: 4.0 (default) or 3.0 ([voicing_rules] window_wall_options_mm).
+    wall_at_window_mm  wall at the window: 4.0, one of [voicing_rules] window_wall_options_mm.
                  The 3 mm wall gives a narrower window at the same V0. The wall at the holes is not changed.
     hole_key     which kernel hole set is cut: "print" (k_hole 0.8, the first prints) or "nominal" (k_hole 1.0).
     sizing_fn    a function (L_int_mm or None[, walls]) -> sizing record, used instead of kernel sizing.size_body. It then
                  decides the window wall too (wall_at_window_mm is only used by the default sizing). Stage 3
                  passes one that sizes from fitted constants (hole_key is then "fitted"); a stub passes one that
-                 returns a stub.StubSizing. It is called before the cavity exists, and again with the internal
+                 returns a stub sizing record (the Stage 1 recipes were retired on 2026-12-06). It is called before the cavity exists, and again with the internal
                  length of the built cavity (None for the P0 egg, which keeps the kernel's own length). With an
                  uneven or edited shell it also gets `walls` (hole name -> mm, measured at each hole; None on the first
                  call) and must size the holes for them. A record sized from fitted constants must already carry the
@@ -158,6 +176,7 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     P = params if params is not None else kernel_bridge.load_params()
     if isinstance(preset, str):
         preset = presets_mod.get_preset(preset)
+    preset = presets_mod.at_volume(preset, v0_cm3)      # a proportional preset: its lengths scaled to this volume
     P = presets_mod.params_for(preset, P)               # a variant may set the pipe's length (presets/variants.toml)
     rating = rating or preset.get("rating")
     pid = preset.get("id", "custom")
@@ -173,9 +192,10 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                                                      info=info["calibration_info"])
         hole_key = "fitted"
     uneven = None
-    if outer is None and (preset.get("wall_front_less_mm") or preset.get("wall_back_more_mm")):
+    if outer is None and (preset.get("wall_front_less_mm") or preset.get("wall_back_more_mm") or preset.get("thumb_patch_wall_mm")):
         # the uneven wall (an option of the shell-edit build): the add-on makes the shell itself, thinner on the finger
-        # deck and thicker on the thumb face, and finishes it as an edited shell (each hole sized for its own wall)
+        # deck and thicker on the thumb face (thin again at the thumb patches), and finishes it as an edited shell (each
+        # hole sized for its own wall)
         from . import shell_edit
         outer, uneven = shell_edit.uneven_outer(preset, v0_cm3, rating=rating, wall_at_window_mm=wall_at_window_mm, params=P,
                                                 hole_key=hole_key, body_id=body_id, sizing_fn=sizing_fn)
@@ -188,8 +208,9 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     # ---- 1 sizing (hole sizes do not depend on the cavity length; the checks do, see below)
     if sizing_fn is None:
         def sizing_fn(L_int_mm, walls=None):
-            return k.sizing.size_body(float(v0_cm3), rating, wall_at_window_mm, params=P, L_int_mm=L_int_mm,
-                                      wall_at_holes_mm=walls, throat_mm=preset.get("window_throat_mm"))
+            return presets_mod.size_body(k, preset, P, v0_cm3, rating, wall_at_window_mm, L_int_mm=L_int_mm, wall_at_holes_mm=walls)
+    elif preset.get("hole_tubes_mm") or preset.get("sheet_passages"):     # sheet_passages since 2026-12-09: its ducts were cut but left out of the sizing
+        raise ValueError("hole_tubes_mm and sheet_passages (trials) need the kernel's own sizing, not a sizing_fn or fitted constants")
     # A variant build may replace build fields of the voicing (window cut, pitch, neck ...). The replacement goes into
     # the record, so the hash that is stored, checked and written to the measurement template names what was built.
     plain_sizing_fn = sizing_fn
@@ -208,13 +229,115 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
 
     # ---- 2 cavity: solve the loft volume so that loft + pocket = target
     blog = meshutil.BooleanLog()
-    solved = solve_cavity(preset, v, target_cm3, log)
+    walls = shell = user_layout = user_envelope = shape = cut = None
+    balance = cut_balances = False
+    patch_mm = preset.get("thumb_patch_wall_mm")
+    if outer is not None:
+        user_envelope = join_user_shell(outer, blog, log)
+    fixed_blockage = preset.get("thumb_partition_blocked_share")
+    if fixed_blockage is not None and (patch_mm is None or not preset.get("thumb_partitions")):
+        raise ValueError("thumb_partition_blocked_share needs thumb pockets and partitions")
+    if patch_mm is not None:
+        # the thumb patches, on the inside: the pockets are part of the chamber's air, so the volume solve gives it back
+        patch_mm, patch_r = float(patch_mm), preset.get("thumb_patch_radius_mm")
+        patch_r = float(patch_r) if patch_r is not None else None
+        if user_envelope is None or patch_mm < SHELL_MIN_WALL_MM or (patch_r is not None and patch_r <= 0.0):
+            raise ValueError(f"thumb_patch_wall_mm needs the shell-edit build, at least {SHELL_MIN_WALL_MM:g} mm, and a positive "
+                             "thumb_patch_radius_mm")
+        patch_tree, patch_rows = meshutil.bvh(*user_envelope), cut_rows(sz, hole_key)
+        walls_in = bool(preset.get("thumb_partitions"))
+        balance, patch_rec = bool(preset.get("thumb_patch_balance")) and not walls_in, {}
+
+        def patch_holes(c):
+            return holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else patch_rows,
+                                            slide_max_mm=slide_max).holes
+
+        def shape(c, vs_, target):
+            holes = patch_holes(c)
+            c = refine_near_thumbs(c, holes, patch_r)
+            keep = bowl_plastic(vs_, v, patch_mm) if preset.get("thumb_patch_bowl_clear") and v.window_cut == "bowl" else None
+            V = thumb_pockets(c, holes, patch_tree, patch_mm, patch_r, keep)[0]
+            patch_rec["radius_mm"] = {h.name: pocket_radius(h, patch_r) for h in holes if h.deck == "bottom"}
+            if balance:
+                V, patch_rec["balance"] = balance_walls(c, V, vs_, v, holes, target,
+                                                        {n: r + THUMB_PATCH_FADE_MM for n, r in patch_rec["radius_mm"].items()})
+            return replace(c, V=V)
+
+        if walls_in:
+            from . import partitions
+            cut_balances = fixed_blockage is None
+
+            def cut(c, vs_, air_, target):
+                air_, patch_rec["partitions"] = partitions.cut_to_target(
+                    air_, patch_holes(c), vs_.frame[0], -np.asarray(vs_.frame[3], float), float(v.keepout_inside_mm), target * 1000.0,
+                    float(preset.get("thumb_partition_mm", partitions.THICKNESS_MM)),
+                    float(preset.get("thumb_partition_fillet_mm", partitions.FILLET_MM)),
+                    float(preset.get("thumb_partition_base_mm", partitions.THICKNESS_BASE_MM)),
+                    position=float(preset.get("thumb_partition_position", 0.5)),
+                    blocked_share=float(fixed_blockage) if fixed_blockage is not None else None,
+                    flank_per_height=float(preset.get("thumb_partition_flank_per_height", partitions.FLANK_PER_HEIGHT)),
+                    underside_deg=(float(preset["thumb_partition_underside_deg"])
+                                   if preset.get("thumb_partition_underside_deg") is not None else None))
+                return air_
+    sheet_mm, sheet_rec = preset.get("chamber_sheet_mm"), {}
+    if sheet_mm is not None:
+        # a lengthwise sheet under the finger holes (after the ECAN3 Eclipse, docs/14): cut from the joined air; its
+        # size is fixed, so the loft's scale gives its volume back
+        if cut is not None:
+            raise ValueError("chamber_sheet_mm cannot be built together with thumb_partitions yet")
+        from . import partitions
+        sheet_keys = dict(start="chamber_sheet_start_mm", end="chamber_sheet_end_mm", edge="chamber_sheet_edge_mm",
+                          lead_deg="chamber_sheet_lead_deg", finger_share="chamber_sheet_finger_share",
+                          edge_gap="chamber_sheet_edge_gap_mm", lean="chamber_sheet_lean_per_mm")
+
+        # a hole's passage through the sheet (passages.py, docs/15 step 2b, 2026-12-08): a duct cut in after the sheet,
+        # a tube checked against it, or the sheet brought down near the hole. Holes and chamber only: not in the hash.
+        from . import passages
+        passage_specs = passages.specs_of(preset.get("sheet_passages"), preset.get("hole_tubes_mm"))
+
+        def cut(c, vs_, air_, target):
+            holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
+                                             slide_max_mm=slide_max).holes
+            air0 = air_
+            air_, rec = partitions.cut_sheet(air_, holes, vs_.frame[0], vs_.frame[1], float(v.keepout_inside_mm), float(sheet_mm),
+                                             follow=bool(preset.get("chamber_sheet_follow")), clear=tuple(preset.get("chamber_sheet_clear") or ()),
+                                             dips=passages.dips_of(passage_specs),
+                                             **{a: float(preset[key]) for a, key in sheet_keys.items() if preset.get(key) is not None})
+            if passage_specs:
+                air_, rec["passages"] = passages.cut_passages(air0, air_, holes, passage_specs, tube_wall_mm=tube_wall)
+                rec["joined_passages"] = sum(1 for p in passage_specs.values() if p["kind"] != "near")
+            sheet_rec.clear()
+            sheet_rec.update(rec)
+            return air_
+    if preset.get("sheet_passages") and sheet_mm is None:
+        raise ValueError("sheet_passages needs a chamber sheet (chamber_sheet_mm)")
+    bypass_spec, bypass_rec = preset.get("chamber_bypass"), {}
+    if preset.get("thumb_patch_balance") and (sheet_mm is not None or bypass_spec):
+        # 2026-12-09: the pair always ended in "the walls did not bring the chamber to its target"
+        raise ValueError("thumb_patch_balance cannot be built together with chamber_sheet_mm or chamber_bypass yet")
+    if bypass_spec:
+        # a volume bypass beside one hole (bypass.py, docs/15 step 2c, 2026-12-08): walls cut from the joined air. The
+        # loft's scale gives their plastic back, and the bypass's own air counts in the capped air (V0). It changes only
+        # the chamber, so it is not in the voicing hash.
+        if cut is not None:
+            raise ValueError("chamber_bypass cannot be built together with thumb_partitions or chamber_sheet_mm yet")
+        from . import bypass
+
+        def cut(c, vs_, air_, target):
+            holes = holes_layout.make_layout(c.math, preset, layout_rows if layout_rows is not None else cut_rows(sz, hole_key),
+                                             slide_max_mm=slide_max).holes
+            air_, rec = bypass.cut_bypass(air_, holes, bypass_spec, labium=vs_.frame[0], keepout_mm=float(v.keepout_inside_mm))
+            bypass_rec.clear()
+            bypass_rec.update(rec)
+            return air_
+    # Volume-balancing walls keep the shell's loft scale. Fixed section coverage and the sheet let the loft compensate.
+    hold = (solve_cavity(preset, v, target_cm3, log).cav.target_volume_cm3
+            if shape is not None and (balance or cut_balances) else None)
+    solved = solve_cavity(preset, v, target_cm3, log, shape=shape, loft_cm3=hold, cut=cut)
 
     # ---- the shell-edit build: the user's shell and neck are the envelope. The wall at each hole is measured on it,
     #      the holes are sized for those walls, and the chamber is solved again until the two agree.
-    walls = shell = user_layout = user_envelope = None
     if outer is not None:
-        user_envelope = join_user_shell(outer, blog, log)
         check_chamber_inside(solved.cav, user_envelope)    # first: a shell that left the chamber is the cause of every later fault
         base_rows = cut_rows(sz, hole_key)                 # the holes of the base: they decide the hole positions
         base_target_cm3, base_sz = target_cm3, sz
@@ -226,10 +349,19 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
                     raise meshutil.GeometryError("the voicing changed with the walls at the holes: it must not")
                 if abs(sz.cavity_volume_for_mesh_cm3 / target_cm3 - 1.0) > 1e-9:
                     target_cm3 = sz.cavity_volume_for_mesh_cm3
-                    solved = solve_cavity(preset, v, target_cm3, log, pocket_guess_mm3=solved.pocket_mm3)
-            user_layout = holes_layout.with_rows(      # positions: the caller's rows (a printed layout) or the base's
-                holes_layout.make_layout(solved.cav.math, preset, layout_rows if layout_rows is not None else base_rows,
-                                         slide_max_mm=slide_max), cut_rows(sz, hole_key))
+                    solved = solve_cavity(preset, v, target_cm3, log, pocket_guess_mm3=solved.pocket_mm3, shape=shape, loft_cm3=hold,
+                                          cut=cut)
+            # positions: the caller's rows (a printed layout) or the base's. The base's rows carry the inward tubes of
+            # this round's sizing: a hole that needs a tube only on the thinner deck must keep the tubes' distance too.
+            tubes = {r.name: r.tube_mm for r in cut_rows(sz, hole_key)}
+            position_rows = layout_rows if layout_rows is not None else [
+                types.SimpleNamespace(name=r.name, d_mm=r.d_mm, wall_mm=r.wall_mm, tube_mm=max(r.tube_mm, tubes[r.name])) for r in base_rows]
+            user_layout = holes_layout.with_rows(
+                holes_layout.make_layout(solved.cav.math, preset, position_rows, slide_max_mm=slide_max), cut_rows(sz, hole_key))
+            if shape is not None:
+                patch_depth = {h.name: _pocket_depth(patch_tree, np.asarray(h.centre, float), np.asarray(h.axis, float), patch_mm)
+                               for h in user_layout.holes if h.deck == "bottom"}
+                onto_pockets(user_layout.holes, patch_depth)
             over = shell_over_holes(solved.cav, user_layout.holes, user_envelope, wall)
             for h in user_layout.holes:
                 over[h.name]["wall_sized_mm"] = k.voicing.rounded_rim_wall_mm(over[h.name]["wall_mean_mm"], h.d_mm, rim_r)
@@ -395,8 +527,24 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
         body.info["bowl_cut"] = bowl
     if uneven is not None:
         body.info["uneven_wall"] = uneven
-    if preset.get("window_throat_mm") is not None:
-        body.info["window_throat_mm"] = float(preset["window_throat_mm"])
+    if shape is not None:
+        body.info["thumb_patches"] = dict(wall_mm=patch_mm, radius_mm=patch_rec["radius_mm"], radius_rule=patch_r is None,
+                                          fade_mm=THUMB_PATCH_FADE_MM, depth_mm=patch_depth,
+                                          bowl_clear=bool(preset.get("thumb_patch_bowl_clear")) and v.window_cut == "bowl",
+                                          pocket_cm3=(meshutil.volume(cav.V, cav.F) / 1000.0 - cav.volume_cm3),
+                                          loft_cm3=cav.volume_cm3, loft_scale=cav.scale, loft_length_mm=cav.length_mm,
+                                          loft_held=hold is not None, balance=patch_rec.get("balance"),
+                                          partitions=patch_rec.get("partitions"))
+    if sheet_rec:
+        body.info["chamber_sheet_solid"] = sheet_rec.pop("solid")         # a mesh: kept out of the record that is written
+        body.info["chamber_sheet"] = dict(sheet_rec)
+    if bypass_rec:
+        body.info["chamber_bypass_solid"] = bypass_rec.pop("solid")       # a mesh: kept out of the record that is written
+        body.info["chamber_bypass"] = dict(bypass_rec)
+    if preset.get("note_offsets_cents"):
+        body.info["note_offsets_cents"] = dict(preset["note_offsets_cents"])
+    if preset.get("hole_tubes_mm"):
+        body.info["hole_tubes_mm"] = {n: float(t) for n, t in preset["hole_tubes_mm"].items()}
     if preset.get("thumb_offsets_mm"):
         body.info["thumb_offsets_mm"] = {n: [float(x) for x in d] for n, d in preset["thumb_offsets_mm"].items()}
     if shell is not None:
@@ -438,15 +586,26 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     return body
 
 
-def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess_mm3: float = 0.0):
+def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess_mm3: float = 0.0, shape=None,
+                 loft_cm3: float | None = None, cut=None):
     """Step 2: the cavity loft and the voicing solids, with the loft scaled so that (loft joined with the voicing
     pocket) holds target_cm3. pocket_guess_mm3 is a first guess of the pocket's own volume (a second solve of the
-    same body starts from the pocket of the first)."""
-    loft_target = target_cm3 - pocket_guess_mm3 / 1000.0
+    same body starts from the pocket of the first). shape: a function (cav, voicing solids, target_cm3) -> cav that
+    changes the loft's mesh after the voicing is built (the thumb pockets); its air counts in the "pocket" and the
+    loft's scale gives it back. loft_cm3: hold the loft at this volume instead; shape (the balance walls) or cut must
+    then reach the target itself. cut: a function (cav, voicing solids, air (V, F), target_cm3) -> air that takes solids
+    out of the joined air (the partitions)."""
+    loft_target = loft_cm3 if loft_cm3 is not None else target_cm3 - pocket_guess_mm3 / 1000.0
     for it in range(5):
         cav = cavity_mod.build_cavity(preset, loft_target, keep_object=False)
         vs = voicing_geo.build(v, cav.math.port_frame(), cavity_height=cavity_height_fn(cav, v), **voicing_geo.options_from(preset))
+        if shape is not None:
+            cav = shape(cav, vs, target_cm3)
         aV, aF, solver = meshutil.boolean((cav.V, cav.F), vs.pocket, "UNION")
+        if meshutil.volume(aV, aF) - meshutil.volume(cav.V, cav.F) <= 0:     # against the loft as shaped (pockets, walls)
+            raise meshutil.GeometryError("the voicing pocket added no air: the inner plane is inside the cavity")
+        if cut is not None:
+            aV, aF = cut(cav, vs, (aV, aF), target_cm3)
         air_mm3 = meshutil.volume(aV, aF)
         pocket_mm3 = air_mm3 - cav.volume_cm3 * 1000.0
         err = air_mm3 / (target_cm3 * 1000.0) - 1.0
@@ -454,14 +613,14 @@ def solve_cavity(preset, v, target_cm3: float, log=lambda *a: None, pocket_guess
             f"({100 * err:+.5f} %)")
         if abs(err) < VOLUME_SOLVE_TOL:
             break
+        if loft_cm3 is not None:
+            raise meshutil.GeometryError(f"the walls did not bring the chamber to its target ({100 * err:+.5f} %)")
         loft_target = target_cm3 - pocket_mm3 / 1000.0
     else:
         raise meshutil.GeometryError("the cavity volume solve did not converge")
     rep = meshutil.manifold_report(aV, aF)
     if not rep["manifold"] or rep["shells"] != 1:
         raise meshutil.GeometryError("cavity joined with the pocket is not one closed shell")
-    if pocket_mm3 <= 0:
-        raise meshutil.GeometryError("the voicing pocket added no air: the inner plane is inside the cavity")
     return types.SimpleNamespace(cav=cav, vs=vs, air=(aV, aF), air_mm3=air_mm3, pocket_mm3=pocket_mm3, solver=solver,
                                  triangles=rep["triangles"])
 
@@ -546,6 +705,125 @@ def check_chamber_inside(cav, envelope, step: int = 5) -> None:
             f"there): the shell was carved or moved too far inward. Add material there")
 
 
+def bowl_plastic(vs, v, patch_mm: float):
+    """The plastic a thumb pocket must leave to the outside at a point p, so that the window's bowl can be cut over it
+    (thumb_patch_bowl_clear): bowl_under_mm and the bowl's depth under the bowl and its rim, the patch wall beyond
+    THUMB_PATCH_BOWL_BLEND_MM from the rim, a smoothstep between. clear_mm: how far p is outside the thumb hole's own
+    edge. The hole keeps the patch wall at its edge and the plastic grows from there over the same blend length, under
+    the rim too: a hard step there was a 4 mm cliff in the pocket beside L_thumb (review of 2026-12-07). The bowl's
+    outline as bowl_cut.py lays it out.
+    shortcut: the distance beyond the rim is taken along the ray from the bowl's centre, not the nearest distance to
+    the ellipse (it reads up to 4 % long on the prefab's bowl, whose ray leans at most 15 degrees from the outline's
+    normal); use the true distance if the bowl gets much less round."""
+    o, fx, fy, _ = (np.asarray(a, float) for a in vs.frame)
+    need = max(float(v.bowl_under_mm) + float(v.bowl_depth_mm), patch_mm)
+
+    def keep(p, clear_mm: float) -> float:
+        q = np.array([(p - o) @ fx + float(v.window_length_mm) - float(v.bowl_centre_xw_mm), (p - o) @ fy])
+        rho = float(np.hypot(q[0] / float(v.bowl_half_length_mm), q[1] / float(v.bowl_half_width_mm)))
+        beyond = float(np.linalg.norm(q)) * (1.0 - 1.0 / max(rho, 1e-9)) - float(v.bowl_rim_out_mm)   # outside the rim, along the ray
+        t = float(np.clip(min(THUMB_PATCH_BOWL_BLEND_MM - beyond, clear_mm) / THUMB_PATCH_BOWL_BLEND_MM, 0.0, 1.0))
+        return patch_mm + (need - patch_mm) * t * t * (3.0 - 2.0 * t)
+
+    return keep
+
+
+def _pocket_depth(env_tree, p, n, patch_mm: float) -> float:
+    """How far the chamber must move out at p (along n) to leave patch_mm of plastic to the envelope."""
+    hit = meshutil.ray_hits(env_tree, p + n * 1e-3, n, 60.0, limit=1)
+    if not hit:
+        # p is inside the envelope, so the ray must meet it. The shell is the loft moved out along these same normals: the ray
+        # can run exactly through a shell vertex and slip between its triangles (2026-12-09: one loft point stayed unpushed
+        # and left a 0.16 mm spike beside the left thumb pocket). Start it again a tenth of a micrometre to one side.
+        side = np.cross(n, (0.0, 0.0, 1.0) if abs(n[2]) < 0.9 else (1.0, 0.0, 0.0))
+        hit = meshutil.ray_hits(env_tree, p + n * 1e-3 + 1e-4 * side / np.linalg.norm(side), n, 60.0, limit=1)
+    return max(hit[0][0] + 1e-3 - patch_mm, 0.0) if hit else 0.0
+
+
+def refine_near_thumbs(cav, holes, radius_mm=None):
+    """The loft with its triangles split in four POCKET_REFINE_ROUNDS times wherever a thumb pocket will reach (the
+    same red-green split as the skin's refinement round the window): the pushed pocket is smooth, not faceted."""
+    from .shell_edit import _edge_split
+    V, F = np.asarray(cav.V, float), np.asarray(cav.F, np.int64)
+    n = meshutil.vertex_normals(V, F)
+    for _ in range(POCKET_REFINE_ROUNDS):
+        near = np.zeros(len(V), bool)
+        for h in holes:
+            if h.deck == "bottom":
+                near |= np.linalg.norm(V - np.asarray(h.centre, float), axis=1) < pocket_radius(h, radius_mm) + THUMB_PATCH_FADE_MM + 1.5
+        V, F, n = _edge_split(V, F, n, near[F].any(axis=1))
+    return replace(cav, V=V, F=F)
+
+
+def pocket_radius(h, radius_mm=None) -> float:
+    """How far from a thumb hole's centre its pocket keeps the patch wall: radius_mm, or the hole's radius and
+    THUMB_PATCH_RIM_MM (the hole as the layout rows give it: the rule's wall, larger than the patch's hole)."""
+    return float(radius_mm) if radius_mm is not None else 0.5 * h.d_mm + THUMB_PATCH_RIM_MM
+
+
+def thumb_pockets(cav, holes, env_tree, patch_mm: float, radius_mm=None, keep=None):
+    """The thumb patches made on the inside: the loft's points pushed out along their normals so that patch_mm of
+    plastic is left to the envelope within pocket_radius of each thumb hole's centre, back to the loft over
+    THUMB_PATCH_FADE_MM (smoothstep). Points whose normal turns from the hole's axis (the far side) stay.
+    keep: the plastic to leave at a point, given how far it is outside the hole's edge, instead of patch_mm
+    (bowl_plastic), or None.
+    Returns the pushed vertices and the depth of the pocket at each thumb hole's centre."""
+    V = np.asarray(cav.V, float)
+    N = meshutil.vertex_normals(V, cav.F)
+    push, depth = np.zeros(len(V)), {}
+    for h in holes:
+        if h.deck != "bottom":
+            continue
+        c, ax = np.asarray(h.centre, float), np.asarray(h.axis, float)
+        d, rad = np.linalg.norm(V - c, axis=1), pocket_radius(h, radius_mm)
+        for i in np.nonzero((d < rad + THUMB_PATCH_FADE_MM) & (N @ ax > 0.0))[0]:
+            t = min(1.0, (rad + THUMB_PATCH_FADE_MM - d[i]) / THUMB_PATCH_FADE_MM)
+            left = keep(V[i], d[i] - 0.5 * h.d_mm - THUMB_PATCH_HOLE_RIM_MM) if keep else patch_mm
+            push[i] = max(push[i], _pocket_depth(env_tree, V[i], N[i], left) * t * t * (3.0 - 2.0 * t))
+        depth[h.name] = _pocket_depth(env_tree, c, ax, patch_mm)
+    return V + push[:, None] * N, depth
+
+
+def balance_walls(cav, V, vs, v, holes, target_cm3: float, thumb_clear_mm):
+    """The balance walls: the loft's points V (with the thumb pockets) moved inward, by one thickness d faded in at the
+    edges, wherever they keep clear of every hole's surround and of the window, so that the chamber joined with the
+    voicing pocket holds target_cm3 with the loft at its scale. Returns the vertices and a record (d, area, volume)."""
+    F = cav.F
+    L0 = np.asarray(cav.V, float)
+    N = meshutil.vertex_normals(L0, F)
+    o, fx = np.asarray(vs.frame[0], float), np.asarray(vs.frame[1], float)
+    clear = [(o - 0.5 * float(v.window_length_mm) * fx, BALANCE_WINDOW_CLEAR_MM),
+             (L0[L0[:, 0].argmin()], BALANCE_END_CLEAR_MM), (L0[L0[:, 0].argmax()], BALANCE_END_CLEAR_MM)]
+    clear += [(np.asarray(h.centre, float), (thumb_clear_mm[h.name] if isinstance(thumb_clear_mm, dict) else thumb_clear_mm)
+               if h.deck == "bottom" else 0.5 * h.d_mm + BALANCE_HOLE_CLEAR_MM)
+              for h in holes]
+    wt = np.ones(len(L0))
+    for c, r in clear:
+        t = np.clip((np.linalg.norm(L0 - c, axis=1) - r) / BALANCE_FADE_MM, 0.0, 1.0)
+        wt *= t * t * (3.0 - 2.0 * t)
+    tri = L0[F]
+    va = np.zeros(len(L0))
+    np.add.at(va, F.ravel(), np.repeat(0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1) / 3.0, 3))
+    area = float((wt * va).sum())
+    aV, aF, _ = meshutil.boolean((V, F), vs.pocket, "UNION")      # the voicing pocket's air: the walls keep clear of it
+    goal = target_cm3 * 1000.0 - (meshutil.volume(aV, aF) - meshutil.volume(V, F))
+    d, Vb = 0.0, V
+    for _ in range(6):                                            # the volume is nearly linear in d: Newton with the area
+        Vb = V - (d * wt)[:, None] * N
+        err = meshutil.volume(Vb, F) - goal
+        if abs(err) < 0.05:
+            break
+        d += err / area
+    return Vb, dict(mm=float(d), area_mm2=area, cm3=float((meshutil.volume(V, F) - meshutil.volume(Vb, F)) / 1000.0))
+
+
+def onto_pockets(holes, depth) -> None:
+    """Move each thumb hole's centre out to the floor of its pocket: the hole starts where the chamber now is."""
+    for h in holes:
+        if h.name in depth:
+            h.centre = tuple(np.asarray(h.centre, float) + depth[h.name] * np.asarray(h.axis, float))
+
+
 def shell_over_holes(cav, holes, envelope, wall: float) -> dict:
     """Per hole: how much plastic an edited shell has along the hole axis.
 
@@ -584,7 +862,11 @@ def shell_over_holes(cav, holes, envelope, wall: float) -> dict:
             raise meshutil.GeometryError(f"hole {h.name}: the shell does not cover the hole (rays along its axis find no surface)")
 
         def both(q):
-            return first(env_tree, q), first(skin_tree, q)
+            # The plain skin is an offset along vertex normals: over a tight inside corner (a thumb pocket at 65 cm3) it
+            # folds, and a ray meets the fold's two sheets before the skin. Folds come in pairs, the skin itself lies
+            # within `wall` beyond the edited shell, so the last crossing up to there is the skin.
+            e, s = first(env_tree, q), first(skin_tree, q)
+            return e, max([s] + [t for t, _, _ in meshutil.ray_hits(skin_tree, q, n, e + wall)])
 
         axis_e, _ = both(p)
         disc, rim = [], []
@@ -703,8 +985,12 @@ def measure_capped_air_cm3(envelope, solid, vs, v, step: float = 0.25) -> float:
     V = envelope[0]
     lo, hi = V.min(axis=0) - 1.0, V.max(axis=0) + 1.0
     I = np.eye(3)
-    vol = meshutil.column_volume([envelope], [solid] + cap_boxes(vs, v), (0.0, 0.0, 0.0), I[0], I[1], I[2],
-                                 (lo[0], hi[0], lo[1], hi[1]), step)
+    k1, k2 = cap_boxes(vs, v)
+    args = ((0.0, 0.0, 0.0), I[0], I[1], I[2], (lo[0], hi[0], lo[1], hi[1]), step)
+    vol = meshutil.column_volume([envelope], [solid, k1, k2], *args)
+    # k1 is a box, wider than the window's cut: it also holds air the voicing did not cut (a thumb hole or thumb pocket
+    # beside the window). That air is capped air, as in the air mesh, so it is given back.
+    vol += meshutil.column_volume([envelope, k1], [solid, vs.window, vs.windway, k2], *args)
     return vol / 1000.0
 
 

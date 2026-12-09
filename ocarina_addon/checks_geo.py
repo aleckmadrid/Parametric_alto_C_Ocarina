@@ -450,11 +450,18 @@ def measure_holes(body, V, F, tree) -> list:
             row["tube_to_labium_mm"] = float(np.linalg.norm(lab - (p - n * t)) - (0.5 * h.d_mm + tube_wall))
         out.append(row)
     # edge gaps from the measured bores (at the cavity surface: the axes spread outward, so this is the smallest)
+    # a subhole and its parent with a gap of their own (preset subhole_gap_mm): that gap is kept apart, as "pair_gap_mm"
     for i, a in enumerate(out):
-        a["nearest_gap_mm"], a["nearest_hole"] = float("inf"), ""
+        a["nearest_gap_mm"], a["nearest_hole"], a["nearest_ruled_gap_mm"], a["nearest_ruled_hole"] = float("inf"), "", float("inf"), ""
     for i, a in enumerate(out):
         for b in out[i + 1:]:
             gap = float(np.linalg.norm(np.array(a["centre"]) - np.array(b["centre"])) - 0.5 * (a["d_measured_mm"] + b["d_measured_mm"]))
+            if body.layout.is_subhole_pair(a["name"], b["name"]):
+                a["pair_gap_mm"] = b["pair_gap_mm"] = gap
+            else:
+                for r, other in ((a, b), (b, a)):
+                    if gap < r["nearest_ruled_gap_mm"]:
+                        r["nearest_ruled_gap_mm"], r["nearest_ruled_hole"] = gap, other["name"]
             if gap < a["nearest_gap_mm"]:
                 a["nearest_gap_mm"], a["nearest_hole"] = gap, b["name"]
             if gap < b["nearest_gap_mm"]:
@@ -464,7 +471,7 @@ def measure_holes(body, V, F, tree) -> list:
     for i, a in enumerate(tubes):
         a["tube_to_tube_mm"] = float("inf")
         for b in tubes:
-            if a is b:
+            if a is b or body.layout.is_subhole_pair(a["name"], b["name"]):      # that pair's tubes may merge
                 continue
             d = _segment_distance(np.array(a["centre"]), np.array(a["centre"]) - np.array(a["axis"]) * a["tube_kernel_mm"],
                                   np.array(b["centre"]), np.array(b["centre"]) - np.array(b["axis"]) * b["tube_kernel_mm"])
@@ -736,7 +743,7 @@ def measure_seal(body, holes, tree) -> dict:
 
 def measure_wall(body, V, F, tree) -> dict:
     """Wall thickness. (1) Cavity to envelope along the cavity normals (the plain wall, before any cut).
-    (2) Thinnest plastic in the final mesh away from the voicing and the tubes, by rays through the plastic."""
+    (2) Thinnest plastic in the final mesh away from the voicing and the tubes: one ray through the plastic from every face."""
     cav = body.cavity
     env_tree = meshutil.bvh(*body.envelope)
     N = meshutil.vertex_normals(cav.V, cav.F)
@@ -753,7 +760,6 @@ def measure_wall(body, V, F, tree) -> dict:
     o, fx, fy, fz = vs.frame
     L, W = v.window_length_mm, v.window_width_mm
     reach = vs.info["ramp_reach_mm"]
-    FN = meshutil.face_normals(V, F)
     FC = V[F].mean(axis=1)
     Pv = (FC - o) @ np.stack([fx, fy, fz], axis=1)
     in_voicing = ((Pv[:, 0] > -L - v.windway_length_mm - 1.0) & (Pv[:, 0] < reach + 2.0)
@@ -770,31 +776,43 @@ def measure_wall(body, V, F, tree) -> dict:
     a_, b_, c_ = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
     big = 0.5 * np.linalg.norm(np.cross(b_ - a_, c_ - a_), axis=1) > 2e-3      # skip sliver triangles: their normals are noise
     cand = np.nonzero(~in_voicing & ~near_tube & big)[0]
-    rng = np.random.default_rng(3)
-    pick = cand if len(cand) <= 6000 else rng.choice(cand, 6000, replace=False)
+    thin, where = thinnest_plastic(V, F, tree, cand)
+    out["final_min_thickness_mm"] = float(thin)
+    out["final_min_thickness_at"] = [float(x) for x in where] if where is not None else None
+    out["final_samples"] = int(len(cand))
+    return out
+
+
+def thinnest_plastic(V, F, tree, faces) -> tuple:
+    """The thinnest plastic under the given faces of (V, F), tree its BVH: from each face's centre, the way along the inward
+    normal to the next surface. Every face given is probed (one ray each, about 2 s for a body). Until 2026-12-09 it was 6000
+    faces at random, and the verdict hung on the sample: one 0.16 mm spike failed one body and was missed on its twin.
+    Returns (thickness mm, the face centre), or (inf, None) when no ray meets a wall."""
+    FN, FC = meshutil.face_normals(V, F), V[F].mean(axis=1)
     thin, where = float("inf"), None
-    for i in pick:
-        hits = meshutil.ray_hits(tree, FC[i] - FN[i] * 0.02, -FN[i], 80.0)
+    for i in faces:
+        hits = meshutil.ray_hits(tree, FC[i] - FN[i] * 0.02, -FN[i], 80.0, limit=1)
         # A wall has two faces that look away from each other. Next to an edge (a hole rim) a ray leaves
         # through the neighbouring face after a very short way; that is not a thin wall, so it is skipped.
         if hits and float(np.dot(FN[i], hits[0][1])) < -0.5 and hits[0][0] + 0.02 < thin:
             thin, where = hits[0][0] + 0.02, FC[i]
-    out["final_min_thickness_mm"] = float(thin)
-    out["final_min_thickness_at"] = [float(x) for x in where] if where is not None else None
-    out["final_samples"] = int(len(pick))
-    return out
+    return thin, where
 
 
 def _reach(S, sign: float, gap_mm: float = 1.0) -> float:
     """How far the solid reaches from u = 0 in the direction `sign` along the u axis of a section (segments
     S in plane coordinates). The segments of a closed section cover its whole extent, so the reach is the end
-    of the run of covered u that starts at 0; a break longer than gap_mm ends the run."""
+    of the run of covered u that starts at 0; a break longer than gap_mm ends the run. Where nothing covers u = 0
+    (a thumb hole right under the pinky hole: the section passes through both), the run starts at the first
+    cover within start_mm, about a hole's width."""
     u = np.sort(S[..., 0] * sign, axis=1)
     order = np.argsort(u[:, 0])
-    reach = 0.0
+    reach, start_mm = 0.0, 8.0
     for lo, hi in u[order]:
         if hi < 0.0:
             continue
+        if reach == 0.0 and gap_mm < lo <= start_mm:
+            reach = lo
         if lo > reach + gap_mm:
             break
         reach = max(reach, hi)
@@ -825,7 +843,7 @@ def measure_ergonomics(body, V, F, holes) -> dict:
     z3 = np.array([0.0, 0.0, 1.0])
     by = {r["name"]: r for r in holes}
     rest = {}
-    for end, name, sign in (("bulb", "L_pinky", -1.0), ("tail", "R_pinky", 1.0)):
+    for end, name, sign in (("bulb", ergonomics.LEFT[0], -1.0), ("tail", ergonomics.RIGHT[0], 1.0)):
         S = render.section_2d(V, F, np.asarray(by[name]["centre"], float), np.cross(z3, a3), a3, z3)
         rest[end] = _reach(S, sign)
     return dict(inner=m_in, outer=m_out, rest=rest, taped=body.layout.kind == "relative")
@@ -944,13 +962,16 @@ def evaluate(body, m, params) -> list:
     # ---- topology
     t = m["topology"]
     n_open = len(body.layout.holes) + 2                       # holes, window, windway mouth
+    through = int((body.info.get("chamber_sheet") or {}).get("through_openings", 0))   # a bay closed all round (partitions.cut_sheet)
+    # 2026-12-08: a duct or tube joined to the sheet (passages.py) bridges the shell and the sheet: one handle each
+    through += int((body.info.get("chamber_sheet") or {}).get("joined_passages", 0))
     ok = (t["manifold"] and t["shells"] == 1 and t["zero_length_edges"] == 0 and t["degenerate_faces"] == 0
-          and t["self_intersections"] == 0 and t["genus"] == n_open - 1)
-    C.append(_check("topology", ok, t["genus"], n_open - 1,
+          and t["self_intersections"] == 0 and t["genus"] == n_open - 1 + through)
+    C.append(_check("topology", ok, t["genus"], n_open - 1 + through,
                     f"manifold {t['manifold']}, shells {t['shells']}, boundary edges {t['boundary_edges']}, non-manifold edges "
                     f"{t['nonmanifold_edges']}, zero-length edges {t['zero_length_edges']}, degenerate triangles {t['degenerate_faces']}, "
-                    f"self-intersections {t['self_intersections']}, genus {t['genus']} (expected {n_open - 1}: {len(body.layout.holes)} holes, "
-                    f"the window and the windway)"))
+                    f"self-intersections {t['self_intersections']}, genus {t['genus']} (expected {n_open - 1 + through}: {len(body.layout.holes)} holes, "
+                    f"the window and the windway" + (f", and {through} opening through or passage joined to the chamber sheet" if through else "") + ")"))
 
     # ---- voicing hash and voicing numbers
     again = k.voicing.voicing_hash_of(v)
@@ -1139,9 +1160,14 @@ def _hole_checks(body, m, params, H, v) -> list:
     C.append(_check("hole_axes", worst_a["axis_vs_cavity_normal_deg"] <= TOL_AXIS_DEG, worst_a["axis_vs_cavity_normal_deg"], TOL_AXIS_DEG,
                     f"largest angle between a hole axis and the cavity mesh normal: {worst_a['axis_vs_cavity_normal_deg']:.2f}° ({worst_a['name']}); "
                     f"limit {TOL_AXIS_DEG}°"))
-    gmin = min(H, key=lambda r: r["nearest_gap_mm"])
-    C.append(_check("hole_spacing", gmin["nearest_gap_mm"] >= MIN_GAP_MM - 1e-6, gmin["nearest_gap_mm"], MIN_GAP_MM,
-                    f"smallest edge gap {gmin['nearest_gap_mm']:.2f} mm ({gmin['name']} to {gmin['nearest_hole']}); at least {MIN_GAP_MM} mm"))
+    gmin = min(H, key=lambda r: r["nearest_ruled_gap_mm"])
+    paired = [r for r in H if "pair_gap_mm" in r and r["name"] in body.layout.subholes]
+    sub_gap = body.layout.subhole_gap_mm
+    C.append(_check("hole_spacing", gmin["nearest_ruled_gap_mm"] >= MIN_GAP_MM - 1e-6 and all(r["pair_gap_mm"] >= sub_gap - 1e-6 for r in paired),
+                    gmin["nearest_ruled_gap_mm"], MIN_GAP_MM,
+                    f"smallest edge gap {gmin['nearest_ruled_gap_mm']:.2f} mm ({gmin['name']} to {gmin['nearest_ruled_hole']}); at least {MIN_GAP_MM} mm"
+                    + "".join(f"; {r['name']} to its parent {body.layout.subholes[r['name']]['parent']} {r['pair_gap_mm']:.2f} mm, at least "
+                              f"{sub_gap:g} mm (preset subhole_gap_mm: closer than any reference instrument)" for r in paired)))
     moved = max(H, key=lambda r: r["moved_mm"])
     lay = body.layout
     C.append(_check("hole_layout", moved["moved_mm"] <= 2.0 + 1e-6, moved["moved_mm"], 2.0,

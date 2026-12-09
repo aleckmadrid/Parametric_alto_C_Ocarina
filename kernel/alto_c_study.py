@@ -216,7 +216,7 @@ rows = []
 for i, (h, spec) in enumerate(zip(des.holes, HOLES)):
     flags = []
     if h.d < h.min_d:
-        flags.append("below 3 mm floor")
+        flags.append(f"below {CO['hole_min_d_mm']:g} mm floor")
     if h.d > h.max_d:
         flags.append("above pad limit")
     poly_r = ok.polygon_circumradius_for_area(h.d / 2, CO["mesh_hole_segments"])

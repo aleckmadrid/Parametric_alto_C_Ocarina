@@ -25,8 +25,12 @@ MM = 1e-3
 MIDI = [69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89]
 F = [ok.midi_f(m) for m in MIDI]
 C = ok.c_air(27.0)
-# Measured diameters in opening order (Miracle_M.md section 4.2); the last two are the thumbs.
-D = [3.54, 2.57, 5.79, 6.11, 5.15, 6.43, 4.50, 6.75, 6.11, 7.08, 10.61, 9.65]
+# Measured diameters in opening order (Miracle_M.md section 4.2). 2026-12-09 (owner): the Japanese-style 12-hole
+# fingering: sub by R index, sub by R middle, R pinky .. R index, L ring, L middle, L index, left thumb (D6),
+# right thumb (E6), L pinky last (F6). Until 2026-12-09 the order was a guess with A5 at the bulb end and the thumbs
+# last. The range-identity volume uses the sum of the conductances and does not depend on it; the per-note LSQ does.
+D = [3.54, 2.57, 5.79, 6.11, 5.15, 6.43, 6.11, 6.75, 4.50, 9.65, 10.61, 7.08]
+THUMB = (9, 10)                     # positions of the two thumb holes in D
 WIN_A = 56.3e-6
 TOP_WALLS = (3.0, 4.0, 5.0, 6.0)
 THUMB_WALLS = (3.0, 4.0, 5.0, 6.0, 7.0)
@@ -34,7 +38,7 @@ WINDOW_WALLS = (3.0, 4.0, 5.0, 6.0)
 
 
 def walls(t_top, t_thumb):
-    return [t_top] * 10 + [t_thumb] * 2
+    return [t_thumb if i in THUMB else t_top for i in range(12)]
 
 
 def ratio_needed(t, k):

@@ -136,9 +136,10 @@ def predict_scale(X_w: float, V0: float, diameters, chimneys, k: float, c: float
 # --------------------------------------------------------------------------
 
 def plan_tubes(f_targets, X_w: float, V0: float, specs, k_floor: float, c: float, psi=None,
-               step_m: float = 0.5e-3, tube_max_m: float = 15e-3):
+               step_m: float = 0.5e-3, tube_max_m: float = 15e-3, no_tube=()):
     """Inward tube length of each hole (m). A tube is the shortest length, in steps, that lifts the
-    diameter at k_floor to the print floor. Holes that already reach the floor get 0.
+    diameter at k_floor to the print floor. Holes that already reach the floor get 0, and so do the holes named in
+    no_tube: they keep the diameter their wall gives, under the floor if it comes to that.
 
     Returns (tubes, capped) where capped lists the names of holes that still miss the floor at tube_max.
     """
@@ -155,7 +156,7 @@ def plan_tubes(f_targets, X_w: float, V0: float, specs, k_floor: float, c: float
 
         tube = 0.0
         d, G, A = d_at(s.wall_m)
-        if d < s.min_d_m:
+        if d < s.min_d_m and s.name not in no_tube:
             if d_at(s.wall_m + tube_max_m)[0] < s.min_d_m:
                 tube = tube_max_m
                 capped.append(s.name)
@@ -223,7 +224,7 @@ class HoleSizing:
 
 def size_holes(f_targets, X_w: float, V0: float, specs, ks: dict, c: float, *, floor_key: str | None = None,
                psi=None, tubes_mm=None, tube_step_mm: float = 0.5, tube_max_mm: float = 15.0,
-               tube_wall_mm: float = 1.2) -> HoleSizing:
+               tube_wall_mm: float = 1.2, no_tube=()) -> HoleSizing:
     """Size the holes for each k in `ks` (a dict label -> k), with the same chimney lengths for all k.
 
     Tube lengths come from the floor_key solution (default: the first key), unless tubes_mm is given.
@@ -234,7 +235,7 @@ def size_holes(f_targets, X_w: float, V0: float, specs, ks: dict, c: float, *, f
     floor_key = floor_key or next(iter(ks))
     if tubes_mm is None:
         tubes_m, capped = plan_tubes(f_targets, X_w, V0, specs, ks[floor_key], c, psi_l,
-                                     tube_step_mm * MM, tube_max_mm * MM)
+                                     tube_step_mm * MM, tube_max_mm * MM, no_tube=no_tube)
     else:
         if len(tubes_mm) != n:
             raise ValueError("tubes_mm needs one entry per hole")

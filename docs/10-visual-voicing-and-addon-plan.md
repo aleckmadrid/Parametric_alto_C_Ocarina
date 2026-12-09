@@ -18,7 +18,7 @@ The work is split in two phases. **Phase A** is everything that can run unattend
 ### Rules of the run
 
 - No commit, push, pull request or publication. No file outside the repository is changed, except a `.venv` inside it (A1).
-- The baseline's voicing hash (`bcdd90905c01`) and its sizing must not change. A test asserts it before and after every package. If it changes, undo the package and record why.
+- The baseline's voicing hash (`bcdd90905c01`) and its sizing must not change. A test asserts it before and after every package. If it changes, undo the package and record why. *2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: the baseline reads `05e260a6c884` (asserted in `tests/test_calibrated_variant.py`). `bcdd90905c01` below is the hash of that day.*
 - Nothing in `params/` or `presets/variants.toml` that changes an existing body. New presets and new keys with a default that reproduces today's result are allowed.
 - Every output states what it is: geometry check, synthetic fixture or prediction. Nothing produced in Phase A is tuning evidence.
 - A package that fails its acceptance is recorded in the implementation record with the failing output, and the run goes on to the next package. Packages are independent unless "needs" says otherwise.
@@ -152,6 +152,8 @@ Acceptance: the tests; the buildable variants have no unexpected failure; the ta
 | D8 | When may a pressure fit enter sizing: how many bodies, how many repeated sessions, which residual. Step 4 says "repeated physical measurements" without a number. | Never in Phase A. | B7 |
 | D9 | Version and minimum Blender of the experimental package. The manifest says 5.1.0; the README says 5.1; every run of this plan was on 5.2.0 LTS. | 0.2.0; minimum left at 5.1.0 and marked "tested on 5.2.0 only". | B6 |
 | D10 | Commit and pull request: steps 1 and 2 and their review are uncommitted on `claude/edited-shell-calibration-identity`. One commit per phase item, or one for all? Target `ecan3-experimental`? | Nothing committed. | B8 |
+
+*2026-12-09: D5 is closed (handover decision 4): the HT-1890 digital manometer through the pressure cap, a recorder and a tuner for pitch; the print settings are handover decision 5, accepted the same day.*
 
 ## The steps (reference)
 

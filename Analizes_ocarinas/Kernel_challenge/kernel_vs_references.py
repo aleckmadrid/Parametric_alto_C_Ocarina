@@ -3,7 +3,11 @@
     python Analizes_ocarinas/Kernel_challenge/kernel_vs_references.py
 
 Part 0  The order in which the holes open: the params file as it was until 2026-11-18 against the Asian system
-        (the params file since then) and the Italian system.
+        (the params file since then; the Taiwanese fingering decided 2026-12-09) and the Italian system.
+        2026-12-09: left-hand names are by place (bulb end to centre: index, middle, ring, pinky); before that date
+        they were back to front. The Miracle uses the Japanese-style (also called Korean-style) fingering (owner,
+        2026-12-09): both subholes on the right hand, the one by R index opening B4 and the one by R middle C5, and
+        the Asian order above G5; so its rows in the Asian order are its own chart (until then a placeholder).
 Part 1  Hole by hole. The measured holes of the Miracle, the Spencer and the Songbird Alto C are put into the
         kernel's own scale model (kernel/holes.py). For each instrument the capped air volume is fitted so that the
         13 notes are as close to pitch as they can be with A4 exact; the table shows what is left over per note and
@@ -39,10 +43,12 @@ C = ok.c_air(27.0)
 KK = ok.TWO_PI ** 2 / (C * C)
 LOW = ["sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index"]            # B4 .. G5: the same in every chart
 # The order in which the six upper holes open (A5 .. F6).
-ORDER_REPO = LOW + ["L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]      # params [fingering] until 2026-11-18
-ORDER_ASIAN = LOW + ["L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]     # Pure Ocarinas, Asian system; params since 2026-11-18
+ORDER_REPO = LOW + ["L_index", "L_middle", "L_ring", "L_pinky", "L_thumb", "R_thumb"]      # params [fingering] until 2026-11-18 (holes by place)
+ORDER_ASIAN = LOW + ["L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]     # Asian = Taiwanese (handover 2 F); params since 2026-11-18
 ORDER_ITALIAN = LOW + ["L_ring", "L_middle", "L_index", "L_thumb", "L_pinky", "R_thumb"]   # Italian: E on the pinky
 ORDER = ORDER_ASIAN
+UPPER = ["L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]                 # column order of the tables
+MIRACLE = "Miracle AO10-AC (photo, dark openings; Japanese-style fingering)"
 KERNEL_NAME = {"sub_L": "sub1", "sub_R": "sub2"}
 
 
@@ -57,16 +63,21 @@ def references():
     sbh["R_thumb"] = th["R_thumb"]["size_frac"] * L0
     sph = {n: sp[n] for n in FING}
     sph["L_thumb"] = sph["R_thumb"] = 12.0
-    # Miracle_M.md section 4.2. Its subholes are both on the right hand; the order of opening is what matters
-    # here. Dark-opening diameters, so no rim allowance. The thumb hole at the bulb end (9.7 mm) is the left
-    # thumb's, the one at the centre (10.6 mm) the right thumb's.
+    # Miracle_M.md section 4.2. Its subholes are both on the right hand (Japanese-style chart, owner 2026-12-09):
+    # "sub_L" here is the one by R index (3.5 mm, opens B4), "sub_R" the one by R middle (2.6 mm, opens C5).
+    # Dark-opening diameters, so no rim allowance. The thumb hole at the bulb end (9.7 mm) is the left thumb's,
+    # the one at the centre (10.6 mm) the right thumb's. Left hand renamed by place 2026-12-09.
     mir = {"sub_L": 3.5, "sub_R": 2.6, "R_pinky": 5.8, "R_ring": 6.1, "R_middle": 5.2, "R_index": 6.4,
-           "L_pinky": 4.5, "L_ring": 6.8, "L_middle": 6.1, "L_index": 7.1, "L_thumb": 9.7, "R_thumb": 10.6}
+           "L_index": 4.5, "L_middle": 6.8, "L_ring": 6.1, "L_pinky": 7.1, "L_thumb": 9.7, "R_thumb": 10.6}
     return [
-        ("Miracle AO10-AC (photo, dark openings)", mir, 0.0, 4.0, "65–75 cm³ (Miracle_M.md §6.4)"),
+        (MIRACLE, mir, 0.0, 4.0, "65–75 cm³ (Miracle_M.md §6.4)"),
         ("Spencer OoT alto C (photo rims − 1 mm, thumbs 12 mm)", sph, -1.0, 5.0, "about 70 cm³ (65–80)"),
         ("Songbird OoT Alto C at 170 mm (photo rims − 1 mm)", sbh, -1.0, 5.0, "92–116 cm³ at 170 mm; 77 cm³ or more at any allowed length"),
     ]
+
+
+def short(name):
+    return name.split(" (")[0] + (" (Japanese-style fingering)" if name == MIRACLE else "")
 
 
 def scale_cents(v0_cm3, d_mm, t_mm, k):
@@ -100,17 +111,22 @@ def part0(md):
     import itertools
     md += ["## 0. Which hole opens for which note", "",
            "The kernel sizes each hole for the note it opens, so the order of opening decides which finger gets which "
-           "diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left hand pinky first (A5) and the thumbs last "
-           "(E6, F6); the owner then chose the Asian system, and the parameter file follows it. "
+           "diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left-hand hole at the bulb end first (A5), the "
+           "row toward the centre next, and the thumbs last (E6, F6); the owner then chose the Asian system, and on 2026-12-09 "
+           "the Taiwanese fingering, which is the same order. Names here are by place (bulb end to centre: index, middle, ring, "
+           "pinky); before 2026-12-09 they were back to front. "
            "The Asian fingering system, the common one on 12-hole instruments, opens L ring, L middle, L index, then the left "
            "thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two "
            "(Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). "
-           "The low six holes open in the same order in all three.", "",
+           "The low six holes open in the same order in all three. "
+           "The Miracle uses the Japanese-style (also called Korean-style) fingering (owner, 2026-12-09): its subholes are both "
+           "on the right hand (R index opens B4, R middle C5) and above G5 it opens in the Asian order, so its Asian cell is "
+           "its own chart; until 2026-12-09 its chart was not known.", "",
            "Each instrument's measured holes were put into the kernel's scale model under each order (A4 exact, volume fitted, "
            "k_hole 1.0). *Rank* is the place of that order among all 720 ways of opening the six upper holes.", "",
            "| Instrument | Order of the params file until 2026-11-18: rms cents, rank | Asian (the params file now): rms cents, rank | Italian: rms cents, rank | Best of the 720, rms cents |",
            "| --- | --- | --- | --- | --- |"]
-    upper = ORDER_REPO[6:]
+    upper = UPPER
     for name, holes, off, wall, _ in references():
         res = []
         for p in itertools.permutations(upper):
@@ -122,10 +138,10 @@ def part0(md):
         for o in (ORDER_REPO, ORDER_ASIAN, ORDER_ITALIAN):
             r = next(i for i, x in enumerate(res) if list(x[1]) == o[6:])
             cells.append(f"{res[r][0]:.0f}, {r + 1}")
-        md.append(f"| {name.split(' (')[0]} | " + " | ".join(cells) + f" | {res[0][0]:.0f} |")
+        md.append(f"| {short(name)} | " + " | ".join(cells) + f" | {res[0][0]:.0f} |")
     md += ["", "What the kernel cuts under each order (4 mm wall, η_w 0.90; print = k_hole 0.8, nominal = k_hole 1.0), and the "
-           "edge gap between the left subhole and L ring at the 9.5 mm slide (limit 3.4 mm, notes open problem 19):", "",
-           "| V0 cm³ | Order | L pinky | L ring | L middle | L index | L thumb | R thumb | Over the pad limit (10 mm fingers, 12 mm thumbs) | Edge gap sub L – L ring, print / nominal |",
+           "edge gap between the left subhole and L middle at the 9.5 mm slide (limit 3.4 mm, notes open problem 19):", "",
+           "| V0 cm³ | Order | L pinky | L ring | L middle | L index | L thumb | R thumb | Over the pad limit (10 mm fingers, 12 mm thumbs) | Edge gap sub L – L middle, print / nominal |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     import copy
     import config
@@ -141,7 +157,7 @@ def part0(md):
             pr = {h.name: h.d_mm for h in b.holes.solutions["print"]}
             no = {h.name: h.d_mm for h in b.holes.solutions["nominal"]}
             over = [n for n, x in no.items() if x > (12.0 if "thumb" in n else 10.0)]
-            gap = [9.5 - (dd["L_ring"] + dd["sub1"]) / 2.0 for dd in (pr, no)]
+            gap = [9.5 - (dd["L_middle"] + dd["sub1"]) / 2.0 for dd in (pr, no)]      # the left subhole sits beside L middle
             md.append(f"| {v0:.0f} | {lab} | " + " | ".join(f"{pr[n]:.1f} / {no[n]:.1f}" for n in upper) +
                       f" | {', '.join(over) if over else 'none'} (nominal) | {gap[0]:.2f} / {gap[1]:.2f} mm |")
     md.append("")
@@ -158,7 +174,8 @@ def part1(md):
     md += ["## 1. Hole by hole: three made instruments in the kernel's scale model", "",
            "For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares "
            "over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel "
-           "would cut at that volume and wall, **in the Asian order of section 0**. k_hole = 1.0 (the kernel's prior). "
+           "would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle it is the same order "
+           "above G5 (its Japanese-style chart, owner 2026-12-09). k_hole = 1.0 (the kernel's prior). "
            "A ratio under 1 means the maker's hole is smaller than the kernel's.", ""]
     summary = []
     for name, holes, off, wall, other in references():
@@ -180,7 +197,7 @@ def part1(md):
         thumbs = sum(ratios[9:11]) / 2.0      # D6, E6
         fing = [i for i, n in enumerate(ORDER) if "thumb" not in n]
         thum = [i for i, n in enumerate(ORDER) if "thumb" in n]
-        summary.append((name.split(" (")[0], v, sum(ratios[:2]) / 2.0, low, top, thumbs, ratios[11],
+        summary.append((short(name), v, sum(ratios[:2]) / 2.0, low, top, thumbs, ratios[11],
                         max(d[i] for i in fing), max(d[i] for i in thum), max(dk[i] for i in fing), max(dk[i] for i in thum)))
         md.append("")
     md += ["### The pattern across the three", "",
@@ -205,7 +222,7 @@ def part2(md):
         d = [holes[n] + off for n in ORDER]
         for k in (0.8, 1.0):
             e = scale_cents(v, d, wall, k)
-            md.append(f"| {name.split(' (')[0]} | {v:.0f} | {wall:.0f} | {k:.1f} | " + " | ".join(f"{e[NOTES.index(n)]:+.0f}" for n in ("D5", "G5", "A5", "D6", "E6", "F6")) + " |")
+            md.append(f"| {short(name)} | {v:.0f} | {wall:.0f} | {k:.1f} | " + " | ".join(f"{e[NOTES.index(n)]:+.0f}" for n in ("D5", "G5", "A5", "D6", "E6", "F6")) + " |")
     md.append("")
 
 

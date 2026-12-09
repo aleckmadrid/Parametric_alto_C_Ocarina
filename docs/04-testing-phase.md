@@ -1,5 +1,7 @@
 # 04 · Testing phase: volume ladder and shape test
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 This plan tests the chamber volume of a 12-hole alto C from 65 to 95 cm³, just past the proven band, and whether the cavity shape changes any of the parametric calculations. It uses plain generated test bodies only: a procedural cavity, a uniform wall, a generated voicing and generated round holes, with no styled exterior. It builds on the [unified plan](02-unified-plan.md), the [parametric findings](03-parametric-findings.md) and the [Miracle AO10-AC analysis](../Analizes_ocarinas/Miracle_M/Miracle_M.md).
 
 **Budget:** about 1.47 kg of PLA for the core plan, 1.61 kg with a 10 % reserve for failed prints, against a target of 2 kg and a hard maximum of 4 kg. A stretch option brings it to about 2.4 kg.
@@ -33,7 +35,7 @@ The two reference cavity proportions proposed for the shape library hold 119 and
 | D3 | Wall default | **4 mm** at the window and at the finger deck. Test bodies use 4 mm everywhere. **Option:** 3 mm at the window only (`window_wall_options_mm`), for a narrower window at the same V0. |
 | D4 | Voice rating | **Medium**, window length W = 9.65 mm (Heuer #3, fired) |
 | D5 | Subholes | One per hand, as on the ECAN3 12-holes. **Decided 2026-11-15 ([06 §3.2 and §5](06-ergonomics-challenge.md#32-subholes-straight-forward-of-the-parent-710-mm)):** each subhole is a forward slide from its parent, along the normal of its own hand's pinky → index line, toward the fingertips. **sub_L from L_ring, 10 mm (toward the player); sub_R from R_middle, 7.5 mm (away from the player).** The left slide was 9.5 mm until 2026-11-18 (owner decision 1 of that day, [decisions](../Analizes_ocarinas/Decisions_2026-11-18/decisions.md) section 1): at 10 mm the edge gap to L_ring is 4.76 mm at the print diameters and 4.28 mm at k_hole 1.0, and it also holds with the round-2 diameters. Parent and slide are preset values. The edge-gap rule may lengthen a slide up to 11 mm and never turns it around. The parent of sub_L is settled (doc 02 Q8: L ring). *Superseded:* +11 mm and +7 mm along the body's Y axis ([05](05-ergonomics.md), earlier the same day), and the C4 rule, which put sub_L on the far side (the finger had to curl back) and sub_R on the R index–R middle line. |
-| D6 | Holes | Round. Each hole has its own diameter, solved per note. Small holes get round inward tubes. |
+| D6 | Holes | Round. Each hole has its own diameter, solved per note. Small holes get round inward tubes (since 2026-12-06 only under the 2.0 mm floor, which no generated body reaches; 3.0 mm before). |
 | D7 | Voicing | **Generated** from a few inputs by rule, never free-form. Each setting has a version hash; calibration constants are stored per hash. Labium offset **−0.2 mm** by default (edge below the jet centre, Heuer Videos #3, #6, #8; 2026-11-17); coupons 0 and −0.35 mm; never positive. **Since 2026-11-18 (owner decisions 2 to 6, rule version 2):** the windway is 3.0 mm high at the mouth end (was 1.56 mm) and 1.20 mm at the exit, and the rule also fixes the **build** of the voicing, which is part of the hash: the ellipse window cut (3 mm per side, shelf 40°), a neck that stands 15° off the body with the pipe 10° lower inside it, and a blended pocket behind the labium. See "The build of the voicing" below. |
 | D8 | End correction | Split in two. `k_window` = 0.80 stays fixed, because η_w = 0.9 is defined under it. `k_hole` has a prior of 1.0 (ECAN3 fit, 0.90–1.05) and is fitted from the test bodies. |
 | D9 | Hand layout | Arch model with soft checks ([05 §3](05-ergonomics.md#3-soft-rules-proposed)): finger pitch, hand span, arch, hand tilt, index meeting point, subhole slides, rest space past the pinkies, hole tilt, thumbs. Warnings only. Defaults from the Miracle, which P1 and P2 already match in plan view. |
@@ -71,6 +73,8 @@ Every step is inside the 0.024–0.041 range of window area / V0^(2/3) that the 
 Lengths at 95 cm³ in the shape table scale from the 80 cm³ lengths as V0^(1/3).
 
 ### Window wall option (3 mm)
+
+> **Removed on 2026-12-06 (owner).** The 3 mm wall was never built correctly and its stub was dropped; the add-on and the kernel now offer the 4 mm wall only. This section is history.
 
 The window area is solved from V0 through η_w·G_w, and G_w = A / (t + k·d_eq). A thinner wall gives more conductance per mm², so the same V0 needs a smaller window. The holes do not change: they depend on η_w·G_w, which V0 and A4 fix.
 
@@ -117,6 +121,8 @@ For the window, k and η_w are not separable: the voicing stub measures their pr
 
 ## Stage 1 · Voicing stubs (about 200 g)
 
+> **Retired on 2026-12-06 (owner).** The stubs carried the voicing of the rules (medium, +8°, no bowl), which no body under work has. The `stage1` command, the stub recipes and their reports were removed; `tools/stub_eta_w.py` and the kernel's stub measurement file stay for a stub made later. This section is history.
+
 A stub is a small chamber (about 25 cm³) with the generated voicing and no holes. Its pitch, at a known volume, gives η_w·G_w directly. It also shows whether the voicing speaks and overblows cleanly.
 
 Record on every stub: the pitch (3 takes) at the manometer pressure, the room temperature, and the **break pressure**: blow harder until the note jumps or screeches and read the manometer just before. This is Heuer's window check ("blow that low note away … not too soft, not too hard", Videos #2, #4, #8). It compares the voicings (V-a against V-a0 / V-a35, V-b) on one number. The stub measurement file (`ocarina-stub-measurement-v1`, written blank by the Stage 1 command) has the optional field `p_break_pa` for it.
@@ -131,6 +137,8 @@ Record on every stub: the pitch (3 takes) at the manometer pressure, the room te
 | ~~V-a3~~ (dropped 2026-11-26) | Teardrop 54 mm² (the 80 cm³ window at the 3 mm wall option) | η_w at the 3 mm wall, against V-a at 4 mm; needed before any 3 mm body |
 
 **The round bowl (an option since 2026-11-26, not in the stages).** The variant `P4-bowl` (the low-voicing experiment's `s3-yH7`: the soft round window, the pipe at +4° and 57 mm, the window opened into a round bowl through a 6 mm thumb face) has a build of its own and so a voicing hash of its own (`bcdd90905c01` at 80 cm³). No stub carries it: under the rule of this plan (a hash shares an η_w only with a stub of the same build) its η_w is unknown until a stub of that build is measured, beside one of the same window with the rule's cut (`5f3adc096c76`), which measures what the bowl is worth as V-af does for the build. The kernel's own numbers for the bowl's rounded walls (an effective throat of 2.40 to 2.44 mm against the 4 mm wall) are pre-calibration (build notes, "Low voicing with the round bowl").
+
+*2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: `P4-bowl` at 80 cm³ reads `05e260a6c884`, not `bcdd90905c01` ([addon_checks/README.md](../addon_checks/README.md) lists the pairs).*
 
 **Gate 1:** each stub speaks cleanly across its range and overblows by at least a semitone without screeching. Stub V-c (the 125 cm³ window) was dropped with the 125 cm³ step.
 
@@ -219,7 +227,7 @@ If failed prints use up the reserve, trim in this order:
 
 - Cavity presets P0–P4, scaled to a target volume and anchored at the voicing port. **Done** (C3, `351407c`; P4 seed since doc 08).
 - The voicing generator (rules above, version hash per setting). **Done** (C1, C2b; labium default −0.2 mm since `0e9743a`).
-- The hole solver and placer: kernel diameters, the Miracle-spaced template with ECAN3 subholes, round inward tubes for holes under 3 mm, and the compressed test layout for P0. **Done** (C1, C4 `20b09ae`).
+- The hole solver and placer: kernel diameters, the Miracle-spaced template with ECAN3 subholes, round inward tubes for holes under 3 mm (2.0 mm since 2026-12-06), and the compressed test layout for P0. **Done** (C1, C4 `20b09ae`).
 - **The layout fix (checkpoint C4b of the add-on notes):** subhole slides (D5), the arch model and its soft checks (D9), rest space past the pinkies, labels on P0, hole names in the top-view renders; P4 and the separate outer body if doc 02 Q10 and Q11 are accepted
 - A kernel fitter: per-hole effective conductance from successive notes, k_hole, position factors, volume factor and hole offset. **Done** (C2, C2b); the measurement file also takes the break pressure (`p_break_pa`).
 - Split `k_end` into `k_window` and `k_hole` in [`params/alto_c_12hole.toml`](../params/alto_c_12hole.toml). **Done** (C1).
@@ -230,7 +238,7 @@ If failed prints use up the reserve, trim in this order:
 **Measuring kit:**
 
 - Pitch recording: a Python script (`numpy` + `sounddevice`, FFT or autocorrelation), or a tuner app
-- Water manometer: clear tubing, a ruler and a tee into a mouthpiece tube
+- Water manometer: clear tubing, a ruler and a tee into a mouthpiece tube *2026-12-09: the owner's gauge is the Hti-Xintai HT-1890 digital manometer, read through the pressure cap and checked once against a water column ([cap hand-over](../prompts/print_handover_cap.md); handover decision 4).*
 - A drill-bit set to use as hole gauges
 - A scale reading to 0.1 g for the water fill
 

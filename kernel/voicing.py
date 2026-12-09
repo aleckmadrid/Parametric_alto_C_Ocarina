@@ -7,7 +7,7 @@ acoustic functions here work in metres and convert at the edge.
 Inputs of the rule:
     target V0            capped air volume, all holes closed (cm^3)
     voice rating         soft 8.89 / medium 9.65 / loud 10.41 mm window length
-    wall at window       default 4.0 mm; 3.0 mm is the other option (window_wall_options_mm)
+    wall at window       4.0 mm, one of window_wall_options_mm
     labium offset        default -0.2 mm (edge on the chamber side of the jet); coupons 0 and -0.35 mm
 Derived:
     window area          solved so that eta_w * G_w reaches A4 at the target V0 (k_window = 0.80)
@@ -335,12 +335,12 @@ class Voicing:
     wide_exponent: float = 0.0                   # exponent of the wide-teardrop rule; 0 when not used
     # The build (BUILD_FIELDS). The defaults are the plain build; these numbers enter the hash only when
     # they differ from it.
-    window_cut: str = "fan"                      # "fan" | "cone" | "ellipse": how the window is opened to the outside
+    window_cut: str = "fan"                      # "fan" | "ellipse" | "bowl": how the window is opened to the outside
     cut_widen_mm: float = 0.0                    # cone, ellipse: the cut reaches this far beyond the window on each side at the outer face
     shelf_angle_deg: float = 0.0                 # cone, ellipse: the wall above the windway exit leans back by this angle from the normal
     windway_pitch_deg: float = 0.0               # the windway turned about the labium edge; negative = mouth end lowered toward the body
     pocket_blend_radius_mm: float = 0.0          # the pocket ceiling falls away behind the labium on this radius; 0 = a small step
-    stub_style: str = "box"                      # "box" | "neck" | "cone": the plastic around the windway
+    stub_style: str = "box"                      # "box" | "cone": the plastic around the windway
     stub_pitch_deg: float = 0.0                  # the outer stub turned about the labium edge; positive = it stands off the body
     # The round bowl around the window (window_cut = "bowl", an option since 2026-11-26; see BOWL_BUILD). Hashed only
     # with that cut, so no other hash changes.
@@ -361,6 +361,11 @@ class Voicing:
     bowl_rim_round_mm: float = 5.0               # the rim's roll starts this far inside the outline
     bowl_rim_out_mm: float = 1.5                 # and ends level with the outside this far outside it (quintic)
     bowl_grid_mm: float = 0.3                    # the height field's grid
+    bowl_normal_smooth: float = 14.0             # passes of smoothing of the hole edge's normals before the round-over (6 until 2026-12-06,
+    #                                              a code constant outside the hash until 2026-12-09: every bowl hash changed that day)
+    # "ellipse" cut: the sideways opening on the windway half, None = cut_widen_mm all round. In the record and hashed
+    # only when set (2026-12-09; an unhashed option before), so no other hash changes.
+    cut_widen_exit_mm: float | None = None
 
     @property
     def wh_ok(self) -> bool:
@@ -391,6 +396,8 @@ class Voicing:
     def to_dict(self) -> dict:
         d = asdict(self)
         d["wh_band"] = list(self.wh_band)
+        if d["cut_widen_exit_mm"] is None:
+            del d["cut_widen_exit_mm"]                # not set: the files stay as they were
         return d
 
     def checks(self) -> list:
@@ -421,7 +428,7 @@ HASH_FIELDS_WIDE = ("broad_end_length_mm", "wide_exponent")
 PLAIN_BUILD = {"window_cut": "fan", "cut_widen_mm": 0.0, "shelf_angle_deg": 0.0, "windway_pitch_deg": 0.0,
                "pocket_blend_radius_mm": 0.0, "stub_style": "box", "stub_pitch_deg": 0.0}
 BUILD_FIELDS = tuple(PLAIN_BUILD)
-WINDOW_CUTS = ("fan", "cone", "ellipse", "bowl")
+WINDOW_CUTS = ("fan", "ellipse", "bowl")
 # The round bowl (window_cut = "bowl"; the low-voicing experiment's trial s3-yH7, 2026-11-25): the "ellipse" cut kept
 # exactly up to bowl_flow_floor_mm, then a round-over into one shallow bowl that runs out level with the outside. The
 # defaults are s3-yH7's. These fields enter the hash only when the cut is "bowl" (as HASH_FIELDS_WIDE only for a wide
@@ -430,12 +437,12 @@ BOWL_BUILD = {"bowl_half_length_mm": 12.0, "bowl_centre_xw_mm": 10.0, "bowl_half
               "bowl_floor_exponent": 2.0, "bowl_rim_exponent": 1.5, "bowl_under_mm": 4.0, "bowl_roof_mm": 1.6,
               "bowl_smooth_mm": 2.5, "bowl_flow_mm": 2.5, "bowl_flow_floor_mm": 2.6, "bowl_flow_out_mm": 9.0,
               "bowl_flow_cap": 0.55, "bowl_flow_smooth": 20.0, "bowl_rim_round_mm": 5.0, "bowl_rim_out_mm": 1.5,
-              "bowl_grid_mm": 0.3}
+              "bowl_grid_mm": 0.3, "bowl_normal_smooth": 14.0}
 BOWL_FIELDS = tuple(BOWL_BUILD)
-# "neck" is the bell of rule version 2 (its roof line turns about the labium edge at stub_pitch_deg). "cone" is the
+# The bell neck of rule version 2 ("neck") was removed on 2026-12-06. "cone" is the
 # neck of rule version 3 (owner, 2026-11-19): its outer flank lies a thin roof over the pipe and its deck side is
 # straight; with stub_pitch_deg = windway_pitch_deg the flank follows the pipe. The shape itself is the add-on's.
-STUB_STYLES = ("box", "neck", "cone")
+STUB_STYLES = ("box", "cone")
 
 HASH_DECIMALS = 3        # 1 micrometre: stable against floating-point noise, finer than any printer
 
@@ -467,6 +474,8 @@ def voicing_hash(values: dict) -> str:
         payload.update(build)
     if values.get("window_cut") == "bowl":
         payload.update({k: _canon(float(values.get(k, plain))) for k, plain in BOWL_BUILD.items()})
+    if values.get("cut_widen_exit_mm") is not None:
+        payload["cut_widen_exit_mm"] = _canon(float(values["cut_widen_exit_mm"]))
     text = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
@@ -504,11 +513,11 @@ def check_build(b: dict) -> dict:
         raise ValueError(f"unknown stub style {b['stub_style']!r}; known: {', '.join(STUB_STYLES)}")
     if b["window_cut"] == "fan":
         if b["shelf_angle_deg"]:
-            raise ValueError("shelf_angle_deg needs window_cut = cone or ellipse")
+            raise ValueError("shelf_angle_deg needs window_cut = ellipse")
         b["cut_widen_mm"] = 0.0                                  # the fan cut has no sideways setting
     if b["cut_widen_mm"] < 0 or b["pocket_blend_radius_mm"] < 0 or not 0.0 <= b["shelf_angle_deg"] < 80.0:
         raise ValueError("cut_widen_mm and pocket_blend_radius_mm must not be negative; shelf_angle_deg is 0 to 80")
-    if b["stub_style"] in ("neck", "cone") and b["windway_pitch_deg"] > b["stub_pitch_deg"] + 1e-9:
+    if b["stub_style"] == "cone" and b["windway_pitch_deg"] > b["stub_pitch_deg"] + 1e-9:
         raise ValueError("the windway is raised above the roof line of the neck: stub_pitch_deg must be at least windway_pitch_deg")
     return b
 
@@ -519,7 +528,7 @@ def check_bowl(b: dict) -> dict:
     if min(b["bowl_half_length_mm"], b["bowl_half_width_mm"], b["bowl_depth_mm"], b["bowl_grid_mm"], b["bowl_flow_mm"],
            b["bowl_flow_out_mm"]) <= 0 or b["bowl_floor_exponent"] < 1.0 or b["bowl_rim_exponent"] < 1.0:
         raise ValueError("the bowl's size, depth, grid and flow must be positive, and its exponents at least 1")
-    if not 0.0 < b["bowl_flow_cap"] < 1.0 or min(b["bowl_under_mm"], b["bowl_roof_mm"], b["bowl_smooth_mm"], b["bowl_flow_smooth"],
+    if not 0.0 < b["bowl_flow_cap"] < 1.0 or min(b["bowl_under_mm"], b["bowl_roof_mm"], b["bowl_smooth_mm"], b["bowl_flow_smooth"], b["bowl_normal_smooth"],
                                                  b["bowl_rim_round_mm"], b["bowl_rim_out_mm"], b["bowl_flow_floor_mm"]) < 0:
         raise ValueError("bowl_flow_cap is a share between 0 and 1; the other bowl settings must not be negative")
     return b
@@ -527,11 +536,12 @@ def check_bowl(b: dict) -> dict:
 
 def with_build(v: Voicing, **fields) -> Voicing:
     """The same voicing with some build fields (BUILD_FIELDS, BOWL_FIELDS) replaced, and the hash of the result. For variant builds."""
+    exit_side = {k: max(float(fields.pop(k)), 0.0) for k in ("cut_widen_exit_mm",) if k in fields}
     unknown = sorted(set(fields) - set(BUILD_FIELDS) - set(BOWL_FIELDS))
     if unknown:
         raise ValueError(f"unknown build field(s) {', '.join(unknown)}; known: {', '.join(BUILD_FIELDS + BOWL_FIELDS)}")
     bowl = check_bowl({k: fields.get(k, getattr(v, k)) for k in BOWL_FIELDS})
-    v2 = replace(v, **check_build(dict(v.build, **{k: x for k, x in fields.items() if k in BUILD_FIELDS})), **bowl)
+    v2 = replace(v, **check_build(dict(v.build, **{k: x for k, x in fields.items() if k in BUILD_FIELDS})), **bowl, **exit_side)
     return replace(v2, version_hash=voicing_hash_of(v2))
 
 
@@ -547,7 +557,7 @@ def make_voicing(v0_cm3: float | None = None, rating: str | None = None, wall_at
 
     v0_cm3             target capped air volume. Gives the window area through eta_w * G_w at A4.
     rating             "soft", "medium" (default) or "loud".
-    wall_at_window_mm  default 4.0; must be one of [voicing_rules] window_wall_options_mm (3.0 or 4.0).
+    wall_at_window_mm  default 4.0; must be one of [voicing_rules] window_wall_options_mm (4.0).
     labium_offset_mm   None = [voicing_rules] default_labium_offset_mm (-0.2); otherwise one of
                        labium_offset_options_mm (-0.35, -0.2, 0). Negative = edge below the jet centre.
     eta_w              window efficiency behind the solved area (default: the prior, 0.90).

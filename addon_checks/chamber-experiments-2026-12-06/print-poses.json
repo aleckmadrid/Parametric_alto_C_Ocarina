@@ -1,0 +1,4103 @@
+{
+ "synthetic": true,
+ "limit_deg": 47.0,
+ "level_deg": 70.0,
+ "note": "areas in mm2 of faces hanging past limit_deg from vertical; measured on the mesh, not sliced",
+ "bodies": {
+  "pockets": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 257186,
+   "outside_from_reference_mm": 0.021629521623253822,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16748.470355297533,
+    "added walls or sheet": 0.0,
+    "thumb pockets": 1032.1402682949729,
+    "under the labium": 256.9790461597661,
+    "chamber shell": 8971.036668935183,
+    "bores": 857.5180713911822,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759532833175,
+    "windway sides": 209.77219949967986,
+    "window and ramp": 490.9978260686774
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.2322912619785,
+       "level_mm2": 135.04818508649618,
+       "reach_mm": null,
+       "under_it_cm3": 7.161030098656938
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 124.64366093274356,
+       "level_mm2": 0.0,
+       "reach_mm": 3.066502571105957
+      },
+      "under the labium": {
+       "hanging_mm2": 1.3608587549574533,
+       "level_mm2": 0.16330287999328075,
+       "reach_mm": 0.8939390182495117
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.3642580904107545,
+       "level_mm2": 0.047983706561434636,
+       "reach_mm": 0.1564931422472
+      },
+      "bores": {
+       "hanging_mm2": 150.23205457287855,
+       "level_mm2": 57.9160212465174,
+       "reach_mm": 2.629727840423584
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.711722978333947,
+       "level_mm2": 6.340807138693796,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 396.1986433903253,
+     "voicing_mm2": 120.95866979429246
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.5952464248265,
+       "level_mm2": 54.51753022506213,
+       "reach_mm": null,
+       "under_it_cm3": 1.9752060247598298
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499801
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 125.33549706350628,
+       "level_mm2": 25.620911896067284,
+       "reach_mm": 3.1302740573883057
+      },
+      "under the labium": {
+       "hanging_mm2": 0.16330287999328075,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6281578540802002
+      },
+      "chamber shell": {
+       "hanging_mm2": 1.3526447200100846,
+       "level_mm2": 0.07696834460531482,
+       "reach_mm": 0.20903299748897552
+      },
+      "bores": {
+       "hanging_mm2": 145.28678926949658,
+       "level_mm2": 51.485944864107275,
+       "reach_mm": 2.7437191009521484
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.006325335283284,
+       "level_mm2": 1.1736218700326733,
+       "reach_mm": 2.2746994495391846
+      }
+     },
+     "inside_mm2": 386.03064732929056,
+     "voicing_mm2": 114.05571627627762
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.46809162315344,
+       "level_mm2": 143.14797646492093,
+       "reach_mm": null,
+       "under_it_cm3": 5.324231216568626
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 124.88202533389692,
+       "level_mm2": 3.9173610546658924,
+       "reach_mm": 2.5009536743164062
+      },
+      "under the labium": {
+       "hanging_mm2": 0.708531138234146,
+       "level_mm2": 0.032171527705575964,
+       "reach_mm": 0.7753877639770508
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.44667388227964305,
+       "level_mm2": 0.0601122721568942,
+       "reach_mm": 0.1564931422472
+      },
+      "bores": {
+       "hanging_mm2": 147.94145571608703,
+       "level_mm2": 62.25428648839599,
+       "reach_mm": 2.6639564037323
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.053242296373703,
+       "level_mm2": 5.8118473058327025,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 389.91801642787254,
+     "voicing_mm2": 116.64786149560891
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268279112647,
+       "level_mm2": 106.73344848853509,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753091250961
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.16193323822523
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 123.36447312717561,
+       "level_mm2": 20.55449458722676,
+       "reach_mm": 3.2969613075256348
+      },
+      "under the labium": {
+       "hanging_mm2": 0.2187708513045683,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6610584259033203
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.7984199040288876,
+       "level_mm2": 0.06348307193076015,
+       "reach_mm": 0.1857982575893402
+      },
+      "bores": {
+       "hanging_mm2": 145.00020566391777,
+       "level_mm2": 54.131023347612626,
+       "reach_mm": 2.4428348541259766
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.56634111058858,
+       "level_mm2": 1.1514229424387952,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 383.8342987180165,
+     "voicing_mm2": 114.67120002289421
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789754778518,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350066914878
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361322
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 128.93189558699538,
+       "level_mm2": 30.142991879624162,
+       "reach_mm": 3.0462679862976074
+      },
+      "under the labium": {
+       "hanging_mm2": 0.06856347229867736,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3748286962509155
+      },
+      "chamber shell": {
+       "hanging_mm2": 21.503030786110866,
+       "level_mm2": 0.10228869723004634,
+       "reach_mm": 0.7013958692550659
+      },
+      "bores": {
+       "hanging_mm2": 144.46852915348683,
+       "level_mm2": 47.212380114992015,
+       "reach_mm": 2.7261855602264404
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.141160249599771,
+       "level_mm2": 1.1736217677801914,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 407.99926730949255,
+     "voicing_mm2": 113.0958117828995
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.103966192632,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595292926435
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.23556896197323
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "thumb pockets": {
+       "hanging_mm2": 137.2371795358513,
+       "level_mm2": 34.87825578686383,
+       "reach_mm": 2.946441650390625
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 389.09970489358204,
+       "level_mm2": 0.2217645463062539,
+       "reach_mm": 3.976788282394409
+      },
+      "bores": {
+       "hanging_mm2": 142.01921891673697,
+       "level_mm2": 40.735488590572814,
+       "reach_mm": 2.866746187210083
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.7018563760300767,
+       "level_mm2": 1.7871670677835583,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 671.0579597222004,
+     "voicing_mm2": 2.7018563760300767
+    }
+   ]
+  },
+  "spencer": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 387070,
+   "outside_from_reference_mm": 0.0034065942745655775,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16757.921947241528,
+    "added walls or sheet": 1062.6770454278455,
+    "thumb pockets": 780.5961617747141,
+    "under the labium": 256.4322153701188,
+    "chamber shell": 8641.211703963714,
+    "bores": 802.0347772238781,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759532833174,
+    "windway sides": 209.77219969053834,
+    "window and ramp": 490.39704632496506
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.2322912619785,
+       "level_mm2": 135.04818508649618,
+       "reach_mm": null,
+       "under_it_cm3": 7.161030098656938
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 275.7662475858365,
+       "level_mm2": 97.86194773580924,
+       "reach_mm": 5.068356990814209
+      },
+      "thumb pockets": {
+       "hanging_mm2": 88.46645546146866,
+       "level_mm2": 4.109841866476419,
+       "reach_mm": 4.950611114501953
+      },
+      "under the labium": {
+       "hanging_mm2": 1.367448260978457,
+       "level_mm2": 0.1463520402605612,
+       "reach_mm": 0.8868309855461121
+      },
+      "chamber shell": {
+       "hanging_mm2": 1.9007560980168863,
+       "level_mm2": 0.0,
+       "reach_mm": 0.31703540682792664
+      },
+      "bores": {
+       "hanging_mm2": 138.33839597722016,
+       "level_mm2": 53.36935013158072,
+       "reach_mm": 2.5805904865264893
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.748891975810078,
+       "level_mm2": 6.352065842440576,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 625.4742834203319,
+     "voicing_mm2": 121.00242829778959
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.5952464248265,
+       "level_mm2": 54.51753022506213,
+       "reach_mm": null,
+       "under_it_cm3": 1.97520602475983
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499802
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 286.9869299510895,
+       "level_mm2": 43.89218943535432,
+       "reach_mm": 6.250336170196533
+      },
+      "thumb pockets": {
+       "hanging_mm2": 101.9336074174918,
+       "level_mm2": 21.043113815664295,
+       "reach_mm": 4.874051570892334
+      },
+      "under the labium": {
+       "hanging_mm2": 0.1463520402605612,
+       "level_mm2": 0.0,
+       "reach_mm": 0.624153733253479
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.7047439051716973,
+       "level_mm2": 0.0,
+       "reach_mm": 0.5522724390029907
+      },
+      "bores": {
+       "hanging_mm2": 134.29198924388945,
+       "level_mm2": 49.78535211002001,
+       "reach_mm": 3.00688099861145
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.017584039030062,
+       "level_mm2": 1.1736218676939465,
+       "reach_mm": 2.2746994495391846
+      }
+     },
+     "inside_mm2": 640.9672946579342,
+     "voicing_mm2": 114.05002414029168
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.46809162315344,
+       "level_mm2": 143.14797646492093,
+       "reach_mm": null,
+       "under_it_cm3": 5.324231216568626
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 289.37345045531583,
+       "level_mm2": 103.63928655519868,
+       "reach_mm": 5.89070463180542
+      },
+      "thumb pockets": {
+       "hanging_mm2": 90.98601085414414,
+       "level_mm2": 7.312702188988278,
+       "reach_mm": 5.028610706329346
+      },
+      "under the labium": {
+       "hanging_mm2": 0.6710454657721471,
+       "level_mm2": 0.017193020966507443,
+       "reach_mm": 0.769978940486908
+      },
+      "chamber shell": {
+       "hanging_mm2": 2.6865233218624285,
+       "level_mm2": 0.0,
+       "reach_mm": 0.4918912947177887
+      },
+      "bores": {
+       "hanging_mm2": 136.20350526930952,
+       "level_mm2": 57.34591162167476,
+       "reach_mm": 2.7622621059417725
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.091269245905284,
+       "level_mm2": 5.825637662083649,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 635.8978926733103,
+     "voicing_mm2": 116.6484027726785
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268279112647,
+       "level_mm2": 106.73344848853509,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753091250961
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.1619332382252303
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 288.56263418197165,
+       "level_mm2": 73.43121418478201,
+       "reach_mm": 6.1347246170043945
+      },
+      "thumb pockets": {
+       "hanging_mm2": 99.97655494155856,
+       "level_mm2": 17.85091769783954,
+       "reach_mm": 5.008655071258545
+      },
+      "under the labium": {
+       "hanging_mm2": 0.20172442396774903,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6586631536483765
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.559368584170911,
+       "level_mm2": 0.0,
+       "reach_mm": 0.5302100777626038
+      },
+      "bores": {
+       "hanging_mm2": 133.49133967304755,
+       "level_mm2": 50.90209173969147,
+       "reach_mm": 3.1641364097595215
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.576606858387771,
+       "level_mm2": 1.1514229401000682,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 640.2543167241053,
+     "voicing_mm2": 114.66441934335658
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789754778518,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350066914881
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.17843445919104217
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361342
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 278.4265031299615,
+       "level_mm2": 23.21793102420962,
+       "reach_mm": 5.892673015594482
+      },
+      "thumb pockets": {
+       "hanging_mm2": 105.59258889960549,
+       "level_mm2": 25.445420118630935,
+       "reach_mm": 4.780444145202637
+      },
+      "under the labium": {
+       "hanging_mm2": 0.05448526602656968,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3375983238220215
+      },
+      "chamber shell": {
+       "hanging_mm2": 25.539618619096224,
+       "level_mm2": 0.0,
+       "reach_mm": 0.7071114182472229
+      },
+      "bores": {
+       "hanging_mm2": 132.98963198373454,
+       "level_mm2": 43.53808878900953,
+       "reach_mm": 2.8152365684509277
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152852805246447,
+       "level_mm2": 1.1736217677801914,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 655.6417687646717,
+     "voicing_mm2": 113.09342613227408
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.103966192632,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595292926435
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028575
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.2355689619732297
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 243.24427745995155,
+       "level_mm2": 16.042711286980598,
+       "reach_mm": 4.534862041473389
+      },
+      "thumb pockets": {
+       "hanging_mm2": 111.6702787253364,
+       "level_mm2": 29.54669638645488,
+       "reach_mm": 4.373104095458984
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 408.59474870741604,
+       "level_mm2": 0.0,
+       "reach_mm": 4.009194374084473
+      },
+      "bores": {
+       "hanging_mm2": 131.535544243838,
+       "level_mm2": 38.37119359170094,
+       "reach_mm": 2.6041226387023926
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.70185637369135,
+       "level_mm2": 1.7871670677835583,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 897.7467055102334,
+     "voicing_mm2": 2.70185637369135
+    }
+   ]
+  },
+  "spencer-wide-flanks": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 386724,
+   "outside_from_reference_mm": 0.0034065942745655775,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16757.9205398566,
+    "added walls or sheet": 1040.7396277311018,
+    "thumb pockets": 753.1214989687974,
+    "under the labium": 256.59323519183386,
+    "chamber shell": 8601.047559245348,
+    "bores": 802.0347775048757,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759529364238,
+    "windway sides": 209.77219949967983,
+    "window and ramp": 490.39757047590183
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.2322912619785,
+       "level_mm2": 135.04818508649618,
+       "reach_mm": null,
+       "under_it_cm3": 7.161030098656938
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 214.2819000193217,
+       "level_mm2": 40.87129631298626,
+       "reach_mm": 4.28108024597168
+      },
+      "thumb pockets": {
+       "hanging_mm2": 90.38631283174811,
+       "level_mm2": 2.0634698307081285,
+       "reach_mm": 4.440961837768555
+      },
+      "under the labium": {
+       "hanging_mm2": 1.30078521730962,
+       "level_mm2": 0.1463520402605612,
+       "reach_mm": 0.8868309855461121
+      },
+      "chamber shell": {
+       "hanging_mm2": 2.3079917898843783,
+       "level_mm2": 0.0,
+       "reach_mm": 0.31818830966949463
+      },
+      "bores": {
+       "hanging_mm2": 138.3383957680051,
+       "level_mm2": 53.36934949133274,
+       "reach_mm": 2.5805904865264893
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.748891975810078,
+       "level_mm2": 6.352065842440576,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 566.2503656630801,
+     "voicing_mm2": 120.93576525412075
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.5952464248265,
+       "level_mm2": 54.51753022506213,
+       "reach_mm": null,
+       "under_it_cm3": 1.97520602475983
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499802
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 226.5245876138091,
+       "level_mm2": 30.449840040367985,
+       "reach_mm": 5.243156433105469
+      },
+      "thumb pockets": {
+       "hanging_mm2": 100.33487682453091,
+       "level_mm2": 20.815081362454983,
+       "reach_mm": 4.494226455688477
+      },
+      "under the labium": {
+       "hanging_mm2": 0.1463520402605612,
+       "level_mm2": 0.0,
+       "reach_mm": 0.624153733253479
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.7895065301603585,
+       "level_mm2": 0.0,
+       "reach_mm": 0.4877368211746216
+      },
+      "bores": {
+       "hanging_mm2": 134.29198830898184,
+       "level_mm2": 49.78535176729987,
+       "reach_mm": 3.0029056072235107
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.017584039030062,
+       "level_mm2": 1.1736218676939465,
+       "reach_mm": 2.2746994495391846
+      }
+     },
+     "inside_mm2": 578.9909834177739,
+     "voicing_mm2": 114.05002414029168
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.46809162315344,
+       "level_mm2": 143.14797646492093,
+       "reach_mm": null,
+       "under_it_cm3": 5.324231216568626
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 226.42190130287003,
+       "level_mm2": 49.75674738413981,
+       "reach_mm": 4.440129280090332
+      },
+      "thumb pockets": {
+       "hanging_mm2": 92.7719756809938,
+       "level_mm2": 5.578874586748128,
+       "reach_mm": 4.635420322418213
+      },
+      "under the labium": {
+       "hanging_mm2": 0.6559813483058257,
+       "level_mm2": 0.017193020966507443,
+       "reach_mm": 0.769978940486908
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.2448833201553136,
+       "level_mm2": 0.0,
+       "reach_mm": 0.4877368211746216
+      },
+      "bores": {
+       "hanging_mm2": 136.20350510815496,
+       "level_mm2": 57.34591162167476,
+       "reach_mm": 2.7442939281463623
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.091269245905284,
+       "level_mm2": 5.825637662083649,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 575.2756040673863,
+     "voicing_mm2": 116.63333865521217
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268279112647,
+       "level_mm2": 106.73344848853509,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753091250961
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.1619332382252303
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 228.63629899858194,
+       "level_mm2": 36.11637946948606,
+       "reach_mm": 4.35245943069458
+      },
+      "thumb pockets": {
+       "hanging_mm2": 98.08433345926801,
+       "level_mm2": 17.244433495707472,
+       "reach_mm": 4.537160873413086
+      },
+      "under the labium": {
+       "hanging_mm2": 0.20115306255381799,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6586631536483765
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.579254318758335,
+       "level_mm2": 0.0,
+       "reach_mm": 0.4877368211746216
+      },
+      "bores": {
+       "hanging_mm2": 133.49133873813992,
+       "level_mm2": 50.90209139697133,
+       "reach_mm": 3.160639762878418
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.576606858387771,
+       "level_mm2": 1.1514229401000682,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 578.455073496691,
+     "voicing_mm2": 114.66384798194265
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789754778518,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350066914881
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.17843445919104217
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361342
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 222.33330026039675,
+       "level_mm2": 26.266752395265147,
+       "reach_mm": 4.936779975891113
+      },
+      "thumb pockets": {
+       "hanging_mm2": 104.50930374131622,
+       "level_mm2": 25.49754314477717,
+       "reach_mm": 4.767348766326904
+      },
+      "under the labium": {
+       "hanging_mm2": 0.05448526602656968,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3375983238220215
+      },
+      "chamber shell": {
+       "hanging_mm2": 23.915105082730754,
+       "level_mm2": 0.19908215967361184,
+       "reach_mm": 0.7071114182472229
+      },
+      "bores": {
+       "hanging_mm2": 132.9896316410144,
+       "level_mm2": 43.53808844628939,
+       "reach_mm": 2.8152365684509277
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152852805246447,
+       "level_mm2": 1.1736217677801914,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 596.8407668577322,
+     "voicing_mm2": 113.09342613227408
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.103966192632,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595292926435
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028575
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.2355689619732297
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 202.97207274588183,
+       "level_mm2": 21.525596924758343,
+       "reach_mm": 4.138661861419678
+      },
+      "thumb pockets": {
+       "hanging_mm2": 111.07225854621,
+       "level_mm2": 29.27042737815986,
+       "reach_mm": 4.3085856437683105
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 407.43405334391804,
+       "level_mm2": 0.10304322867885368,
+       "reach_mm": 4.009194374084473
+      },
+      "bores": {
+       "hanging_mm2": 131.53554390111785,
+       "level_mm2": 38.3711932489808,
+       "reach_mm": 2.5806689262390137
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.70185637369135,
+       "level_mm2": 1.7871670677835583,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 855.7157849108191,
+     "voicing_mm2": 2.70185637369135
+    }
+   ]
+  },
+  "patent50": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 565770,
+   "outside_from_reference_mm": 0.018060045316815376,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16791.208699491748,
+    "added walls or sheet": 9185.657785565447,
+    "thumb pockets": 564.5342286202638,
+    "under the labium": 251.28412945338928,
+    "chamber shell": 1621.8914086831112,
+    "bores": 655.9901471898547,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759528688257,
+    "windway sides": 209.77219969053834,
+    "window and ramp": 492.0690570253001
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.23229195746825,
+       "level_mm2": 135.04818545002635,
+       "reach_mm": null,
+       "under_it_cm3": 7.1610301116645845
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 646.5228689598194,
+       "level_mm2": 225.43042929800774,
+       "reach_mm": 7.846251010894775
+      },
+      "thumb pockets": {
+       "hanging_mm2": 94.56273373159047,
+       "level_mm2": 13.58353784346073,
+       "reach_mm": 4.70916223526001
+      },
+      "under the labium": {
+       "hanging_mm2": 1.4218148836012987,
+       "level_mm2": 0.13615477238942889,
+       "reach_mm": 0.7240976691246033
+      },
+      "chamber shell": {
+       "hanging_mm2": 2.0241230907085193,
+       "level_mm2": 0.0,
+       "reach_mm": 0.28361353278160095
+      },
+      "bores": {
+       "hanging_mm2": 107.05937275411449,
+       "level_mm2": 41.84517091988651,
+       "reach_mm": 3.0575313568115234
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.729541956534215,
+       "level_mm2": 6.345969606887396,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 971.2065434373694,
+     "voicing_mm2": 121.03744490113658
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.59524712031623,
+       "level_mm2": 54.5175305885923,
+       "reach_mm": null,
+       "under_it_cm3": 1.97520603219866
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499802
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 693.4330650955189,
+       "level_mm2": 174.99390677424412,
+       "reach_mm": 7.694154739379883
+      },
+      "thumb pockets": {
+       "hanging_mm2": 98.26131270263103,
+       "level_mm2": 25.76166485971646,
+       "reach_mm": 4.653075218200684
+      },
+      "under the labium": {
+       "hanging_mm2": 0.1396827626184256,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6119069457054138
+      },
+      "chamber shell": {
+       "hanging_mm2": 13.690524666112829,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2229584455490112
+      },
+      "bores": {
+       "hanging_mm2": 103.17803494276069,
+       "level_mm2": 39.20888804598657,
+       "reach_mm": 2.2971372604370117
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.011441069627049,
+       "level_mm2": 1.1736224534359607,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 1022.60014930027,
+     "voicing_mm2": 114.03721189324654
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.4680923186432,
+       "level_mm2": 143.14797682845108,
+       "reach_mm": null,
+       "under_it_cm3": 5.3242312273666315
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 679.0228140143456,
+       "level_mm2": 244.5341168252576,
+       "reach_mm": 7.443283557891846
+      },
+      "thumb pockets": {
+       "hanging_mm2": 97.78189505189897,
+       "level_mm2": 16.662932998407605,
+       "reach_mm": 4.708346366882324
+      },
+      "under the labium": {
+       "hanging_mm2": 0.7999909296903441,
+       "level_mm2": 0.011634427519364278,
+       "reach_mm": 0.7240976691246033
+      },
+      "chamber shell": {
+       "hanging_mm2": 3.018466920812603,
+       "level_mm2": 0.0,
+       "reach_mm": 0.4991160035133362
+      },
+      "bores": {
+       "hanging_mm2": 104.7120038061363,
+       "level_mm2": 44.41532014417383,
+       "reach_mm": 3.330096960067749
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.075392255426427,
+       "level_mm2": 5.8276742865329085,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 1001.2966510393114,
+     "voicing_mm2": 116.76147124611784
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268286067545,
+       "level_mm2": 106.73344885206525,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753099662781
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.1619332382252303
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 699.6104480015932,
+       "level_mm2": 223.4622846347503,
+       "reach_mm": 7.6622796058654785
+      },
+      "thumb pockets": {
+       "hanging_mm2": 98.7333927852857,
+       "level_mm2": 23.92566208769243,
+       "reach_mm": 4.838806629180908
+      },
+      "under the labium": {
+       "hanging_mm2": 0.2857901455544637,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6442749500274658
+      },
+      "chamber shell": {
+       "hanging_mm2": 6.290492444570424,
+       "level_mm2": 0.0,
+       "reach_mm": 0.609297513961792
+      },
+      "bores": {
+       "hanging_mm2": 103.25303990104223,
+       "level_mm2": 39.82932566479455,
+       "reach_mm": 2.1119043827056885
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.565968447812965,
+       "level_mm2": 1.151422942444747,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 1022.6252197868602,
+     "voicing_mm2": 114.7378466543685
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789761733415,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350076260315
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.17843445919104217
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361342
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 702.2853090429521,
+       "level_mm2": 136.96445416386945,
+       "reach_mm": 7.720128536224365
+      },
+      "thumb pockets": {
+       "hanging_mm2": 98.62289009451985,
+       "level_mm2": 27.791818900369442,
+       "reach_mm": 4.096646308898926
+      },
+      "under the labium": {
+       "hanging_mm2": 0.047821193214278114,
+       "level_mm2": 0.0,
+       "reach_mm": 0.2929697632789612
+      },
+      "chamber shell": {
+       "hanging_mm2": 27.275926546717557,
+       "level_mm2": 0.0,
+       "reach_mm": 2.2122747898101807
+      },
+      "bores": {
+       "hanging_mm2": 102.23471643051144,
+       "level_mm2": 34.80071909438311,
+       "reach_mm": 2.456699848175049
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152512902915092,
+       "level_mm2": 1.1736223511775266,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 1043.5052642718315,
+     "voicing_mm2": 113.08642215713043
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.1039654690907,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595262031096
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028575
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.2355689619732297
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 1062.2183344130322,
+       "level_mm2": 125.71646044210124,
+       "reach_mm": 6.902426719665527
+      },
+      "thumb pockets": {
+       "hanging_mm2": 102.04564701869859,
+       "level_mm2": 30.64380740351448,
+       "reach_mm": 3.811588764190674
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 51.31914849455819,
+       "level_mm2": 0.0,
+       "reach_mm": 3.655806064605713
+      },
+      "bores": {
+       "hanging_mm2": 101.11764091425795,
+       "level_mm2": 30.449593071476123,
+       "reach_mm": 2.76420521736145
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.701856971331452,
+       "level_mm2": 1.787167649884384,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 1319.4026278118783,
+     "voicing_mm2": 2.701856971331452
+    }
+   ]
+  },
+  "eclipse-sheet": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 481638,
+   "outside_from_reference_mm": 0.021759765222668648,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16760.873373324106,
+    "added walls or sheet": 2763.9261316026987,
+    "thumb pockets": 1023.9574932247948,
+    "under the labium": 258.40996806741947,
+    "chamber shell": 8518.27879703071,
+    "bores": 792.8136760084406,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759533037101,
+    "windway sides": 209.77219949967986,
+    "window and ramp": 489.91342784451
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.2322912619785,
+       "level_mm2": 135.04818508649618,
+       "reach_mm": null,
+       "under_it_cm3": 7.161030098656938
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.37114600369681255,
+       "level_mm2": 0.04889080990563512,
+       "reach_mm": 0.15796692669391632
+      },
+      "thumb pockets": {
+       "hanging_mm2": 123.10935197680276,
+       "level_mm2": 0.0,
+       "reach_mm": 2.7877163887023926
+      },
+      "under the labium": {
+       "hanging_mm2": 1.2985323004915774,
+       "level_mm2": 0.14607915988140238,
+       "reach_mm": 0.885710597038269
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 136.60125108554706,
+       "level_mm2": 52.70485850535027,
+       "reach_mm": 2.6392762660980225
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.747647170426065,
+       "level_mm2": 6.351467627167322,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 381.01401659796534,
+     "voicing_mm2": 120.9322675319187
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.5952464248265,
+       "level_mm2": 54.51753022506213,
+       "reach_mm": null,
+       "under_it_cm3": 1.9752060247598298
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499801
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 1.3782179558527154,
+       "level_mm2": 0.07842340380473391,
+       "reach_mm": 0.21099913120269775
+      },
+      "thumb pockets": {
+       "hanging_mm2": 122.33029634207881,
+       "level_mm2": 25.316070581599327,
+       "reach_mm": 3.8948583602905273
+      },
+      "under the labium": {
+       "hanging_mm2": 0.14607915988140238,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6235132217407227
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 132.5976078420306,
+       "level_mm2": 49.173757863716,
+       "reach_mm": 2.9350314140319824
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.016938506509641,
+       "level_mm2": 1.1736218676939465,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 370.35522786735424,
+     "voicing_mm2": 114.0491057273921
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.46809162315344,
+       "level_mm2": 143.14797646492093,
+       "reach_mm": null,
+       "under_it_cm3": 5.324231216568626
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.4551204310702782,
+       "level_mm2": 0.0612487994057779,
+       "reach_mm": 0.15796692669391632
+      },
+      "thumb pockets": {
+       "hanging_mm2": 123.02794449010747,
+       "level_mm2": 2.513750581393747,
+       "reach_mm": 2.462806224822998
+      },
+      "under the labium": {
+       "hanging_mm2": 0.6548192923016545,
+       "level_mm2": 0.017160955713485852,
+       "reach_mm": 0.7691212892532349
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 134.48969349313091,
+       "level_mm2": 56.629189694887756,
+       "reach_mm": 2.6716361045837402
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.090208090227717,
+       "level_mm2": 5.825485970386826,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 374.60387385783906,
+     "voicing_mm2": 116.63111544353043
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268279112647,
+       "level_mm2": 106.73344848853509,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753091250961
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.16193323822523
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.8135154297220439,
+       "level_mm2": 0.06468334999128673,
+       "reach_mm": 0.18754641711711884
+      },
+      "thumb pockets": {
+       "hanging_mm2": 121.99597505281218,
+       "level_mm2": 19.96256907353058,
+       "reach_mm": 3.2985332012176514
+      },
+      "under the labium": {
+       "hanging_mm2": 0.20080956691141846,
+       "level_mm2": 0.0,
+       "reach_mm": 0.658371090888977
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 131.8112571805596,
+       "level_mm2": 50.276775149214394,
+       "reach_mm": 2.9741318225860596
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.57582247797282,
+       "level_mm2": 1.1514229401000682,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 369.2834677689791,
+     "voicing_mm2": 114.6627201058853
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789754778518,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350066914878
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361322
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 5.048779959262831,
+       "level_mm2": 0.10422281226887262,
+       "reach_mm": 0.3919530510902405
+      },
+      "thumb pockets": {
+       "hanging_mm2": 126.91710647669785,
+       "level_mm2": 29.40921599916082,
+       "reach_mm": 2.9922797679901123
+      },
+      "under the labium": {
+       "hanging_mm2": 0.054394150891716425,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3375938832759857
+      },
+      "chamber shell": {
+       "hanging_mm2": 16.860767656143377,
+       "level_mm2": 0.0,
+       "reach_mm": 0.7079936265945435
+      },
+      "bores": {
+       "hanging_mm2": 131.3139863453675,
+       "level_mm2": 43.00384680374444,
+       "reach_mm": 2.6374855041503906
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152576574051333,
+       "level_mm2": 1.1736217677801914,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 393.23369922341567,
+     "voicing_mm2": 113.09305878594411
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.103966192632,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595292926435
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.23556896197323
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 23.04294050785339,
+       "level_mm2": 0.22595657469717326,
+       "reach_mm": 1.03062105178833
+      },
+      "thumb pockets": {
+       "hanging_mm2": 136.17113753006558,
+       "level_mm2": 33.32947786432925,
+       "reach_mm": 4.082649230957031
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 373.41279915976804,
+       "level_mm2": 0.0,
+       "reach_mm": 4.014204025268555
+      },
+      "bores": {
+       "hanging_mm2": 129.87429513599304,
+       "level_mm2": 37.899784868319806,
+       "reach_mm": 2.7964975833892822
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.70185638720358,
+       "level_mm2": 1.7871670664870485,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 665.2030287208836,
+     "voicing_mm2": 2.70185638720358
+    }
+   ]
+  },
+  "spencer-printable": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 401516,
+   "outside_from_reference_mm": 0.028095602989196777,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16765.638306074492,
+    "added walls or sheet": 4149.001969649705,
+    "thumb pockets": 657.9102902231797,
+    "under the labium": 232.7321030832045,
+    "chamber shell": 5693.159479217688,
+    "bores": 776.6656089126757,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759529364237,
+    "windway sides": 209.77219949967986,
+    "window and ramp": 489.82965410136364
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.2322912619785,
+       "level_mm2": 135.04818508649618,
+       "reach_mm": null,
+       "under_it_cm3": 7.161030098656938
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 138.55811194072294,
+       "level_mm2": 30.62383342966197,
+       "reach_mm": 4.378530502319336
+      },
+      "thumb pockets": {
+       "hanging_mm2": 64.70128518025678,
+       "level_mm2": 1.0691557705076784,
+       "reach_mm": 2.9969804286956787
+      },
+      "under the labium": {
+       "hanging_mm2": 6.975818368047332,
+       "level_mm2": 2.768615026822454,
+       "reach_mm": 0.8839011192321777
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 133.71305285887502,
+       "level_mm2": 51.60001933660155,
+       "reach_mm": 2.5683724880218506
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100105,
+       "level_mm2": 104.88608806100105,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.74568513940849,
+       "level_mm2": 6.350502704466326,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 463.58004154831156,
+     "voicing_mm2": 126.60759156845687
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.5952464248265,
+       "level_mm2": 54.51753022506213,
+       "reach_mm": null,
+       "under_it_cm3": 1.9752060247598298
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499801
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 164.4011191204856,
+       "level_mm2": 36.71939342479776,
+       "reach_mm": 4.468679904937744
+      },
+      "thumb pockets": {
+       "hanging_mm2": 78.35268058611389,
+       "level_mm2": 17.707074579844033,
+       "reach_mm": 2.88016414642334
+      },
+      "under the labium": {
+       "hanging_mm2": 5.840336159503247,
+       "level_mm2": 2.6815052666919255,
+       "reach_mm": 0.6224794387817383
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 129.77967158989298,
+       "level_mm2": 48.15586707277458,
+       "reach_mm": 2.919490098953247
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100105,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.015973584260147,
+       "level_mm2": 1.1736218700326735,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 492.27586910125694,
+     "voicing_mm2": 119.74239780476444
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.46809162315344,
+       "level_mm2": 143.14797646492093,
+       "reach_mm": null,
+       "under_it_cm3": 5.324231216568626
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 150.91078473159388,
+       "level_mm2": 35.345593184120084,
+       "reach_mm": 4.53202486038208
+      },
+      "thumb pockets": {
+       "hanging_mm2": 69.49366952624558,
+       "level_mm2": 2.529122791895814,
+       "reach_mm": 2.511911630630493
+      },
+      "under the labium": {
+       "hanging_mm2": 6.5121429463046345,
+       "level_mm2": 2.619126071505139,
+       "reach_mm": 0.7677363753318787
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 131.64010421683966,
+       "level_mm2": 56.53027246240218,
+       "reach_mm": 2.7132883071899414
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100105,
+       "level_mm2": 104.88608806100105,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.088539873423736,
+       "level_mm2": 5.82524102016457,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 474.53132935540856,
+     "voicing_mm2": 122.48677088072942
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268279112647,
+       "level_mm2": 106.73344848853509,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753091250961
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.16193323822523
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 165.98941095108478,
+       "level_mm2": 36.979341351439835,
+       "reach_mm": 4.546291351318359
+      },
+      "thumb pockets": {
+       "hanging_mm2": 76.18899980777593,
+       "level_mm2": 14.273066687383828,
+       "reach_mm": 3.5719399452209473
+      },
+      "under the labium": {
+       "hanging_mm2": 5.956902332353154,
+       "level_mm2": 2.684570107185728,
+       "reach_mm": 0.6579185724258423
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 129.01702163599185,
+       "level_mm2": 49.23631483361352,
+       "reach_mm": 2.919490098953247
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100105,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.57459796107834,
+       "level_mm2": 1.1514229424387952,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 491.6130207492851,
+     "voicing_mm2": 120.41758835443254
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789754778518,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350066914878
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361322
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 174.2274017472223,
+       "level_mm2": 35.379690803903046,
+       "reach_mm": 4.624186992645264
+      },
+      "thumb pockets": {
+       "hanging_mm2": 81.38590405468244,
+       "level_mm2": 23.139602096925188,
+       "reach_mm": 3.264824628829956
+      },
+      "under the labium": {
+       "hanging_mm2": 5.544913842256219,
+       "level_mm2": 2.692878741248113,
+       "reach_mm": 0.472902774810791
+      },
+      "chamber shell": {
+       "hanging_mm2": 1.3431214116000574,
+       "level_mm2": 0.0,
+       "reach_mm": 0.21950292587280273
+      },
+      "bores": {
+       "hanging_mm2": 128.5275047858779,
+       "level_mm2": 42.114147952372406,
+       "reach_mm": 2.919490098953247
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100105,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.15213086407952,
+       "level_mm2": 1.1736217677801914,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 504.06706476671957,
+     "voicing_mm2": 118.58313276733679
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.103966192632,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595292926435
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.23556896197323
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 266.98646370698776,
+       "level_mm2": 31.34662172985773,
+       "reach_mm": 4.466983318328857
+      },
+      "thumb pockets": {
+       "hanging_mm2": 87.49837729105812,
+       "level_mm2": 29.027431047646857,
+       "reach_mm": 3.046586513519287
+      },
+      "under the labium": {
+       "hanging_mm2": 5.213453130836536,
+       "level_mm2": 2.508330013733686,
+       "reach_mm": 0.472902774810791
+      },
+      "chamber shell": {
+       "hanging_mm2": 275.0728607739236,
+       "level_mm2": 0.0,
+       "reach_mm": 4.0223002433776855
+      },
+      "bores": {
+       "hanging_mm2": 127.1115544342149,
+       "level_mm2": 37.11435851619325,
+       "reach_mm": 2.777987480163574
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.701856389993808,
+       "level_mm2": 1.7871670669385498,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 764.5845657270147,
+     "voicing_mm2": 7.915309520830344
+    }
+   ]
+  },
+  "oot-floor": {
+   "lean_to_bed_deg": 24.07578311223915,
+   "faces": 708380,
+   "outside_from_reference_mm": 0.02176377922296524,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16761.757730627098,
+    "added walls or sheet": 5422.121283438022,
+    "thumb pockets": 1023.2646003223181,
+    "under the labium": 258.73082905090206,
+    "chamber shell": 8277.539639519931,
+    "bores": 790.0959836397213,
+    "windway roof": 418.3330005057836,
+    "windway floor": 423.6759535001168,
+    "windway sides": 209.77219945422792,
+    "window and ramp": 489.833978862476
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.8416519165039,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.23229195746825,
+       "level_mm2": 135.04818545002635,
+       "reach_mm": null,
+       "under_it_cm3": 7.1610301116645845
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.1434257907842,
+       "level_mm2": 140.87006998918628,
+       "reach_mm": null,
+       "under_it_cm3": 0.9727845911315867
+      },
+      "outside: body": {
+       "hanging_mm2": 10.45112373692848,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040783693459611706
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 5.373690776550225,
+       "level_mm2": 0.04892518296474277,
+       "reach_mm": 0.5548539161682129
+      },
+      "thumb pockets": {
+       "hanging_mm2": 122.61283352468743,
+       "level_mm2": 0.0,
+       "reach_mm": 2.725355863571167
+      },
+      "under the labium": {
+       "hanging_mm2": 1.297880632473588,
+       "level_mm2": 0.1460001688966493,
+       "reach_mm": 0.8853984475135803
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.15010353861700843,
+       "level_mm2": 0.0,
+       "reach_mm": 0.24584564566612244
+      },
+      "bores": {
+       "hanging_mm2": 136.09486525836564,
+       "level_mm2": 52.511165318667814,
+       "reach_mm": 2.6335651874542236
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.747319088693411,
+       "level_mm2": 6.351302212911928,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 385.1627808803883,
+     "voicing_mm2": 120.93128778216806
+    },
+    "lean": {
+     "lean_deg": 24.07578311223915,
+     "past_bed_contact": false,
+     "height_mm": 128.3138248036434,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.59524712031623,
+       "level_mm2": 54.5175305885923,
+       "reach_mm": null,
+       "under_it_cm3": 1.9752060321986595
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.111618683856,
+       "level_mm2": 159.02462621548918,
+       "reach_mm": null,
+       "under_it_cm3": 1.3473304402156492
+      },
+      "outside: body": {
+       "hanging_mm2": 12.868170511476462,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05087039645499801
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 1.3791839885800536,
+       "level_mm2": 0.07847801022502655,
+       "reach_mm": 0.21107208728790283
+      },
+      "thumb pockets": {
+       "hanging_mm2": 122.79939079869138,
+       "level_mm2": 25.32302856496991,
+       "reach_mm": 2.795039653778076
+      },
+      "under the labium": {
+       "hanging_mm2": 0.1460001688966493,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6233356595039368
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 132.1035570319808,
+       "level_mm2": 48.995218216693004,
+       "reach_mm": 2.9567148685455322
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.016773676948093,
+       "level_mm2": 1.1736224534359607,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 370.33099372609803,
+     "voicing_mm2": 114.0488619068458
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.20792070265074,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.4680923186432,
+       "level_mm2": 143.14797682845108,
+       "reach_mm": null,
+       "under_it_cm3": 5.3242312273666315
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.1253023668112,
+       "level_mm2": 137.8893001034524,
+       "reach_mm": null,
+       "under_it_cm3": 1.0222784406226446
+      },
+      "outside: body": {
+       "hanging_mm2": 12.90104512695752,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05051341685290171
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 3.375449000435069,
+       "level_mm2": 0.061291987176019254,
+       "reach_mm": 0.3450583815574646
+      },
+      "thumb pockets": {
+       "hanging_mm2": 122.38960599877613,
+       "level_mm2": 2.247966136334479,
+       "reach_mm": 2.467742919921875
+      },
+      "under the labium": {
+       "hanging_mm2": 0.6544781567390594,
+       "level_mm2": 0.01715148527579894,
+       "reach_mm": 0.768882691860199
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.05213639650310781,
+       "level_mm2": 0.0,
+       "reach_mm": 0.10499052703380585
+      },
+      "bores": {
+       "hanging_mm2": 133.99003708751974,
+       "level_mm2": 57.536575817547515,
+       "reach_mm": 2.6700024604797363
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 104.88608806100106,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.089926043002226,
+       "level_mm2": 5.825443742079856,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 376.43772074397646,
+     "voicing_mm2": 116.63049226074234
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.28523146922603,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.7268286067545,
+       "level_mm2": 106.73344885206525,
+       "reach_mm": null,
+       "under_it_cm3": 2.980753099662781
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3173090289904,
+       "level_mm2": 141.4535367668694,
+       "reach_mm": null,
+       "under_it_cm3": 1.16193323822523
+      },
+      "outside: body": {
+       "hanging_mm2": 12.662231388124649,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050387026850413914
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.8488880063342946,
+       "level_mm2": 0.06472820695188543,
+       "reach_mm": 0.1876106709241867
+      },
+      "thumb pockets": {
+       "hanging_mm2": 121.81153825898949,
+       "level_mm2": 20.64066775939172,
+       "reach_mm": 3.294948101043701
+      },
+      "under the labium": {
+       "hanging_mm2": 0.20070279080150608,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6582928895950317
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 131.3213409916763,
+       "level_mm2": 50.094536867762606,
+       "reach_mm": 2.9567148685455322
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.575613079189218,
+       "level_mm2": 1.151422942444747,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 368.64417118799184,
+     "voicing_mm2": 114.66240393099179
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.7038718950579,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3789761733415,
+       "level_mm2": 98.85534029282346,
+       "reach_mm": null,
+       "under_it_cm3": 4.896350076260313
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.8899020331072,
+       "level_mm2": 32.419528423194166,
+       "reach_mm": null,
+       "under_it_cm3": 1.6457750459361322
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 7.457483904121978,
+       "level_mm2": 0.10429571053493758,
+       "reach_mm": 0.4514774680137634
+      },
+      "thumb pockets": {
+       "hanging_mm2": 126.55726353059055,
+       "level_mm2": 29.435543518705956,
+       "reach_mm": 4.688108444213867
+      },
+      "under the labium": {
+       "hanging_mm2": 0.05436722022544329,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3375914692878723
+      },
+      "chamber shell": {
+       "hanging_mm2": 14.467428652499958,
+       "level_mm2": 0.0,
+       "reach_mm": 0.708243727684021
+      },
+      "bores": {
+       "hanging_mm2": 130.82543543001097,
+       "level_mm2": 42.84779906716287,
+       "reach_mm": 2.8709514141082764
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608806100106,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152500752009376,
+       "level_mm2": 1.1736223511775266,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 392.4005675504593,
+     "voicing_mm2": 113.09295603323588
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.38520129192872,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 721.1039654690907,
+       "level_mm2": 126.83485375629456,
+       "reach_mm": null,
+       "under_it_cm3": 9.978595262031096
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.99476979016492,
+       "level_mm2": 0.17389275015503697,
+       "reach_mm": null,
+       "under_it_cm3": 2.23556896197323
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 34.54759529879824,
+       "level_mm2": 0.22611556020683032,
+       "reach_mm": 1.4211633205413818
+      },
+      "thumb pockets": {
+       "hanging_mm2": 135.96524781472996,
+       "level_mm2": 33.32194513889869,
+       "reach_mm": 4.081334590911865
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 362.18606522130585,
+       "level_mm2": 0.0,
+       "reach_mm": 4.015609264373779
+      },
+      "bores": {
+       "hanging_mm2": 129.38990510724562,
+       "level_mm2": 37.762015429798296,
+       "reach_mm": 2.4635508060455322
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.7018569726279615,
+       "level_mm2": 1.7871676511808938,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 664.7906704147077,
+     "voicing_mm2": 2.7018569726279615
+    }
+   ]
+  },
+  "eclipse-sheet-tuned": {
+   "lean_to_bed_deg": 24.07138908147317,
+   "faces": 480628,
+   "outside_from_reference_mm": 0.021693062037229538,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16747.779151517323,
+    "added walls or sheet": 2854.330555236744,
+    "thumb pockets": 1012.9142742935526,
+    "under the labium": 258.7517248614212,
+    "chamber shell": 8436.896284329134,
+    "bores": 805.8371439342009,
+    "windway roof": 418.33299056214423,
+    "windway floor": 423.69456432444736,
+    "windway sides": 209.77219910676968,
+    "window and ramp": 489.5590141195227
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.82481002807617,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.25184076088703,
+       "level_mm2": 135.0568862859852,
+       "reach_mm": null,
+       "under_it_cm3": 7.159935430180462
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.040000689134,
+       "level_mm2": 140.8431968976586,
+       "reach_mm": null,
+       "under_it_cm3": 0.9724819925481808
+      },
+      "outside: body": {
+       "hanging_mm2": 10.449140131288859,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040771498531547636
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.37122345959082664,
+       "level_mm2": 0.04890056693562628,
+       "reach_mm": 0.15798355638980865
+      },
+      "thumb pockets": {
+       "hanging_mm2": 121.30631332278733,
+       "level_mm2": 0.0,
+       "reach_mm": 3.3073813915252686
+      },
+      "under the labium": {
+       "hanging_mm2": 1.2983346636158815,
+       "level_mm2": 0.14605437186408737,
+       "reach_mm": 0.8856223225593567
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 138.4401444248224,
+       "level_mm2": 53.46952738401316,
+       "reach_mm": 2.6251046657562256
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608807001397,
+       "level_mm2": 104.88608807001397,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.74743353266161,
+       "level_mm2": 6.351237706183793,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 381.049537473492,
+     "voicing_mm2": 120.93185626629146
+    },
+    "lean": {
+     "lean_deg": 24.07138908147317,
+     "past_bed_contact": false,
+     "height_mm": 128.30176762044368,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.61385848456325,
+       "level_mm2": 54.523089835317094,
+       "reach_mm": null,
+       "under_it_cm3": 1.9750526449429655
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.0003408112009,
+       "level_mm2": 159.04135450738494,
+       "reach_mm": null,
+       "under_it_cm3": 1.3469568506730174
+      },
+      "outside: body": {
+       "hanging_mm2": 12.865682907479561,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050849053917349514
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 1.3784975145819471,
+       "level_mm2": 0.07843922560009853,
+       "reach_mm": 0.2110198587179184
+      },
+      "thumb pockets": {
+       "hanging_mm2": 120.53694422356799,
+       "level_mm2": 24.617483136467797,
+       "reach_mm": 3.162415027618408
+      },
+      "under the labium": {
+       "hanging_mm2": 0.14605437186408737,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6234637498855591
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 134.29207796581855,
+       "level_mm2": 49.75568840209574,
+       "reach_mm": 2.5632095336914062
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608807001397,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.01682024086117,
+       "level_mm2": 1.1737581048819272,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 370.25648238670766,
+     "voicing_mm2": 114.04896268273923
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.19133392564038,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.4895278899422,
+       "level_mm2": 143.1572960329853,
+       "reach_mm": null,
+       "under_it_cm3": 5.323072323831404
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.0202470263271,
+       "level_mm2": 137.86262542951602,
+       "reach_mm": null,
+       "under_it_cm3": 1.0219659009747417
+      },
+      "outside: body": {
+       "hanging_mm2": 12.898511645853976,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05049807542861569
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.45521248607525566,
+       "level_mm2": 0.06126112854691913,
+       "reach_mm": 0.15798355638980865
+      },
+      "thumb pockets": {
+       "hanging_mm2": 120.97149577335651,
+       "level_mm2": 1.546423713948355,
+       "reach_mm": 2.847409963607788
+      },
+      "under the labium": {
+       "hanging_mm2": 0.654714884339883,
+       "level_mm2": 0.017157908921827208,
+       "reach_mm": 0.7690542340278625
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 136.27148990129047,
+       "level_mm2": 57.405347911465576,
+       "reach_mm": 2.680764675140381
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608807001397,
+       "level_mm2": 104.88608807001397,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.090068397177907,
+       "level_mm2": 5.825280740141558,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 374.329069512254,
+     "voicing_mm2": 116.63087135153175
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.26925800183028,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.6370523482076,
+       "level_mm2": 106.63412830935755,
+       "reach_mm": null,
+       "under_it_cm3": 2.9791923929499835
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3206466415918,
+       "level_mm2": 141.5346572441934,
+       "reach_mm": null,
+       "under_it_cm3": 1.1620383911645336
+      },
+      "outside: body": {
+       "hanging_mm2": 12.659812866809983,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.05037207959623306
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 0.8136809713434159,
+       "level_mm2": 0.06469628400450261,
+       "reach_mm": 0.18756483495235443
+      },
+      "thumb pockets": {
+       "hanging_mm2": 119.23184515817945,
+       "level_mm2": 20.19466238608021,
+       "reach_mm": 3.7799158096313477
+      },
+      "under the labium": {
+       "hanging_mm2": 0.20077626938755272,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6583501696586609
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 133.49042698514256,
+       "level_mm2": 50.92318899164316,
+       "reach_mm": 2.708451747894287
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608807001397,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.575700372938655,
+       "level_mm2": 1.15434962919067,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 368.1985178270056,
+     "voicing_mm2": 114.66256471234017
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.69311485750694,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3268725537115,
+       "level_mm2": 98.83604238239357,
+       "reach_mm": null,
+       "under_it_cm3": 4.8973808047372485
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.84495589025985,
+       "level_mm2": 32.413249004834455,
+       "reach_mm": null,
+       "under_it_cm3": 1.6462077844202265
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 5.819397277067881,
+       "level_mm2": 0.10424352670300423,
+       "reach_mm": 0.3919925391674042
+      },
+      "thumb pockets": {
+       "hanging_mm2": 124.77106289677286,
+       "level_mm2": 28.976648256652307,
+       "reach_mm": 3.597696304321289
+      },
+      "under the labium": {
+       "hanging_mm2": 0.05438547817731863,
+       "level_mm2": 0.0,
+       "reach_mm": 0.3375928997993469
+      },
+      "chamber shell": {
+       "hanging_mm2": 16.094575485619327,
+       "level_mm2": 0.0,
+       "reach_mm": 0.7080649733543396
+      },
+      "bores": {
+       "hanging_mm2": 132.97190399700742,
+       "level_mm2": 43.466065163149196,
+       "reach_mm": 2.3801236152648926
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608807001397,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152482187398814,
+       "level_mm2": 1.173758003222544,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 392.74989539205757,
+     "voicing_mm2": 113.0929557355901
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.37560243523757,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 720.9774611008457,
+       "level_mm2": 126.80999830650639,
+       "reach_mm": null,
+       "under_it_cm3": 9.97824520470584
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.96508591595784,
+       "level_mm2": 0.17385888808146005,
+       "reach_mm": null,
+       "under_it_cm3": 2.2355711475763567
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 25.848522231215213,
+       "level_mm2": 0.2260029919524086,
+       "reach_mm": 1.1543768644332886
+      },
+      "thumb pockets": {
+       "hanging_mm2": 135.2274096343333,
+       "level_mm2": 32.94887254111263,
+       "reach_mm": 3.0919277667999268
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 370.687235530321,
+       "level_mm2": 0.0,
+       "reach_mm": 4.014608860015869
+      },
+      "bores": {
+       "hanging_mm2": 131.55144135540937,
+       "level_mm2": 38.26700239777753,
+       "reach_mm": 2.297318696975708
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.701992622915034,
+       "level_mm2": 1.7872870663705562,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 666.0166013741939,
+     "voicing_mm2": 2.701992622915034
+    }
+   ]
+  },
+  "oot-floor-tuned": {
+   "lean_to_bed_deg": 24.072076766497048,
+   "faces": 703744,
+   "outside_from_reference_mm": 0.02170208841562271,
+   "surface_mm2": {
+    "outside: neck": 0.0,
+    "outside: foot": 0.0,
+    "outside: body": 16752.75603973538,
+    "added walls or sheet": 6055.444905781512,
+    "thumb pockets": 871.424067147216,
+    "under the labium": 258.2662388308545,
+    "chamber shell": 7783.398186376629,
+    "bores": 807.3517875214939,
+    "windway roof": 418.33299056214423,
+    "windway floor": 423.6945642677003,
+    "windway sides": 209.77219912464423,
+    "window and ramp": 489.8792701162113
+   },
+   "poses": {
+    "upright": {
+     "lean_deg": 0.0,
+     "past_bed_contact": false,
+     "height_mm": 137.82745361328125,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 368.24950260845185,
+       "level_mm2": 135.0555144461597,
+       "reach_mm": null,
+       "under_it_cm3": 7.160118604297063
+      },
+      "outside: foot": {
+       "hanging_mm2": 534.056211034316,
+       "level_mm2": 140.84749522877513,
+       "reach_mm": null,
+       "under_it_cm3": 0.9725295624064829
+      },
+      "outside: body": {
+       "hanging_mm2": 10.449436466783439,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.040773331691046244
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 29.13285902013145,
+       "level_mm2": 0.04897557666378988,
+       "reach_mm": 3.24666690826416
+      },
+      "thumb pockets": {
+       "hanging_mm2": 95.33296692090929,
+       "level_mm2": 0.0,
+       "reach_mm": 3.205843448638916
+      },
+      "under the labium": {
+       "hanging_mm2": 1.296934845880752,
+       "level_mm2": 0.14588665459905042,
+       "reach_mm": 0.8849361538887024
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.17037463038450704,
+       "level_mm2": 0.0,
+       "reach_mm": 0.2419542521238327
+      },
+      "bores": {
+       "hanging_mm2": 138.53518905582965,
+       "level_mm2": 53.58156267711872,
+       "reach_mm": 2.6760871410369873
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608808788854,
+       "level_mm2": 104.88608808788854,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 14.746703257610834,
+       "level_mm2": 6.350872226439888,
+       "reach_mm": 1.15062415599823
+      }
+     },
+     "inside_mm2": 384.101115818635,
+     "voicing_mm2": 120.92972619138013
+    },
+    "lean": {
+     "lean_deg": 24.072076766497048,
+     "past_bed_contact": false,
+     "height_mm": 128.3036658378415,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 268.61093444173076,
+       "level_mm2": 54.522205909251916,
+       "reach_mm": null,
+       "under_it_cm3": 1.9750764311123092
+      },
+      "outside: foot": {
+       "hanging_mm2": 661.0172108132446,
+       "level_mm2": 159.0453556405635,
+       "reach_mm": null,
+       "under_it_cm3": 1.3470136970239204
+      },
+      "outside: body": {
+       "hanging_mm2": 12.866108339513817,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050852524528028915
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 15.804833622968804,
+       "level_mm2": 1.0454620315358467,
+       "reach_mm": 2.4907262325286865
+      },
+      "thumb pockets": {
+       "hanging_mm2": 105.60372377433646,
+       "level_mm2": 21.51205132789376,
+       "reach_mm": 3.128527879714966
+      },
+      "under the labium": {
+       "hanging_mm2": 0.14588665459905042,
+       "level_mm2": 0.0,
+       "reach_mm": 0.62307208776474
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 134.23309999458178,
+       "level_mm2": 49.63746579646148,
+       "reach_mm": 3.0079712867736816
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608808788854,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.016454719165202,
+       "level_mm2": 1.173758103887608,
+       "reach_mm": 2.274583578109741
+      }
+     },
+     "inside_mm2": 369.69008685353975,
+     "voicing_mm2": 114.04842946165279
+    }
+   },
+   "sweep": [
+    {
+     "lean_deg": 10.0,
+     "past_bed_contact": false,
+     "height_mm": 136.19392991288925,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 384.4861451811223,
+       "level_mm2": 143.15582649765835,
+       "reach_mm": null,
+       "under_it_cm3": 5.323254051062079
+      },
+      "outside: foot": {
+       "hanging_mm2": 540.0366404238852,
+       "level_mm2": 137.86684396166837,
+       "reach_mm": null,
+       "under_it_cm3": 1.022014588346696
+      },
+      "outside: body": {
+       "hanging_mm2": 12.898889077507084,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050500490416315505
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 22.266670049392264,
+       "level_mm2": 0.6128814748422767,
+       "reach_mm": 2.4985196590423584
+      },
+      "thumb pockets": {
+       "hanging_mm2": 101.29089824759004,
+       "level_mm2": 1.0063893624874978,
+       "reach_mm": 2.4050819873809814
+      },
+      "under the labium": {
+       "hanging_mm2": 0.6539843911123937,
+       "level_mm2": 0.017138015750987202,
+       "reach_mm": 0.7685293555259705
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.05042222576638171,
+       "level_mm2": 0.0,
+       "reach_mm": 0.10357270389795303
+      },
+      "bores": {
+       "hanging_mm2": 136.26967248748952,
+       "level_mm2": 58.51058244732828,
+       "reach_mm": 2.481907367706299
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608808788854,
+       "level_mm2": 104.88608808788854,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 11.089437656319106,
+       "level_mm2": 5.825187874768287,
+       "reach_mm": 1.2357591390609741
+      }
+     },
+     "inside_mm2": 376.5071731455582,
+     "voicing_mm2": 116.62951013532003
+    },
+    {
+     "lean_deg": 20.0,
+     "past_bed_contact": false,
+     "height_mm": 131.27176789176573,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 356.6339008651804,
+       "level_mm2": 106.63292625208877,
+       "reach_mm": null,
+       "under_it_cm3": 2.979355668121678
+      },
+      "outside: foot": {
+       "hanging_mm2": 566.3373920145092,
+       "level_mm2": 141.5387085854246,
+       "reach_mm": null,
+       "under_it_cm3": 1.1621044651246424
+      },
+      "outside: body": {
+       "hanging_mm2": 12.660167885099346,
+       "level_mm2": 0.0,
+       "reach_mm": null,
+       "under_it_cm3": 0.050374296057935336
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 16.660487349167887,
+       "level_mm2": 1.493031222921564,
+       "reach_mm": 2.582601547241211
+      },
+      "thumb pockets": {
+       "hanging_mm2": 103.11167694571111,
+       "level_mm2": 17.07991881201233,
+       "reach_mm": 3.0822224617004395
+      },
+      "under the labium": {
+       "hanging_mm2": 0.2005491949996289,
+       "level_mm2": 0.0,
+       "reach_mm": 0.6581767797470093
+      },
+      "chamber shell": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "bores": {
+       "hanging_mm2": 133.49195162388128,
+       "level_mm2": 50.794286958051394,
+       "reach_mm": 2.9868223667144775
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608808788854,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 9.575236441831745,
+       "level_mm2": 1.1543496270780012,
+       "reach_mm": 2.1880545616149902
+      }
+     },
+     "inside_mm2": 367.9259896434802,
+     "voicing_mm2": 114.66187372471991
+    },
+    {
+     "lean_deg": 30.0,
+     "past_bed_contact": true,
+     "height_mm": 128.6948012076749,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 620.3350823802775,
+       "level_mm2": 98.83909033911416,
+       "reach_mm": null,
+       "under_it_cm3": 4.897218989603471
+      },
+      "outside: foot": {
+       "hanging_mm2": 84.3537160055528,
+       "level_mm2": 2.85651207673763,
+       "reach_mm": null,
+       "under_it_cm3": 0.1784344591910418
+      },
+      "outside: body": {
+       "hanging_mm2": 230.85200177350106,
+       "level_mm2": 32.414233722378896,
+       "reach_mm": null,
+       "under_it_cm3": 1.6461398382862682
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 24.362849580146193,
+       "level_mm2": 1.3632066113608827,
+       "reach_mm": 2.702045202255249
+      },
+      "thumb pockets": {
+       "hanging_mm2": 109.91687565928046,
+       "level_mm2": 25.354533737703616,
+       "reach_mm": 3.8805336952209473
+      },
+      "under the labium": {
+       "hanging_mm2": 0.054328938129571,
+       "level_mm2": 0.0,
+       "reach_mm": 0.33759015798568726
+      },
+      "chamber shell": {
+       "hanging_mm2": 10.112933617898447,
+       "level_mm2": 0.0,
+       "reach_mm": 0.7086085081100464
+      },
+      "bores": {
+       "hanging_mm2": 132.9440971035592,
+       "level_mm2": 43.379500468432504,
+       "reach_mm": 3.0079712867736816
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 104.88608808788854,
+       "level_mm2": 0.0,
+       "reach_mm": 1.2013726234436035
+      },
+      "window and ramp": {
+       "hanging_mm2": 8.152313318328273,
+       "level_mm2": 1.1737579599739698,
+       "reach_mm": 2.3721656799316406
+      }
+     },
+     "inside_mm2": 390.4294863052306,
+     "voicing_mm2": 113.09273034434638
+    },
+    {
+     "lean_deg": 40.0,
+     "past_bed_contact": true,
+     "height_mm": 126.37710860442593,
+     "features": {
+      "outside: neck": {
+       "hanging_mm2": 720.9973294633974,
+       "level_mm2": 126.81389949931967,
+       "reach_mm": null,
+       "under_it_cm3": 9.97830015011035
+      },
+      "outside: foot": {
+       "hanging_mm2": 59.03380534761379,
+       "level_mm2": 4.777796100726325,
+       "reach_mm": null,
+       "under_it_cm3": 0.10946718749028571
+      },
+      "outside: body": {
+       "hanging_mm2": 151.96974163280728,
+       "level_mm2": 0.17386390827759632,
+       "reach_mm": null,
+       "under_it_cm3": 2.235570589731835
+      },
+      "added walls or sheet": {
+       "hanging_mm2": 68.58406578832094,
+       "level_mm2": 2.9125699481677594,
+       "reach_mm": 3.005345106124878
+      },
+      "thumb pockets": {
+       "hanging_mm2": 119.47099309089194,
+       "level_mm2": 28.97463888816308,
+       "reach_mm": 3.140307903289795
+      },
+      "under the labium": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "chamber shell": {
+       "hanging_mm2": 340.2129409098002,
+       "level_mm2": 0.0,
+       "reach_mm": 4.017681121826172
+      },
+      "bores": {
+       "hanging_mm2": 131.63245717890558,
+       "level_mm2": 38.18990266420444,
+       "reach_mm": 2.543611526489258
+      },
+      "windway roof": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway floor": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "windway sides": {
+       "hanging_mm2": 0.0,
+       "level_mm2": 0.0,
+       "reach_mm": null
+      },
+      "window and ramp": {
+       "hanging_mm2": 2.7019925788503,
+       "level_mm2": 1.7872870244184917,
+       "reach_mm": 2.677711248397827
+      }
+     },
+     "inside_mm2": 662.6024495467689,
+     "voicing_mm2": 2.7019925788503
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,370 @@
+{
+ "synthetic": true,
+ "written": "2026-12-08",
+ "targets": {
+  "plan_mm2": 4150.0,
+  "depth_at_floor_mm": 19.5
+ },
+ "trial": "oot-floor-thin-v638",
+ "bodies": {
+  "oot-floor-thin-v638": {
+   "built": true,
+   "voicing_hash": "5d6c7fc27fa2",
+   "air_capped_cm3": 63.80018852243198,
+   "height_factor": 0.65,
+   "loft": {
+    "scale": 1.4222429990768433,
+    "length_mm": 142.22429990768433,
+    "plan_mm2": 4520.691369553977,
+    "depth_max_mm": 22.01402929992587,
+    "volume_cm3": 63.34455866022205
+   },
+   "air": {
+    "plan_mm2": 4500.4800000000005,
+    "length_mm": 141.6,
+    "depth_at_floor_max_mm": 29.2,
+    "depth_at_floor_middle_mm": 24.799999999999997,
+    "floor_x_mm": [
+     -28.427130645003828,
+     45.952861562172984
+    ],
+    "floor_plan_mm2": 2612.25,
+    "floor_plan_share": 0.6146109052408681,
+    "floor_finger_side_share": 0.4300000000011461
+   },
+   "checks": {
+    "unexpected": [
+     "voicing_keepouts"
+    ],
+    "expected": [],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_finger_pitch",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "voicing_keepouts": "inside: 0 of 3000 sample points within 10 mm of the labium are plastic; free depth below the window 10.3 mm; no tube inside the keep-out; outside: 4432 points of the surface inside the 45\u00b0 flare from the window rim (the plastic above the outer face stands at most 90\u00b0 steep seen from the rim, 4.2 mm high; allowed up to 45\u00b0)",
+     "shell_hole_walls": "edited shell: wall at the holes from 2.00 mm (R_thumb) to 2.92 mm (R_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: sub1 2.90 mm, sub2 2.88 mm, R_pinky 2.88 mm, R_ring 2.88 mm, R_middle 2.89 mm, R_index 2.92 mm, L_ring 2.89 mm, L_middle 2.89 mm, L_index 2.89 mm, L_thumb 2.00 mm, R_thumb 2.00 mm, L_pinky 2.89 mm",
+     "inward_tubes": "sub2: length 1.000 mm (kernel 1.0), wall 1.198 mm, 19.1 mm to the opposite wall, 39.9 mm to the labium",
+     "ergo_finger_pitch": "finger pitch out of range: L_pinky to L_ring 15.9 mm, L_ring to L_middle 16.4 mm, L_middle to L_index 16.0 mm, R_pinky to R_ring 15.9 mm. Measured: left 15.9 / 16.4 / 16.0 mm, right 15.9 / 16.6 / 17.1 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 16.2 / 16.8 / 16.8, right 15.9 / 16.8 / 17.8 mm",
+     "ergo_hand_span": "hand span out of range: left hand 47.0 mm, right hand 48.1 mm. Measured: left 47.0 mm, right 48.1 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 48.3, right 48.7 mm",
+     "ergo_subholes": "sub2 is 6.0 mm from R_middle. Measured: sub1 from L_ring: 8.0 mm, +0\u00b0 off the normal of the left-hand line (+7.9 mm forward, +0.0 mm toward the index); at the outer skin 8.6 mm; sub2 from R_middle: 6.0 mm, +0\u00b0 off the normal of the right-hand line (+6.0 mm forward, +0.0 mm toward the index); at the outer skin 6.6 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -10.8 mm from R middle; L thumb +0.5 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -10.8 mm from R middle (ok -8 to +3), L thumb +0.5 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "holes": {
+    "sub1": {
+     "d_print_mm": 2.575778069633666,
+     "d_nominal_mm": 2.7481400890701275
+    },
+    "sub2": {
+     "d_print_mm": 2.1008099820457256,
+     "d_nominal_mm": 2.195554663301321
+    },
+    "R_pinky": {
+     "d_print_mm": 3.205778226485114,
+     "d_nominal_mm": 3.4583744745848155
+    },
+    "R_ring": {
+     "d_print_mm": 3.7354981652879515,
+     "d_nominal_mm": 4.061357450299405
+    },
+    "R_middle": {
+     "d_print_mm": 2.6607413543476506,
+     "d_nominal_mm": 2.8429934355111866
+    },
+    "R_index": {
+     "d_print_mm": 4.746082709255167,
+     "d_nominal_mm": 5.2227483607598675
+    },
+    "L_ring": {
+     "d_print_mm": 5.566206548162552,
+     "d_nominal_mm": 6.180729655450075
+    },
+    "L_middle": {
+     "d_print_mm": 6.566306955167268,
+     "d_nominal_mm": 7.355711563185205
+    },
+    "L_index": {
+     "d_print_mm": 4.52092427521822,
+     "d_nominal_mm": 4.9592142107804955
+    },
+    "L_thumb": {
+     "d_print_mm": 7.871579815578471,
+     "d_nominal_mm": 9.079569210082646
+    },
+    "R_thumb": {
+     "d_print_mm": 9.468116897824181,
+     "d_nominal_mm": 11.003848828624845
+    },
+    "L_pinky": {
+     "d_print_mm": 6.776048298144238,
+     "d_nominal_mm": 7.581157717517934
+    }
+   }
+  },
+  "oot-floor-v638": {
+   "built": true,
+   "voicing_hash": "5d6c7fc27fa2",
+   "air_capped_cm3": 63.80199738262178,
+   "height_factor": 1.0,
+   "loft": {
+    "scale": 1.228036880493164,
+    "length_mm": 122.8036880493164,
+    "plan_mm2": 3370.389310493899,
+    "depth_max_mm": 29.243125537633674,
+    "volume_cm3": 62.7348369138098
+   },
+   "air": {
+    "plan_mm2": 3363.0400000000004,
+    "length_mm": 122.4,
+    "depth_at_floor_max_mm": 34.400000000000006,
+    "depth_at_floor_middle_mm": 32.00000000000001,
+    "floor_x_mm": [
+     -28.427969101481292,
+     45.952023105695524
+    ],
+    "floor_plan_mm2": 2038.5,
+    "floor_plan_share": 0.6256906077348067,
+    "floor_finger_side_share": 0.4300000000005298
+   },
+   "checks": {
+    "unexpected": [],
+    "expected": [],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_finger_pitch",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.10 mm (R_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: sub1 2.96 mm, sub2 2.94 mm, R_pinky 2.94 mm, R_ring 2.94 mm, R_middle 2.95 mm, L_ring 2.95 mm, L_middle 2.95 mm, L_thumb 1.99 mm, R_thumb 1.99 mm, L_pinky 2.95 mm",
+     "inward_tubes": "sub2: length 0.500 mm (kernel 0.5), wall 1.198 mm, 29.3 mm to the opposite wall, 42.9 mm to the labium",
+     "ergo_finger_pitch": "finger pitch out of range: L_pinky to L_ring 15.9 mm, L_ring to L_middle 16.4 mm, L_middle to L_index 16.0 mm, R_pinky to R_ring 15.9 mm. Measured: left 15.9 / 16.4 / 16.0 mm, right 15.9 / 16.6 / 16.8 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 16.7 / 17.0 / 17.5, right 16.1 / 16.8 / 17.9 mm",
+     "ergo_hand_span": "hand span out of range: left hand 46.7 mm, right hand 47.4 mm. Measured: left 46.7 mm, right 47.4 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 49.0, right 48.5 mm",
+     "ergo_subholes": "sub2 is 6.0 mm from R_middle. Measured: sub1 from L_ring: 8.0 mm, +0\u00b0 off the normal of the left-hand line (+7.9 mm forward, +0.0 mm toward the index); at the outer skin 9.2 mm; sub2 from R_middle: 6.0 mm, -0\u00b0 off the normal of the right-hand line (+6.0 mm forward, -0.0 mm toward the index); at the outer skin 7.1 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -10.6 mm from R middle; L thumb -0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -10.6 mm from R middle (ok -8 to +3), L thumb -0.1 mm from L pinky (ok +4 to +10)"
+    }
+   },
+   "holes": {
+    "sub1": {
+     "d_print_mm": 2.5951511368438114,
+     "d_nominal_mm": 2.7671353027955865
+    },
+    "sub2": {
+     "d_print_mm": 2.0004345538089194,
+     "d_nominal_mm": 2.096196528579877
+    },
+    "R_pinky": {
+     "d_print_mm": 3.231173364127338,
+     "d_nominal_mm": 3.483093187131043
+    },
+    "R_ring": {
+     "d_print_mm": 3.762154949547096,
+     "d_nominal_mm": 4.087120518031643
+    },
+    "R_middle": {
+     "d_print_mm": 2.681581044032329,
+     "d_nominal_mm": 2.863379522651641
+    },
+    "R_index": {
+     "d_print_mm": 4.832667289499035,
+     "d_nominal_mm": 5.305319625206805
+    },
+    "L_ring": {
+     "d_print_mm": 5.594288907120852,
+     "d_nominal_mm": 6.207009834535195
+    },
+    "L_middle": {
+     "d_print_mm": 6.598847465480657,
+     "d_nominal_mm": 7.3855759202885505
+    },
+    "L_index": {
+     "d_print_mm": 4.607721395878896,
+     "d_nominal_mm": 5.041584975445483
+    },
+    "L_thumb": {
+     "d_print_mm": 7.866634453023979,
+     "d_nominal_mm": 9.074392183375055
+    },
+    "R_thumb": {
+     "d_print_mm": 9.463107554266589,
+     "d_nominal_mm": 10.99854488186461
+    },
+    "L_pinky": {
+     "d_print_mm": 6.807808914660396,
+     "d_nominal_mm": 7.60939888131427
+    }
+   }
+  },
+  "pockets-v638": {
+   "checks": {
+    "unexpected": [
+     "topology"
+    ],
+    "expected": [],
+    "warn": [
+     "shell_hole_walls",
+     "ergo_finger_pitch",
+     "ergo_hand_span",
+     "ergo_subholes",
+     "ergo_thumbs"
+    ],
+    "messages": {
+     "topology": "manifold True, shells 1, boundary edges 0, non-manifold edges 0, zero-length edges 0, degenerate triangles 0, self-intersections 2, genus 13 (expected 13: 12 holes, the window and the windway)",
+     "shell_hole_walls": "edited shell: wall at the holes from 1.99 mm (L_thumb) to 3.41 mm (L_index); the rule's wall is 4 mm. Each hole is sized for its own wall; more than 1 mm from the rule's wall, which no test print has measured: L_thumb 1.99 mm, R_thumb 1.99 mm",
+     "inward_tubes": "sub2: length 0.500 mm (kernel 0.5), wall 1.198 mm, 29.0 mm to the opposite wall, 42.7 mm to the labium",
+     "ergo_finger_pitch": "finger pitch out of range: L_pinky to L_ring 15.9 mm, L_ring to L_middle 16.4 mm, L_middle to L_index 16.1 mm, R_pinky to R_ring 15.9 mm. Measured: left 15.9 / 16.4 / 16.1 mm, right 15.9 / 16.6 / 16.8 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 16.7 / 17.0 / 17.5, right 16.1 / 16.8 / 17.9 mm",
+     "ergo_hand_span": "hand span out of range: left hand 46.7 mm, right hand 47.4 mm. Measured: left 46.7 mm, right 47.4 mm (pinky to index, plan view); ok 50 to 60 mm; at the outer skin: left 49.0, right 48.5 mm",
+     "ergo_subholes": "sub2 is 6.0 mm from R_middle. Measured: sub1 from L_ring: 8.0 mm, +0\u00b0 off the normal of the left-hand line (+7.9 mm forward, +0.0 mm toward the index); at the outer skin 9.2 mm; sub2 from R_middle: 6.0 mm, +0\u00b0 off the normal of the right-hand line (+6.0 mm forward, +0.0 mm toward the index); at the outer skin 7.1 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+     "ergo_thumbs": "R thumb -10.6 mm from R middle; L thumb -0.1 mm from L pinky. Measured: along the hand axis, + toward the tail: R thumb -10.6 mm from R middle (ok -8 to +3), L thumb -0.1 mm from L pinky (ok +4 to +10)"
+    }
+   }
+  }
+ },
+ "floor_equal": {
+  "file": "addon_out/night-2026-12-08/floor-equal-thin.json",
+  "k_hole": 0.938,
+  "per_note": [
+   {
+    "note": "A4",
+    "oot_hole": "(none)",
+    "ours_hole": "(none)",
+    "oot_cents": -50.421982772643624,
+    "oot-floor-thin-v638 cell 3": -35.027409563847094,
+    "oot-floor-thin-v638 cell 2": -33.019379689042324,
+    "oot-floor-v638 cell 3": -16.513836612941017,
+    "oot-floor-v638 cell 2": -15.667015900923618
+   },
+   {
+    "note": "B4",
+    "oot_hole": "sub_L",
+    "ours_hole": "sub1",
+    "oot_cents": -28.901881286030765,
+    "oot-floor-thin-v638 cell 3": -2.3064714046273127,
+    "oot-floor-thin-v638 cell 2": -0.7142110564402175,
+    "oot-floor-v638 cell 3": 5.131427373159742,
+    "oot-floor-v638 cell 2": 6.067637325298714
+   },
+   {
+    "note": "C5",
+    "oot_hole": "sub_R",
+    "ours_hole": "sub2",
+    "oot_cents": -16.60165041215812,
+    "oot-floor-thin-v638 cell 3": 2.7801105937411443,
+    "oot-floor-thin-v638 cell 2": 4.147930489114118,
+    "oot-floor-v638 cell 3": 8.513765751643746,
+    "oot-floor-v638 cell 2": 9.431780737375107
+   },
+   {
+    "note": "D5",
+    "oot_hole": "R_pinky",
+    "ours_hole": "R_pinky",
+    "oot_cents": 5.247923943029661,
+    "oot-floor-thin-v638 cell 3": 8.63674761308808,
+    "oot-floor-thin-v638 cell 2": 9.746743224313333,
+    "oot-floor-v638 cell 3": 11.817558168612392,
+    "oot-floor-v638 cell 2": 12.557162506435155
+   },
+   {
+    "note": "E5",
+    "oot_hole": "R_ring",
+    "ours_hole": "R_ring",
+    "oot_cents": 12.152766127013397,
+    "oot-floor-thin-v638 cell 3": 12.470346764460507,
+    "oot-floor-thin-v638 cell 2": 13.351984679193876,
+    "oot-floor-v638 cell 3": 13.91212197377039,
+    "oot-floor-v638 cell 2": 14.503900066680613
+   },
+   {
+    "note": "F5",
+    "oot_hole": "R_middle",
+    "ours_hole": "R_middle",
+    "oot_cents": 10.762084773591091,
+    "oot-floor-thin-v638 cell 3": 13.737886216510145,
+    "oot-floor-thin-v638 cell 2": 14.441751550659337,
+    "oot-floor-v638 cell 3": 14.6397876615696,
+    "oot-floor-v638 cell 2": 14.97578266687668
+   },
+   {
+    "note": "G5",
+    "oot_hole": "R_index",
+    "ours_hole": "R_index",
+    "oot_cents": 0.39872225224033964,
+    "oot-floor-thin-v638 cell 3": 10.86749716403303,
+    "oot-floor-thin-v638 cell 2": 10.815066264433488,
+    "oot-floor-v638 cell 3": 10.606807002764398,
+    "oot-floor-v638 cell 2": 10.361420957223647
+   },
+   {
+    "note": "A5",
+    "oot_hole": "L_pinky",
+    "ours_hole": "L_ring",
+    "oot_cents": 10.017502918267535,
+    "oot-floor-thin-v638 cell 3": 10.852045063146102,
+    "oot-floor-thin-v638 cell 2": 11.472822654198385,
+    "oot-floor-v638 cell 3": 10.191446190832158,
+    "oot-floor-v638 cell 2": 9.872852252744217
+   },
+   {
+    "note": "B5",
+    "oot_hole": "L_ring",
+    "ours_hole": "L_middle",
+    "oot_cents": 3.001142502185192,
+    "oot-floor-thin-v638 cell 3": -6.61390680101122,
+    "oot-floor-thin-v638 cell 2": -4.03486584327345,
+    "oot-floor-v638 cell 3": -2.1457023823638703,
+    "oot-floor-v638 cell 2": -2.107538162368326
+   },
+   {
+    "note": "C6",
+    "oot_hole": "L_middle",
+    "ours_hole": "L_index",
+    "oot_cents": -9.914407635281178,
+    "oot-floor-thin-v638 cell 3": -11.902134621326883,
+    "oot-floor-thin-v638 cell 2": -7.71852503501191,
+    "oot-floor-v638 cell 3": -6.021045903280827,
+    "oot-floor-v638 cell 2": -6.047143576981265
+   },
+   {
+    "note": "D6",
+    "oot_hole": "L_index",
+    "ours_hole": "L_thumb",
+    "oot_cents": -28.61119861245767,
+    "oot-floor-thin-v638 cell 3": -5.24868021509449,
+    "oot-floor-thin-v638 cell 2": -2.6444794877479363,
+    "oot-floor-v638 cell 3": 0.4533154308489877,
+    "oot-floor-v638 cell 2": 0.582137848340657
+   },
+   {
+    "note": "E6",
+    "oot_hole": "L_thumb",
+    "ours_hole": "R_thumb",
+    "oot_cents": 0.6576146483363906,
+    "oot-floor-thin-v638 cell 3": 17.677370249049865,
+    "oot-floor-thin-v638 cell 2": 18.16568119959374,
+    "oot-floor-v638 cell 3": 17.691714315195863,
+    "oot-floor-v638 cell 2": 17.8821116342025
+   },
+   {
+    "note": "F6",
+    "oot_hole": "R_thumb",
+    "ours_hole": "L_pinky",
+    "oot_cents": -71.00351334288047,
+    "oot-floor-thin-v638 cell 3": 17.390553981361453,
+    "oot-floor-thin-v638 cell 2": 18.060812410291675,
+    "oot-floor-v638 cell 3": 18.006504784971174,
+    "oot-floor-v638 cell 2": 17.73389520799655
+   }
+  ],
+  "next_resonance_hz": {
+   "ecan-oot": 1487.069362689687,
+   "oot-floor-thin-v638": 1813.2952416643843,
+   "oot-floor-v638": 2087.0758784923955
+  },
+  "f6_hz": 1396.9129257320155
+ }
+}

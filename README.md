@@ -4,7 +4,7 @@ A 3D-printed, parametrically tuned 12-hole alto C ocarina (A4..F6). It is built 
 
 ## Start here
 
-1. [prompts/addon-v1-notes.md](prompts/addon-v1-notes.md): the hand-over between sessions. Status, next step, the kernel and add-on APIs, and the single list of pending owner decisions.
+1. [prompts/handover.md](prompts/handover.md): the hand-over between sessions. The current state, the next steps in the program and in the print testing phase, and the single list of open owner decisions. The conventions and the project structure are in [CLAUDE.md](CLAUDE.md) (the same text is in [AGENTS.md](AGENTS.md) for other tools). The history up to 2026-11-26 (checkpoints C0 to C6, the kernel and add-on APIs) is in [prompts/addon-v1-notes.md](prompts/addon-v1-notes.md).
 2. [docs/02-unified-plan.md](docs/02-unified-plan.md): scope, architecture, phases and gates.
 3. [docs/03-parametric-findings.md](docs/03-parametric-findings.md): equations, derived identities, the computed baseline design, and design rules R1–R14.
 4. [docs/04-testing-phase.md](docs/04-testing-phase.md): the test plan (volume ladder 65 / 80 / 95 cm³, shape test, voicing stubs) with the filament budget.
@@ -32,13 +32,13 @@ python kernel/sizing.py --table
 python kernel/alto_c_study.py
 ```
 
-- `kernel/sizing.py` sizes the test bodies (window, windway, every hole, checks); `--holes` prints the full tables, `--wall 3` uses the 3 mm window wall.
+- `kernel/sizing.py` sizes the test bodies (window, windway, every hole, checks); `--holes` prints the full tables.
 - `kernel/fit_measurements.py` fits filled-in measurement files (`measurements/`) and writes the constants file (`calibration/`).
 - `kernel/alto_c_study.py` reproduces every table in doc 03 and writes `docs/generated/study-output.md`.
 
 ## Add-on (Blender 5.1)
 
-The current work plan is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md).
+The design in work since 2026-12-05 is a cone neck with a collar on `P4-bowl-sculpt-grip` at 75 cm³. It is not a preset yet: `tools/prototype_cone_neck.py` builds it (`blender -b --factory-startup --python tools/prototype_cone_neck.py -- --variant lean`) with `ocarina_addon/cone_neck.py`, and the [hand-over](prompts/handover.md) records its state and next steps. The plan before it is [Visual voicing and add-on plan](docs/10-visual-voicing-and-addon-plan.md). The thumb-wall experiment (inside thumb pockets balanced by partition walls, after US 7,799,980 and the Spencer clay halves) is handed over in [Thinner thumb walls](docs/12-thumb-pockets-and-partitions.md). The Phase 2 grip mock-up uses `P4-bowl-sculpt-grip` at 75 cm³. The [station comparison and 70 cm³ verification](docs/12-thumb-pockets-and-partitions.md#phase-2-the-necks-station-and-the-hands-on-it) record the selected layout.
 
 ### Edited specimens and annotated inspection
 
@@ -89,11 +89,7 @@ The P4-bowl edit base still has the prototype's even wall, so finishing that bas
 
 Run each command from the repository root. Each one builds every body of its stage, even when one body fails. The commands are written for the Windows command prompt and for Git Bash; in PowerShell put `& ` before the quoted Blender path.
 
-Stage 1, the six voicing stubs (V-a, V-af, V-b, V-d and the optional V-a0, V-a35; about 3 minutes; the 3 mm wall stub V-a3 was dropped on 2026-11-26). V-af is V-a with the plain build (fan cut, level windway, box stub); the pair measures what the build of the bodies is worth:
-
-```bash
-"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python ocarina_addon/headless.py -- stage1
-```
+> **2026-12-06:** Stage 1 (the voicing stubs and the `stage1` command), the 3 mm wall at the window, the "cone" window cut, the effective-throat option and the rule-version-2 neck style were removed. Doc 04 keeps the record.
 
 Stage 2, the eight round-1 bodies (about 6 minutes):
 
@@ -109,7 +105,6 @@ Stage 3, the round-2 bodies and the P0-88 prediction body from a fitted-constant
 
 | Stage | STL files and blank measurement templates (not in git) | Reports | Pictures |
 | --- | --- | --- | --- |
-| 1 | `addon_out/stage1/<id>/` | `addon_checks/stage1.md`, `addon_checks/<id>.md` | `addon_renders/<id>/` |
 | 2 | `addon_out/stage2/<id>/` | `addon_checks/stage2.md`, `addon_checks/<id>.md` | `addon_renders/<id>/` |
 | 3 | `addon_out/stage3-<calibration file name>/<id>/` | `addon_checks/stage3-<calibration file name>.md`; per-body reports beside the STL | off (add `--renders`) |
 
@@ -121,7 +116,7 @@ Per body a stage writes `<id>.stl` (print this), `<id>_air_capped.stl` and `<id>
 - *Expected failures.* The pad-limit checks, which the plan expects (some holes are larger than a finger pad on purpose).
 - *Warnings.* The soft hand-layout checks (`ergo_*`). They are measurements to judge and never failures. The P0 bodies warn on all of them: they are taped test bodies, not hand layouts.
 
-After printing: fill the measurement files, then fit the bodies with `python kernel/fit_measurements.py <files> --write-constants <file>` and the stubs with `python tools/stub_eta_w.py <files>`.
+After printing: fill the measurement files, then fit the bodies with `python kernel/fit_measurements.py <files> --write-constants <file>` and a printed voicing stub, if there is one, with `python tools/stub_eta_w.py <files>`.
 
 ### One body, or a variant
 
@@ -131,7 +126,7 @@ After printing: fill the measurement files, then fit the bodies with `python ker
 
 `tools/geometry_check_variant.py -- P3 80 ov6 hand_overlap_mm=6` builds a body with preset values overridden, under its own name. The presets are in `ocarina_addon/presets/cavity_presets.toml`; the limits of the hand-layout checks are in the `[ergonomics]` table of `params/alto_c_12hole.toml`.
 
-### The shell-edit build (prototype, branch `shell-edit-prototype`)
+### The shell-edit build (prototype)
 
 The add-on makes the solid outer shell and the solid neck, you edit them, and the add-on cuts the instrument out of them. In Blender, with the extension installed:
 
@@ -157,7 +152,9 @@ The variant `P4-bowl` (`ocarina_addon/presets/variants.toml`) is the body the ow
 "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python tools/geometry_check_variant.py -- P4-bowl 80 zb4 --renders
 ```
 
-Add `thumb_offsets_mm='{}'` to build it with the left thumb hole where the template has it (`s3-yH7`, the record `P4-bowl-80-yh7`), or `window_throat_mm=2.403` to size the window with the kernel's effective throat of the rounded walls instead of the 4 mm wall (the records `-teff4`, `-teffrim`). The reports of these builds are `addon_checks/P4-bowl-80-*.md`.
+Add `thumb_offsets_mm='{}'` to build it with the left thumb hole where the template has it (`s3-yH7`, the record `P4-bowl-80-yh7`). The reports of these builds are `addon_checks/P4-bowl-80-*.md`.
+
+*2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the ellipse cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: P4-bowl at 80 cm³ reads `05e260a6c884`, not the `bcdd90905c01` quoted below and in docs 04, 10 and 11.*
 
 Decided by the owner on 2026-11-26: the left thumb hole moves 4 mm toward the bulb with the bowl unchanged ("s3-zB4"), the window keeps the 4 mm wall as its throat at V0 80 cm³ ("Keep 4.0 mm wall"), and the bowl stays this variant rather than a rule ("Keep as option"). What is left is a print and its η_w: the build has a voicing hash of its own (`bcdd90905c01` at 80 cm³) that no stub carries, so its η_w is unknown until a stub of the same build is measured (doc 04). Nothing was printed, and no print is proposed here. Under the windway's exit corners this variant leaves a plate of 0.18 to 0.42 mm between the windway's floor and the voicing pocket (decision 18 of the build notes; measured, not changed). How it was ported and tested: [build notes](prompts/addon-v1-notes.md#low-voicing-with-the-round-bowl-into-the-add-on-2026-11-26-branch-clauderound-bowl-addon).
 
@@ -172,12 +169,12 @@ python tools/pack_extension.py --validate
 This writes `dist/parametric_ocarina-<version>.zip` with the add-on, the kernel and the parameter file inside. In Blender: Edit > Preferences > Get Extensions > the arrow at the top right > Install from Disk, and choose the zip. Or from a command line:
 
 ```bash
-"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --command extension install-file -r user_default --enable dist/parametric_ocarina-0.1.0.zip
+"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --command extension install-file -r user_default --enable dist/parametric_ocarina-0.2.0.zip
 ```
 
 ### Tests
 
-All four suites with one command (about 12 minutes on the branch `shell-edit-prototype`, where the Blender suite also covers the shell-edit build; about 5 minutes without it):
+All four suites with one command (about 12 minutes, of which the shell-edit part of the Blender suite is about 7):
 
 ```bash
 python tools/run_tests.py
@@ -194,7 +191,7 @@ python -m unittest discover -s tests
 ```
 
 ```bash
-"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python tests/run_blender_tests.py
+"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" -b --factory-startup --python-exit-code 1 --python tests/run_blender_tests.py
 ```
 
 ```bash
@@ -225,16 +222,20 @@ The installed copy in the test profile does not see the repository's `.venv`, so
 | --- | --- | --- |
 | `kernel/` | The acoustic kernel, the fitter, the measurement files | Python 3.11+ |
 | `tests/` | The add-on's modules that need no Blender: cavity maths, hole layout, presets, kernel bridge, ergonomics (it reproduces the reference rows of `measure_cad_output.md`), the cavity-mode solver, the committed stage reports against doc 04; the round bowl's maths, the thumb offset and the variant (`test_round_bowl.py`); the measure of the plastic at the windway's exit corners, `tools/exit_corner_plastic.py` (`test_exit_corner_plastic.py`) | Python with numpy and scipy (tests that need a missing package are skipped) |
-| `tests/blender/` | The geometry check as tests: the 25 cavities, P1-80 and P0-65 as bodies, a stub, the stage runner with a forced failure, one Stage 3 body; the shell-edit build (`test_shell_edit.py`); the round-bowl variant and P4-80 with every new option off (`test_round_bowl.py`) | Blender 5.1 |
+| `tests/blender/` | The geometry check as tests: the 25 cavities, P1-80 and P0-65 as bodies, the stage runner with a forced failure, one Stage 3 body; the shell-edit build (`test_shell_edit.py`); the round-bowl variant and P4-80 with every new option off (`test_round_bowl.py`) | Blender 5.1 |
 | `tests/extension/` | Packs the zip, installs it in a temporary Blender profile (`BLENDER_USER_RESOURCES`), builds a body with the installed copy, and checks that your own Blender profile did not change | Blender 5.1 |
 
-## Status (2026-11-18)
+## Status (2026-12-06)
+
+Nothing has been printed or measured. The work is on the cone neck with a collar (see "Add-on" above); Stage 1 is retired, and the stages left are 2 and 3. The next steps, for the program and for the print tests, and the open decisions are in the [hand-over](prompts/handover.md); the evidence is in the [project review](docs/generated/project-review-2026-12-06.md). The paragraphs below are the earlier status and are kept as history: where they speak of Stage 1, the stubs, the 3 mm wall or the standing neck, those are gone.
+
+### Earlier status (2026-11-18)
 
 The kernel, the measurement fitter and the add-on that generates the test bodies are in place (checkpoints C0 to C6 of the [build notes](prompts/addon-v1-notes.md)). **Nothing has been printed or measured.** Every absolute number is pre-calibration (window efficiency η_w = 0.9 assumed, k_hole 0.8 for the first prints). The next step is the test campaign of doc 04: print Stage 1 (V-a and V-af first), then Stage 2, measure, fit, and generate Stage 3 from the fitted constants. Before Stage 1 is printed the owner confirms the angle of the pipe inside the neck (it is hashed). Before Stage 2 is printed the owner reads the warnings of `addon_checks/stage2.md` and freezes the hole layout.
 
 **Rules since 2026-11-17 (merged from `main`):** volume ladder 65 / 80 / 95 cm³ with an 88 cm³ prediction body (110 and 125 cm³ are no longer printed); labium offset −0.2 mm by default, with the coupons 0 and −0.35 mm; a 3 mm window wall as an option; η_w expected in 0.85–0.95; break pressure recorded per note and per stub. The stages were regenerated at these rules on 2026-11-17: Stage 1 has five of six stubs clean (the optional 3 mm wall stub V-a3 fails its outside keep-out, because the add-on does not yet build the 3 mm wall), Stage 2 has no unexpected failure on its eight bodies, and Stage 3 from the synthetic constants keeps its one known conflict (the edge gap of the left subhole on P1, P2 and P4). See "Merge with main and C5 rerun" in the build notes.
 
-**Rules since 2026-11-18 (owner decisions of that day; `[voicing_rules]` version 2):** the holes open in the Asian fingering order; the left subhole slides 10 mm from L ring; the windway is 3.0 mm high at the mouth end and 1.20 mm at the exit; and the **build** of the voicing is part of the rule and of the voicing hash: the ellipse window cut (3 mm per side, shelf 40°), a neck that stands 15° off the body with the pipe 10° lower inside it (+5° against the body), and a blended pocket behind the labium. The window, the lip, the ramp and the windway exit did not change. The outside keep-out is still the 45° flare from the window rim; the check now measures the flare itself, and the neck stands 41.5° steep seen from the rim. The stages were regenerated: Stage 1 has six of seven stubs clean (the optional 3 mm wall stub V-a3 fails its outside keep-out by 2°), Stage 2 has no unexpected failure on its eight bodies, and Stage 3 from the synthetic constants has none on its seven, for the first time: the 10 mm slide keeps the edge gap with the round-2 diameters. See "Owner decisions applied" in the build notes.
+**Rules since 2026-11-18 (owner decisions of that day; `[voicing_rules]` version 2):** the holes open in the Asian fingering order; the left subhole slides 10 mm from L middle (the hole was named L ring until 2026-12-09, when the four left-hand names were put right: index at the bulb end, pinky at the centre, as on the Taiwanese fingering charts; [handover 2 F](prompts/handover.md)); the windway is 3.0 mm high at the mouth end and 1.20 mm at the exit; and the **build** of the voicing is part of the rule and of the voicing hash: the ellipse window cut (3 mm per side, shelf 40°), a neck that stands 15° off the body with the pipe 10° lower inside it (+5° against the body), and a blended pocket behind the labium. The window, the lip, the ramp and the windway exit did not change. The outside keep-out is still the 45° flare from the window rim; the check now measures the flare itself, and the neck stands 41.5° steep seen from the rim. The stages were regenerated: Stage 1 has six of seven stubs clean (the optional 3 mm wall stub V-a3 fails its outside keep-out by 2°), Stage 2 has no unexpected failure on its eight bodies, and Stage 3 from the synthetic constants has none on its seven, for the first time: the 10 mm slide keeps the edge gap with the round-2 diameters. *2026-12-09 (decision 29 a): the slide is 11 mm on the P presets, because the B5 hole beside the subhole is larger than the A5 hole that sat there before the rename; the taped P0 body keeps its places of 2026-11-18.* See "Owner decisions applied" in the build notes.
 
 **Rules since 2026-11-19 (the owner's choice of trial `tb-d1`; `[voicing_rules]` version 3):** the roof over the windway exit is cut square (the 40° shelf is gone; the ellipse cut, 3 mm per side, stays); the pipe climbs 8° against the body; the neck is a cone with a thin roof over the pipe (2.2 mm at the mouth end, 1.7 mm at the exit) and a straight, fuller side toward the finger deck; and the voicing sits 30° around the body from the bottom on presets P0 to P4 (it was 45°), so that the mouthpiece points more level at the player. The window, the lip, the ramp and the windway exit did not change; every voicing hash did (80 cm³: `312011ec9f0e`). This replaces the shelf, the +5° and the standing 15° neck of 2026-11-18. The pipe at +8° and the 30° on P0, P2 and P3 came with the picture the owner chose and were not confirmed one by one. The stages were regenerated: Stage 1 has six of seven stubs clean (the optional 3 mm wall stub V-a3 fails its outside keep-out), Stage 2 has no unexpected failure on its eight bodies, Stage 3 none on its seven. The check `hole_to_voicing` now measures the plastic of the neck beside each hole's rim on the built body; it used a box around the mouthpiece, which reported a touch that was not there. See "Rule version 3 applied" in the build notes.
 

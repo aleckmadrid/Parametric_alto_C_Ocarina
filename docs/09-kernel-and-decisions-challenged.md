@@ -1,5 +1,7 @@
 # 09 — The kernel, the suite and the decisions of 15–17 November, challenged
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-18, after the two lines of work were joined on `main`. The owner asked for a full re-analysis that takes his four voicing decisions as given (a lowered windway, a neck, the ellipse cut, a smooth cavity inside), reviews the work of 16 November and the research of 17 November, and challenges the kernel and the test suite with three bases: the Heuer tutorial series, the reference library, and the two professional instruments (Spencer, Songbird).
 
 **Nothing in the kernel, the add-on, the presets or the tests was changed.** One analysis script and its output were added: [kernel_vs_references.py](../Analizes_ocarinas/Kernel_challenge/kernel_vs_references.py), [kernel_vs_references.md](../Analizes_ocarinas/Kernel_challenge/kernel_vs_references.md). Every number below that is not quoted from another document comes from that output. Nothing was printed or played.
@@ -54,7 +56,7 @@ New in this document: the measured holes of the Spencer and the Songbird put thr
 
 Two readings are possible, and only the owner can say which he meant:
 
-- *Lowered against the neck.* Then the add-on should build a neck that stands off the body and a pipe that is lowered inside it, with the jet still entering at something like 10–16°. In the add-on's settings that is a positive `windway_pitch_deg` with a larger `stub_pitch_deg`. The bodies `P4-80-p10` and `P4-80-p10s7` were steps in that direction; they failed only the outside 45° keep-out.
+- *Lowered against the neck.* Then the add-on should build a neck that stands off the body and a pipe that is lowered inside it, with the jet still entering at something like 10–16°. In the add-on's settings that is a positive `windway_pitch_deg` with a larger `stub_pitch_deg`. The bodies `P4-80-p10` and `P4-80-p10s7` (reports removed on 2026-12-06) were steps in that direction; they failed only the outside 45° keep-out.
 - *Lowered against the labium.* Then the present −2.5° is what was asked, and it is an untested geometry with no reference behind it.
 
 **What does hold.**
