@@ -83,7 +83,7 @@ def hand_layout_section(m: dict) -> list:
         if sub in a:
             row(f"{sub}: nearest finger hole, distance, off the normal of that hand line",
                 lambda m_, s=sub: f"{m_[s]['parent']}, {_f(m_[s].get('dist_3d', m_[s]['dist']), 2)} mm, {_f(m_[s]['off_normal_deg'], 0)}°")
-    row("L thumb from L pinky / R thumb from R middle, along the hand axis",
+    row("L thumb from L index / R thumb from R middle, along the hand axis",
         lambda m_: f"{_f(m_['L_thumb']['rel']['L_index'])} / {_f(m_['R_thumb']['rel']['R_middle'])} mm")
     d = a.get("d_mm", {})
     out.append(f"| Body end from the pinky hole centre, bulb / tail (plan view, along the hand axis) | {_f(rest['bulb'])} / {_f(rest['tail'])} mm | – |")
