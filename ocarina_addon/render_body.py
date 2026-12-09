@@ -114,7 +114,7 @@ def render_all(body, out_dir: str | None = None, size_px: int = 760) -> dict:
 
     # sections through the hole rows: a plane fitted through the hole axes of the row
     by = body.layout.by_name()
-    rows = {"row_left": ["L_pinky", "L_ring", "L_middle", "L_index"], "row_right": ["R_index", "R_middle", "R_ring", "R_pinky"],
+    rows = {"row_left": ["L_index", "L_middle", "L_ring", "L_pinky"], "row_right": ["R_index", "R_middle", "R_ring", "R_pinky"],
             "thumbs": ["L_thumb", "R_thumb"]}
     for key, names in rows.items():
         hs = [by[n] for n in names if n in by]

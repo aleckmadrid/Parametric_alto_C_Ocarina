@@ -174,13 +174,13 @@ class TestBodyP1(BodyCase):
 
     def test_subholes_follow_the_owner_decision(self):
         e = self.m["ergonomics"]["inner"]
-        self.assertEqual((e["sub1"]["parent"], e["sub2"]["parent"]), ("L_ring", "R_middle"))
+        self.assertEqual((e["sub1"]["parent"], e["sub2"]["parent"]), ("L_middle", "R_middle"))
         self.assertAlmostEqual(e["sub1"]["dist_3d"], 10.0, delta=0.01)             # 10 mm since 2026-11-18 (owner decision 1)
         self.assertAlmostEqual(e["sub2"]["dist_3d"], 7.5, delta=0.01)
         self.assertLess(abs(e["sub1"]["off_normal_deg"]), 1.0)
         self.assertLess(abs(e["sub2"]["off_normal_deg"]), 1.0)
         by = {r["name"]: r for r in self.m["holes"]}
-        self.assertLess(by["sub1"]["centre"][1], by["L_ring"]["centre"][1])           # toward the player (-Y)
+        self.assertLess(by["sub1"]["centre"][1], by["L_middle"]["centre"][1])         # toward the player (-Y)
         self.assertGreater(by["sub2"]["centre"][1], by["R_middle"]["centre"][1])      # away from the player
         self.assertEqual(self.checks["ergo_subholes"]["status"], "pass")
         self.assertFalse(self.m["ergonomics"]["taped"])

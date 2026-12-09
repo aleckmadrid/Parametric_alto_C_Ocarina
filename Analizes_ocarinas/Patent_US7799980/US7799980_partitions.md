@@ -1,5 +1,7 @@
 # US 7,799,980 B1 "Ocarina": partial partitions inside the chamber
 
+**2026-12-09.** The "one thumb open" case of `partition_check.py` now opens the left thumb, which comes first in the Taiwanese fingering (D6, then the right thumb at E6). Rerun the same day: the left thumb sits near the bulb-end partition and loses more, 92 / 79 / 69 / 51 % of its conductance left for the four partition heights (the right thumb kept 97 / 90 / 85 / 75 %). So at the patent's height a partition weakens the first thumb hole by 20–30 %, not 10–15 % as reading 3 of §4 says; the table in §4 still shows the right thumb. Both-thumbs and closed-chamber figures did not change.
+
 **2026-12-06.** The status below describes the original study. The low Spencer-style walls have since been implemented, and the [chamber experiments](../../docs/14-chamber-experiments.md) cover the taller patent trial on the cone-neck prefab.
 
 **Status in this project: experimental, parked.** The owner pointed to this patent on 2026-11-16 as the better description of the internal walls seen in the Spencer workshop photos, and asked to keep it as an experiment for later, before advanced builds are explored. Nothing in the add-on, the presets or the stages uses it.

@@ -1,5 +1,7 @@
 # ECAN3 analysis: method and validation
 
+**Correction, 2026-12-09.** The left-hand hole names were back to front: bulb end to centre the fingers are index, middle, ring, pinky. `config/models.toml` now names the holes by place and uses the Taiwanese order (subholes, right hand from the pinky, then L_ring A5, L_middle B5, L_index C6, L_thumb D6, R_thumb E6, L_pinky F6); for the 10-hole V0N3 the same order without the subholes is assumed. The "Fingering assumption" in §5 below is the old order and is superseded; the method itself is unchanged.
+
 This page explains how the numbers in [ECAN3_experimental.md](ECAN3_experimental.md) are produced and how far they can be trusted. The tools are separate from the main kernel/add-on on purpose: they are research tooling for testing chamber-shape ideas (open question Q6 in [docs/02](../../docs/02-unified-plan.md)) before anything moves into the parametric design.
 
 ## 1. Toolchain

@@ -1,5 +1,7 @@
 # Spencer "Special Edition Series – Ocarina of Time": photo analysis
 
+**Correction, 2026-12-09.** The left-hand hole names were back to front: from the bulb end to the centre the fingers are index, middle, ring, pinky. Section 6 and `measure_output.md` / `.json` now name them by place (regenerated 2026-12-09 by `measure_spencer.py`; positions and sizes did not change). The left subhole sits beside the left middle finger, not the ring finger. The instrument is read as playing the Taiwanese fingering (left row C6, B5, A5, F6 from the bulb end); no chart of this maker was seen. `hand_overlay.py` was renamed the same way but not rerun.
+
 A reference instrument: a hand-made ceramic 12-hole **alto C (A4–F6)** with the mouthpiece in line with the body, rated by a professional player at Tone 10, Tuning 10, Ergonomics 8, Aesthetic 10 (owner's screenshot, image 02). It was analysed from photos only. It is used for the **body outline**, the **position of the mouthpiece and the window**, and the **hole layout on both faces**.
 
 Reproduce the numbers with:
@@ -85,11 +87,11 @@ Finger face, photo 03 (split variant). Sizes are means over the photos that show
 
 | Hole | From the bulb end, mm | Station | Rim Ø mm | Rim Ø / body length |
 | --- | --- | --- | --- | --- |
-| L pinky | 29.2 | 0.177 | 8.2 | 0.050 |
-| L ring | 49.0 | 0.297 | 9.8 | 0.059 |
+| L index | 29.2 | 0.177 | 8.2 | 0.050 |
+| L middle | 49.0 | 0.297 | 9.8 | 0.059 |
 | sub L (split) | 49.8 | 0.302 | 4.1 | 0.025 |
-| L middle | 68.7 | 0.416 | 8.7 | 0.053 |
-| L index | 82.2 | 0.498 | 8.6 | 0.052 |
+| L ring | 68.7 | 0.416 | 8.7 | 0.053 |
+| L pinky | 82.2 | 0.498 | 8.6 | 0.052 |
 | R index | 87.7 | 0.531 | 9.2 | 0.056 |
 | R middle | 106.2 | 0.644 | 5.8 | 0.035 |
 | sub R (split) | 105.6 | 0.640 | 3.4 | 0.021 |
@@ -112,17 +114,17 @@ Layout in the frame of the hands, photo 03:
 | --- | --- | --- |
 | Angle between the hand lines | +5.0° | within ±10° |
 | Hand lines apart, across | **42 mm (apparent)** | 18–28 mm |
-| Pinky to pinky | 113 mm | – |
-| Left pitches, pinky → index | 19.8 / 20.3 / 19.6 mm | 16.5–20.5 mm |
+| L index to R pinky (end holes) | 113 mm | – |
+| Left pitches, index → pinky (bulb end first) | 19.8 / 20.3 / 19.6 mm | 16.5–20.5 mm |
 | Right pitches, pinky → index | 18.4 / 17.7 / 21.8 mm | 16.5–20.5 mm |
 | Left span / right span | 56.6 / 56.3 mm | 50–60 mm |
-| Index holes: across / along | 42 (apparent) / −8 mm | 18–28 / −22 to +5 mm |
-| Left subhole (split) | from L ring, 10.3 mm, 16° off the normal | 7–11 mm, within 20° |
+| L pinky to R index: across / along | 42 (apparent) / −8 mm | 18–28 / −22 to +5 mm |
+| Left subhole (split) | from L middle, 10.3 mm, 16° off the normal | 7–11 mm, within 20° |
 | Right subhole (split) | from R middle, 7.5 mm, 11° off the normal | 7–11 mm, within 20° |
 
 Readings:
 
-1. **Split variant: one subhole per hand, forward of L ring and R middle**, 10.3 and 7.5 mm. The add-on uses 9.5 and 7.5 mm from the same two fingers.
+1. **Split variant: one subhole per hand, forward of L middle and R middle**, 10.3 and 7.5 mm. The add-on uses 9.5 and 7.5 mm from the same two fingers.
 2. **Single-hand variant: both subholes on the right hand, beside R index and R middle.** This is the layout of the Miracle (doc 06 §3.1). One maker sells both, with the eight finger holes unchanged.
 3. **The two rows are far apart across**, as on the Songbird: about 35–42 mm against 19–26 mm on the Miracle and the ECAN3 models. A round body carries the rows on its flanks.
 4. **Finger pitch 18–20 mm and spans of 56 mm** on an instrument scored 8 for ergonomics; the Songbird, with pitches of 19–24 mm at its real size, scored 7.

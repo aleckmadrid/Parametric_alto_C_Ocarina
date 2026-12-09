@@ -1,5 +1,7 @@
 # 08 — The Stage 2 body library, body by body
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-16, after [07](07-windway-and-body-shape.md). The owner wants the seed body of doc 07 in Stage 2 and asked for each present body to be assessed: keep, stash, modify or discard.
 
 This document is an assessment with a recommendation. **Nothing in the presets, the stage lists or the tests was changed.** Section 6 lists what a decision would change.

@@ -26,6 +26,8 @@ MIDI = [69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89]
 F = [ok.midi_f(m) for m in MIDI]
 C = ok.c_air(27.0)
 # Measured diameters in opening order (Miracle_M.md section 4.2); the last two are the thumbs.
+# 2026-12-09: that order is not established (the owner says the Miracle has its own fingering, not yet identified).
+# The range-identity volume uses the sum of the conductances and does not depend on it; the per-note LSQ does.
 D = [3.54, 2.57, 5.79, 6.11, 5.15, 6.43, 4.50, 6.75, 6.11, 7.08, 10.61, 9.65]
 WIN_A = 56.3e-6
 TOP_WALLS = (3.0, 4.0, 5.0, 6.0)

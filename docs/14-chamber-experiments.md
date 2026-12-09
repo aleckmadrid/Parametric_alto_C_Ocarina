@@ -1,5 +1,9 @@
 # Chamber experiments
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
+> **Correction, 2026-12-09.** The ECAN3 comparisons in this document used a wrong fingering order (L_pinky at A5, thumbs at E6 and F6). Reference numbers refitted on 2026-12-09 in the Taiwanese order (ECAN3 CAD files; k_hole is the hole end correction): Ocarina of Time one-volume k_hole 0.95 at 27 cents RMS, cell network 0.98 at 16; Eclipse 1.11 at 51 and 1.06 at 34; V0N3 (order assumed) 1.07 at 24 and 1.02 at 26. Every use of "k_hole 0.938", the note-by-note real column from A5 to E6, the "1.35 to 2.23 times" hole ratios and "their F6 hole is the right thumb" are superseded: the right thumb opens E6 and its ratio is 1.29 (Ocarina of Time), 0.79 (Eclipse). Unaffected: A4 to G5, the all-holes-open fingering (F6) and the all-closed resonance. The floor-equal runs stored on 2026-12-06 and 2026-12-08 were not rerun.
+
 Run on 2026-12-06 on the 75 cm³ cone-neck prefab and on matching passive test pieces, and continued on 2026-12-07 ([its own section](#run-of-2026-12-07-sheet-fix-print-poses-printable-walls-floor-hole-sizes): the sheet fix, print poses, printable walls, a floor after the Ocarina of Time, hole sizes from the network). Geometry figures come from CAD. All acoustic results in this record are synthetic and pre-calibration.
 
 ## Spencer and the patent

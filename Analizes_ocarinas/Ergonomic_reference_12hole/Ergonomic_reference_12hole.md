@@ -1,5 +1,7 @@
 # Ergonomic reference: shared photos of a well-rated 12-hole alto C
 
+> **Correction, 2026-12-09.** The four left-hand hole names were back to front and are swapped throughout this file: from the bulb end to the centre the left hand runs index, middle, ring, pinky (the Taiwanese charts; prompts/handover.md section 2 F). Places and numbers did not change; only the names did.
+
 Five pictures the owner shared on 2026-11-15 of a 12-hole alto C design that online discussion rates well for ergonomics and tuning. They are screenshots from videos and product photos, not our own photographs. They have no scale. They are a reference, not an absolute.
 
 | File | What it shows | Used for |
@@ -30,7 +32,7 @@ Numbers are in mm, with each photo scaled so that its pinky-to-pinky span equals
 | Tilt of the pinky → index line (L / R) | 16.5° / −15.9° | 4.1° / −15.5° | 22.9° / −21.5° | 4.7° / −9.8° |
 | Arch: ring and middle off that line, toward the fingertips (L / R) | 3.7, 4.7 / 4.4, 5.7 | 2.8, 3.0 / 3.0, 3.8 | 4.6, 3.2 / 2.9, 2.5 | 2.5, 3.8 / 2.5, 1.4 |
 | Index holes: across / along the body | 23.5 / 5.2 | 29.4 / −5.8 | 31.2 / 9.6 | 30.5 / 2.1 |
-| Left subhole: parent, offset along the finger | L index, +15.2 | L ring, +11.3 | L ring, +9.0 | L ring, +10.0 |
+| Left subhole: parent, offset along the finger | L pinky, +15.2 | L middle, +11.3 | L middle, +9.0 | L middle, +10.0 |
 | Right subhole: parent, offset along the finger | R middle, +6.4 | R middle, +8.1 | R middle, +8.7 | R middle, +8.5 |
 | Pinky hole to body end, bulb / tail | 13.0 / 32.8 | 15.4 / 23.5 | – | – |
 

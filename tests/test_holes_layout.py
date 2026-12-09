@@ -52,14 +52,14 @@ def bigger(rows, **scale):
 
 
 class TestSubholeRule(unittest.TestCase):
-    """Owner decisions of 2026-11-15 and 2026-11-18: sub1 10 mm from L_ring (9.5 until 2026-11-18), sub2 7.5 mm from R_middle,
+    """Owner decisions of 2026-11-15 and 2026-11-18: sub1 10 mm from L_middle (9.5 until 2026-11-18), sub2 7.5 mm from R_middle,
     along the hand-line normal."""
 
     def test_slide_length_and_direction(self):
         for name in ("P1", "P2", "P3", "P4"):
             lay, _, _ = layout_of(name)
             m = metrics(lay)
-            self.assertEqual(m["sub1"]["parent"], "L_ring", name)
+            self.assertEqual(m["sub1"]["parent"], "L_middle", name)
             self.assertEqual(m["sub2"]["parent"], "R_middle", name)
             self.assertAlmostEqual(m["sub1"]["dist_3d"], 10.0, delta=1e-4, msg=name)
             self.assertAlmostEqual(m["sub2"]["dist_3d"], 7.5, delta=1e-4, msg=name)
@@ -67,13 +67,13 @@ class TestSubholeRule(unittest.TestCase):
             self.assertAlmostEqual(m["sub2"]["off_normal_deg"], 0.0, delta=0.01, msg=name)
             self.assertGreater(m["sub1"]["forward"], 9.5, name)             # toward the fingertips, never behind the finger
             self.assertGreater(m["sub2"]["forward"], 7.0, name)
-            self.assertEqual(lay.subholes["sub1"]["parent"], "L_ring")
+            self.assertEqual(lay.subholes["sub1"]["parent"], "L_middle")
             self.assertAlmostEqual(lay.subholes["sub1"]["slide_mm"], 10.0, delta=1e-4)
 
     def test_sub1_is_toward_the_player_and_sub2_away(self):
         for name in ("P1", "P2", "P3", "P4"):
             by = layout_of(name)[0].by_name()
-            self.assertLess(by["sub1"].centre[1], by["L_ring"].centre[1], name)       # +Y is away from the player
+            self.assertLess(by["sub1"].centre[1], by["L_middle"].centre[1], name)       # +Y is away from the player
             self.assertGreater(by["sub2"].centre[1], by["R_middle"].centre[1], name)
             for sub in ("sub1", "sub2"):
                 self.assertEqual(by[sub].deck, "top")
@@ -99,9 +99,9 @@ class TestSubholeRule(unittest.TestCase):
 
     def test_a_slide_is_lengthened_to_keep_the_gap_and_never_turned_around(self):
         _, _, sz = layout_of("P1")
-        rows = bigger(sz.holes.solutions["print"], L_ring=1.5)                # a larger L_ring hole: 10 mm is no longer enough
-        # (1.12 was enough while L_ring was the B5 hole and the slide 9.5 mm; since 2026-11-18 it is the smaller A5 hole
-        # and the slide is 10 mm)
+        rows = bigger(sz.holes.solutions["print"], L_middle=1.3)                # a larger L_middle hole: 10 mm is no longer enough
+        # (L_middle is the B5 hole beside the left subhole since the names were corrected on 2026-12-09: 1.5 would need
+        # more than the 11 mm slide)
         lay, _, _ = layout_of("P1", rows=rows)
         m = metrics(lay)
         self.assertGreater(m["sub1"]["dist_3d"], 10.0 + 0.2)
@@ -109,11 +109,11 @@ class TestSubholeRule(unittest.TestCase):
         self.assertAlmostEqual(m["sub1"]["off_normal_deg"], 0.0, delta=0.01)   # still straight forward
         self.assertGreater(m["sub1"]["forward"], 0.0)
         self.assertGreaterEqual(lay.min_gap_mm, hl.MIN_GAP_MM - 1e-6)
-        self.assertTrue([msg for msg in lay.messages if msg.startswith("sub1: the slide from L_ring was lengthened")], lay.messages)
+        self.assertTrue([msg for msg in lay.messages if msg.startswith("sub1: the slide from L_middle was lengthened")], lay.messages)
 
     def test_the_slide_stops_at_the_largest_slide_and_the_rest_is_reported(self):
         _, _, sz = layout_of("P1")
-        lay, _, _ = layout_of("P1", rows=bigger(sz.holes.solutions["print"], L_ring=1.9))
+        lay, _, _ = layout_of("P1", rows=bigger(sz.holes.solutions["print"], L_middle=1.9))
         self.assertAlmostEqual(lay.subholes["sub1"]["slide_mm"], hl.SUBHOLE_SLIDE_MAX_MM, delta=1e-4)
         self.assertLess(lay.min_gap_mm, hl.MIN_GAP_MM)
         self.assertTrue([msg for msg in lay.messages if msg.startswith("edge gap")])
@@ -130,8 +130,8 @@ class TestSubholeRule(unittest.TestCase):
 class TestTemplateAndOverlap(unittest.TestCase):
     def test_the_template_is_the_miracle_spacing(self):
         t = hl._template_nominal()
-        self.assertAlmostEqual(math.dist(t["L_pinky"], t["L_ring"]), 17.14, delta=0.01)       # Miracle_M.md section 4.2
-        self.assertAlmostEqual(t["R_pinky"][0] - t["L_pinky"][0], 104.2, delta=0.01)
+        self.assertAlmostEqual(math.dist(t["L_index"], t["L_middle"]), 17.14, delta=0.01)       # Miracle_M.md section 4.2
+        self.assertAlmostEqual(t["R_pinky"][0] - t["L_index"][0], 104.2, delta=0.01)
         self.assertNotIn("sub1", t)                                                            # subholes are placed by rule
 
     def test_overlap_slides_each_hand_along_its_own_line_and_keeps_every_distance_in_the_hand(self):
@@ -141,14 +141,14 @@ class TestTemplateAndOverlap(unittest.TestCase):
             for i, n in enumerate(names):
                 for q in names[i + 1:]:
                     self.assertAlmostEqual(math.dist(a[n], a[q]), math.dist(b[n], b[q]), places=9, msg=f"{n}-{q}")
-            pinky, index = a[f"{hand}_pinky"], a[f"{hand}_index"]
+            pinky, index = a[(eg.LEFT if hand == "L" else eg.RIGHT)[0]], a[(eg.LEFT if hand == "L" else eg.RIGHT)[3]]
             u = ((index[0] - pinky[0]) / math.dist(pinky, index), (index[1] - pinky[1]) / math.dist(pinky, index))
             for n in names:                                   # the whole hand, thumb hole included, moved 12 mm along its line
                 self.assertAlmostEqual(b[n][0] - a[n][0], 12.0 * u[0], places=9)
                 self.assertAlmostEqual(b[n][1] - a[n][1], 12.0 * u[1], places=9)
-        self.assertGreater(b["L_pinky"][0], a["L_pinky"][0])      # the left hand moves toward the tail
+        self.assertGreater(b["L_index"][0], a["L_index"][0])      # the left hand moves toward the tail
         self.assertLess(b["R_pinky"][0], a["R_pinky"][0])         # the right hand moves toward the bulb
-        self.assertLess((b["R_pinky"][0] - b["L_pinky"][0]), (a["R_pinky"][0] - a["L_pinky"][0]) - 20.0)
+        self.assertLess((b["R_pinky"][0] - b["L_index"][0]), (a["R_pinky"][0] - a["L_index"][0]) - 20.0)
 
     def test_p3_without_overlap_does_not_fit_and_says_what_to_change(self):
         with self.assertRaises(ValueError) as cm:
@@ -160,7 +160,7 @@ class TestTemplateAndOverlap(unittest.TestCase):
         lay, _, _ = layout_of("P3")
         self.assertEqual(lay.overlap_mm, presets.get_preset("P3")["hand_overlap_mm"])
         m = metrics(lay)
-        self.assertLess(m["index_along"], -15.0)                  # the hands overlap: R index lies toward the bulb from L index
+        self.assertLess(m["index_along"], -15.0)                  # the hands overlap: R index lies toward the bulb from L pinky
         for hand in ("L", "R"):                                   # the pinky, ring and middle distances are those of P1: nothing is compressed
             self.assertAlmostEqual(m["pitches_3d"][hand][0], 17.1, delta=0.4)
             self.assertAlmostEqual(m["pitches_3d"][hand][1], 17.7, delta=0.5)
@@ -168,7 +168,7 @@ class TestTemplateAndOverlap(unittest.TestCase):
 
     def test_the_sideways_limit_is_reported(self):
         lay, cav, _ = layout_of("P2")
-        self.assertEqual(sorted(c[0] for c in lay.clamps), ["L_index", "R_index"])
+        self.assertEqual(sorted(c[0] for c in lay.clamps), ["L_pinky", "R_index"])
         for name, asked, used in lay.clamps:
             self.assertLess(abs(used), abs(asked))
             self.assertTrue([m for m in lay.messages if m.startswith(f"{name}: the sideways offset was limited")])
@@ -201,7 +201,7 @@ class TestRelativeAndOthers(unittest.TestCase):
             self.assertAlmostEqual(b.s_nominal_mm / a.s_nominal_mm, ratio, places=9, msg=a.name)
             self.assertAlmostEqual(b.w_nominal_mm / a.w_nominal_mm, ratio, places=9, msg=a.name)
         for lay in (small, large):
-            self.assertGreaterEqual(lay.min_gap_mm, 4.0)         # notes, C4: at least 4.0 mm on every P0 body
+            self.assertGreaterEqual(lay.min_gap_mm, hl.MIN_GAP_MM)   # 4.12 mm at 65 cm3, 3.61 at 125 (sub1 to L_ring) since 2026-12-09; 4.0 or more before
 
     def test_twelve_holes_in_the_kernel_order(self):
         lay, _, sz = layout_of("P2")
@@ -231,15 +231,15 @@ class TestRelativeAndOthers(unittest.TestCase):
             self.assertEqual(b.d_mm, r.d_mm)
         self.assertLess(again.min_gap_mm, lay.min_gap_mm)
         self.assertIn("the hole positions are those of the round-1 layout", " ".join(again.messages))
-        # Open problem 19 of the notes, closed by the Asian fingering order (2026-11-18): L_ring is the A5 hole, and at
-        # the k 1.0 diameters the 9.5 mm slide left 3.78 mm (3.05 mm while L_ring was the B5 hole). With the 10 mm slide
-        # of the owner's decision 1 (2026-11-18) it is 4.28 mm. The right pair was the tightest (4.08 mm) while sub2 had a
+        # 2026-12-09: the hole beside the left subhole is L_middle, the B5 hole (the Taiwanese charts). At the k 1.0
+        # diameters the 10 mm slide leaves 3.55 mm (4.28 mm while the smaller A5 hole sat there, 2026-11-18 to 2026-12-09;
+        # the limit is 3.4 mm). The right pair was the tightest (4.08 mm) while sub2 had a
         # tube and a 3.06 mm bore; with the 2.0 mm floor (2026-12-06) sub2 is 2.43 mm and its pair is 4.39 mm.
         by = {r.name: r.d_mm for r in nominal}
-        sub = next(g for g in again.gaps if {g[0], g[1]} == {"sub1", "L_ring"})
-        self.assertAlmostEqual(sub[2], 10.0 - 0.5 * (by["L_ring"] + by["sub1"]), delta=1e-3)
-        self.assertAlmostEqual(sub[2], 4.28, delta=0.01)
-        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub1", "L_ring"})
+        sub = next(g for g in again.gaps if {g[0], g[1]} == {"sub1", "L_middle"})
+        self.assertAlmostEqual(sub[2], 10.0 - 0.5 * (by["L_middle"] + by["sub1"]), delta=1e-3)
+        self.assertAlmostEqual(sub[2], 3.55, delta=0.01)
+        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub1", "L_middle"})
         self.assertEqual({again.gaps[1][0], again.gaps[1][1]}, {"sub2", "R_middle"})
         self.assertAlmostEqual(again.gaps[1][2], 4.39, delta=0.01)
         self.assertGreaterEqual(again.gaps[0][2], hl.MIN_GAP_MM)
@@ -273,7 +273,7 @@ class TestProportionalAndTubes(unittest.TestCase):
         (a, _), (b, pb) = self.lay(75.0), self.lay(70.0)
         s = (70.0 / 75.0) ** (1.0 / 3.0)
         A, B = a.by_name(), b.by_name()
-        for m, n in (("L_pinky", "L_ring"), ("L_middle", "L_index"), ("R_index", "R_pinky"), ("L_pinky", "R_pinky"), ("L_thumb", "R_thumb")):
+        for m, n in (("L_index", "L_middle"), ("L_ring", "L_pinky"), ("R_index", "R_pinky"), ("L_index", "R_pinky"), ("L_thumb", "R_thumb")):
             self.assertAlmostEqual(math.dist(B[m].centre, B[n].centre) / math.dist(A[m].centre, A[n].centre), s, delta=0.004, msg=(m, n))
         self.assertTrue([msg for msg in b.messages if msg.startswith("PROPORTIONAL LAYOUT")], b.messages)
 
@@ -282,10 +282,10 @@ class TestProportionalAndTubes(unittest.TestCase):
         moved = hl.make_layout(cav, dict(presets.get_preset("P4"), hand_turn_deg={"L": 4.0}, hand_shift_mm={"L": [3.0, 1.0]},
                                          side_limit=0.6), sz.holes.solutions["print"])
         A, B = plain.by_name(), moved.by_name()
-        self.assertGreater(B["L_pinky"].s_nominal_mm, A["L_pinky"].s_nominal_mm + 2.0)
+        self.assertGreater(B["L_index"].s_nominal_mm, A["L_index"].s_nominal_mm + 2.0)
         self.assertAlmostEqual(B["L_thumb"].s_nominal_mm - A["L_thumb"].s_nominal_mm, 3.0)        # the thumb follows along the body
         self.assertEqual(B["L_thumb"].w_nominal_mm, A["L_thumb"].w_nominal_mm)
-        for m, n in (("L_pinky", "L_ring"), ("L_pinky", "L_index")):                                # the hand keeps its distances
+        for m, n in (("L_index", "L_middle"), ("L_index", "L_pinky")):                                # the hand keeps its distances
             self.assertAlmostEqual(math.dist((B[m].s_nominal_mm, B[m].w_nominal_mm), (B[n].s_nominal_mm, B[n].w_nominal_mm)),
                                    math.dist((A[m].s_nominal_mm, A[m].w_nominal_mm), (A[n].s_nominal_mm, A[n].w_nominal_mm)))
         self.assertEqual(B["R_ring"].centre, A["R_ring"].centre)                                    # the other hand stays
@@ -303,7 +303,7 @@ class TestProportionalAndTubes(unittest.TestCase):
         for a, b, gap in near.gaps:                                     # every other pair keeps the rule
             if not near.is_subhole_pair(a, b):
                 self.assertGreaterEqual(gap, hl.MIN_GAP_MM - 1e-6, f"{a} {b}")
-        self.assertFalse(lay.is_subhole_pair("sub1", "L_ring"))           # off unless the preset asks
+        self.assertFalse(lay.is_subhole_pair("sub1", "L_middle"))           # off unless the preset asks
         with self.assertRaises(ValueError):
             hl.make_layout(cav, dict(presets.get_preset("P4"), subhole_gap_mm=0.5), rows)
 

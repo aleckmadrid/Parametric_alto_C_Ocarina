@@ -1,5 +1,7 @@
 # 09 — The kernel, the suite and the decisions of 15–17 November, challenged
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-18, after the two lines of work were joined on `main`. The owner asked for a full re-analysis that takes his four voicing decisions as given (a lowered windway, a neck, the ellipse cut, a smooth cavity inside), reviews the work of 16 November and the research of 17 November, and challenges the kernel and the test suite with three bases: the Heuer tutorial series, the reference library, and the two professional instruments (Spencer, Songbird).
 
 **Nothing in the kernel, the add-on, the presets or the tests was changed.** One analysis script and its output were added: [kernel_vs_references.py](../Analizes_ocarinas/Kernel_challenge/kernel_vs_references.py), [kernel_vs_references.md](../Analizes_ocarinas/Kernel_challenge/kernel_vs_references.md). Every number below that is not quoted from another document comes from that output. Nothing was printed or played.

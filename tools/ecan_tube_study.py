@@ -606,7 +606,7 @@ def report(res):
     w("- The air-path lengths are on a 0.6 / 0.66 mm grid with 18-neighbour steps: ±10%. Only their differences are used.")
     w("- \"To opposite wall\" is along the axis only. Sideways an outlet may be closer to a curved wall.")
     w("- I did not check whether one of our sheet bodies puts the sheet into the loft that `TUBE_CLEAR_WALL_MM` measures against.")
-    w("- The OoT's thumb order (which thumb plays E6 and which F6) is still the study's assumption. This step does not depend on it.")
+    w("- The thumb order is the Taiwanese one (left thumb D6, right thumb E6; owner 2026-12-09). This step does not depend on it.")
     w("- No pitch was computed. Steps 1b and 1c are not done here.")
     return "\n".join(W) + "\n"
 
@@ -845,9 +845,10 @@ def run_1b(cell):
             step_cents_window_kept=cents(np.array(a0["f"]), np.array(br["f"])).tolist(),
             closed_modes=ap["closed_modes"], top_note_modes=ap["top_note_modes"],
             duct_air_path_mm=at_m(duct_mid), shift_mm3=list(shift) if shift else None, sides_after=sides)
-    # N2b: the thumb order swapped (L_thumb opens last), the reference bodies
+    # N2b: the two thumbs swapped in the order (2026-12-09: by name; they are no longer the last two), the reference bodies
     sw = list(order)
-    sw[-2], sw[-1] = sw[-1], sw[-2]
+    i, j = sw.index("L_thumb"), sw.index("R_thumb")
+    sw[i], sw[j] = sw[j], sw[i]
     m2 = dict(m, cfg=dict(m["cfg"], order=sw))
     bp2 = play(m2, net_p, holes, k)
     br2 = play(m2, net_r, holes, k, Gw=bp2["Gw"])
@@ -1026,23 +1027,20 @@ def report_1b(allr):
         w(reading_1b(C, keys) + "\n")
     if all("thumb_order" in C[k_] for k_ in keys):
         w("## The thumb order (task N2b)\n")
-        w("The study assumes the left thumb opens at E6 and the right thumb last, at F6. Here the reference analysis runs once more with the two swapped "
-          "(right thumb at E6, left thumb last), same bodies, same k_hole, window re-set by the same rule. Steps: floor present minus floor removed.\n")
-        w("| cells | order | E6 opens | E6 step | F6 opens | F6 step | network RMS miss of the scale, cents |")
+        T0 = C[keys[0]]["thumb_order"]
+        a, b = sorted(T0["study"]["order"].index(n) + 1 for n in ("L_thumb", "R_thumb"))    # note indices of the two thumb steps
+        na, nb = C[keys[0]]["notes"][a], C[keys[0]]["notes"][b]
+        w(f"The reference order (models.toml) opens {T0['study']['order'][a - 1]} at {na} and {T0['study']['order'][b - 1]} at {nb}. Here the reference analysis "
+          "runs once more with the two thumbs swapped, same bodies, same k_hole, window re-set by the same rule. Steps: floor present minus floor removed.\n")
+        w(f"| cells | order | {na} opens | {na} step | {nb} opens | {nb} step | network RMS miss of the scale, cents |")
         w("|---|---|---|---:|---|---:|---:|")
         for k_ in keys:
             T = C[k_]["thumb_order"]
-            for lab_, o, st, nt in (("study", T["study"]["order"], T["study"]["step_cents"], T["study_net_cents_vs_target"]),
+            for lab_, o, st, nt in (("reference", T["study"]["order"], T["study"]["step_cents"], T["study_net_cents_vs_target"]),
                                    ("swapped", T["swapped"]["order"], T["swapped"]["step_cents"], T["swapped"]["net_cents_vs_target"])):
-                w(f"| {k_} mm | {lab_} | {o[-2]} | {st[-2]:+.1f} | {o[-1]} | {st[-1]:+.1f} | {float(np.sqrt(np.mean(np.array(nt) ** 2))):.1f} |")
-        T = C[keys[0]]["thumb_order"]
-        w(f"\nBy thumb: the right thumb steps {T['study']['step_cents'][-1]:+.1f} when it opens last and {T['swapped']['step_cents'][-2]:+.1f} when it opens at E6; "
-          f"the left thumb {T['study']['step_cents'][-2]:+.1f} at E6 and {T['swapped']['step_cents'][-1]:+.1f} last ({keys[0]} mm). "
-          "F6 is the body with every hole open in both orders, so its step cannot depend on the order: what the study reads as the right thumb's step at F6 "
-          "is the step of the body with both thumbs open. Opened alone (the other thumb closed), the right thumb steps "
-          f"{T['swapped']['step_cents'][-2]:+.0f} and the left {T['study']['step_cents'][-2]:+.0f}: the right thumb's hole carries the large negative step in either order. "
-          "The RMS column is the network against the target scale at the stored k_hole (fitted for the study's order), a weak hint only of which order the "
-          "instrument plays: the network misses by 20 cents RMS anyway. Doc 15 section 3 compares holes by name, so it depends on this order through which "
+                w(f"| {k_} mm | {lab_} | {o[a - 1]} | {st[a]:+.1f} | {o[b - 1]} | {st[b]:+.1f} | {float(np.sqrt(np.mean(np.array(nt) ** 2))):.1f} |")
+        w("\nThe RMS column is the network against the target scale at the stored k_hole, a weak hint only of which order the instrument plays: "
+          "the network misses by about 20 cents RMS anyway. Doc 15 section 3 compares holes by name, so it depends on the order through which "
           "note each thumb's step is read at.\n")
     w("## Not checked, or unsure\n")
     if all("air_moved" in C[k_]["variants"] for k_ in keys):
@@ -1055,9 +1053,9 @@ def report_1b(allr):
         w("- Three ways of moving the opening were tried (*cap*, *open*, *filled*); they disagree, so the result depends on how the move is built. "
           "A variant that moves the duct's air without widening the room round the hole (or the reverse) would separate the two effects in *open*; not run.")
     if not all("thumb_order" in C[k_] for k_ in keys):
-        w("- The thumb order (R_thumb last, F6) is the study's assumption.")
+        w("- The thumb order is the Taiwanese one (left thumb D6, right thumb E6; owner 2026-12-09).")
     else:
-        w("- Which order the real instrument plays is not known; the swapped run only shows how much depends on it. The swap re-used the k_hole fitted for the study's order.")
+        w("- The swapped run only shows how much depends on the thumb order. The swap re-used the k_hole fitted for the reference order.")
     w(f"- The floor-removed body is the reference's own; in *open*, {r0['move']['opened_not_free_wall_mm3']} mm³ of opened wall was joint solid (not free wall), "
       "which the reference's floor-removed body keeps as solid. Negligible against 63,400 mm³, but not exactly the same body.")
     w("- k_hole at 1.5 mm was fitted by the study's rule; it came out equal to the 2 mm value to three decimals.")
@@ -1067,7 +1065,8 @@ def report_1b(allr):
 
 # --------------------------------------------------------------------------- step 1c: each tube against a plain hole of the same conductance
 
-TUBES = {"eclipse": ["L_pinky", "sub_L", "R_middle", "R_ring", "R_pinky", "sub_R"], "oot": ["L_thumb"]}
+# 2026-12-09: the Eclipse bulb-end tube hole is L_index (it was called L_pinky before the left-hand names were corrected).
+TUBES = {"eclipse": ["L_index", "sub_L", "R_middle", "R_ring", "R_pinky", "sub_R"], "oot": ["L_thumb"]}
 
 
 def plain_bore(A, t, d, k, t_plain):

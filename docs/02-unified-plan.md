@@ -1,5 +1,7 @@
 # 02 · Unified plan: parametric 3D-printed alto C ocarina
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 This plan merges the [build plan](../references/build-plan-original.md) (main document), the two Chris Heuer analyses ([Video #2 tolerances](../references/heuer-video2-alto-c-tolerances.md), [series overview](../references/heuer-series-overview.md)) and the extended research in [01 · Source review](01-source-review.md). The supporting math and computed numbers are in [03 · Parametric findings](03-parametric-findings.md). The parameter values live in [`params/alto_c_12hole.toml`](../params/alto_c_12hole.toml).
 
 ## Scope

@@ -10,7 +10,7 @@ Two layouts
                  the section.
                  Subholes (docs/06 sections 3.2 and 5, owner decision of 2026-11-15): each subhole slides
                  from a named parent along the normal of its own hand's pinky -> index line, toward the
-                 fingertips. sub1 (sub_L) from L_ring, 10 mm (9.5 mm until 2026-11-18), toward the player; sub2 (sub_R) from
+                 fingertips. sub1 (sub_L) from L_middle (named L_ring until 2026-12-09), 10 mm (9.5 mm until 2026-11-18), toward the player; sub2 (sub_R) from
                  R_middle, 7.5 mm, away from the player. Parent and slide are preset values. The normal is
                  taken in the plan view; the slide is the straight distance between the two hole centres.
                  Short decks (docs/06 section 3.5): the preset value `hand_overlap_mm` slides each hand
@@ -50,15 +50,16 @@ TUBE_WALL_MM = 1.2           # wall of an inward tube ([hole_rules] tube_wall_mm
 # place of MIN_GAP_MM, so that one finger slides over both. Their inward tubes may then touch or merge: TUBE_GAP_MM is
 # not asked of that pair. No reference instrument is tighter than 3.4 mm.
 # subhole: (parent, slide mm). Preset keys <sub>_parent and <sub>_slide_mm override them.
-SUBHOLE_DEFAULTS = {"sub1": ("L_ring", 10.0), "sub2": ("R_middle", 7.5)}
+SUBHOLE_DEFAULTS = {"sub1": ("L_middle", 10.0), "sub2": ("R_middle", 7.5)}
 
 # Miracle AO10-AC, section 4.2. x from the bulb end toward the tail, y from the far edge toward the player (mm).
 MIRACLE = {
-    "L_pinky": (13.0, 25.6), "L_ring": (30.1, 24.4), "L_middle": (47.3, 20.3), "L_index": (61.8, 11.1),
+    # 2026-12-09: the left hand runs index -> pinky from the bulb end (handover 2 F); the places are the Miracle's.
+    "L_index": (13.0, 25.6), "L_middle": (30.1, 24.4), "L_ring": (47.3, 20.3), "L_pinky": (61.8, 11.1),
     "R_index": (67.0, 34.6), "R_middle": (82.5, 24.3), "R_ring": (100.1, 20.6), "R_pinky": (117.2, 20.3),
     "L_thumb": (23.2, 25.8), "R_thumb": (74.0, 21.2),          # back face, mirrored into the same frame
 }
-MIRACLE_CENTRE_X = 64.4      # between the two index holes: the layout centre
+MIRACLE_CENTRE_X = 64.4      # between the two centre holes (L pinky, R index): the layout centre
 MIRACLE_REF_Y = 22.5         # the finger line that is laid on the top (and bottom) line of the body
 THUMBS = ("L_thumb", "R_thumb")
 SUBHOLES = ("sub1", "sub2")
@@ -74,7 +75,9 @@ SUBHOLES = ("sub1", "sub2")
 # every P0 body from 65 to 125 cm3). The thumb places did not move: the left one has the D6 hole, the right
 # one the E6 hole.
 P0_RELATIVE = {
-    "L_ring": (-0.395, -0.077), "L_middle": (-0.293, 0.089), "L_index": (-0.153, -0.051), "L_pinky": (-0.089, 0.153),
+    # 2026-12-09: the names follow the Taiwanese charts by place, bulb end to centre: C6, B5, A5, F6 (handover 2 F).
+    # The note above about 2026-11-18 is history: that move put A5 and C6 at each other's place.
+    "L_index": (-0.395, -0.077), "L_middle": (-0.293, 0.089), "L_ring": (-0.153, -0.051), "L_pinky": (-0.089, 0.153),
     "sub1": (-0.268, -0.077),
     "R_index": (0.102, -0.128), "R_middle": (0.217, 0.026), "R_ring": (0.319, -0.077), "R_pinky": (0.421, 0.038),
     "sub2": (0.128, 0.064),
@@ -174,7 +177,8 @@ def _template_nominal(overlap_mm: float = 0.0, scale: float = 1.0) -> dict:
     out = {n: (scale * (x - MIRACLE_CENTRE_X), scale * (MIRACLE_REF_Y - y)) for n, (x, y) in MIRACLE.items()}
     if overlap_mm:
         for hand in ("L", "R"):
-            (s0, w0), (s1, w1) = out[f"{hand}_pinky"], out[f"{hand}_index"]
+            e = ergonomics.LEFT if hand == "L" else ergonomics.RIGHT
+            (s0, w0), (s1, w1) = out[e[0]], out[e[3]]
             ln = math.hypot(s1 - s0, w1 - w0)
             ds, dw = overlap_mm * (s1 - s0) / ln, overlap_mm * (w1 - w0) / ln
             for n in list(out):
@@ -294,7 +298,7 @@ def make_layout(cav: cavity_math.Cavity, preset: dict, hole_rows, min_gap_mm: fl
             a, (ds, dw) = math.radians(float(turn.get(hand, 0.0))), [float(x) for x in shift.get(hand, (0.0, 0.0))]
             if not (a or ds or dw):
                 continue
-            (s0, w0), (s1, w1) = nominal[f"{hand}_pinky"], nominal[f"{hand}_index"]
+            (s0, w0), (s1, w1) = nominal[fingers[0]], nominal[fingers[3]]
             cs, cw = 0.5 * (s0 + s1), 0.5 * (w0 + w1)
             for n in fingers:
                 s, w = nominal[n][0] - cs, nominal[n][1] - cw

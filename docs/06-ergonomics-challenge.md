@@ -1,5 +1,7 @@
 # 06 — The ergonomics review, challenged
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 Written on 2026-11-15, after [05](05-ergonomics.md). Doc 05 proposed hand-layout rules from three references and listed ten research gaps (G1–G10). This pass works through those gaps with material that was already in the repository, tests each decision of doc 05 against it, and reports where the decision holds and where it does not.
 
 Everything below is a finding or a proposal, with one exception: the owner accepted the P2 layout slide of section 3.11, so the P2 preset now has `layout_centre_from_port_mm = 23` and P2-80 was rebuilt. The add-on code, the kernel and the plan documents are unchanged.

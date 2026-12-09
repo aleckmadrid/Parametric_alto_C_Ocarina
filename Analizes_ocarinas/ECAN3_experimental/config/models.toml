@@ -8,6 +8,9 @@
 #   The pipeline snaps each name to the nearest detected opening. Positions come
 #   from a first run with no map (output/<model>/openings.txt) plus the face renders.
 # order: holes in the order they open (cumulative fingering, all closed -> all open).
+#   2026-12-09: Taiwanese fingering (params/alto_c_12hole.toml [fingering]). The left-hand
+#   names were back to front before this date: bulb end to centre the left row is
+#   index, middle, ring, pinky (opening C6, B5, A5, F6).
 # notes: the scale, lowest first (len(order) + 1 notes).
 
 [defaults]
@@ -26,13 +29,14 @@ title   = "ECAN3 10 Hole Ocarina V0N3 (C5-F6), v2"
 file    = "models/v0n3_10h_C5-F6.stl"
 rotate_z_deg = 0.0
 notes   = ["C5", "D5", "E5", "F5", "G5", "A5", "B5", "C6", "D6", "E6", "F6"]
-order   = ["R_pinky", "R_ring", "R_middle", "R_index", "L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]
+# Assumed (2026-12-09): no chart for this 10-hole; the 12-hole Taiwanese order without the subholes.
+order   = ["R_pinky", "R_ring", "R_middle", "R_index", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]
 window  = [0.0, 8.5, 31.1]
 [models.v0n3.holes]
-L_pinky  = [-29.0, -18.2, 49.8]
-L_ring   = [-13.3, -15.9, 56.0]
-L_middle = [1.9, -11.2, 64.5]
-L_index  = [15.5, -4.3, 74.7]
+L_index  = [-29.0, -18.2, 49.8]
+L_middle = [-13.3, -15.9, 56.0]
+L_ring   = [1.9, -11.2, 64.5]
+L_pinky  = [15.5, -4.3, 74.7]
 R_index  = [14.3, -8.6, 49.2]
 R_middle = [26.7, -4.8, 61.5]
 R_ring   = [39.7, 0.6, 73.0]
@@ -45,13 +49,13 @@ title   = "ECAN3 Ocarina of Time 12-hole alto C, version 3 (no triforce)"
 file    = "models/oot_12h_AC_v3.stl"
 rotate_z_deg = 0.0
 notes   = ["A4", "B4", "C5", "D5", "E5", "F5", "G5", "A5", "B5", "C6", "D6", "E6", "F6"]
-order   = ["sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]
+order   = ["sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]
 window  = [-9.5, 12.0, 52.6]
 [models.oot.holes]
-L_pinky  = [-45.5, -10.5, 53.5]
-L_ring   = [-29.2, -13.3, 61.2]
-L_middle = [-13.9, -13.4, 70.5]
-L_index  = [0.1, -11.1, 81.8]
+L_index  = [-45.5, -10.5, 53.5]
+L_middle = [-29.2, -13.3, 61.2]
+L_ring   = [-13.9, -13.4, 70.5]
+L_pinky  = [0.1, -11.1, 81.8]
 sub_L    = [-25.0, -14.4, 53.1]
 R_index  = [7.9, -13.4, 64.1]
 R_middle = [22.7, -12.6, 74.3]
@@ -67,14 +71,14 @@ file    = "models/eclipse_12h_AC_assembly.stl"
 rotate_z_deg = "auto"      # the export is turned about z; auto = minimise the y extent
 voxel_mm = 0.33
 notes   = ["A4", "B4", "C5", "D5", "E5", "F5", "G5", "A5", "B5", "C6", "D6", "E6", "F6"]
-order   = ["sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]
+order   = ["sub_L", "sub_R", "R_pinky", "R_ring", "R_middle", "R_index", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]
 window  = [-126.5, -11.2, 43.9]
 # Mirrored in x relative to the other two: the bulb (left hand) is toward +x, the crescent tail toward -x.
 [models.eclipse.holes]
-L_pinky  = [-88.3, 16.9, 65.5]
-L_ring   = [-104.2, 17.9, 76.0]
-L_middle = [-118.8, 16.9, 87.8]
-L_index  = [-131.8, 12.1, 101.6]
+L_index  = [-88.3, 16.9, 65.5]
+L_middle = [-104.2, 17.9, 76.0]
+L_ring   = [-118.8, 16.9, 87.8]
+L_pinky  = [-131.8, 12.1, 101.6]
 sub_L    = [-110.0, 18.4, 67.9]
 R_index  = [-135.1, 14.0, 68.2]
 R_middle = [-146.6, 16.6, 84.5]

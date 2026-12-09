@@ -1,5 +1,7 @@
 # Miracle AO10-AC: 12-hole alto C (plastic), photo analysis
 
+**Note, 2026-12-09.** The owner says the Miracle M has a different fingering from the Taiwanese one the other references follow; which one is not yet identified. The order used in sections 4.2 and 6.3, and by `refit_thick_walls.py`, is therefore not established: read the "Opens" column and every per-note figure (the 0.57 and 0.61 outliers, the residual pattern, the full-scale LSQ volumes) as resting on a guess. The range-identity volumes of §6.4 use only the sum of the hole conductances and do not depend on the order. Separately, the left-hand names were back to front: from the bulb end to the centre the fingers are index, middle, ring, pinky. The names in this file and in `measure_output.txt` are now by place; no position or size changed.
+
 This is a reference instrument: a well-rated, maker-tuned injection-moulded plastic 12-hole alto C with the drop-down mouthpiece, catalogue code **AO10-AC**. It was analysed from product and video photos only (no calipers, no recorded scale), to pull out hole sizes, hole positions, voicing geometry and the tuning those imply, and to compare them with this repo's kernel and baseline ([`params/alto_c_12hole.toml`](../../params/alto_c_12hole.toml), [doc 03](../../docs/03-parametric-findings.md)).
 
 Reproduce every number with:
@@ -75,9 +77,9 @@ The top edge is almost straight. The bulb is about 60–70 mm wide. The tail tap
 ### 4.1 Hand assignment (A)
 
 - Image 07 shows the tail to the player's right and the hands on the bulb side to the player's left. Image 02 is consistent with this (top face held up, tail at the camera's left). So **left hand = bulb, right hand = tail**.
-- In each hand the fingers run pinky → index toward the centre, the usual cradle grip.
-- **Correction, 2026-11-18.** The order used in this section (L pinky for A5, the thumbs for E6 and F6) is not the Asian fingering: that system opens L ring, L middle, L index, the left thumb (D6), the right thumb (E6) and the left pinky last (F6). On these holes the Asian order ranks 37th of the 720 orders of the six upper holes, and the order used here 629th ([docs/09 §6.1](../../docs/09-kernel-and-decisions-challenged.md), [kernel_vs_references.md](../Kernel_challenge/kernel_vs_references.md)). The tables of this section and of §6 were not recomputed; the repository's parameter file follows the Asian order since that date.
-- Opening order is the standard Asian 12-hole linear fingering, the same one the repo uses: A4 all closed → sub1 → sub2 → R pinky → R ring → R middle → R index → L pinky → L ring → L middle → L index → thumb → thumb (F6).
+- ~~In each hand the fingers run pinky → index toward the centre, the usual cradle grip.~~ Corrected 2026-12-09: the left hand runs index → pinky from the bulb end toward the centre; the right hand runs index → pinky from the centre toward the tail.
+- **Correction, 2026-11-18.** The order used in this section (L pinky for A5, the thumbs for E6 and F6) is not the Asian fingering: that system opens L ring, L middle, L index, the left thumb (D6), the right thumb (E6) and the left pinky last (F6). On these holes the Asian order ranks 37th of the 720 orders of the six upper holes, and the order used here 629th ([docs/09 §6.1](../../docs/09-kernel-and-decisions-challenged.md), [kernel_vs_references.md](../Kernel_challenge/kernel_vs_references.md)). The tables of this section and of §6 were not recomputed; the repository's parameter file follows the Asian order since that date. *(2026-12-09: the names in this item are the old, reversed ones, and with the corrected names the Asian order ranks 260th, not 37th; neither rank says which chart the Miracle uses, see the note at the top.)*
+- ~~Opening order is the standard Asian 12-hole linear fingering, the same one the repo uses: A4 all closed → sub1 → sub2 → R pinky → R ring → R middle → R index → L pinky → L ring → L middle → L index → thumb → thumb (F6).~~ Struck 2026-12-09: this is not an established order for the Miracle (see the note at the top).
 - Which thumb opens first is not visible. The larger thumb (centre, 10.6 mm) is taken to open E6, the whole step. The other order fits about 2 cents worse, so the data cannot separate the two.
 - A brute-force search over all 8! orders of the main holes (scratch check, not in the script) also cannot pick a clearly better order. The best order fits 71 c rms against about 100 c for this one, and it mixes the hands in a way no fingering chart uses. The standard assignment is therefore kept.
 
@@ -93,18 +95,18 @@ The "cents per +0.1 mm" column is the kernel sensitivity at the note where the h
 | 4 | E5 | R ring | T8 | 100.1 | 20.6 | **6.1** | 5.8 | +4.8 |
 | 5 | F5 | R middle | T7 | 82.5 | 24.3 | **5.2** | 4.9 | +3.9 |
 | 6 | G5 | R index | T5 | 67.0 | 34.6 | **6.4** | 6.2 | +3.4 |
-| 7 | A5 | L pinky | T0 | 13.0 | 25.6 | **4.5** | 4.3 | +2.8 |
-| 8 | B5 | L ring | T1 | 30.1 | 24.4 | **6.8** | 6.8 | +2.6 |
-| 9 | C6 | L middle | T2 | 47.3 | 20.3 | **6.1** | 6.1 | +2.3 |
-| 10 | D6 | L index | T3 | 61.8 | 11.1 | **7.1** | 6.5 | +2.1 |
+| 7 | A5 | L index | T0 | 13.0 | 25.6 | **4.5** | 4.3 | +2.8 |
+| 8 | B5 | L middle | T1 | 30.1 | 24.4 | **6.8** | 6.8 | +2.6 |
+| 9 | C6 | L ring | T2 | 47.3 | 20.3 | **6.1** | 6.1 | +2.3 |
+| 10 | D6 | L pinky | T3 | 61.8 | 11.1 | **7.1** | 6.5 | +2.1 |
 | 11 | E6 | thumb (centre, back) | Bc | 74.0 | 21.2 | **10.6** | 10.5 | +1.8 |
 | 12 | F6 | thumb (bulb, back) | Bb | 23.2 | 25.8 | **9.7** | 9.7 | +1.6 |
 
 Layout notes:
 
-- **Finger pitch** (centre to centre along x): left hand 17.1 / 17.2 / 14.5 mm, right hand 15.5 / 17.6 / 17.1 mm. The two indexes sit almost on one vertical line (x 62 and 67) but 23.5 mm apart in y: L index up toward the far edge, R index down toward the player.
-- **Subhole 1** sits between the two index holes (x 64, y 26). **Subhole 2** sits just above and toward the bulb from R middle (x 79, y 18), 7 mm centre to centre from it.
-- The **thumbs** lie under the left pinky/ring region (x 23) and under the right index / R middle region (x 74).
+- **Finger pitch** (centre to centre along x): left hand 17.1 / 17.2 / 14.5 mm, right hand 15.5 / 17.6 / 17.1 mm. The left pinky and right index holes sit almost on one vertical line (x 62 and 67) but 23.5 mm apart in y: L pinky up toward the far edge, R index down toward the player.
+- **Subhole 1** sits between the L pinky and R index holes (x 64, y 26). **Subhole 2** sits just above and toward the bulb from R middle (x 79, y 18), 7 mm centre to centre from it.
+- The **thumbs** lie under the left index/middle region (x 23) and under the right index / R middle region (x 74).
 - **Smallest edge-to-edge gaps:** T4–T5 about 3.7 mm, T6–T7 about 3.4 mm. Both are below the repo's 1-diameter rule (`hole_edge_spacing_d = 1.0` in the params file), so the maker clearly allows tighter spacing next to subholes.
 - All top holes measure within 2.6–7.1 mm. The spread is **much narrower** than the lumped model asks for (§6.3).
 
@@ -162,10 +164,10 @@ With η_w = 0.90 and G_w = 5.76 mm, A4 needs **V0 ≈ 82 cm³** of capped air. A
 | 4 | E5 | R ring | 100 | 6.11 | 4.48 | **1.55** |
 | 5 | F5 | R middle | 82 | 5.15 | 3.16 | **2.06** |
 | 6 | G5 | R index | 67 | 6.43 | 5.70 | 1.18 |
-| 7 | A5 | L pinky | 13 | 4.50 | 6.73 | **0.57** |
-| 8 | B5 | L ring | 30 | 6.75 | 7.97 | 0.80 |
-| 9 | C6 | L middle | 47 | 6.11 | 5.43 | 1.18 |
-| 10 | D6 | L index | 62 | 7.08 | 10.35 | **0.61** |
+| 7 | A5 | L index | 13 | 4.50 | 6.73 | **0.57** |
+| 8 | B5 | L middle | 30 | 6.75 | 7.97 | 0.80 |
+| 9 | C6 | L ring | 47 | 6.11 | 5.43 | 1.18 |
+| 10 | D6 | L pinky | 62 | 7.08 | 10.35 | **0.61** |
 | 11 | E6 | thumb (centre) | 74 | 10.61 | 12.35 | 0.83 |
 | 12 | F6 | thumb (bulb) | 23 | 9.65 | 8.19 | 1.24 |
 
@@ -173,8 +175,8 @@ Plugging the measured holes straight into the lumped model gives a scale with **
 
 1. **Subholes: close to the model.** Both are about 1.25–1.3× the ideal conductance (about +0.4 mm in diameter). Their size ratio, 2.57/3.54 = 0.73, equals the kernel's 0.72 exactly. The semitone/whole-step rule (Identity 3) holds.
 2. **Right-hand holes on the tail: 1.2–2.1× too big**, and the factor grows toward the tail tip: R index (x 67) 1.18 → R ring (x 100) 1.55 → R pinky (x 117) 1.81. R middle is the outlier at 2.06. This is what you would expect if the narrow tail adds its own air column (an inertance) in series with each tail hole, so a tail hole needs more area for the same effect. The lumped model, which ignores hole position, cannot represent this.
-3. **The upper notes need less than the model.** L index (D6, 0.61), L ring (0.80) and the E6 thumb (0.83) are all well under ideal. These notes are 1.2–1.4 kHz, close to the cavity's first internal mode for a 150 mm body (c/2L ≈ 1.2–1.4 kHz for an internal length of 125–140 mm). Near that mode the lumped model under-predicts pitch. It is also where a maker's breath curve, with high notes blown harder and therefore sharper, lets holes be smaller.
-4. **L pinky (A5, 0.57)** is the clearest single outlier. It sits at the extreme bulb end, where a longitudinal pressure antinode would make a hole unusually effective. The hole is also on the most curved part of the shell, so its photo diameter is the least certain (13 × 14 px, foreshortened).
+3. **The upper notes need less than the model.** L pinky (D6, 0.61), L middle (0.80) and the E6 thumb (0.83) are all well under ideal. These notes are 1.2–1.4 kHz, close to the cavity's first internal mode for a 150 mm body (c/2L ≈ 1.2–1.4 kHz for an internal length of 125–140 mm). Near that mode the lumped model under-predicts pitch. It is also where a maker's breath curve, with high notes blown harder and therefore sharper, lets holes be smaller.
+4. **L index (A5, 0.57)** is the clearest single outlier. It sits at the extreme bulb end, where a longitudinal pressure antinode would make a hole unusually effective. The hole is also on the most curved part of the shell, so its photo diameter is the least certain (13 × 14 px, foreshortened).
 
 ### 6.4 Re-assessment with thicker walls
 

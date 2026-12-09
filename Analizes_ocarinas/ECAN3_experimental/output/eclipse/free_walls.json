@@ -135,22 +135,22 @@
     "side": null
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 8.6,
      "over_footprint": false,
      "side": null
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 10.2,
      "over_footprint": true,
      "side": "plus"
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 10.4,
      "over_footprint": false,
      "side": null
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 11.7,
      "over_footprint": false,
      "side": null
@@ -302,22 +302,22 @@
     "side": null
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 54.0,
      "over_footprint": false,
      "side": null
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 43.7,
      "over_footprint": false,
      "side": null
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 33.0,
      "over_footprint": false,
      "side": null
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 21.8,
      "over_footprint": false,
      "side": null
@@ -469,22 +469,22 @@
     "side": null
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 47.0,
      "over_footprint": false,
      "side": null
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 29.5,
      "over_footprint": false,
      "side": null
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 11.7,
      "over_footprint": false,
      "side": null
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 6.9,
      "over_footprint": true,
      "side": "plus"
@@ -636,22 +636,22 @@
     "side": null
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 24.7,
      "over_footprint": false,
      "side": null
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 25.8,
      "over_footprint": false,
      "side": null
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 32.7,
      "over_footprint": false,
      "side": null
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 44.7,
      "over_footprint": false,
      "side": null
@@ -803,22 +803,22 @@
     "side": null
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 28.9,
      "over_footprint": false,
      "side": null
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 11.5,
      "over_footprint": false,
      "side": null
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 6.7,
      "over_footprint": false,
      "side": null
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 11.8,
      "over_footprint": false,
      "side": null

@@ -135,22 +135,22 @@
     "side": "plus"
    },
    "holes": {
-    "L_pinky": {
+    "L_index": {
      "to_wall_mm": 7.0,
      "over_footprint": true,
      "side": "minus"
     },
-    "L_ring": {
+    "L_middle": {
      "to_wall_mm": 8.8,
      "over_footprint": true,
      "side": "minus"
     },
-    "L_middle": {
+    "L_ring": {
      "to_wall_mm": 7.2,
      "over_footprint": true,
      "side": "minus"
     },
-    "L_index": {
+    "L_pinky": {
      "to_wall_mm": 8.3,
      "over_footprint": true,
      "side": "minus"

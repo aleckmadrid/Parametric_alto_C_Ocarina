@@ -4,95 +4,95 @@ Desk numbers. Nothing here was printed or played. The reference holes are photo 
 
 ## 0. Which hole opens for which note
 
-The kernel sizes each hole for the note it opens, so the order of opening decides which finger gets which diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left hand pinky first (A5) and the thumbs last (E6, F6); the owner then chose the Asian system, and the parameter file follows it. The Asian fingering system, the common one on 12-hole instruments, opens L ring, L middle, L index, then the left thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two (Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). The low six holes open in the same order in all three.
+The kernel sizes each hole for the note it opens, so the order of opening decides which finger gets which diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left-hand hole at the bulb end first (A5), the row toward the centre next, and the thumbs last (E6, F6); the owner then chose the Asian system, and on 2026-12-09 the Taiwanese fingering, which is the same order. Names here are by place (bulb end to centre: index, middle, ring, pinky); before 2026-12-09 they were back to front. The Asian fingering system, the common one on 12-hole instruments, opens L ring, L middle, L index, then the left thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two (Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). The low six holes open in the same order in all three. The Miracle's fingering is not known (owner, 2026-12-09): its named-order cells are not evidence of its chart; only its best of the 720 is order-free.
 
 Each instrument's measured holes were put into the kernel's scale model under each order (A4 exact, volume fitted, k_hole 1.0). *Rank* is the place of that order among all 720 ways of opening the six upper holes.
 
 | Instrument | Order of the params file until 2026-11-18: rms cents, rank | Asian (the params file now): rms cents, rank | Italian: rms cents, rank | Best of the 720, rms cents |
 | --- | --- | --- | --- | --- |
-| Miracle AO10-AC | 108, 629 | 90, 37 | 103, 453 | 87 |
-| Spencer OoT alto C | 59, 115 | 57, 55 | 63, 263 | 52 |
-| Songbird OoT Alto C at 170 mm | 54, 167 | 47, 11 | 59, 323 | 46 |
+| Miracle AO10-AC (fingering unknown) | 108, 629 | 97, 260 | 105, 535 | 87 |
+| Spencer OoT alto C | 59, 115 | 54, 33 | 59, 127 | 52 |
+| Songbird OoT Alto C at 170 mm | 54, 167 | 51, 74 | 56, 230 | 46 |
 
-What the kernel cuts under each order (4 mm wall, η_w 0.90; print = k_hole 0.8, nominal = k_hole 1.0), and the edge gap between the left subhole and L ring at the 9.5 mm slide (limit 3.4 mm, notes open problem 19):
+What the kernel cuts under each order (4 mm wall, η_w 0.90; print = k_hole 0.8, nominal = k_hole 1.0), and the edge gap between the left subhole and L middle at the 9.5 mm slide (limit 3.4 mm, notes open problem 19):
 
-| V0 cm³ | Order | L pinky | L ring | L middle | L index | L thumb | R thumb | Over the pad limit (10 mm fingers, 12 mm thumbs) | Edge gap sub L – L ring, print / nominal |
+| V0 cm³ | Order | L pinky | L ring | L middle | L index | L thumb | R thumb | Over the pad limit (10 mm fingers, 12 mm thumbs) | Edge gap sub L – L middle, print / nominal |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 65 | until 2026-11-18 | 6.2 / 6.8 | 7.2 / 8.0 | 5.0 / 5.5 | 9.2 / 10.3 | 10.9 / 12.2 | 7.4 / 8.1 | L_index, L_thumb (nominal) | 4.34 / 3.88 mm |
-| 65 | Asian (now) | 7.4 / 8.1 | 6.2 / 6.8 | 7.2 / 8.0 | 5.0 / 5.5 | 9.2 / 10.3 | 10.9 / 12.2 | R_thumb (nominal) | 4.87 / 4.49 mm |
-| 80 | until 2026-11-18 | 7.1 / 7.9 | 8.4 / 9.3 | 5.8 / 6.3 | 10.8 / 12.1 | 12.7 / 14.4 | 8.6 / 9.5 | L_index, L_thumb (nominal) | 3.63 / 3.05 mm |
-| 80 | Asian (now) | 8.6 / 9.5 | 7.1 / 7.9 | 8.4 / 9.3 | 5.8 / 6.3 | 10.8 / 12.1 | 12.7 / 14.4 | L_thumb, R_thumb (nominal) | 4.26 / 3.78 mm |
-| 95 | until 2026-11-18 | 8.1 / 9.0 | 9.5 / 10.7 | 6.5 / 7.2 | 12.2 / 13.9 | 14.5 / 16.5 | 9.7 / 10.8 | L_ring, L_index, L_thumb (nominal) | 2.88 / 2.17 mm |
-| 95 | Asian (now) | 9.7 / 10.8 | 8.1 / 9.0 | 9.5 / 10.7 | 6.5 / 7.2 | 12.2 / 13.9 | 14.5 / 16.5 | L_middle, L_thumb, R_thumb, L_pinky (nominal) | 3.60 / 3.02 mm |
+| 65 | until 2026-11-18 | 9.2 / 10.3 | 5.1 / 5.5 | 7.2 / 8.0 | 6.2 / 6.8 | 10.9 / 12.2 | 7.4 / 8.1 | L_pinky, L_thumb (nominal) | 4.41 / 3.94 mm |
+| 65 | Asian (now) | 7.4 / 8.1 | 6.2 / 6.8 | 7.2 / 8.0 | 5.1 / 5.5 | 9.2 / 10.3 | 10.9 / 12.2 | R_thumb (nominal) | 4.41 / 3.94 mm |
+| 80 | until 2026-11-18 | 10.8 / 12.1 | 5.8 / 6.3 | 8.4 / 9.4 | 7.1 / 7.9 | 12.7 / 14.4 | 8.6 / 9.5 | L_pinky, L_thumb (nominal) | 3.63 / 3.05 mm |
+| 80 | Asian (now) | 8.6 / 9.5 | 7.1 / 7.9 | 8.4 / 9.4 | 5.8 / 6.3 | 10.8 / 12.1 | 12.7 / 14.4 | L_thumb, R_thumb (nominal) | 3.63 / 3.05 mm |
+| 95 | until 2026-11-18 | 12.3 / 13.9 | 6.5 / 7.2 | 9.5 / 10.7 | 8.1 / 9.0 | 14.5 / 16.5 | 9.7 / 10.8 | L_middle, L_pinky, L_thumb (nominal) | 2.88 / 2.17 mm |
+| 95 | Asian (now) | 9.7 / 10.8 | 8.1 / 9.0 | 9.5 / 10.7 | 6.5 / 7.2 | 12.3 / 13.9 | 14.5 / 16.5 | L_middle, L_thumb, R_thumb, L_pinky (nominal) | 2.88 / 2.17 mm |
 
 ## 1. Hole by hole: three made instruments in the kernel's scale model
 
-For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel would cut at that volume and wall, **in the Asian order of section 0**. k_hole = 1.0 (the kernel's prior). A ratio under 1 means the maker's hole is smaller than the kernel's.
+For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle that order is a placeholder, its own fingering is not known. k_hole = 1.0 (the kernel's prior). A ratio under 1 means the maker's hole is smaller than the kernel's.
 
-### Miracle AO10-AC (photo, dark openings)
+### Miracle AO10-AC (photo, dark openings; fingering unknown)
 
-Wall at the holes taken as 4 mm. Best-fit volume **80 cm³**; the other evidence gives 65–75 cm³ (Miracle_M.md §6.4). Left over: rms 90 cents, from -164 to +148.
+Wall at the holes taken as 4 mm. Best-fit volume **78 cm³**; the other evidence gives 65–75 cm³ (Miracle_M.md §6.4). Left over: rms 97 cents, from -145 to +163.
 
 | Opens | Hole | Measured Ø mm | Kernel Ø mm | Measured / kernel | Note error with the measured holes, cents |
 | --- | --- | --- | --- | --- | --- |
-| B4 | sub_L | 3.5 | 3.5 | 0.99 | -4 |
-| C5 | sub_R | 2.6 | 2.5 | 1.02 | -0 |
-| D5 | R_pinky | 5.8 | 4.5 | 1.30 | +78 |
-| E5 | R_ring | 6.1 | 5.2 | 1.17 | +103 |
-| F5 | R_middle | 5.2 | 3.7 | 1.42 | +148 |
-| G5 | R_index | 6.4 | 6.7 | 0.96 | +111 |
-| A5 | L_ring | 6.8 | 7.9 | 0.86 | +60 |
-| B5 | L_middle | 6.1 | 9.3 | 0.65 | -29 |
-| C6 | L_index | 7.1 | 6.3 | 1.12 | -9 |
-| D6 | L_thumb | 9.7 | 12.1 | 0.80 | -53 |
-| E6 | R_thumb | 10.6 | 14.4 | 0.74 | -105 |
-| F6 | L_pinky | 4.5 | 9.5 | 0.47 | -164 |
+| B4 | sub_L | 3.5 | 3.5 | 1.00 | +1 |
+| C5 | sub_R | 2.6 | 2.5 | 1.04 | +6 |
+| D5 | R_pinky | 5.8 | 4.4 | 1.32 | +89 |
+| E5 | R_ring | 6.1 | 5.1 | 1.19 | +116 |
+| F5 | R_middle | 5.2 | 3.6 | 1.44 | +163 |
+| G5 | R_index | 6.4 | 6.5 | 0.98 | +127 |
+| A5 | L_ring | 6.1 | 7.7 | 0.79 | +58 |
+| B5 | L_middle | 6.8 | 9.2 | 0.74 | -12 |
+| C6 | L_index | 4.5 | 6.2 | 0.72 | -47 |
+| D6 | L_thumb | 9.7 | 11.8 | 0.82 | -81 |
+| E6 | R_thumb | 10.6 | 14.1 | 0.75 | -125 |
+| F6 | L_pinky | 7.1 | 9.3 | 0.76 | -145 |
 
 ### Spencer OoT alto C (photo rims − 1 mm, thumbs 12 mm)
 
-Wall at the holes taken as 5 mm. Best-fit volume **77 cm³**; the other evidence gives about 70 cm³ (65–80). Left over: rms 57 cents, from -99 to +77.
+Wall at the holes taken as 5 mm. Best-fit volume **77 cm³**; the other evidence gives about 70 cm³ (65–80). Left over: rms 53 cents, from -97 to +75.
 
 | Opens | Hole | Measured Ø mm | Kernel Ø mm | Measured / kernel | Note error with the measured holes, cents |
 | --- | --- | --- | --- | --- | --- |
-| B4 | sub_L | 3.1 | 3.8 | 0.82 | -49 |
-| C5 | sub_R | 2.4 | 2.7 | 0.88 | -64 |
-| D5 | R_pinky | 3.9 | 4.7 | 0.83 | -99 |
-| E5 | R_ring | 6.8 | 5.5 | 1.25 | -6 |
-| F5 | R_middle | 4.8 | 3.9 | 1.25 | +32 |
-| G5 | R_index | 8.2 | 6.9 | 1.18 | +71 |
-| A5 | L_ring | 8.8 | 8.1 | 1.08 | +77 |
-| B5 | L_middle | 7.7 | 9.5 | 0.80 | +17 |
-| C6 | L_index | 7.6 | 6.5 | 1.17 | +38 |
-| D6 | L_thumb | 11.0 | 12.2 | 0.90 | +8 |
-| E6 | R_thumb | 11.0 | 14.4 | 0.76 | -48 |
-| F6 | L_pinky | 7.2 | 9.6 | 0.75 | -77 |
+| B4 | sub_L | 3.1 | 3.7 | 0.83 | -48 |
+| C5 | sub_R | 2.4 | 2.7 | 0.88 | -62 |
+| D5 | R_pinky | 3.9 | 4.7 | 0.83 | -97 |
+| E5 | R_ring | 6.8 | 5.4 | 1.26 | -3 |
+| F5 | R_middle | 4.8 | 3.9 | 1.25 | +36 |
+| G5 | R_index | 8.2 | 6.9 | 1.19 | +75 |
+| A5 | L_ring | 7.7 | 8.1 | 0.95 | +49 |
+| B5 | L_middle | 8.8 | 9.5 | 0.92 | +22 |
+| C6 | L_index | 7.2 | 6.5 | 1.10 | +34 |
+| D6 | L_thumb | 11.0 | 12.2 | 0.90 | +5 |
+| E6 | R_thumb | 11.0 | 14.3 | 0.77 | -50 |
+| F6 | L_pinky | 7.6 | 9.6 | 0.80 | -72 |
 
 ### Songbird OoT Alto C at 170 mm (photo rims − 1 mm)
 
-Wall at the holes taken as 5 mm. Best-fit volume **101 cm³**; the other evidence gives 92–116 cm³ at 170 mm; 77 cm³ or more at any allowed length. Left over: rms 47 cents, from -111 to +58.
+Wall at the holes taken as 5 mm. Best-fit volume **98 cm³**; the other evidence gives 92–116 cm³ at 170 mm; 77 cm³ or more at any allowed length. Left over: rms 51 cents, from -87 to +76.
 
 | Opens | Hole | Measured Ø mm | Kernel Ø mm | Measured / kernel | Note error with the measured holes, cents |
 | --- | --- | --- | --- | --- | --- |
-| B4 | sub_L | 4.5 | 4.5 | 1.00 | -1 |
-| C5 | sub_R | 3.5 | 3.2 | 1.08 | +12 |
-| D5 | R_pinky | 5.5 | 5.6 | 0.98 | +5 |
-| E5 | R_ring | 7.2 | 6.6 | 1.09 | +28 |
-| F5 | R_middle | 5.1 | 4.6 | 1.11 | +41 |
-| G5 | R_index | 9.3 | 8.4 | 1.11 | +58 |
-| A5 | L_ring | 9.9 | 9.9 | 1.01 | +48 |
-| B5 | L_middle | 9.5 | 11.7 | 0.81 | -4 |
-| C6 | L_index | 10.6 | 7.9 | 1.34 | +41 |
-| D6 | L_thumb | 12.7 | 15.0 | 0.85 | -1 |
-| E6 | R_thumb | 13.0 | 17.7 | 0.73 | -62 |
-| F6 | L_pinky | 6.7 | 11.7 | 0.58 | -111 |
+| B4 | sub_L | 4.5 | 4.4 | 1.02 | +4 |
+| C5 | sub_R | 3.5 | 3.1 | 1.10 | +20 |
+| D5 | R_pinky | 5.5 | 5.5 | 1.01 | +17 |
+| E5 | R_ring | 7.2 | 6.4 | 1.12 | +43 |
+| F5 | R_middle | 5.1 | 4.5 | 1.13 | +57 |
+| G5 | R_index | 9.3 | 8.2 | 1.13 | +76 |
+| A5 | L_ring | 9.5 | 9.7 | 0.98 | +57 |
+| B5 | L_middle | 9.9 | 11.4 | 0.87 | +17 |
+| C6 | L_index | 6.7 | 7.7 | 0.87 | -2 |
+| D6 | L_thumb | 12.7 | 14.6 | 0.87 | -32 |
+| E6 | R_thumb | 13.0 | 17.3 | 0.75 | -85 |
+| F6 | L_pinky | 10.6 | 11.4 | 0.92 | -87 |
 
 ### The pattern across the three
 
 | Instrument | Fitted V0 cm³ | Subholes, measured / kernel | Right hand (D5–G5) | Left ring, middle, index (A5–C6) | Thumbs (D6, E6) | L pinky (F6) | Largest finger hole, measured / kernel mm | Largest thumb hole, measured / kernel mm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Miracle AO10-AC | 80 | 1.00 | 1.21 | 0.88 | 0.77 | 0.47 | 7.1 / 9.5 | 10.6 / 14.4 |
-| Spencer OoT alto C | 77 | 0.85 | 1.13 | 1.02 | 0.83 | 0.75 | 8.8 / 9.6 | 11.0 / 14.4 |
-| Songbird OoT Alto C at 170 mm | 101 | 1.04 | 1.07 | 1.05 | 0.79 | 0.58 | 10.6 / 11.7 | 13.0 / 17.7 |
+| Miracle AO10-AC (fingering unknown) | 78 | 1.02 | 1.23 | 0.75 | 0.79 | 0.76 | 7.1 / 9.3 | 10.6 / 14.1 |
+| Spencer OoT alto C | 77 | 0.85 | 1.13 | 0.99 | 0.84 | 0.80 | 8.8 / 9.6 | 11.0 / 14.3 |
+| Songbird OoT Alto C at 170 mm | 98 | 1.06 | 1.10 | 0.91 | 0.81 | 0.92 | 10.6 / 11.4 | 13.0 / 17.3 |
 
 ## 2. The same holes at the volume the other evidence gives
 
@@ -100,14 +100,14 @@ Here the volume is not fitted. A4 is exact; the table shows where each later not
 
 | Instrument | V0 cm³ | Wall mm | k_hole | D5 | G5 | A5 | D6 | E6 | F6 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Miracle AO10-AC | 70 | 4 | 0.8 | +187 | +275 | +234 | +145 | +101 | +43 |
-| Miracle AO10-AC | 70 | 4 | 1.0 | +135 | +195 | +149 | +45 | -4 | -62 |
-| Spencer OoT alto C | 70 | 5 | 0.8 | -38 | +205 | +226 | +181 | +131 | +104 |
-| Spencer OoT alto C | 70 | 5 | 1.0 | -66 | +133 | +144 | +84 | +30 | +2 |
-| Songbird OoT Alto C at 170 mm | 100 | 5 | 0.8 | +49 | +138 | +139 | +108 | +52 | +3 |
-| Songbird OoT Alto C at 170 mm | 100 | 5 | 1.0 | +9 | +64 | +55 | +7 | -54 | -103 |
-| Songbird OoT Alto C at 170 mm | 85 | 5 | 0.8 | +118 | +244 | +253 | +237 | +184 | +136 |
-| Songbird OoT Alto C at 170 mm | 85 | 5 | 1.0 | +75 | +167 | +166 | +133 | +76 | +28 |
+| Miracle AO10-AC (fingering unknown) | 70 | 4 | 0.8 | +187 | +275 | +213 | +95 | +60 | +43 |
+| Miracle AO10-AC (fingering unknown) | 70 | 4 | 1.0 | +135 | +195 | +129 | -2 | -44 | -62 |
+| Spencer OoT alto C | 70 | 5 | 0.8 | -38 | +205 | +191 | +172 | +124 | +104 |
+| Spencer OoT alto C | 70 | 5 | 1.0 | -66 | +133 | +111 | +76 | +23 | +2 |
+| Songbird OoT Alto C at 170 mm | 100 | 5 | 0.8 | +49 | +138 | +126 | +51 | +3 | +3 |
+| Songbird OoT Alto C at 170 mm | 100 | 5 | 1.0 | +9 | +64 | +43 | -48 | -101 | -103 |
+| Songbird OoT Alto C at 170 mm | 85 | 5 | 0.8 | +118 | +244 | +240 | +178 | +134 | +136 |
+| Songbird OoT Alto C at 170 mm | 85 | 5 | 1.0 | +75 | +167 | +154 | +77 | +28 | +28 |
 
 ## 3. The window throat: what a cut is worth
 

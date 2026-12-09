@@ -1,5 +1,7 @@
 # Thinner thumb walls: inside pockets and partition walls
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 > Note, 2026-12-07: two options were added to what this page describes, both off by default. `thumb_patch_bowl_clear`: a pocket leaves the plastic the window's bowl needs (without it a body with pockets and no left wall has a 0.8 mm pad on the outside between the left thumb hole and the window). `thumb_partition_underside_deg`: the walls' face toward the bulb is a ramp, for printing bulb down. Both are recorded in [doc 14](14-chamber-experiments.md#run-of-2026-12-07-sheet-fix-print-poses-printable-walls-floor-hole-sizes).
 >
 > Note, 2026-12-06: the rough-sculpt neck is retired. Of the files this page cites, `tools/register_sculpt.py` and every `*-sculpt-neck-*` trial report and render were deleted, except `P4-bowl-80-sculpt-neck` and `P4-bowl-80-sculpt-neck-pw20`, which remain. Read the other references as history.

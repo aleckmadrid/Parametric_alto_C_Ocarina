@@ -22,7 +22,10 @@ from __future__ import annotations
 
 import math
 
-LEFT = ("L_pinky", "L_ring", "L_middle", "L_index")
+# Each hand from its END hole to the hole next to the other hand. 2026-12-09: the left hand runs index -> pinky from the
+# bulb end (the Taiwanese charts; until then the four left names were back to front, handover 2 F). Keys named
+# "pinky_span" and "index_*" are older than that: they mean the two end holes and the two centre holes.
+LEFT = ("L_index", "L_middle", "L_ring", "L_pinky")
 RIGHT = ("R_pinky", "R_ring", "R_middle", "R_index")
 FINGERS = LEFT + RIGHT
 THUMBS = ("L_thumb", "R_thumb")
@@ -47,7 +50,7 @@ DEFAULT_LIMITS = {
     "hole_lean_side_max_deg": 45.0,
     "hole_lean_side_away_max_deg": 5.0,
     "r_thumb_from_r_middle_mm": (-8.0, 3.0),
-    "l_thumb_from_l_pinky_mm": (4.0, 10.0),
+    "l_thumb_from_l_index_mm": (4.0, 10.0),
 }
 
 
@@ -83,9 +86,9 @@ def _mid(points):
 
 def hand_frame(P):
     """Hand axis a (bulb -> tail), across p (toward the player) and the two line directions.
-    P: name -> (X, Y) with Y toward the player. uL runs L pinky -> L index, uR runs R index -> R pinky."""
-    uL = _unit(_sub(P["L_index"], P["L_pinky"]))
-    uR = _unit(_sub(P["R_pinky"], P["R_index"]))
+    P: name -> (X, Y) with Y toward the player. uL runs from the left end hole to the centre, uR from the centre to the right end hole."""
+    uL = _unit(_sub(P[LEFT[3]], P[LEFT[0]]))
+    uR = _unit(_sub(P[RIGHT[0]], P[RIGHT[3]]))
     a = _unit((uL[0] + uR[0], uL[1] + uR[1]))
     p = (-a[1], a[0])
     if p[1] < 0:
@@ -118,9 +121,9 @@ def hand_metrics(P) -> dict:
     m["hands_angle"] = math.degrees(math.atan2(uL[0] * uR[1] - uL[1] * uR[0], _dot(uL, uR)))
     m["line_tilt"] = math.degrees(math.acos(max(-1.0, min(1.0, _dot(uL, a)))))      # each line against the hand axis
     # + = the right-hand line is nearer the player
-    m["line_offset"] = _dot(_sub(_mid([P["R_pinky"], P["R_index"]]), _mid([P["L_pinky"], P["L_index"]])), p)
-    m["pinky_span"] = _norm(_sub(P["R_pinky"], P["L_pinky"]))
-    v = _sub(P["R_index"], P["L_index"])
+    m["line_offset"] = _dot(_sub(_mid([P[RIGHT[0]], P[RIGHT[3]]]), _mid([P[LEFT[0]], P[LEFT[3]]])), p)
+    m["pinky_span"] = _norm(_sub(P[RIGHT[0]], P[LEFT[0]]))
+    v = _sub(P[RIGHT[3]], P[LEFT[3]])
     m["index_across"], m["index_along"], m["index_dist"] = _dot(v, p), _dot(v, a), _norm(v)
     # each line against the frame's own X axis (the body axis, where the frame has one). Reported, never checked.
     m["line_vs_x_deg"] = {"L": math.degrees(math.atan2(uL[1], uL[0])), "R": math.degrees(math.atan2(uR[1], uR[0]))}
@@ -325,9 +328,9 @@ def evaluate(m: dict, limits: dict | None = None, rest: dict | None = None, tape
     if rest is not None:
         need = lim["rest_space_min_mm"]
         d = m.get("d_mm", {})
-        land = {"bulb": rest["bulb"] - 0.5 * d.get("L_pinky", 0.0), "tail": rest["tail"] - 0.5 * d.get("R_pinky", 0.0)}
+        land = {"bulb": rest["bulb"] - 0.5 * d.get(LEFT[0], 0.0), "tail": rest["tail"] - 0.5 * d.get("R_pinky", 0.0)}
         bad = [f"the {end} end is {need - v:.1f} mm too short: {v:.1f} mm past the {pinky} hole edge"
-               for end, pinky, v in (("bulb", "L pinky", land["bulb"]), ("tail", "R pinky", land["tail"])) if v < need]
+               for end, pinky, v in (("bulb", "L index", land["bulb"]), ("tail", "R pinky", land["tail"])) if v < need]
         out.append(_result("ergo_rest_space", bad, min(land.values()), need,
                            f"land past the pinky holes, from the hole edge along the hand axis: bulb {land['bulb']:.1f} mm "
                            f"(centre {rest['bulb']:.1f}), tail {land['tail']:.1f} mm (centre {rest['tail']:.1f}); ok at least {need:g} mm", taped))
@@ -359,11 +362,11 @@ def evaluate(m: dict, limits: dict | None = None, rest: dict | None = None, tape
 
     # --- thumbs
     if "L_thumb" in m and "R_thumb" in m:
-        (rlo, rhi), (llo, lhi) = lim["r_thumb_from_r_middle_mm"], lim["l_thumb_from_l_pinky_mm"]
-        rt, lt = m["R_thumb"]["rel"]["R_middle"], m["L_thumb"]["rel"]["L_pinky"]
+        (rlo, rhi), (llo, lhi) = lim["r_thumb_from_r_middle_mm"], lim["l_thumb_from_l_index_mm"]
+        rt, lt = m["R_thumb"]["rel"]["R_middle"], m["L_thumb"]["rel"][LEFT[0]]
         bad = ([f"R thumb {rt:+.1f} mm from R middle"] if _outside(rt, rlo, rhi) > 0 else []) + \
-              ([f"L thumb {lt:+.1f} mm from L pinky"] if _outside(lt, llo, lhi) > 0 else [])
+              ([f"L thumb {lt:+.1f} mm from L index"] if _outside(lt, llo, lhi) > 0 else [])
         out.append(_result("ergo_thumbs", bad, rt if _outside(rt, rlo, rhi) > 0 or not bad else lt, [rlo, rhi, llo, lhi],
                            f"along the hand axis, + toward the tail: R thumb {rt:+.1f} mm from R middle (ok {rlo:+g} to {rhi:+g}), "
-                           f"L thumb {lt:+.1f} mm from L pinky (ok {llo:+g} to {lhi:+g})", taped))
+                           f"L thumb {lt:+.1f} mm from L index (ok {llo:+g} to {lhi:+g})", taped))
     return out

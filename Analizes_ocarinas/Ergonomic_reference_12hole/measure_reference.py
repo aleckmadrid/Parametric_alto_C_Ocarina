@@ -37,13 +37,13 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from ocarina_addon import cavity_math, presets  # noqa: E402  (standard library modules; no Blender needed)
 
-LEFT = ("L_pinky", "L_ring", "L_middle", "L_index")
+LEFT = ("L_index", "L_middle", "L_ring", "L_pinky")
 RIGHT = ("R_pinky", "R_ring", "R_middle", "R_index")
 MIRACLE_SPAN_MM = 117.2 - 13.0
 
 # Miracle AO10-AC, Miracle_M.md section 4.2: x from the bulb end, y from the far edge toward the player (mm).
 MIRACLE = {
-    "L_pinky": (13.0, 25.6), "L_ring": (30.1, 24.4), "L_middle": (47.3, 20.3), "L_index": (61.8, 11.1),
+    "L_index": (13.0, 25.6), "L_middle": (30.1, 24.4), "L_ring": (47.3, 20.3), "L_pinky": (61.8, 11.1),
     "R_index": (67.0, 34.6), "R_middle": (82.5, 24.3), "R_ring": (100.1, 20.6), "R_pinky": (117.2, 20.3),
     "sub_L": (64.4, 26.3), "sub_R": (79.0, 17.9),
     "L_thumb": (23.2, 25.8), "R_thumb": (74.0, 21.2),
@@ -52,14 +52,14 @@ MIRACLE_LENGTH_MM = 150.0
 
 # Seeds (pixel x, y) for each hole, read off the photos by eye; the code snaps to the dark opening.
 SEEDS = {
-    "04": {"L_pinky": (732, 489), "L_ring": (627, 481), "sub_L": (619, 422), "L_middle": (519, 489),
-           "L_index": (417, 512), "R_index": (448, 355), "sub_R": (381, 444), "R_middle": (360, 402),
+    "04": {"L_index": (732, 489), "L_middle": (627, 481), "sub_L": (619, 422), "L_ring": (519, 489),
+           "L_pinky": (417, 512), "R_index": (448, 355), "sub_R": (381, 444), "R_middle": (360, 402),
            "R_ring": (268, 425), "R_pinky": (176, 428)},
-    "02": {"L_pinky": (148, 180), "L_ring": (222, 182), "sub_L": (219, 228), "L_middle": (310, 183),
-           "L_index": (382, 155), "R_index": (400, 295), "sub_R": (472, 237), "R_middle": (480, 275),
+    "02": {"L_index": (148, 180), "L_middle": (222, 182), "sub_L": (219, 228), "L_ring": (310, 183),
+           "L_pinky": (382, 155), "R_index": (400, 295), "sub_R": (472, 237), "R_middle": (480, 275),
            "R_ring": (543, 262), "R_pinky": (613, 262)},
-    "03": {"L_pinky": (596, 418), "L_ring": (510, 430), "sub_L": (497, 390), "L_middle": (434, 470),
-           "L_index": (373, 513), "R_index": (333, 372), "sub_R": (277, 449), "R_middle": (268, 410),
+    "03": {"L_index": (596, 418), "L_middle": (510, 430), "sub_L": (497, 390), "L_ring": (434, 470),
+           "L_pinky": (373, 513), "R_index": (333, 372), "sub_R": (277, 449), "R_middle": (268, 410),
            "R_ring": (196, 438), "R_pinky": (133, 453)},
 }
 FILES = {"04": "04_top_face_yellow_orthographic.png", "02": "02_hand_hold_top_face.png",
@@ -140,10 +140,10 @@ def metrics(L):
             v = P[sub] - P[parent]
             m[hand].update(sub_parent=parent, sub_dist=float(np.linalg.norm(v)), sub_along_finger=float(v[1] * ext),
                            sub_along_body=float(v[0]))
-    m["index_stagger_y"] = float(P["R_index"][1] - P["L_index"][1])      # + = R index nearer the player
-    m["index_dx"] = float(P["R_index"][0] - P["L_index"][0])
-    m["pinky_span_x"] = float(P["R_pinky"][0] - P["L_pinky"][0])
-    m["centre_gap"] = float(np.linalg.norm(P["R_index"] - P["L_index"]))
+    m["index_stagger_y"] = float(P["R_index"][1] - P["L_pinky"][1])      # + = R index nearer the player
+    m["index_dx"] = float(P["R_index"][0] - P["L_pinky"][0])
+    m["pinky_span_x"] = float(P["R_pinky"][0] - P["L_index"][0])
+    m["centre_gap"] = float(np.linalg.norm(P["R_index"] - P["L_pinky"]))
     return m
 
 
@@ -205,7 +205,7 @@ def main():
     rows, notes = [], []
     # Miracle (mm)
     mir = {n: (x, -(-y)) for n, (x, y) in MIRACLE.items()}         # y already grows toward the player
-    rows.append(("Miracle AO10-AC (mm, measured)", metrics(mir), (MIRACLE["L_pinky"][0], MIRACLE_LENGTH_MM - MIRACLE["R_pinky"][0])))
+    rows.append(("Miracle AO10-AC (mm, measured)", metrics(mir), (MIRACLE["L_index"][0], MIRACLE_LENGTH_MM - MIRACLE["R_pinky"][0])))
 
     # photos, scaled to the Miracle pinky span
     photo_px = {}
@@ -213,7 +213,7 @@ def main():
                        ("02", "Photo 02, blue (perspective, blurred)")):
         pts, lay = photo_layout(key)
         photo_px[key] = (pts, lay)
-        span = lay["R_pinky"][0] - lay["L_pinky"][0]
+        span = lay["R_pinky"][0] - lay["L_index"][0]
         f = MIRACLE_SPAN_MM / span
         lay_mm = {n: (x * f, y * f) for n, (x, y, d) in lay.items()}
         ins = None
@@ -223,12 +223,12 @@ def main():
             ys, xs = np.nonzero(body)
             x_bulb, x_tail = xs.max(), xs.min()                          # image x of the bulb end and the tail tip
             L_px = x_bulb - x_tail
-            ins = ((x_bulb - pts["L_pinky"][0]) * f, (pts["R_pinky"][0] - x_tail) * f)
+            ins = ((x_bulb - pts["L_index"][0]) * f, (pts["R_pinky"][0] - x_tail) * f)
             notes.append(f"Photo 04: body length {L_px} px, pinky-to-pinky span {span:.0f} px = {span / L_px:.3f} of the body "
                          f"length (Miracle {MIRACLE_SPAN_MM / MIRACLE_LENGTH_MM:.3f}). Scaled to the Miracle span the body would be "
                          f"{L_px * f:.0f} mm long.")
             # local body width and hole band at each hole (orthographic photo only)
-            for n in ("L_pinky", "L_index", "R_index", "R_pinky"):
+            for n in ("L_index", "L_pinky", "R_index", "R_pinky"):
                 cx, cy, _ = pts[n]
                 col = np.nonzero(body[:, int(round(cx))])[0]
                 notes.append(f"  {n}: far edge to centre {(col.max() - cy) * f:.1f} mm, local body width "
@@ -240,7 +240,7 @@ def main():
     tilt_lines = []
     for body in ("P1-80", "P2-80", "P3-80", "P0-80"):
         lay, tilt, Lout = addon_layout(body)
-        ins = (lay["L_pinky"][0], Lout - lay["R_pinky"][0])
+        ins = (lay["L_index"][0], Lout - lay["R_pinky"][0])
         rows.append((f"Add-on {body} (mm, built)", metrics(lay), ins))
         tilt_lines.append(f"| {body} | {Lout:.0f} mm | " + " | ".join(fmt(tilt[n], 0) + "°" for n in LEFT + RIGHT) + " |")
 
@@ -252,7 +252,7 @@ def main():
           "- **Chord tilt**: angle of the line pinky → index against the body axis; + means the index end is farther from the player.",
           "- **Arch**: how far the ring and middle holes stand off that line, + in the direction the fingertips point "
           "(left hand: toward the player; right hand: toward the far side). + means the holes follow the fingertip arch.",
-          "- **Index stagger**: y(R index) − y(L index) (+ = R index nearer the player) and x(R index) − x(L index).",
+          "- **Index stagger**: y(R index) − y(L pinky) (+ = R index nearer the player) and x(R index) − x(L pinky).",
           "- **Sub**: the finger hole nearest each subhole, the subhole's offset along that hand's fingertip direction "
           "(+ = the finger reaches it by straightening), and the centre distance.",
           "- **Pinky inset**: from the outer end of the body to the pinky hole centre, along x.", "",

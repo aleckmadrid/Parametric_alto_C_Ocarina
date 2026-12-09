@@ -4,10 +4,10 @@ Body model of the Spencer report §7.3: 45 mm thick, about 70 cm³ of air, the t
 
 *Blocked* is the share of the chamber's cross-section the larger partition closes. *Conductance left* is (f / f0)² × (V / V0) against the chamber without partitions: what remains of the open holes' effect on the pitch. The open-hole frequencies leave out the window and the outer end correction; they only serve the comparison.
 
-| Partitions | Air cm³ | Blocked | Closed: first cavity mode ÷ F6 | Right thumb open: lowest resonance, Hz | Conductance left | Both thumbs open: Hz | Conductance left | Both thumbs open: next mode ÷ F6 |
+| Partitions | Air cm³ | Blocked | Closed: first cavity mode ÷ F6 | Left thumb open: lowest resonance, Hz | Conductance left | Both thumbs open: Hz | Conductance left | Both thumbs open: next mode ÷ F6 |
 |---|---|---|---|---|---|---|---|---|
-| none | 69 | 0 % | **1.48** | 612 | 100 % | 836 | 100 % | 1.63 |
-| half the depth of the thumb-face half | 67 | 28 % | **1.41** | 611 | 97 % | 832 | 96 % | 1.58 |
-| to the mid-line | 65 | 54 % | **1.24** | 598 | 90 % | 815 | 90 % | 1.45 |
-| 4 mm above the mid-line | 64 | 71 % | **1.10** | 584 | 85 % | 797 | 85 % | 1.34 |
-| 8 mm above the mid-line | 63 | 87 % | **0.91** | 554 | 75 % | 753 | 75 % | 1.18 |
+| none | 69 | 0 % | **1.48** | 502 | 100 % | 836 | 100 % | 1.63 |
+| half the depth of the thumb-face half | 67 | 28 % | **1.41** | 489 | 92 % | 832 | 96 % | 1.58 |
+| to the mid-line | 65 | 54 % | **1.24** | 459 | 79 % | 815 | 90 % | 1.45 |
+| 4 mm above the mid-line | 64 | 71 % | **1.10** | 430 | 69 % | 797 | 85 % | 1.34 |
+| 8 mm above the mid-line | 63 | 87 % | **0.91** | 375 | 51 % | 753 | 75 % | 1.18 |

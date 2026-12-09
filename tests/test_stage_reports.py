@@ -141,7 +141,7 @@ class TestStage2Report(unittest.TestCase):
         """Owner decision 1 of 2026-11-18. The smallest edge gap of the hand bodies is then the right subhole's."""
         for body in ("P1-80", "P2-80", "P4-80"):
             section = self.text.split(f"### {body}\n")[1].split("\n### ")[0]
-            self.assertIn("sub1 slides 10.00 mm from L_ring", section, body)
+            self.assertIn("sub1 slides 10.00 mm from L_middle", section, body)
 
     def test_the_copies(self):
         self.assertIn("`P0-80-b` has the same triangles as `P0-80`", self.text)

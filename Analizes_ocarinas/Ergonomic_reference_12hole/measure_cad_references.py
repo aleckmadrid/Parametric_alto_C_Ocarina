@@ -6,7 +6,7 @@ Why a second script. `measure_reference.py` measures every layout against "the b
 unique body axis, and the scale of the shared photos is borrowed from the Miracle. This script uses layouts
 that have a scale of their own and measures them in a frame the hands define:
 
-    hand axis a   the mean direction of the two hand lines (L pinky -> L index and R index -> R pinky)
+    hand axis a   the mean direction of the two hand lines (L index -> L pinky and R index -> R pinky)
     p             perpendicular to a, toward the player
 
 Everything here is independent of how the body is turned in the picture or in the CAD file.
@@ -52,10 +52,10 @@ F6 = 1396.9
 # x along the body, y through the two playing faces, z up from the mouthpiece tip (the models stand on it).
 ECAN3 = {
     "oot": {
-        "L_pinky": ([-45.5, -10.5, 53.5], [-0.319, -0.941, 0.115], 5.08, 3.90),
-        "L_ring": ([-29.2, -13.3, 61.2], [-0.217, -0.953, 0.21], 6.57, 2.41),
-        "L_middle": ([-13.9, -13.4, 70.5], [-0.112, -0.965, 0.238], 6.26, 3.90),
-        "L_index": ([0.1, -11.1, 81.8], [-0.165, -0.864, 0.476], 8.21, 2.41),
+        "L_index": ([-45.5, -10.5, 53.5], [-0.319, -0.941, 0.115], 5.08, 3.90),
+        "L_middle": ([-29.2, -13.3, 61.2], [-0.217, -0.953, 0.21], 6.57, 2.41),
+        "L_ring": ([-13.9, -13.4, 70.5], [-0.112, -0.965, 0.238], 6.26, 3.90),
+        "L_pinky": ([0.1, -11.1, 81.8], [-0.165, -0.864, 0.476], 8.21, 2.41),
         "sub_L": ([-25.0, -14.4, 53.1], [-0.049, -0.989, -0.139], 2.94, 3.97),
         "R_index": ([7.9, -13.4, 64.1], [0.144, -0.974, -0.177], 5.89, 3.92),
         "R_middle": ([22.7, -12.6, 74.3], [0.163, -0.984, -0.071], 3.71, 3.96),
@@ -66,10 +66,10 @@ ECAN3 = {
         "R_thumb": ([17.8, 11.9, 76.6], [0.122, 0.987, 0.105], 11.86, 2.42),
     },
     "eclipse": {
-        "L_pinky": ([-88.3, 16.9, 65.5], [0.194, 0.979, 0.063], 6.10, 6.16),
-        "L_ring": ([-104.2, 17.9, 76.0], [0.097, 0.989, 0.115], 8.30, 1.62),
-        "L_middle": ([-118.8, 16.9, 87.8], [0.128, 0.941, 0.313], 7.27, 1.61),
-        "L_index": ([-131.8, 12.1, 101.6], [0.23, 0.746, 0.625], 7.15, 1.61),
+        "L_index": ([-88.3, 16.9, 65.5], [0.194, 0.979, 0.063], 6.10, 6.16),
+        "L_middle": ([-104.2, 17.9, 76.0], [0.097, 0.989, 0.115], 8.30, 1.62),
+        "L_ring": ([-118.8, 16.9, 87.8], [0.128, 0.941, 0.313], 7.27, 1.61),
+        "L_pinky": ([-131.8, 12.1, 101.6], [0.23, 0.746, 0.625], 7.15, 1.61),
         "sub_L": ([-110.0, 18.4, 67.9], [-0.022, 0.994, -0.105], 4.25, 7.98),
         "R_index": ([-135.1, 14.0, 68.2], [-0.317, 0.775, -0.546], 7.80, 1.69),
         "R_middle": ([-146.6, 16.6, 84.5], [-0.197, 0.957, -0.215], 5.06, 7.90),
@@ -173,15 +173,15 @@ def ecan3_outline_metrics(model, P, m, out):
     from scipy import ndimage as ndi
     edt = ndi.distance_transform_edt(out["solid"]) * out["h"]
     r = {}
-    r["rest_bulb"] = out["ray"](out["solid"], P["L_pinky"], -a)
+    r["rest_bulb"] = out["ray"](out["solid"], P["L_index"], -a)
     r["rest_tail"] = out["ray"](out["solid"], P["R_pinky"], +a)
-    r["rest_bulb_any"] = out["value"](edt, P["L_pinky"])           # nearest outline point, any direction
+    r["rest_bulb_any"] = out["value"](edt, P["L_index"])           # nearest outline point, any direction
     r["rest_tail_any"] = out["value"](edt, P["R_pinky"])
     r["far_edge"] = {n: out["ray"](out["solid"], P[n], -p) for n in FINGERS}
     r["player_edge"] = {n: out["ray"](out["solid"], P[n], +p) for n in FINGERS}
     r["outer_len"] = out["extent"](out["solid"], a)[0]
     r["cav_len"], s0, s1 = out["extent"](out["cav"], a)
-    r["cav_before_L_pinky"] = float(P["L_pinky"] @ a) - s0
+    r["cav_before_L_index"] = float(P["L_index"] @ a) - s0
     r["cav_after_R_pinky"] = s1 - float(P["R_pinky"] @ a)
     # longest straight line that fits the cavity projection (the standing-wave length is at most this)
     best = max((out["extent"](out["cav"], np.array([math.cos(t), math.sin(t)]))[0], t)
@@ -268,7 +268,7 @@ def main():
     for label, P, m, om, tilt in rows[1:]:
         if om:
             d = ECAN3["oot" if "Time" in label else "eclipse"]
-            land.append((label + (" (decorative outer body)" if "Eclipse" in label else ""), om["rest_bulb"], d["L_pinky"][2],
+            land.append((label + (" (decorative outer body)" if "Eclipse" in label else ""), om["rest_bulb"], d["L_index"][2],
                          om["rest_tail"], d["R_pinky"][2]))
     balance = []
     for body in ("P1-80", "P2-80", "P3-80"):
@@ -287,10 +287,10 @@ def main():
         # rest space: measured by the add-on's check on the mesh, along the hand axis (the method used for the ECAN3 rows)
         rest = json.load(open(ROOT / "addon_checks" / f"{body}.json"))["measurements"].get("ergonomics", {}).get("rest")
         if rest:
-            land.append((f"Add-on {body} ({tag}; along the hand axis, on the mesh)", rest["bulb"], H["L_pinky"]["d_measured_mm"],
+            land.append((f"Add-on {body} ({tag}; along the hand axis, on the mesh)", rest["bulb"], H["L_index"]["d_measured_mm"],
                          rest["tail"], H["R_pinky"]["d_measured_mm"]))
         else:
-            land.append((f"Add-on {body} ({tag}; along the body)", lay["L_pinky"][0], H["L_pinky"]["d_measured_mm"],
+            land.append((f"Add-on {body} ({tag}; along the body)", lay["L_index"][0], H["L_index"]["d_measured_mm"],
                          Lout - lay["R_pinky"][0], H["R_pinky"]["d_measured_mm"]))
         stl = ROOT / "addon_out" / body / f"{body}.stl"
         if stl.exists():
@@ -319,11 +319,11 @@ def main():
 
     md = ["# Hole layouts with a true scale, in the frame of the hands (generated by measure_cad_references.py)", "",
           "All lengths in mm. Plan view of the finger face as the player sees it. The **hand axis** is the mean direction "
-          "of the two hand lines (L pinky → L index, R index → R pinky); *across* means perpendicular to it, + toward the player. "
+          "of the two hand lines (L index → L pinky, R index → R pinky); *across* means perpendicular to it, + toward the player. "
           "Nothing here depends on how the body is turned. The metrics are computed by `ocarina_addon/ergonomics.py`, the module "
           "behind the add-on's `ergo_*` checks. The add-on rows use the hole centres on the cavity surface.", "",
           "**Every distance in sections 1 and 2 is a plan-view distance.** The add-on's check reports give the finger pitch and the "
-          "subhole distance as straight 3D distances, which are larger where the deck curves away (P1-80: L pinky to L ring is "
+          "subhole distance as straight 3D distances, which are larger where the deck curves away (P1-80: L index to L middle is "
           "15.6 mm here and 17.2 mm in 3D; a 9.50 mm subhole slide is 9.4 mm here).", "",
           "## 1. The two hand lines", "",
           "| Layout | Angle between the hand lines | Each line against the hand axis | Right line nearer the player by | Pinky to pinky | L pitches P→R→M→I | R pitches P→R→M→I | L span | R span | L arch (ring, middle) | R arch (ring, middle) | Index holes: across / along / distance |",
@@ -345,17 +345,17 @@ def main():
                   else f"| {label} | – | – | – |")
     md += ["", "## 3. Thumb holes", "",
            "Position of each thumb hole along the hand axis, measured from the finger holes of its hand (+ = toward the tail).", "",
-           "| Layout | L thumb from L pinky / L ring | R thumb from R index / R middle / R ring | R thumb across from R index (+ = nearer the player) |",
+           "| Layout | L thumb from L index / L middle | R thumb from R index / R middle / R ring | R thumb across from R index (+ = nearer the player) |",
            "|---|---|---|---|"]
     for label, P, m, om, tilt in rows:
         lt, rt = m.get("L_thumb"), m.get("R_thumb")
         if not lt:
             md.append(f"| {label} | – | – | – |")
             continue
-        md.append(f"| {label} | {f1(lt['rel']['L_pinky'])} / {f1(lt['rel']['L_ring'])} | {f1(rt['rel']['R_index'])} / "
+        md.append(f"| {label} | {f1(lt['rel']['L_index'])} / {f1(lt['rel']['L_middle'])} | {f1(rt['rel']['R_index'])} / "
                   f"{f1(rt['rel']['R_middle'])} / {f1(rt['rel']['R_ring'])} | {f1(rt['across']['R_index'])} |")
     md += ["", "## 4. Outline, rest space and chamber (ECAN3 models; needs the voxel cache)", "",
-           "| Layout | Outer length along the hand axis | Body thickness, max | Rest space bulb / tail along the hand axis | Nearest outline point from L pinky / R pinky | Finger holes to the far edge (min–max, without R index) | R index to the far edge / to the player edge | Cavity length along the hand axis | Longest line in the cavity plan | c/(2·longest) ÷ F6 | Network first mode ÷ F6 | Cavity past L pinky / past R pinky | Cavity width / max depth |",
+           "| Layout | Outer length along the hand axis | Body thickness, max | Rest space bulb / tail along the hand axis | Nearest outline point from L index / R pinky | Finger holes to the far edge (min–max, without R index) | R index to the far edge / to the player edge | Cavity length along the hand axis | Longest line in the cavity plan | c/(2·longest) ÷ F6 | Network first mode ÷ F6 | Cavity past L index / past R pinky | Cavity width / max depth |",
            "|" + "---|" * 13]
     for label, P, m, om, tilt in rows:
         if not om:
@@ -366,7 +366,7 @@ def main():
                   f"| {f1(om['rest_bulb_any'])} / {f1(om['rest_tail_any'])} | {f1(min(fe))}–{f1(max(fe))} "
                   f"| {f1(om['far_edge']['R_index'])} / {f1(om['player_edge']['R_index'])} | {f1(om['cav_len'])} | {f1(om['cav_longest'])} "
                   f"| {f1(C_27 / (2 * om['cav_longest'] * 1e-3) / F6, 2)} | {f1(ECAN3_MODE1[model] / F6, 2)} "
-                  f"| {f1(om['cav_before_L_pinky'])} / {f1(om['cav_after_R_pinky'])} | {f1(om['cav_width'])} / {f1(om['cav_thick_max'])} |")
+                  f"| {f1(om['cav_before_L_index'])} / {f1(om['cav_after_R_pinky'])} | {f1(om['cav_width'])} / {f1(om['cav_thick_max'])} |")
     md += ["", "## 5. Hole lean", "",
            "Angle between each finger hole's axis and the normal of the finger face, and which way the outer mouth leans: "
            "*far* / *player* (across the hand axis) and *bulb* / *tail* (along it).", "",

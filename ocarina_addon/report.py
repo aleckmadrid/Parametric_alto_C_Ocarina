@@ -74,20 +74,20 @@ def hand_layout_section(m: dict) -> list:
     row("Left hand, pinky → ring → middle → index, straight 3D distance", lambda m_: " / ".join(_f(x) for x in m_["pitches_3d"]["L"]) + " mm")
     row("Right hand, pinky → ring → middle → index, straight 3D distance", lambda m_: " / ".join(_f(x) for x in m_["pitches_3d"]["R"]) + " mm")
     row("Hand span pinky to index, left / right (plan view)", lambda m_: f"{_f(m_['L']['span'])} / {_f(m_['R']['span'])} mm")
-    row("Pinky to pinky (plan view)", lambda m_: f"{_f(m_['pinky_span'])} mm")
+    row("End hole to end hole, L index to R pinky (plan view)", lambda m_: f"{_f(m_['pinky_span'])} mm")
     row("Arch, ring and middle: left / right", lambda m_: f"{', '.join(_f(x) for x in m_['L']['arch'])} / {', '.join(_f(x) for x in m_['R']['arch'])} mm")
     row("Angle between the hand lines", lambda m_: f"{_f(m_['hands_angle'])}°")
     row("Right-hand line nearer the player by", lambda m_: f"{_f(m_['line_offset'])} mm")
-    row("R index from L index: across / along the hand axis", lambda m_: f"{_f(m_['index_across'])} / {_f(m_['index_along'])} mm")
+    row("R index from L pinky (the two centre holes): across / along the hand axis", lambda m_: f"{_f(m_['index_across'])} / {_f(m_['index_along'])} mm")
     for sub in ergonomics.SUBHOLES:
         if sub in a:
             row(f"{sub}: nearest finger hole, distance, off the normal of that hand line",
                 lambda m_, s=sub: f"{m_[s]['parent']}, {_f(m_[s].get('dist_3d', m_[s]['dist']), 2)} mm, {_f(m_[s]['off_normal_deg'], 0)}°")
     row("L thumb from L pinky / R thumb from R middle, along the hand axis",
-        lambda m_: f"{_f(m_['L_thumb']['rel']['L_pinky'])} / {_f(m_['R_thumb']['rel']['R_middle'])} mm")
+        lambda m_: f"{_f(m_['L_thumb']['rel']['L_index'])} / {_f(m_['R_thumb']['rel']['R_middle'])} mm")
     d = a.get("d_mm", {})
     out.append(f"| Body end from the pinky hole centre, bulb / tail (plan view, along the hand axis) | {_f(rest['bulb'])} / {_f(rest['tail'])} mm | – |")
-    out.append(f"| The same from the hole edge (the rest space) | {_f(rest['bulb'] - 0.5 * d.get('L_pinky', 0))} / "
+    out.append(f"| The same from the hole edge (the rest space) | {_f(rest['bulb'] - 0.5 * d.get('L_index', 0))} / "
                f"{_f(rest['tail'] - 0.5 * d.get('R_pinky', 0))} mm | – |")
     lean = a.get("lean", {})
     if lean:
@@ -429,7 +429,7 @@ def stage_report(stage) -> str:
     if stage.number == 3 and any(c["name"] == "hole_spacing" for it in built for c in check_blocks(it.body.checks)["unexpected"]):
         out += ["", "**Why `hole_spacing` fails here.** The hole positions of a printed body are frozen at the round-1 layout (doc 04 D10), and "
                 "the corrected holes are larger than the round-1 holes. A hole that was just clear of its neighbour in round 1 is then too close. "
-                "The tightest pair of the hand layout is the left subhole and L_ring (the gaps are in the list above; the limit is 3.4 mm). "
+                "The tightest pair of the hand layout is the left subhole and L_middle (the gaps are in the list above; the limit is 3.4 mm). "
                 "The build is correct; the rules conflict. The owner has to choose before the layout is frozen: a longer slide in round 1, a "
                 "smaller edge gap in round 2, or a subhole that may move in round 2 (see the build notes, \"Questions for the owner\")."]
     out += ["", "## Expected failures", "",

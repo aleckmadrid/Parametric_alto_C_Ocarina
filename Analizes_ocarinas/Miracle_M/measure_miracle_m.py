@@ -171,10 +171,12 @@ def top_diams(rows):
     return {r[0]: r[5] for r in rows}
 
 
-# opening order A4 -> F6 for the "bulb = left hand" reading (T = top-face index, see printout)
+# opening order A4 -> F6 for the "bulb = left hand" reading (T = top-face index, see printout).
+# 2026-12-09: this order is NOT established; the owner says the Miracle has its own fingering, not yet identified.
+# Left-hand names are by place (bulb end to centre: index, middle, ring, pinky); before 2026-12-09 they were reversed.
 ORDER_LEFT_BULB = ["T4", "T6", "T9", "T8", "T7", "T5", "T0", "T1", "T2", "T3", "Bc", "Bb"]
 FINGER = ["sub 1", "sub 2", "R pinky", "R ring", "R middle", "R index",
-          "L pinky", "L ring", "L middle", "L index", "thumb (centre)", "thumb (bulb)"]
+          "L index", "L middle", "L ring", "L pinky", "thumb (centre)", "thumb (bulb)"]
 
 
 def fit(rows, thumb_center, thumb_bulb):

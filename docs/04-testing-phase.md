@@ -1,5 +1,7 @@
 # 04 · Testing phase: volume ladder and shape test
 
+> **Note, 2026-12-09: the left-hand hole names in this document are the old ones.** Until 2026-12-09 the four left-hand names were back to front. From the bulb end to the centre the left hand really runs index, middle, ring, pinky (the Taiwanese fingering, [handover section 2 F](../prompts/handover.md)). Read L_pinky here as today's L_index, L_ring as L_middle, L_middle as L_ring and L_index as L_pinky. The places and sizes written here did not change; which note each left-hand place plays did.
+
 This plan tests the chamber volume of a 12-hole alto C from 65 to 95 cm³, just past the proven band, and whether the cavity shape changes any of the parametric calculations. It uses plain generated test bodies only: a procedural cavity, a uniform wall, a generated voicing and generated round holes, with no styled exterior. It builds on the [unified plan](02-unified-plan.md), the [parametric findings](03-parametric-findings.md) and the [Miracle AO10-AC analysis](../Analizes_ocarinas/Miracle_M/Miracle_M.md).
 
 **Budget:** about 1.47 kg of PLA for the core plan, 1.61 kg with a 10 % reserve for failed prints, against a target of 2 kg and a hard maximum of 4 kg. A stretch option brings it to about 2.4 kg.

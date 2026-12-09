@@ -20,12 +20,12 @@ from ocarina_addon import cavity_math, holes_layout as hl, kernel_bridge, preset
 
 V0, PRESET, SIDE_LIMIT = 75.0, "P4-bowl-sculpt", 0.60
 SPENCER_MM = 165.0
-SPENCER = {"L_pinky": (29.2, -2.2), "L_ring": (49.0, -3.2), "L_middle": (68.7, -8.1), "L_index": (82.2, -22.3),
+SPENCER = {"L_index": (29.2, -2.2), "L_middle": (49.0, -3.2), "L_ring": (68.7, -8.1), "L_pinky": (82.2, -22.3),
            "R_index": (87.7, 20.5), "R_middle": (106.2, 9.2), "R_ring": (123.4, 5.0), "R_pinky": (141.8, 5.3),
            "sub1": (49.8, 7.1), "sub2": (105.6, 1.7)}
 SPENCER_HALF = dict(s=[i / 10 for i in range(11)], player=[3.9, 21.7, 27.9, 33.1, 33.0, 30.1, 26.9, 23.0, 17.1, 9.6, 1.6],
                     far=[2.4, 18.0, 22.8, 24.0, 23.4, 24.4, 20.6, 19.1, 15.0, 9.4, 1.0])
-HANDS = {"L": ("L_pinky", "L_index"), "R": ("R_index", "R_pinky")}      # bulb end, tail end of each hand line
+HANDS = {"L": ("L_index", "L_pinky"), "R": ("R_index", "R_pinky")}      # bulb end, tail end of each hand line (names by place, 2026-12-09)
 DECK_WALL_MM = 3.0
 
 

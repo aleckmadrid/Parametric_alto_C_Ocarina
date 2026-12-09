@@ -39,9 +39,9 @@ keepout_inside_mm       = 10.0             # no chamber wall within this distanc
 keepout_outside_flare_deg = 45.0           # shell flare angle around the window
 
 [acoustics]                                # CALIBRATE (priors shown)
-eta_w        = 0.90    # window efficiency. Measured on real instruments: 0.86 (ECAN3 V0N3), 0.89 (Eclipse), ~0.9 (Miracle). The LES study's 0.5..0.8 is weak (docs/01 section 5).
+eta_w        = 0.90    # window efficiency. Estimated, not recorded: 0.86 (ECAN3 V0N3) and 0.89 (Eclipse) from CAD files assumed in tune, ~0.9 (Miracle) from photos (wording corrected 2026-12-09). The LES study's 0.5..0.8 is weak (docs/01 section 5).
 k_window     = 0.80    # FIXED. End-correction coefficient of the window. eta_w is defined under this convention; eta_w and k cannot be separated for the window.
-k_hole_prior = 1.00    # CALIBRATE. Prior for the holes (ECAN3 fit 0.90..1.05; theory 0.785..0.85). Fitted from the test bodies.
+k_hole_prior = 1.00    # CALIBRATE. Prior for the holes (ECAN3 CAD files in the Taiwanese order, refit 2026-12-09: 0.95..1.11 one-volume, 0.98..1.06 cell network; 0.90..1.05 before, in a wrong order; theory 0.785..0.85). Fitted from the test bodies.
 k_hole_first_print = 0.80   # first prints use the k 0.8 hole diameters, so notes err flat and reaming can fix them. Also the k behind the doc 03 baseline.
 hole_offset_mm = 0.0   # printed minus designed diameter (FDM usually negative)
 volume_factor  = 1.0   # printed cavity / designed cavity
@@ -75,7 +75,7 @@ volume_tolerance_rel   = 0.005             # air mesh volume within 0.5 % of tar
 # hand, the left ring finger lifts first (A5), then L middle, L index, the left thumb (D6), the right thumb (E6)
 # and the left pinky last (F6). Source: Pure Ocarinas, "The ocarina's fingering system". Until 2026-11-18 this
 # table opened L pinky for A5 and the thumbs for E6 and F6, which no chart uses.
-# The two subholes are split, one per hand (owner decision 2026-11-15): sub1 is the LEFT one (forward of L ring)
+# The two subholes are split, one per hand (owner decision 2026-11-15): sub1 is the LEFT one (forward of L middle; "L ring" until the names were corrected on 2026-12-09)
 # and opens B4; sub2 is the RIGHT one (forward of R middle) and opens C5. The same source: "B: right subhole
 # closed", "A: both subholes closed". Both subhole fingers stay on their main holes for A4 to C5, and L ring is
 # the first left finger to lift (A5), after both subholes are open. So the two decisions do not interfere.
@@ -199,8 +199,8 @@ hand_span_mm               = [50.0, 60.0]   # pinky to index of one hand, plan v
 arch_mm                    = [0.5, 7.0]     # ring and middle off the pinky -> index line, + toward the fingertips
 hands_parallel_max_deg     = 10.0           # angle between the two hand lines
 hand_offset_mm             = [18.0, 28.0]   # the right-hand line nearer the player than the left-hand line
-index_across_mm            = [18.0, 28.0]   # R index from L index, across the hand axis (toward the player)
-index_along_mm             = [-22.0, 5.0]   # R index from L index, along the hand axis (- = the hands overlap)
+index_across_mm            = [18.0, 28.0]   # R index from L pinky (the two centre holes), across the hand axis (toward the player)
+index_along_mm             = [-22.0, 5.0]   # R index from L pinky, along the hand axis (- = the hands overlap)
 subhole_distance_mm        = [7.0, 11.0]    # subhole from its nearest finger hole. The upper value is also the largest slide of the layout.
 subhole_off_normal_max_deg = 20.0           # subhole direction against the normal of that hand's line
 rest_space_min_mm          = 10.0           # land past each pinky hole, from the hole edge, along the hand axis
@@ -208,4 +208,4 @@ hole_lean_end_max_deg      = 20.0           # lean of a finger hole along the ha
 hole_lean_side_max_deg     = 45.0           # lean across the hand axis toward the hand that covers the hole
 hole_lean_side_away_max_deg = 5.0           # lean away from that hand. Doc 06 says "warn if it leans away" and gives no number; the references have at most 0.5 deg. Set by the C4b session, not by the owner.
 r_thumb_from_r_middle_mm   = [-8.0, 3.0]    # along the hand axis, + toward the tail
-l_thumb_from_l_pinky_mm    = [4.0, 10.0]
+l_thumb_from_l_index_mm    = [4.0, 10.0]   # named l_thumb_from_l_pinky_mm until 2026-12-09; the same hole, at the bulb end

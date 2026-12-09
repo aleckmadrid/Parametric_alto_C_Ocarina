@@ -37,24 +37,26 @@ LENGTH_MM = 165.0                      # maker: 16.5 cm / 6.5 in
 PHOTOS = {
     "03": dict(file="03_top_face_in_box.png", variant="split", neck=((496, 274), (546, 310)), tip=(567, 226),
                holes={"R_pinky": (378, 254), "R_ring": (404, 271), "R_middle": (432, 281), "sub_R": (426, 294),
-                      "R_index": (470, 282), "L_index": (440, 347), "L_middle": (470, 343), "sub_L": (512, 338),
-                      "L_ring": (503, 354), "L_pinky": (533, 371)}),
+                      "R_index": (470, 282), "L_pinky": (440, 347), "L_ring": (470, 343), "sub_L": (512, 338),
+                      "L_middle": (503, 354), "L_index": (533, 371)}),
     "06": dict(file="06_top_face_with_songbook.png", variant="single hand", neck=((551, 305), (673, 253)), tip=(541, 135),
                holes={"R_index": (590, 324), "sub_Ri": (612, 342), "R_middle": (551, 384), "sub_Rm": (571, 405),
-                      "R_ring": (493, 426), "R_pinky": (417, 461), "L_pinky": (814, 318), "L_ring": (760, 342),
-                      "L_middle": (710, 384), "L_index": (672, 454)}),
+                      "R_ring": (493, 426), "R_pinky": (417, 461), "L_index": (814, 318), "L_middle": (760, 342),
+                      "L_ring": (710, 384), "L_pinky": (672, 454)}),
     "05": dict(file="05_top_face_album_cover.png", variant="single hand", neck=((273, 226), (360, 253)), tip=(370, 123),
                holes={"R_pinky": (98, 246), "R_ring": (128, 258), "R_middle": (165, 261), "sub_Rm": (158, 281),
-                      "R_index": (218, 245), "sub_Ri": (208, 264), "L_index": (194, 357), "L_middle": (229, 337),
-                      "L_ring": (279, 341), "L_pinky": (336, 358)}),
+                      "R_index": (218, 245), "sub_Ri": (208, 264), "L_pinky": (194, 357), "L_ring": (229, 337),
+                      "L_middle": (279, 341), "L_index": (336, 358)}),
 }
 BACK = dict(file="04_back_face_oblique.png", neck=((560, 295), (625, 257)), tip=(740, 468),
             holes={"R_thumb": (378, 251), "L_thumb": (628, 121), "window": (547, 236)},
             # apparent size of each opening, px (long x short axis of the visible ellipse), read off a 2x crop
             size_px={"R_thumb": (57, 50), "L_thumb": (43, 35), "window": (37, 20)},
             scoop=((465, 155), (585, 245)), cord_holes=((541, 286), (630, 221)))
-FINGERS = ("L_pinky", "L_ring", "L_middle", "L_index", "R_index", "R_middle", "R_ring", "R_pinky")
+FINGERS = ("L_index", "L_middle", "L_ring", "L_pinky", "R_index", "R_middle", "R_ring", "R_pinky")
 
+
+# 2026-12-09: left-hand names are by place (bulb end to centre: index, middle, ring, pinky), as in ocarina_addon/ergonomics.py.
 
 def load(name):
     im = np.asarray(Image.open(HERE / "images" / name).convert("RGB")).astype(int)
@@ -220,7 +222,7 @@ def main():
     a = np.array(hm["a"])
     pitch = float(np.mean(hm["L"]["pitches"] + hm["R"]["pitches"]))
     root_xy = np.array([m3["root_s"] * L, m3["root_n"]])
-    rel = {k: float((root_xy - np.array(P[k])) @ a) for k in ("L_pinky", "L_ring", "L_middle", "L_index", "R_index")}
+    rel = {k: float((root_xy - np.array(P[k])) @ a) for k in ("L_index", "L_middle", "L_ring", "L_pinky", "R_index")}
     width = m3["player"] + m3["far"]
     i_w = int(np.argmax(width))
 
@@ -281,7 +283,7 @@ def main():
            "The player-side row near the neck (s 0.3–0.45) includes the band skirt.", "",
            "## 2. Finger holes: stations on the three photos", "",
            "| Hole | s, photo 03 (split) | s, photo 06 (single hand) | s, photo 05 (single hand) | X mm (03) | Y mm (03, apparent) |", "|---|---|---|---|---|---|"]
-    names = ["L_pinky", "L_ring", "sub_L", "L_middle", "L_index", "R_index", "sub_Ri", "R_middle", "sub_R", "sub_Rm", "R_ring", "R_pinky"]
+    names = ["L_index", "L_middle", "sub_L", "L_ring", "L_pinky", "R_index", "sub_Ri", "R_middle", "sub_R", "sub_Rm", "R_ring", "R_pinky"]
     for n in names:
         cells = [f1(tops[k]["holes"][n]["s"], 3) if n in tops[k]["holes"] else "–" for k in ("03", "06", "05")]
         xy = (f1(P[n][0]), f1(P[n][1])) if n in P else ("–", "–")
@@ -304,11 +306,11 @@ def main():
     md += ["", "## 4. Hand layout from photo 03 (ocarina_addon/ergonomics.py, plan view)", "", "| Metric | Value |", "|---|---|",
            f"| Angle between the hand lines | {hm['hands_angle']:.1f}° |",
            f"| Right line nearer the player by | {hm['line_offset']:.1f} mm (apparent) |",
-           f"| Pinky to pinky | {hm['pinky_span']:.1f} mm |",
-           f"| L pitches P→R→M→I | {' / '.join(f'{x:.1f}' for x in hm['L']['pitches'])} |",
+           f"| L index to R pinky (end holes) | {hm['pinky_span']:.1f} mm |",
+           f"| L pitches I→M→R→P (bulb end first) | {' / '.join(f'{x:.1f}' for x in hm['L']['pitches'])} |",
            f"| R pitches P→R→M→I | {' / '.join(f'{x:.1f}' for x in hm['R']['pitches'])} |",
            f"| L span / R span | {hm['L']['span']:.1f} / {hm['R']['span']:.1f} mm |",
-           f"| Index holes: across / along | {hm['index_across']:.1f} / {hm['index_along']:.1f} mm |"]
+           f"| L pinky to R index: across / along | {hm['index_across']:.1f} / {hm['index_along']:.1f} mm |"]
     for key in ("sub_L", "sub_R"):
         s = hm.get(key)
         if s:

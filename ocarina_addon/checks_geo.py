@@ -836,7 +836,7 @@ def measure_ergonomics(body, V, F, holes) -> dict:
     z3 = np.array([0.0, 0.0, 1.0])
     by = {r["name"]: r for r in holes}
     rest = {}
-    for end, name, sign in (("bulb", "L_pinky", -1.0), ("tail", "R_pinky", 1.0)):
+    for end, name, sign in (("bulb", ergonomics.LEFT[0], -1.0), ("tail", ergonomics.RIGHT[0], 1.0)):
         S = render.section_2d(V, F, np.asarray(by[name]["centre"], float), np.cross(z3, a3), a3, z3)
         rest[end] = _reach(S, sign)
     return dict(inner=m_in, outer=m_out, rest=rest, taped=body.layout.kind == "relative")
