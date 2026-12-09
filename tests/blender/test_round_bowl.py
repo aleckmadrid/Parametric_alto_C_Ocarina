@@ -231,7 +231,7 @@ class TestRoundBowl(unittest.TestCase):
         self.assertIn("**Round bowl (an option, not the rule", text)
         self.assertIn("**Uneven wall (an option of the shell-edit build):**", text)
         self.assertIn("ergo_thumbs", self.checks)
-        self.assertIn("L thumb +5.9 mm from L pinky", self.checks["ergo_thumbs"]["message"])
+        self.assertIn("L thumb +5.9 mm from L index", self.checks["ergo_thumbs"]["message"])
 
     def test_the_records_of_the_options(self):
         bc, uw = self.body.info["bowl_cut"], self.body.info["uneven_wall"]
