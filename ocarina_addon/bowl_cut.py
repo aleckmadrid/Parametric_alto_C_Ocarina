@@ -40,7 +40,8 @@ RUN_OUT_MM = 3.3               # the cutter runs on this far beyond the rim's en
 CAST_FROM_MM = 40.0            # rays from this far above the window's inner plane
 EDGE_LOW_MM = 1.2              # the bowl may not reach below this on the window's wall
 FLOW_FACETS, BOWL_FACETS, FLARE_FACETS, RIM_FACETS = 48, 30, 8, 16   # rings of the round-over (even in arc), the bowl, the flare, the rim
-NORMAL_SMOOTH = 14             # passes of smoothing of the hole edge's normals (6 until 2026-12-06: the rim folded beside the exit of a 10.22 mm ellipse)
+# NORMAL_SMOOTH (passes of smoothing of the hole edge's normals; 14 since 2026-12-06, when the rim folded beside the exit of a
+# 10.22 mm ellipse) is the record's bowl_normal_smooth since 2026-12-09, so it is in the voicing hash.
 WALL_DIRECTION_MM = 0.4        # the wall's direction at the round-over's start, over +-0.4 mm of arc
 FLOW_HANDLE = 0.22             # the quintic's control points, as a share of its chord
 BOWL_SLOPE_MM = 0.15           # the step of the bowl's slope where the round-over meets it
@@ -290,7 +291,7 @@ def _bowl(vs, v, rings, frame, L, wall, ts, envelope, air):
     u /= np.maximum(np.linalg.norm(u, axis=1), 1e-12)[:, None]
     if (u * (Exy - Exy.mean(axis=0))).sum() < 0:
         u = -u
-    for _ in range(NORMAL_SMOOTH):
+    for _ in range(int(v.bowl_normal_smooth)):
         u = (np.roll(u, 1, axis=0) + 2.0 * u + np.roll(u, -1, axis=0)) / 4.0
         u /= np.maximum(np.linalg.norm(u, axis=1), 1e-12)[:, None]
     reach = bm.ellipse_reach(Exy, u, a_, xc, b_)

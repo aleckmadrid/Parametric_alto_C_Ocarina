@@ -34,7 +34,7 @@ Written 2026-12-06, extended 2026-12-07, rewritten in full on 2026-12-07 after t
 
 ## 3. The trial bodies
 
-All share the `P4-bowl-sculpt-grip` cone-neck prefab recipe, the 3.4 mm test subhole gap and the 2.0 mm print floor. The 75 cm³ bodies carry voicing hash `ee4d2058d0a3`. The 63.8 cm³ bodies carry **`5d6c7fc27fa2`, a trial voicing** (window 8.89 × 7.18 mm): the kernel sizes the window from the volume. The owner approved it for these trials on 2026-12-07; it is not a candidate for print.
+All share the `P4-bowl-sculpt-grip` cone-neck prefab recipe, the 3.4 mm test subhole gap and the 2.0 mm print floor. The 75 cm³ bodies carry voicing hash `ee4d2058d0a3`. The 63.8 cm³ bodies carry **`5d6c7fc27fa2`, a trial voicing** (window 8.89 × 7.18 mm): the kernel sizes the window from the volume. The owner approved it for these trials on 2026-12-07; it is not a candidate for print. *(2026-12-09: the voicing hash gained two inputs, the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`; with the same built voicing the 75 cm³ bodies now read `688aa1f37671` and the 63.8 cm³ bodies `fc839fb5cb7b`; [addon_checks/README.md](../addon_checks/README.md).)*
 
 Each body's folder is `addon_out/P4-bowl-sculpt-grip-75-cone-neck-lean-exp-<name>/`. It holds the STL, the air meshes, the build report (`.md`), `cone-neck-checks.json`, the review blend and its pictures.
 
@@ -203,6 +203,6 @@ The complete command lists are in [doc 14, reproduce and resume](../docs/14-cham
 
 **Evidence.** Trial outputs live in Git-ignored `addon_out/`. What a document cites is copied to tracked [addon_checks/chamber-experiments-2026-12-06/](../addon_checks/chamber-experiments-2026-12-06/): five build reports, the network results of each body, `print-poses.json`, `wall-comparison.json` and the two `floor-equal-*.json`. Copy them again after a rebuild.
 
-**Rules this track has kept.** The prefab's voicing does not change (a step that would change `ee4d2058d0a3` stops and is reported; the 63.8 cm³ trials are the one approved exception). No limit is loosened. ECAN3 meshes are used for measuring and for the network only. About 32 trial builds were made on 2026-12-07.
+**Rules this track has kept.** The prefab's voicing does not change (a step that would change `ee4d2058d0a3` stops and is reported; the 63.8 cm³ trials are the one approved exception). *(2026-12-09: the prefab's hash is `688aa1f37671` since the hash gained two inputs; the built voicing is the same.)* No limit is loosened. ECAN3 meshes are used for measuring and for the network only. About 32 trial builds were made on 2026-12-07.
 
 **Git.** Branch `prototype/cone-neck-yaw`. The work is in local commits `9c24eeb1`, `87854e5d`, `72cd373f` and `4028c581`; nothing is pushed.

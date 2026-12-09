@@ -102,7 +102,7 @@ How the alignment works: the thumb-face flank follows the pipe and all the depth
 
 Results of the kept build:
 
-- **Neck height.** The owner's overlay of a ceramic reference (2026-11-28) shows its neck ending at about 0.86 of the build's free length, so the pipe went from 57 to 50 mm. That is a new voicing: hash `6d05b21b49e8`, where every build with the 57 mm pipe kept `bcdd90905c01`. Neither has an η_w.
+- **Neck height.** The owner's overlay of a ceramic reference (2026-11-28) shows its neck ending at about 0.86 of the build's free length, so the pipe went from 57 to 50 mm. That is a new voicing: hash `6d05b21b49e8`, where every build with the 57 mm pipe kept `bcdd90905c01`. Neither has an η_w. *2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: `bcdd90905c01` reads `05e260a6c884` and `6d05b21b49e8` reads `bdce87fd8921` ([addon_checks/README.md](../addon_checks/README.md)).*
 - Topology, duct, wall and voicing checks pass. Warnings and expected failures are the baseline's own.
 - No hole is touched by the neck (the first attempt reached `sub1`).
 - The neck is slender for most of its length and flares where it meets the body, on the deck side and at both sides. The thumb-face flank still follows the pipe to the window.

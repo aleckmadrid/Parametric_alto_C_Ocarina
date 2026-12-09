@@ -4,13 +4,13 @@ Desk numbers. Nothing here was printed or played. The reference holes are photo 
 
 ## 0. Which hole opens for which note
 
-The kernel sizes each hole for the note it opens, so the order of opening decides which finger gets which diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left-hand hole at the bulb end first (A5), the row toward the centre next, and the thumbs last (E6, F6); the owner then chose the Asian system, and on 2026-12-09 the Taiwanese fingering, which is the same order. Names here are by place (bulb end to centre: index, middle, ring, pinky); before 2026-12-09 they were back to front. The Asian fingering system, the common one on 12-hole instruments, opens L ring, L middle, L index, then the left thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two (Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). The low six holes open in the same order in all three. The Miracle's fingering is not known (owner, 2026-12-09): its named-order cells are not evidence of its chart; only its best of the 720 is order-free.
+The kernel sizes each hole for the note it opens, so the order of opening decides which finger gets which diameter. Until 2026-11-18 `params/alto_c_12hole.toml` opened the left-hand hole at the bulb end first (A5), the row toward the centre next, and the thumbs last (E6, F6); the owner then chose the Asian system, and on 2026-12-09 the Taiwanese fingering, which is the same order. Names here are by place (bulb end to centre: index, middle, ring, pinky); before 2026-12-09 they were back to front. The Asian fingering system, the common one on 12-hole instruments, opens L ring, L middle, L index, then the left thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two (Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). The low six holes open in the same order in all three. The Miracle uses the Japanese-style (also called Korean-style) fingering (owner, 2026-12-09): its subholes are both on the right hand (R index opens B4, R middle C5) and above G5 it opens in the Asian order, so its Asian cell is its own chart; until 2026-12-09 its chart was not known.
 
 Each instrument's measured holes were put into the kernel's scale model under each order (A4 exact, volume fitted, k_hole 1.0). *Rank* is the place of that order among all 720 ways of opening the six upper holes.
 
 | Instrument | Order of the params file until 2026-11-18: rms cents, rank | Asian (the params file now): rms cents, rank | Italian: rms cents, rank | Best of the 720, rms cents |
 | --- | --- | --- | --- | --- |
-| Miracle AO10-AC (fingering unknown) | 108, 629 | 97, 260 | 105, 535 | 87 |
+| Miracle AO10-AC (Japanese-style fingering) | 108, 629 | 97, 260 | 105, 535 | 87 |
 | Spencer OoT alto C | 59, 115 | 54, 33 | 59, 127 | 52 |
 | Songbird OoT Alto C at 170 mm | 54, 167 | 51, 74 | 56, 230 | 46 |
 
@@ -27,9 +27,9 @@ What the kernel cuts under each order (4 mm wall, η_w 0.90; print = k_hole 0.8,
 
 ## 1. Hole by hole: three made instruments in the kernel's scale model
 
-For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle that order is a placeholder, its own fingering is not known. k_hole = 1.0 (the kernel's prior). A ratio under 1 means the maker's hole is smaller than the kernel's.
+For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle it is the same order above G5 (its Japanese-style chart, owner 2026-12-09). k_hole = 1.0 (the kernel's prior). A ratio under 1 means the maker's hole is smaller than the kernel's.
 
-### Miracle AO10-AC (photo, dark openings; fingering unknown)
+### Miracle AO10-AC (photo, dark openings; Japanese-style fingering)
 
 Wall at the holes taken as 4 mm. Best-fit volume **78 cm³**; the other evidence gives 65–75 cm³ (Miracle_M.md §6.4). Left over: rms 97 cents, from -145 to +163.
 
@@ -90,7 +90,7 @@ Wall at the holes taken as 5 mm. Best-fit volume **98 cm³**; the other evidence
 
 | Instrument | Fitted V0 cm³ | Subholes, measured / kernel | Right hand (D5–G5) | Left ring, middle, index (A5–C6) | Thumbs (D6, E6) | L pinky (F6) | Largest finger hole, measured / kernel mm | Largest thumb hole, measured / kernel mm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Miracle AO10-AC (fingering unknown) | 78 | 1.02 | 1.23 | 0.75 | 0.79 | 0.76 | 7.1 / 9.3 | 10.6 / 14.1 |
+| Miracle AO10-AC (Japanese-style fingering) | 78 | 1.02 | 1.23 | 0.75 | 0.79 | 0.76 | 7.1 / 9.3 | 10.6 / 14.1 |
 | Spencer OoT alto C | 77 | 0.85 | 1.13 | 0.99 | 0.84 | 0.80 | 8.8 / 9.6 | 11.0 / 14.3 |
 | Songbird OoT Alto C at 170 mm | 98 | 1.06 | 1.10 | 0.91 | 0.81 | 0.92 | 10.6 / 11.4 | 13.0 / 17.3 |
 
@@ -100,8 +100,8 @@ Here the volume is not fitted. A4 is exact; the table shows where each later not
 
 | Instrument | V0 cm³ | Wall mm | k_hole | D5 | G5 | A5 | D6 | E6 | F6 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Miracle AO10-AC (fingering unknown) | 70 | 4 | 0.8 | +187 | +275 | +213 | +95 | +60 | +43 |
-| Miracle AO10-AC (fingering unknown) | 70 | 4 | 1.0 | +135 | +195 | +129 | -2 | -44 | -62 |
+| Miracle AO10-AC (Japanese-style fingering) | 70 | 4 | 0.8 | +187 | +275 | +213 | +95 | +60 | +43 |
+| Miracle AO10-AC (Japanese-style fingering) | 70 | 4 | 1.0 | +135 | +195 | +129 | -2 | -44 | -62 |
 | Spencer OoT alto C | 70 | 5 | 0.8 | -38 | +205 | +191 | +172 | +124 | +104 |
 | Spencer OoT alto C | 70 | 5 | 1.0 | -66 | +133 | +111 | +76 | +23 | +2 |
 | Songbird OoT Alto C at 170 mm | 100 | 5 | 0.8 | +49 | +138 | +126 | +51 | +3 | +3 |

@@ -531,5 +531,19 @@ class TestEllipseFamily(unittest.TestCase):
         self.assertAlmostEqual(vo.polygon_area([(x, y) for x, y, _ in e.outline_mm()]) / e.window_area_mm2, 1.0, delta=2e-4)
 
 
+
+class TestHashInputsOf20261209(unittest.TestCase):
+    """2026-12-09: the bowl's normal smoothing and the ellipse cut's exit-side opening are in the hash; a body without them keeps its hash."""
+
+    def test_only_the_bodies_that_use_them_change(self):
+        v = vo.make_voicing(75.0, params=config.load_params())
+        self.assertEqual(v.version_hash, "f31e0fa0639f")                       # the rules' ellipse build, as before the change
+        self.assertNotIn("cut_widen_exit_mm", v.to_dict())
+        bowl = vo.with_build(v, window_cut="bowl")
+        hashes = {v.version_hash, bowl.version_hash, vo.with_build(bowl, bowl_normal_smooth=6).version_hash,
+                  vo.with_build(v, cut_widen_exit_mm=3.0).version_hash}
+        self.assertEqual(len(hashes), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

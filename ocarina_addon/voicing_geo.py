@@ -73,7 +73,7 @@ kernel's voicing record, [voicing_rules] gives their values, and they are hashed
     cone_flare_exponent   shape of the dish: how fast the sides open toward the surface.
     cone_widen_share    the sideways opening as a share of the window width (per side), instead of cone_widen_mm, so
                         that the dish follows the window from one volume to the next. It wins over cone_widen_mm.
-    cone_widen_exit_mm  "ellipse" cut (an option, 2026-11-29; not in the hash): the sideways opening on the windway half
+    cone_widen_exit_mm  "ellipse" cut (an option, 2026-11-29; in the record and the hash since 2026-12-09): the sideways opening on the windway half
                         of the window, where the cut stands on the windway's roof beside the exit. The opening changes
                         from cone_widen_mm at the widest points to this over ELLIPSE_START_BLEND_DEG of the outline, so
                         a strong side flare does not thin the roof over the windway's exit corners.
@@ -428,6 +428,8 @@ def build(v, port_frame, cut_style: str | None = None, cone_widen_mm: float | No
     direct_pitch = windway_pitch_deg is not None
     cut_style = getattr(v, "window_cut", "fan") if cut_style is None else cut_style
     stub_style = getattr(v, "stub_style", "box") if stub_style is None else stub_style
+    if cone_widen_exit_mm is None:
+        cone_widen_exit_mm = getattr(v, "cut_widen_exit_mm", None)
     if cone_widen_mm is None:
         cone_widen_mm = getattr(v, "cut_widen_mm", 0.0) or CONE_WIDEN_DEFAULT_MM
     if shelf_angle_deg is None:

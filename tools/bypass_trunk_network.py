@@ -417,6 +417,7 @@ def main(argv=None) -> int:
     c = ok.c_air(params["design"]["design_air_temp_c"]) * 1000.0
     thumb = thumb_record(args.root)
     t, d0 = thumb["chimney_kernel_mm"], thumb["d_kernel_mm"]
+    # the hash of 2026-12-08 (a label only: the network reads the saved air). The same voicing reads 688aa1f37671 since 2026-12-09
     result = dict(synthetic=True, uncalibrated_cell_network=True, date="2026-12-08", control="pockets", voicing_hash="ee4d2058d0a3",
                   notes=params["design"]["notes"], targets_hz=targets, opening_order=order, f6_hz=F6_HZ, gate_cents=GATE_CENTS,
                   pad_limit_mm=PAD_LIMIT_MM, k_hole=csn.K_HOLE, attach_mm=csn.ATTACH_MM, wall_mm=WALL_MM,

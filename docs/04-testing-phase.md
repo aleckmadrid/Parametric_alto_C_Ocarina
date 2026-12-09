@@ -138,6 +138,8 @@ Record on every stub: the pitch (3 takes) at the manometer pressure, the room te
 
 **The round bowl (an option since 2026-11-26, not in the stages).** The variant `P4-bowl` (the low-voicing experiment's `s3-yH7`: the soft round window, the pipe at +4° and 57 mm, the window opened into a round bowl through a 6 mm thumb face) has a build of its own and so a voicing hash of its own (`bcdd90905c01` at 80 cm³). No stub carries it: under the rule of this plan (a hash shares an η_w only with a stub of the same build) its η_w is unknown until a stub of that build is measured, beside one of the same window with the rule's cut (`5f3adc096c76`), which measures what the bowl is worth as V-af does for the build. The kernel's own numbers for the bowl's rounded walls (an effective throat of 2.40 to 2.44 mm against the 4 mm wall) are pre-calibration (build notes, "Low voicing with the round bowl").
 
+*2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: `P4-bowl` at 80 cm³ reads `05e260a6c884`, not `bcdd90905c01` ([addon_checks/README.md](../addon_checks/README.md) lists the pairs).*
+
 **Gate 1:** each stub speaks cleanly across its range and overblows by at least a semitone without screeching. Stub V-c (the 125 cm³ window) was dropped with the 125 cm³ step.
 
 ## Stage 2 · Round 1 bodies (about 707 g)
@@ -236,7 +238,7 @@ If failed prints use up the reserve, trim in this order:
 **Measuring kit:**
 
 - Pitch recording: a Python script (`numpy` + `sounddevice`, FFT or autocorrelation), or a tuner app
-- Water manometer: clear tubing, a ruler and a tee into a mouthpiece tube
+- Water manometer: clear tubing, a ruler and a tee into a mouthpiece tube *2026-12-09: the owner's gauge is the Hti-Xintai HT-1890 digital manometer, read through the pressure cap and checked once against a water column ([cap hand-over](../prompts/print_handover_cap.md); handover decision 4).*
 - A drill-bit set to use as hole gauges
 - A scale reading to 0.1 g for the water fill
 

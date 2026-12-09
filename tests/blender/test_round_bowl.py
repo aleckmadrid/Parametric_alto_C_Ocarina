@@ -76,7 +76,7 @@ class TestRoundBowl(unittest.TestCase):
         self.assertEqual({c["name"] for c in checks_geo.warnings(self.body)}, {"shell_hole_walls", "ergo_finger_pitch", "ergo_hole_lean_side"})
 
     def test_its_voicing_hash(self):
-        self.assertEqual(self.body.voicing_hash, "bcdd90905c01")
+        self.assertEqual(self.body.voicing_hash, "05e260a6c884")
         self.assertEqual(self.checks["voicing_hash"]["status"], "pass")
         self.assertEqual((self.v.window_cut, self.v.rating, self.v.windway_length_mm), ("bowl", "soft", 57.0))
         self.assertEqual({k: getattr(self.v, k) for k in K.voicing.BOWL_FIELDS}, K.voicing.BOWL_BUILD)
@@ -304,7 +304,7 @@ class TestCalibratedBowl(unittest.TestCase):
         cls.tmp = pathlib.Path(tempfile.mkdtemp(prefix="oca_bowl_cal_"))
         cls.preset = presets.get_preset("P4-bowl")
         cls.cal = K.calibration.load_calibration(ROOT / "calibration" / "synthetic-fitted-constants.toml")
-        cls.cal.voicings = {"bcdd90905c01": {"eta_w": 0.88}}   # 0.77 fails range_ratio (10.3 > 10): a true verdict
+        cls.cal.voicings = {"05e260a6c884": {"eta_w": 0.88}}   # 0.77 fails range_ratio (10.3 > 10): a true verdict
         cls.body = api.build_checked_body(cls.preset, 80.0, str(cls.tmp / "P4-bowl-80-cal"), params=P, cavity_mode_step=False,
                                           body_id="P4-bowl-80-cal", root=cls.tmp, calibration=cls.cal)
 
@@ -314,7 +314,7 @@ class TestCalibratedBowl(unittest.TestCase):
 
     def test_the_bowls_constants_and_its_window(self):
         info = self.body.info["calibration_info"]
-        self.assertEqual((self.body.voicing_hash, info["eta_w"], info["eta_w_source"]), ("bcdd90905c01", 0.88, "measured"))
+        self.assertEqual((self.body.voicing_hash, info["eta_w"], info["eta_w_source"]), ("05e260a6c884", 0.88, "measured"))
         self.assertTrue(self.body.info["synthetic"])
         self.assertEqual(self.body.params["hole_key"], "fitted")
         designed = presets.resolve_voicing(self.preset, 80.0, P)          # a measured window is kept, not solved again
@@ -337,7 +337,7 @@ class TestCalibratedBowl(unittest.TestCase):
 
     def test_the_template_names_what_was_built(self):
         t = K.measurements.template_from_sizing(self.body.sizing, self.body.body_id, shape="P4-bowl", key="fitted")
-        self.assertEqual(t.voicing_hash, "bcdd90905c01")
+        self.assertEqual(t.voicing_hash, "05e260a6c884")
         drawn = {h.name: h.d_mm for h in self.body.layout.holes}
         for h in t.holes:
             self.assertAlmostEqual(h.d_design_m * 1000.0, drawn[h.name], delta=1e-9, msg=h.name)
@@ -397,4 +397,4 @@ class TestEllipseAperture(unittest.TestCase):
         skip = ("cavity_mode_computed",)                       # not run here
         self.assertEqual([c["name"] for c in checks_geo.unexpected_failures(self.body) if c["name"] not in skip], [])
         self.assertEqual(sum(r["wide_thin_plate_probes"] for r in self.body.measurements["bowl_local"]["regions"].values()), 0)
-        self.assertNotEqual(self.body.voicing_hash, "bcdd90905c01")
+        self.assertNotEqual(self.body.voicing_hash, "05e260a6c884")

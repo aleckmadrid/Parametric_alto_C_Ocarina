@@ -70,7 +70,7 @@ Asked, not answered:
 
 - `ocarina_addon/voicing_geo.py`: new option `cone_widen_exit_mm` on `build` (narrower flare on the windway half of the ellipse cut); cone info gains `ellipse_width_exit_mm` and `start_shelf_z_mm`.
 - `ocarina_addon/bowl_cut.py`: `_fine_rings` mirrors that formula from the cone info; `z_cap` raised over the highest skin inside the bowl (fixes a floating flake over the labium on thumb faces thicker than 6 mm). An unused `roof = …` line remains in `_fine_rings`.
-- `ocarina_addon/presets.py`: `cone_widen_exit_mm` added to `UNHASHED_KEYS`.
+- `ocarina_addon/presets.py`: `cone_widen_exit_mm` added to `UNHASHED_KEYS`. *(2026-12-09: it left that list; it is the record's `cut_widen_exit_mm` and in the voicing hash when set.)*
 - `tests/blender/test_geometry.py`: `TestEllipseWindowCut.test_exit_side_opening_narrows_only_the_windway_half`.
 
 Tests: plain suite 152 OK (2 skipped); Blender `TestRoundBowl` and `TestEllipseWindowCut` 15 OK. **The rest of the Blender suite has not been run** since these changes.

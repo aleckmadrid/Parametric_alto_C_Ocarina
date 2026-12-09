@@ -10,7 +10,7 @@ Read [prompts/handover.md](prompts/handover.md) first: current state, next steps
 - The drive is exFAT: macOS writes `._*` side files (git-ignored) and git prints harmless "non-monotonic index" errors. Add `2>/dev/null` to git commands.
 - zsh does not split unquoted variables; use `${=var}`.
 
-Tests (about 20 minutes in all; the Blender suite is about 15). `.venv/bin/python tools/run_tests.py` runs all five and prints one table:
+Tests. `.venv/bin/python tools/run_tests.py` runs all five at the same time and prints one table (about 6 minutes since 2026-12-09; `--serial` runs them one after the other, about 22 minutes, the Blender suite about 19):
 
 ```bash
 (cd kernel && ../.venv/bin/python -m unittest discover -s .)

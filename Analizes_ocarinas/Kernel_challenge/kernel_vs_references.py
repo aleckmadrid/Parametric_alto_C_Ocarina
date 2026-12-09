@@ -5,8 +5,9 @@
 Part 0  The order in which the holes open: the params file as it was until 2026-11-18 against the Asian system
         (the params file since then; the Taiwanese fingering decided 2026-12-09) and the Italian system.
         2026-12-09: left-hand names are by place (bulb end to centre: index, middle, ring, pinky); before that date
-        they were back to front. The Miracle's fingering is not known (owner, 2026-12-09): its rows use the Asian
-        order as a placeholder only; its rank among the 720 orders does not depend on any chart.
+        they were back to front. The Miracle uses the Japanese-style (also called Korean-style) fingering (owner,
+        2026-12-09): both subholes on the right hand, the one by R index opening B4 and the one by R middle C5, and
+        the Asian order above G5; so its rows in the Asian order are its own chart (until then a placeholder).
 Part 1  Hole by hole. The measured holes of the Miracle, the Spencer and the Songbird Alto C are put into the
         kernel's own scale model (kernel/holes.py). For each instrument the capped air volume is fitted so that the
         13 notes are as close to pitch as they can be with A4 exact; the table shows what is left over per note and
@@ -47,7 +48,7 @@ ORDER_ASIAN = LOW + ["L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_p
 ORDER_ITALIAN = LOW + ["L_ring", "L_middle", "L_index", "L_thumb", "L_pinky", "R_thumb"]   # Italian: E on the pinky
 ORDER = ORDER_ASIAN
 UPPER = ["L_pinky", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb"]                 # column order of the tables
-MIRACLE = "Miracle AO10-AC (photo, dark openings; fingering unknown)"
+MIRACLE = "Miracle AO10-AC (photo, dark openings; Japanese-style fingering)"
 KERNEL_NAME = {"sub_L": "sub1", "sub_R": "sub2"}
 
 
@@ -62,9 +63,10 @@ def references():
     sbh["R_thumb"] = th["R_thumb"]["size_frac"] * L0
     sph = {n: sp[n] for n in FING}
     sph["L_thumb"] = sph["R_thumb"] = 12.0
-    # Miracle_M.md section 4.2. Its subholes are both on the right hand; the order of opening is what matters
-    # here. Dark-opening diameters, so no rim allowance. The thumb hole at the bulb end (9.7 mm) is the left
-    # thumb's, the one at the centre (10.6 mm) the right thumb's. Left hand renamed by place 2026-12-09.
+    # Miracle_M.md section 4.2. Its subholes are both on the right hand (Japanese-style chart, owner 2026-12-09):
+    # "sub_L" here is the one by R index (3.5 mm, opens B4), "sub_R" the one by R middle (2.6 mm, opens C5).
+    # Dark-opening diameters, so no rim allowance. The thumb hole at the bulb end (9.7 mm) is the left thumb's,
+    # the one at the centre (10.6 mm) the right thumb's. Left hand renamed by place 2026-12-09.
     mir = {"sub_L": 3.5, "sub_R": 2.6, "R_pinky": 5.8, "R_ring": 6.1, "R_middle": 5.2, "R_index": 6.4,
            "L_index": 4.5, "L_middle": 6.8, "L_ring": 6.1, "L_pinky": 7.1, "L_thumb": 9.7, "R_thumb": 10.6}
     return [
@@ -75,7 +77,7 @@ def references():
 
 
 def short(name):
-    return name.split(" (")[0] + (" (fingering unknown)" if name == MIRACLE else "")
+    return name.split(" (")[0] + (" (Japanese-style fingering)" if name == MIRACLE else "")
 
 
 def scale_cents(v0_cm3, d_mm, t_mm, k):
@@ -117,8 +119,9 @@ def part0(md):
            "thumb (D6), the right thumb (E6) and the left pinky last (F6); the Italian system swaps the last two "
            "(Pure Ocarinas, *The ocarina's fingering system* and *Learning the ocarina's fingerings*). "
            "The low six holes open in the same order in all three. "
-           "The Miracle's fingering is not known (owner, 2026-12-09): its named-order cells are not evidence of its chart; "
-           "only its best of the 720 is order-free.", "",
+           "The Miracle uses the Japanese-style (also called Korean-style) fingering (owner, 2026-12-09): its subholes are both "
+           "on the right hand (R index opens B4, R middle C5) and above G5 it opens in the Asian order, so its Asian cell is "
+           "its own chart; until 2026-12-09 its chart was not known.", "",
            "Each instrument's measured holes were put into the kernel's scale model under each order (A4 exact, volume fitted, "
            "k_hole 1.0). *Rank* is the place of that order among all 720 ways of opening the six upper holes.", "",
            "| Instrument | Order of the params file until 2026-11-18: rms cents, rank | Asian (the params file now): rms cents, rank | Italian: rms cents, rank | Best of the 720, rms cents |",
@@ -171,8 +174,8 @@ def part1(md):
     md += ["## 1. Hole by hole: three made instruments in the kernel's scale model", "",
            "For each instrument: the capped air volume that brings its 13 notes closest to pitch (A4 exact, least squares "
            "over the other twelve), the error that is left on each note, and each measured hole against the hole the kernel "
-           "would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle that order is a placeholder, "
-           "its own fingering is not known. k_hole = 1.0 (the kernel's prior). "
+           "would cut at that volume and wall, **in the Asian (Taiwanese) order of section 0**; for the Miracle it is the same order "
+           "above G5 (its Japanese-style chart, owner 2026-12-09). k_hole = 1.0 (the kernel's prior). "
            "A ratio under 1 means the maker's hole is smaller than the kernel's.", ""]
     summary = []
     for name, holes, off, wall, other in references():

@@ -56,7 +56,7 @@ N0. Kernel, plain and study suites on the starting tree. Record what fails. A fa
 
 ### Phase 2. Builds (builder, one trial at a time, in this order)
 
-**2a. Eclipse tubes** (decision 23: approved as a trial on 2026-12-07; decision 1 stays for every preset). Base `pockets`, 75 cm³, voicing `ee4d2058d0a3`. Fixed lengths through `size_body(tubes_mm=…)`.
+**2a. Eclipse tubes** (decision 23: approved as a trial on 2026-12-07; decision 1 stays for every preset). Base `pockets`, 75 cm³, voicing `ee4d2058d0a3`. *(2026-12-09: the voicing hash gained two inputs, the bowl's `bowl_normal_smooth` and the cut's `cut_widen_exit_mm`; with the same built voicing `ee4d2058d0a3` reads `688aa1f37671` and `5d6c7fc27fa2` reads `fc839fb5cb7b`.)* Fixed lengths through `size_body(tubes_mm=…)`.
 
 | Trial | Tubes |
 |---|---|

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from ocarina_addon import headless, kernel_bridge, presets  # noqa: E402
 
 K = kernel_bridge.kernel()
-BOWL_HASH = "bcdd90905c01"          # P4-bowl at 80 cm3, soft (prompts/addon-v1-notes.md, addon_checks/P4-bowl-80-zb4.md)
+BOWL_HASH = "05e260a6c884"          # bcdd90905c01 until 2026-12-09 (bowl_normal_smooth joined the hash). P4-bowl at 80 cm3, soft (prompts/addon-v1-notes.md, addon_checks/P4-bowl-80-zb4.md)
 
 
 def synthetic_cal(**voicings):
@@ -233,12 +233,38 @@ class TestHeadlessRating(unittest.TestCase):
         self.assertIsNone(seen["rating"])
         self.assertIsNone(seen["calibration"])
 
+    def test_the_template_takes_the_built_bodys_context(self):
+        """2026-12-09: the preset's own context is unscaled; on a proportional preset its position factors never matched the body."""
+        body = types.SimpleNamespace(kind="body", sizing=None, body_id="b", preset_id="P4-bowl", checks=[],
+                                     info={"calibration_context": {"layout": "BUILT"}})
+        api = types.SimpleNamespace(build_body=lambda *a, **k: body, format_summary=lambda b: "")
+        seen = {}
+
+        def template(*a, context=None, **k):
+            seen["context"] = context
+        with mock.patch.dict(sys.modules, {"ocarina_addon.api": api}), \
+                mock.patch.object(K.measurements, "template_from_sizing", template), \
+                mock.patch.object(K.measurements, "write_measurement_file", lambda *a, **k: None):
+            headless.main(["body", "--preset", "P4-bowl", "--out", "unused"])
+        self.assertEqual(seen["context"], {"layout": "BUILT"})
+
+
+class TestExitOpeningIsHashed(unittest.TestCase):
+    def test_the_preset_key_reaches_the_record_and_the_hash(self):
+        """2026-12-09: cone_widen_exit_mm was an unhashed option; it is a field of the record now."""
+        P, base = kernel_bridge.load_params(), presets.get_preset("P4")
+        plain, v = (presets.resolve_voicing(p, 80.0, P) for p in (base, dict(base, cone_widen_exit_mm=2.0)))
+        self.assertEqual(v.cut_widen_exit_mm, 2.0)
+        self.assertNotEqual(v.version_hash, plain.version_hash)
+        self.assertEqual(K.voicing.voicing_hash(v.to_dict()), v.version_hash)        # the written record hashes the same
+        self.assertEqual(presets.options_from(dict(base, cone_widen_exit_mm=2.0)), {})
+
 
 class TestEllipseVariants(unittest.TestCase):
     """The ellipse variants of the grip body (docs/10, step 3; on the 75 cm3 body since 2026-12-06): voicings of their own, on its layout."""
 
     def test_the_selected_baseline_is_untouched(self):
-        self.assertEqual(presets.resolve_voicing(presets.get_preset("P4-bowl"), 80.0, kernel_bridge.load_params()).version_hash, "bcdd90905c01")
+        self.assertEqual(presets.resolve_voicing(presets.get_preset("P4-bowl"), 80.0, kernel_bridge.load_params()).version_hash, "05e260a6c884")
 
     def test_each_ellipse_is_a_voicing_of_its_own_on_the_same_layout(self):
         P = kernel_bridge.load_params()

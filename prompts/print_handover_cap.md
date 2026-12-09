@@ -25,6 +25,7 @@ All in `addon_out/P4-bowl-sculpt-grip-75-cone-neck-lean-capgroove/` (git-ignored
 | `…_test_neck.stl` | The neck's top 26 mm, closed: no windway | Same as the body |
 | `….stl` | The prefab body with the cap groove on its neck | As the body |
 | `…_collar.stl` | The neck collar, unchanged | As before |
+| `…_step0_plate.stl`, `…_step0_neck.stl` | Print step 0 (2026-12-09, `tools/print_step0_samples.py -- --cap-groove`): a hole plate, and a 46.7 mm closed neck with the groove for the collar's fit. The long neck can stand in for the test neck | As the body |
 | `mouth_cap_cut.png`, `mouth_cap_iso.png` | Section and outside view | |
 | `…_mouth_cap.json` | Every size of the cap as built | |
 
@@ -51,7 +52,7 @@ The prefab's neck is an oval cone. Its mouth end is 15.8 × 9.6 mm with a 1.0 mm
 - **Cap groove:** from −4.4 to −2.0 mm, 2.4 mm wide, 0.35 mm deep, round in section. Its edges slope 27°, so a soft bead can ride out again.
 - **Wall left at the groove:** 2.55 mm to the windway (limit 1.2 mm).
 - **Side effect:** the lips reach this groove when the instrument is played without the cap. It is shallow but may be felt.
-- **The voicing did not change:** hash `ee4d2058d0a3`, still never measured.
+- **The voicing did not change.** Its hash reads `688aa1f37671` since 2026-12-09 (`ee4d2058d0a3` before; the hash gained two inputs, the built voicing is the same), still never measured.
 
 The groove is off by default. The add-on panel has no option for it; only the prototype script's `--cap-groove` makes it.
 

@@ -209,8 +209,8 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     if sizing_fn is None:
         def sizing_fn(L_int_mm, walls=None):
             return presets_mod.size_body(k, preset, P, v0_cm3, rating, wall_at_window_mm, L_int_mm=L_int_mm, wall_at_holes_mm=walls)
-    elif preset.get("hole_tubes_mm"):
-        raise ValueError("hole_tubes_mm (a trial) needs the kernel's own sizing, not a sizing_fn or fitted constants")
+    elif preset.get("hole_tubes_mm") or preset.get("sheet_passages"):     # sheet_passages since 2026-12-09: its ducts were cut but left out of the sizing
+        raise ValueError("hole_tubes_mm and sheet_passages (trials) need the kernel's own sizing, not a sizing_fn or fitted constants")
     # A variant build may replace build fields of the voicing (window cut, pitch, neck ...). The replacement goes into
     # the record, so the hash that is stored, checked and written to the measurement template names what was built.
     plain_sizing_fn = sizing_fn
@@ -312,6 +312,9 @@ def build_body(preset, v0_cm3: float, *, rating: str | None = None, wall_at_wind
     if preset.get("sheet_passages") and sheet_mm is None:
         raise ValueError("sheet_passages needs a chamber sheet (chamber_sheet_mm)")
     bypass_spec, bypass_rec = preset.get("chamber_bypass"), {}
+    if preset.get("thumb_patch_balance") and (sheet_mm is not None or bypass_spec):
+        # 2026-12-09: the pair always ended in "the walls did not bring the chamber to its target"
+        raise ValueError("thumb_patch_balance cannot be built together with chamber_sheet_mm or chamber_bypass yet")
     if bypass_spec:
         # a volume bypass beside one hole (bypass.py, docs/15 step 2c, 2026-12-08): walls cut from the joined air. The
         # loft's scale gives their plastic back, and the bypass's own air counts in the capped air (V0). It changes only

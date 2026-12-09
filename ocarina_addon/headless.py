@@ -105,7 +105,9 @@ def main(argv) -> int:
     if body.kind == "body":                 # the blank template names the voicing and the holes that were built
         from ocarina_addon import presets
         t = k.measurements.template_from_sizing(body.sizing, body.body_id, shape=body.preset_id, key="fitted" if cal else "print",
-                                                context=presets.calibration_context(presets.get_preset(args.preset)))
+                                                # the built body's context (2026-12-09): the preset's own is unscaled, and on a proportional
+                                                # preset fitted position factors would never match the body
+                                                context=body.info.get("calibration_context") or presets.calibration_context(presets.get_preset(args.preset)))
         k.measurements.write_measurement_file(pathlib.Path(args.out) / f"{body.body_id}_measurement.toml", t, blank=True)
     bad = [c for c in body.checks if c["status"] == "fail" and not c.get("expected")]
     return 1 if (bad and args.strict) else 0

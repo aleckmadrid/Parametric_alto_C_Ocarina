@@ -159,20 +159,19 @@ CONE_WIDEN_DEFAULT_MM = 2.5    # "ellipse" cut: how far each side of the window 
 # The build of the voicing is part of the kernel's record since 2026-11-18 (kernel/voicing.py, BUILD_FIELDS), and of
 # its hash. A preset key on the left overrides the record field on the right for one variant build; body.build_body
 # puts the override INTO the record (kernel voicing.with_build), so the hash of a variant is the hash of what was built.
-RECORD_KEYS = {"window_cut": "window_cut", "cone_widen_mm": "cut_widen_mm", "shelf_angle_deg": "shelf_angle_deg",
+RECORD_KEYS = {"window_cut": "window_cut", "cone_widen_mm": "cut_widen_mm", "cone_widen_exit_mm": "cut_widen_exit_mm", "shelf_angle_deg": "shelf_angle_deg",
                "windway_pitch_deg": "windway_pitch_deg", "pocket_blend_radius_mm": "pocket_blend_radius_mm",
                "stub_style": "stub_style", "stub_pitch_deg": "stub_pitch_deg",
                **{k: k for k in ("bowl_half_length_mm", "bowl_centre_xw_mm", "bowl_half_width_mm", "bowl_depth_mm",
                                  "bowl_floor_exponent", "bowl_rim_exponent", "bowl_under_mm", "bowl_roof_mm", "bowl_smooth_mm",
                                  "bowl_flow_mm", "bowl_flow_floor_mm", "bowl_flow_out_mm", "bowl_flow_cap", "bowl_flow_smooth",
-                                 "bowl_rim_round_mm", "bowl_rim_out_mm", "bowl_grid_mm")}}
+                                 "bowl_rim_round_mm", "bowl_rim_out_mm", "bowl_grid_mm", "bowl_normal_smooth")}}
 # Voicing settings that are NOT in the record or in the hash (the old note "no preset uses them" no longer holds: the
 # variant P4-bowl sets the neck's and pocket_back_margin_mm). They shape the air and plastic next to the window, so a
 # fitted eta_w is matched on them too (calibration_context).
 UNHASHED_KEYS = ("windway_overshoot_mm", "block_front_mm", "shelf_land_mm", "neck_base_width_mm", "neck_base_depth_mm", "neck_side_wall_mm",
                  "cone_flare_exponent", "neck_cover_mm", "neck_cover_exit_mm", "neck_depth_exponent", "neck_width_exponent",
-                 "neck_floor_mm", "neck_corner_cover_mm", "neck_tilt_deg", "pocket_back_margin_mm",
-                 "cone_widen_exit_mm")
+                 "neck_floor_mm", "neck_corner_cover_mm", "neck_tilt_deg", "pocket_back_margin_mm")   # cone_widen_exit_mm left this list on 2026-12-09: it is in the record and the hash
 
 
 # Keys that no preset file sets and only the code reads; a build override may still name one.

@@ -19,7 +19,7 @@ from ocarina_addon import ergonomics as eg  # noqa: E402
 try:
     sys.path.insert(0, str(REF_DIR))
     import measure_cad_references as mc  # noqa: E402
-except Exception as exc:                    # noqa: BLE001 - numpy, Pillow or the photos may be missing
+except (ImportError, OSError) as exc:      # numpy, Pillow or the photos may be missing; any other fault is an error, not a skip (2026-12-09)
     mc = None
     IMPORT_ERROR = str(exc)
 

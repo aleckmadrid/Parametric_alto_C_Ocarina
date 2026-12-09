@@ -89,7 +89,7 @@ The selected `P4-bowl` variant has:
 | Nominal uneven wall | 3 mm finger deck, 6 mm thumb face |
 | Pocket back margin | 0.05 mm, following the window outline |
 | Left thumb offset | `[-4.0, 0.0]` in the layout's deck coordinates |
-| Voicing hash | `bcdd90905c01` |
+| Voicing hash | `bcdd90905c01` (`05e260a6c884` since 2026-12-09, when the hash gained two bowl inputs; same built voicing) |
 
 Reference report: `addon_checks/P4-bowl-80-zb4.md`. Its measured bowl depth is 1.32 mm, with 4.28 mm under the bowl, 2.06 mm over the windway roof, and the original window walls retained to 2.52 mm. These are report measurements for this body; do not apply them as universal constants.
 

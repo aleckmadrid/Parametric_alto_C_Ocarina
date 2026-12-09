@@ -154,6 +154,8 @@ The variant `P4-bowl` (`ocarina_addon/presets/variants.toml`) is the body the ow
 
 Add `thumb_offsets_mm='{}'` to build it with the left thumb hole where the template has it (`s3-yH7`, the record `P4-bowl-80-yh7`). The reports of these builds are `addon_checks/P4-bowl-80-*.md`.
 
+*2026-12-09: the voicing hash gained two inputs (the bowl's `bowl_normal_smooth` and the ellipse cut's `cut_widen_exit_mm`), so every bowl body has a new hash with the same built voicing: P4-bowl at 80 cm³ reads `05e260a6c884`, not the `bcdd90905c01` quoted below and in docs 04, 10 and 11.*
+
 Decided by the owner on 2026-11-26: the left thumb hole moves 4 mm toward the bulb with the bowl unchanged ("s3-zB4"), the window keeps the 4 mm wall as its throat at V0 80 cm³ ("Keep 4.0 mm wall"), and the bowl stays this variant rather than a rule ("Keep as option"). What is left is a print and its η_w: the build has a voicing hash of its own (`bcdd90905c01` at 80 cm³) that no stub carries, so its η_w is unknown until a stub of the same build is measured (doc 04). Nothing was printed, and no print is proposed here. Under the windway's exit corners this variant leaves a plate of 0.18 to 0.42 mm between the windway's floor and the voicing pocket (decision 18 of the build notes; measured, not changed). How it was ported and tested: [build notes](prompts/addon-v1-notes.md#low-voicing-with-the-round-bowl-into-the-add-on-2026-11-26-branch-clauderound-bowl-addon).
 
 ### Install the extension in Blender

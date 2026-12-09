@@ -607,9 +607,18 @@ class TestThumbPatch(unittest.TestCase):
             partitions.wall_centres([thumb], 0.0, 10.0, 3.0, 5.0)
 
     def test_the_limit(self):
-        with self.assertRaises(ValueError):                                 # under the 1.32 mm shell minimum
+        with self.assertRaisesRegex(ValueError, "thumb_patch_wall_mm needs"):   # under the 1.32 mm shell minimum
             api.build_body(dict(self.preset, thumb_patch_wall_mm=1.0), V0, params=P, run_checks=False, cavity_mode_step=False,
                            verbose=False)
+
+    def test_trial_keys_that_cannot_be_built_together_are_refused(self):
+        """2026-12-09: the balance with a sheet ended in a misleading message; ducts under another sizing were left out of it."""
+        build = lambda preset, **kw: api.build_body(preset, V0, params=P, run_checks=False, cavity_mode_step=False, verbose=False, **kw)
+        with self.assertRaisesRegex(ValueError, "thumb_patch_balance cannot be built together"):
+            build(dict(self.preset, thumb_patch_balance=True, chamber_sheet_mm=0.8))
+        with self.assertRaisesRegex(ValueError, "sheet_passages .*kernel's own sizing"):     # P4: no uneven wall, which would size first
+            build(dict(presets.get_preset("P4"), chamber_sheet_mm=0.8, sheet_passages={"R_thumb": dict(kind="duct", length_mm=19.5)}),
+                  sizing_fn=lambda L, walls=None: None)
 
 
 class TestShellOverHolesFold(unittest.TestCase):

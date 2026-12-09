@@ -17,7 +17,7 @@ try:
     import numpy as np
     sys.path.insert(0, str(ROOT / "ocarina_addon"))
     import cavity_mode_solver as solver                 # a stand-alone file: imported as a plain module
-except Exception:                                       # noqa: BLE001
+except ImportError:                                     # numpy or scipy is missing; a fault in the solver itself must not become a skip (2026-12-09)
     solver = None
 
 C = 347.3
