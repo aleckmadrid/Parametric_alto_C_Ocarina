@@ -826,5 +826,32 @@ class TestCalibrationFile(TmpDirTest):
             self.assertLess(abs(ok.cents(p, t)), 0.1)
 
 
+class TestHoleOrder(unittest.TestCase):
+    def test_a_file_for_another_hole_order_is_refused(self):
+        """2026-12-09: a file whose hole names or notes differ from the params' fingering is not fitted."""
+        P = config.load_params()
+        b = sy.round1_set(noise_cents=0.0, truth=sy.make_truth())[0]
+        fitter.fit_bodies([b], P)                                            # the generator's own order: accepted
+        h = b.holes
+        h[6], h[8] = (meas.HoleMeas(h[8].name, h[6].opens, h[6].chimney_m, h[6].d_design_m, h[6].d_measured_m),
+                      meas.HoleMeas(h[6].name, h[8].opens, h[8].chimney_m, h[8].d_design_m, h[8].d_measured_m))
+        with self.assertRaisesRegex(ValueError, r"hole 7 is \('L_index', 'A5'\) in the file, \('L_ring', 'A5'\)"):
+            fitter.fit_bodies([b], P)
+
+
+class TestExampleFilesAreCurrent(TmpDirTest):
+    def test_the_files_in_git_are_what_the_generator_writes(self):
+        """The examples in measurements/ and calibration/ describe the bodies as sized now. 2026-12-09: they had kept
+        sub2's old tube for three days, and the left-hand names had moved, while every shape test still passed."""
+        for d in ("measurements/synthetic-round1", "calibration"):
+            (self.tmp / d).mkdir(parents=True)
+        written = sy.write_examples(self.tmp)
+        self.assertEqual(len(written), 11)
+        for p in written:
+            rel = pathlib.Path(p).relative_to(self.tmp)
+            self.assertEqual((ROOT / rel).read_text().splitlines(), pathlib.Path(p).read_text().splitlines(),
+                             f"{rel}: rerun python kernel/synthetic.py --write-examples")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -865,14 +865,23 @@ def run_1b(cell):
     print((OUT / "1b.md").read_text())
 
 
+def rthumb_note(C):
+    """Index of the right thumb's step in a cell's step_cents (0 is A4, no hole). 2026-12-09: by name; it was the last
+    note (F6) in the order of the study until its left-hand names were put right, the E6 step since."""
+    k_ = next(iter(C))
+    return C[k_]["thumb_order"]["study"]["order"].index("R_thumb") + 1 if "thumb_order" in C[k_] else -1
+
+
 def reading_1b(C, keys):
-    """N2b: what the -71 on the real instrument comes from, as far as these runs tell (the numbers decide the wording)."""
+    """N2b: what the right thumb's step on the real instrument comes from, as far as these runs tell (the numbers decide the wording)."""
+    rt = rthumb_note(C)
+
     def mv(vn):
-        return [C[k_]["variants"][vn]["step_cents"][-1] - C[k_]["before"]["step_cents"][-1] for k_ in keys]
+        return [C[k_]["variants"][vn]["step_cents"][rt] - C[k_]["before"]["step_cents"][rt] for k_ in keys]
     big = lambda x: min(abs(v) for v in x) >= 15
     side, air, wide, narrow = mv("cap"), mv("air_moved"), mv("wide_air_stays"), mv("narrow_tube_given_back")
     parts = []
-    parts.append(f"the opening's side alone moves the F6 step by {', '.join(f'{v:+.0f}' for v in side)} cents")
+    parts.append(f"the opening's side alone moves the right thumb's step by {', '.join(f'{v:+.0f}' for v in side)} cents")
     parts.append(f"the duct's air moved to the window's side (the hole unchanged) by {', '.join(f'{v:+.0f}' for v in air)}")
     parts.append(f"a wide space at the hole with the air left where it was by {', '.join(f'{v:+.0f}' for v in wide)}")
     parts.append(f"a narrow tube instead of the wide duct (volume given back) by {', '.join(f'{v:+.0f}' for v in narrow)}")
@@ -883,7 +892,9 @@ def reading_1b(C, keys):
     against = [f"{n} (at least {-max(x):.0f} cents)" for n, x in feats if big(x) and max(x) < 0]
     small = [n for n, x in feats if not big(x)]
     mixed = [n for n, x in feats if big(x) and min(x) < 0 < max(x)]
-    txt ="**Where the −71 comes from, as far as these runs tell.** Against the real instrument's −71 (cells " + ", ".join(k_ + " mm" for k_ in keys) + "): " + "; ".join(parts) + ". "
+    real = [C[k_]["before"]["step_cents"][rt] for k_ in keys]
+    txt = (f"**Where the right thumb's step comes from, as far as these runs tell.** Against the real instrument's "
+           f"{', '.join(f'{v:+.0f}' for v in real)} (cells " + ", ".join(k_ + " mm" for k_ in keys) + "): " + "; ".join(parts) + ". ")
     txt += "A positive move means the feature of the real instrument that the variant takes away adds that much to the negative step. "
     if adds:
         txt += "Adds 15 cents or more at both cell sizes: " + "; ".join(adds) + ". "
@@ -895,8 +906,9 @@ def reading_1b(C, keys):
         txt += "Under 15 cents at one cell size or both: " + "; ".join(small) + ". "
     if mixed:
         txt += "Changes sign between the cell sizes: " + "; ".join(mixed) + ". "
-    txt += ("The rest of the −71, most of it, stays with the body and its floor as a whole, not with the right thumb's passage. "
-            "Every figure is the uncalibrated network's.")
+    if not adds:          # 2026-12-09: said only when the numbers say it (it was said always)
+        txt += "Most of the step stays with the body and its floor as a whole, not with the right thumb's passage. "
+    txt += "Every figure is the uncalibrated network's."
     return txt
 
 
@@ -905,7 +917,8 @@ def report_1b(allr):
     W = []
     w = W.append
     w("# OoT right thumb moved to the window's side (doc 15 step 1b)\n")
-    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1b`. **{SHEET_NOTE}**\n")
+    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1b`; rerun 2026-12-09 with the study's left-hand names put right (Taiwanese order). **{SHEET_NOTE}**\n")
+    rt = rthumb_note(C)
     w("Each step is the note on the body with its floor minus the same body with its free walls (floor and duct walls) turned into air, "
       "in cents, as in doc 15 section 3 and `tools/chamber_floor_equal_analysis.py`. Window: fitted so the floor-present body plays A4 "
       "with every hole closed; the floor-removed body keeps that window.\n")
@@ -962,9 +975,9 @@ def report_1b(allr):
     for vn in ("cap", "open"):
         for k_ in keys:
             sb, sa = np.array(C[k_]["before"]["step_cents"]), np.array(C[k_]["variants"][vn]["step_cents"])
-            med = float(np.median((sa - sb)[:-1]))
-            w(f"| {k_} mm | {vn} | {sb[-1]:+.1f} | {sa[-1]:+.1f} | {sa[-1] - sb[-1]:+.1f} | {med:+.1f} | {sa[-1] - sb[-1] - med:+.1f} |")
-    mv_ = {(vn, k_): C[k_]["variants"][vn]["step_cents"][-1] - C[k_]["before"]["step_cents"][-1] for vn in ("cap", "open") for k_ in keys}
+            med = float(np.median(np.delete(sa - sb, rt)))
+            w(f"| {k_} mm | {vn} | {sb[rt]:+.1f} | {sa[rt]:+.1f} | {sa[rt] - sb[rt]:+.1f} | {med:+.1f} | {sa[rt] - sb[rt] - med:+.1f} |")
+    mv_ = {(vn, k_): C[k_]["variants"][vn]["step_cents"][rt] - C[k_]["before"]["step_cents"][rt] for vn in ("cap", "open") for k_ in keys}
     if len(keys) >= 2:
         spread = max(abs(mv_[(vn, keys[0])] - mv_[(vn, keys[1])]) for vn in ("cap", "open"))
         bands = {("passage" if x >= 50 else "body" if abs(x) < 25 else "mid") for x in mv_.values()}
@@ -992,8 +1005,10 @@ def report_1b(allr):
           f"*open* changes two things at once: about {r0m.get('duct_air_moved_by_open_mm3', r0m['cap_mm3'] + r0m['duct_filled_mm3']) / 1000:.1f} cm³ of the duct's air changes sides (finger side to the window's pocket), "
           f"and the hole opens into a wide space instead of a 3 mm plenum. It raises the right thumb's step by {mv_[('open', keys[0])]:.0f} cents and moves the other notes by {oth:+.0f} (median). "
           + ("The next section separates the two (N2b). " if all("air_moved" in C[k_]["variants"] for k_ in keys) else "The network cannot tell those two apart here. ")
-          + "What it does say: the path the thumb's air takes, alone, is not the lever. "
-          "The gate as written reads unsettled, because *open* lands between 25 and 50.\n")
+          # 2026-12-09: these two sentences follow the numbers (they were fixed text, true of the old order only)
+          + ("What it does say: the path the thumb's air takes, alone, is not the lever. " if max(abs(mv_[("cap", k_)]) for k_ in keys) < 25 else "")
+          + (f"The gate as written reads unsettled, because {' and '.join(sorted({f'*{vn}*' for (vn, _), x in mv_.items() if 25 <= abs(x) < 50}))} "
+             "lands between 25 and 50.\n" if any(25 <= abs(x) < 50 for x in mv_.values()) else "\n"))
     else:
         w("\nOnly one cell size so far: G1 waits for the second.\n")
     # N2b: separating what 'open' changes, and the narrow tube
@@ -1012,14 +1027,14 @@ def report_1b(allr):
         w("Bookkeeping variants move air between the cells above the floor (the window's side) and below it (the finger side), in proportion to the cells' "
           "volumes, without moving a wall; cells beyond the floor's footprint are left alone. *air_moved* is the mesh version of *air_moved_book*, "
           "so their agreement says how far the bookkeeping can be trusted.\n")
-        w("| variant | what it changes | net air mm³ | air path into the duct mm | " + " | ".join(f"F6 step moved by, {k_} mm (others' median)" for k_ in keys) + " |")
+        w("| variant | what it changes | net air mm³ | air path into the duct mm | " + " | ".join(f"R_thumb step moved by, {k_} mm (others' median)" for k_ in keys) + " |")
         w("|---|---|---:|---:|" + "---:|" * len(keys))
         for vn in ("cap", "air_moved", "air_moved_book", "wide_air_stays", "open", "narrow_tube", "narrow_tube_given_back", "filled"):
             V0 = C[keys[0]]["variants"][vn]
             cellsx = []
             for k_ in keys:
                 sb, sa = np.array(C[k_]["before"]["step_cents"]), np.array(C[k_]["variants"][vn]["step_cents"])
-                cellsx.append(f"{sa[-1] - sb[-1]:+.1f} ({float(np.median((sa - sb)[:-1])):+.1f})")
+                cellsx.append(f"{sa[rt] - sb[rt]:+.1f} ({float(np.median(np.delete(sa - sb, rt))):+.1f})")
             net_air = V0["air_change_mm3"] + sum(V0["shift_mm3"] or [0.0])
             w(f"| {vn} | {what[vn]} | {round(net_air):+d} | {V0['duct_air_path_mm'] if V0['duct_air_path_mm'] is not None else 'filled'} | " + " | ".join(cellsx) + " |")
         w("\nAir path into the duct: from the window to the middle of the old duct, on that body (60.6 mm on the real one; about 40 means the window's pocket).\n")
@@ -1179,7 +1194,7 @@ def report_1c(res):
     W = []
     w = W.append
     w("# Each tube against a plain hole of the same conductance (doc 15 step 1c)\n")
-    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1c`, cells of {res['cell_mm']:g} mm. **{res['note']}**\n")
+    w(f"Written 2026-12-08 by `tools/ecan_tube_study.py 1c`; rerun 2026-12-09 in the Taiwanese order; cells of {res['cell_mm']:g} mm. **{res['note']}**\n")
     w("**How a tube became a plain hole.** One hole at a time (then all six Eclipse tubes together):\n"
       "- the plain hole goes through the instrument's plain shell at the same place: the Eclipse's plain-hole chimney (1.6 mm, the study's), "
       "and for the OoT left thumb the thin side of its own rim (median of the 1a probes up to 5 mm);\n"

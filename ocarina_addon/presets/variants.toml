@@ -79,8 +79,8 @@ v0_max_cm3 = 75.0
 # sizes (docs/11: base 38 x 26 mm, exponents 1.5, cover and floor 3.3 mm, no tilt) were removed on 2026-12-06 (owner):
 # the neck of these bodies is the low-poly cone (cone_neck.py). Without it they get P4-bowl's neck of the rules.
 windway_length_mm = 50.0
-# The left subhole nearer its parent (owner, 2026-11-28: "reduce the distance of the sub holes"): 9.0 mm from L_ring at
-# 80 cm3 (P4: 10), 8.8 mm at 75 cm3. 8.6 mm is the least that keeps the 3.4 mm edge gap at the k_hole 1.0 diameters
+# The left subhole nearer its parent (owner, 2026-11-28: "reduce the distance of the sub holes"): 9.0 mm from its parent (L_ring
+# until 2026-12-09, now L_middle: the same place) at 80 cm3 (P4: 10, 11 since 2026-12-09), 8.8 mm at 75 cm3. 8.6 mm is the least that keeps the 3.4 mm edge gap at the k_hole 1.0 diameters
 # at 75 cm3. The right subhole stays at 7.5 mm asked: the layout already lengthens it to 7.8-8.0 mm, the least that
 # keeps 2 mm between its inward tube and R_middle's.
 sub1_slide_mm = 9.0

@@ -137,11 +137,11 @@ class TestStage2Report(unittest.TestCase):
         self.assertEqual(len(thin), 8)
         self.assertGreaterEqual(min(thin), 1.15)            # the roof of the cone neck over the pipe: 1.2 mm by rule (owner, 2026-11-17)
 
-    def test_the_left_subhole_slide_is_10_mm(self):
-        """Owner decision 1 of 2026-11-18. The smallest edge gap of the hand bodies is then the right subhole's."""
+    def test_the_left_subhole_slide_is_11_mm(self):
+        """Owner decisions of 2026-11-18 (10 mm) and 2026-12-09 (11 mm, decision 29 a: the B5 hole beside it is larger)."""
         for body in ("P1-80", "P2-80", "P4-80"):
             section = self.text.split(f"### {body}\n")[1].split("\n### ")[0]
-            self.assertIn("sub1 slides 10.00 mm from L_middle", section, body)
+            self.assertIn("sub1 slides 11.00 mm from L_middle", section, body)
 
     def test_the_copies(self):
         self.assertIn("`P0-80-b` has the same triangles as `P0-80`", self.text)
@@ -173,8 +173,9 @@ class TestStage3Report(unittest.TestCase):
     def test_blocks_and_verdict(self):
         for heading in ("## Unexpected failures", "## Expected failures", "## Warnings", "### Round-hole verdict (doc 04, Gate 2)"):
             self.assertEqual(self.text.count(heading + "\n"), 1, heading)
-        # Open problem 19 closed (2026-11-18): with the 10 mm slide no round-2 body fails the edge gap, even with the
-        # synthetic constants (k_hole 1.18, invented).
+        # Open problem 19 closed (2026-11-18): with the 10 mm slide no round-2 body failed the edge gap, even with the
+        # synthetic constants (k_hole 1.18, invented). Reopened by the left-hand rename and closed again on 2026-12-09
+        # (decision 29 a): the 11 mm slide on the hand bodies, the 2026-11-18 places on P0.
         self.assertIn("7 of 7 bodies have no unexpected failure", self.text)
         self.assertNotIn("Why `hole_spacing` fails here", self.text)
         self.assertEqual(self.text.count("| `pocket_blend` | pass |"), 7)

@@ -52,8 +52,8 @@ def bigger(rows, **scale):
 
 
 class TestSubholeRule(unittest.TestCase):
-    """Owner decisions of 2026-11-15 and 2026-11-18: sub1 10 mm from L_middle (9.5 until 2026-11-18), sub2 7.5 mm from R_middle,
-    along the hand-line normal."""
+    """Owner decisions of 2026-11-15, 2026-11-18 and 2026-12-09: sub1 11 mm from L_middle (9.5 until 2026-11-18, 10 until
+    2026-12-09), sub2 7.5 mm from R_middle, along the hand-line normal."""
 
     def test_slide_length_and_direction(self):
         for name in ("P1", "P2", "P3", "P4"):
@@ -61,14 +61,14 @@ class TestSubholeRule(unittest.TestCase):
             m = metrics(lay)
             self.assertEqual(m["sub1"]["parent"], "L_middle", name)
             self.assertEqual(m["sub2"]["parent"], "R_middle", name)
-            self.assertAlmostEqual(m["sub1"]["dist_3d"], 10.0, delta=1e-4, msg=name)
+            self.assertAlmostEqual(m["sub1"]["dist_3d"], 11.0, delta=1e-4, msg=name)
             self.assertAlmostEqual(m["sub2"]["dist_3d"], 7.5, delta=1e-4, msg=name)
             self.assertAlmostEqual(m["sub1"]["off_normal_deg"], 0.0, delta=0.01, msg=name)
             self.assertAlmostEqual(m["sub2"]["off_normal_deg"], 0.0, delta=0.01, msg=name)
             self.assertGreater(m["sub1"]["forward"], 9.5, name)             # toward the fingertips, never behind the finger
             self.assertGreater(m["sub2"]["forward"], 7.0, name)
             self.assertEqual(lay.subholes["sub1"]["parent"], "L_middle")
-            self.assertAlmostEqual(lay.subholes["sub1"]["slide_mm"], 10.0, delta=1e-4)
+            self.assertAlmostEqual(lay.subholes["sub1"]["slide_mm"], 11.0, delta=1e-4)
 
     def test_sub1_is_toward_the_player_and_sub2_away(self):
         for name in ("P1", "P2", "P3", "P4"):
@@ -101,8 +101,8 @@ class TestSubholeRule(unittest.TestCase):
         _, _, sz = layout_of("P1")
         rows = bigger(sz.holes.solutions["print"], L_middle=1.3)                # a larger L_middle hole: 10 mm is no longer enough
         # (L_middle is the B5 hole beside the left subhole since the names were corrected on 2026-12-09: 1.5 would need
-        # more than the 11 mm slide)
-        lay, _, _ = layout_of("P1", rows=rows)
+        # more than the 11 mm slide). The presets ask 11 mm since 2026-12-09, the largest slide: ask 10 here.
+        lay, _, _ = layout_of("P1", rows=rows, sub1_slide_mm=10.0)
         m = metrics(lay)
         self.assertGreater(m["sub1"]["dist_3d"], 10.0 + 0.2)
         self.assertLessEqual(m["sub1"]["dist_3d"], hl.SUBHOLE_SLIDE_MAX_MM + 1e-6)
@@ -201,7 +201,7 @@ class TestRelativeAndOthers(unittest.TestCase):
             self.assertAlmostEqual(b.s_nominal_mm / a.s_nominal_mm, ratio, places=9, msg=a.name)
             self.assertAlmostEqual(b.w_nominal_mm / a.w_nominal_mm, ratio, places=9, msg=a.name)
         for lay in (small, large):
-            self.assertGreaterEqual(lay.min_gap_mm, hl.MIN_GAP_MM)   # 4.12 mm at 65 cm3, 3.61 at 125 (sub1 to L_ring) since 2026-12-09; 4.0 or more before
+            self.assertGreaterEqual(lay.min_gap_mm, hl.MIN_GAP_MM)   # 4.0 mm or more on every P0 body (the 2026-11-18 places; 3.61 mm for a few hours on 2026-12-09)
 
     def test_twelve_holes_in_the_kernel_order(self):
         lay, _, sz = layout_of("P2")
@@ -232,16 +232,16 @@ class TestRelativeAndOthers(unittest.TestCase):
         self.assertLess(again.min_gap_mm, lay.min_gap_mm)
         self.assertIn("the hole positions are those of the round-1 layout", " ".join(again.messages))
         # 2026-12-09: the hole beside the left subhole is L_middle, the B5 hole (the Taiwanese charts). At the k 1.0
-        # diameters the 10 mm slide leaves 3.55 mm (4.28 mm while the smaller A5 hole sat there, 2026-11-18 to 2026-12-09;
-        # the limit is 3.4 mm). The right pair was the tightest (4.08 mm) while sub2 had a
+        # diameters the 11 mm slide leaves 4.55 mm (the 10 mm slide left 3.55 mm; 4.28 mm while the smaller A5 hole sat
+        # there, 2026-11-18 to 2026-12-09; the limit is 3.4 mm). The right pair is the tightest: 4.08 mm while sub2 had a
         # tube and a 3.06 mm bore; with the 2.0 mm floor (2026-12-06) sub2 is 2.43 mm and its pair is 4.39 mm.
         by = {r.name: r.d_mm for r in nominal}
         sub = next(g for g in again.gaps if {g[0], g[1]} == {"sub1", "L_middle"})
-        self.assertAlmostEqual(sub[2], 10.0 - 0.5 * (by["L_middle"] + by["sub1"]), delta=1e-3)
-        self.assertAlmostEqual(sub[2], 3.55, delta=0.01)
-        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub1", "L_middle"})
-        self.assertEqual({again.gaps[1][0], again.gaps[1][1]}, {"sub2", "R_middle"})
-        self.assertAlmostEqual(again.gaps[1][2], 4.39, delta=0.01)
+        self.assertAlmostEqual(sub[2], 11.0 - 0.5 * (by["L_middle"] + by["sub1"]), delta=1e-3)
+        self.assertAlmostEqual(sub[2], 4.55, delta=0.01)
+        self.assertEqual({again.gaps[0][0], again.gaps[0][1]}, {"sub2", "R_middle"})
+        self.assertEqual({again.gaps[1][0], again.gaps[1][1]}, {"sub1", "L_middle"})
+        self.assertAlmostEqual(again.gaps[0][2], 4.39, delta=0.01)
         self.assertGreaterEqual(again.gaps[0][2], hl.MIN_GAP_MM)
         self.assertEqual(again.gaps[0][2] < hl.MIN_GAP_MM, bool([m for m in again.messages if m.startswith("edge gap")]))
 

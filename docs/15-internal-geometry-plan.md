@@ -43,6 +43,24 @@ Crosswise walls (Spencer) and lengthwise sheets (ECAN3) are two separate familie
 
 ## 3. The floor against the real one, hole by hole
 
+> **Rerun, 2026-12-09, in the Taiwanese order.** The real Ocarina of Time (`tools/chamber_floor_equal_analysis.py oot`) and our floor bodies, rebuilt with the corrected left-hand names, at the refitted k_hole 0.972 (2 mm cells; `addon_checks/chamber-experiments-2026-12-06/floor-equal-ecan-oot.json`, ours in `addon_out/night-2026-12-08/rerun-2026-12-09/`, not in git). Both instruments now open the holes in the same order, so a note and a hole are compared at once. Cents, floor present minus removed; the duct counted as the real instrument is (its walls removed with the floor). Uncalibrated network.
+>
+> | Hole (note) | Real OoT | Ours, `oot-floor-v638` | Ours with the duct, `oot-floor-rthumb-tube-v638` |
+> |---|---:|---:|---:|
+> | none (A4) | −50 | −15 | −46 |
+> | sub1 (B4) | −29 | +6 | −20 |
+> | sub2 (C5) | −17 | +9 | −8 |
+> | R_pinky, R_ring, R_middle (D5 to F5) | +5 to +12 | +13 to +15 | +7 to +17 |
+> | R_index (G5) | +1 | +11 | +24 |
+> | L_ring (A5) | −3 | +8 | +29 |
+> | L_middle (B5) | −8 | −1 | +26 |
+> | L_index (C6) | −8 | −9 | +19 |
+> | L_thumb (D6) | +13 | +5 | +19 |
+> | **R_thumb (E6)** | **−55** | **+20** | **−49** |
+> | **L_pinky (F6, the centre hole)** | **−67** | **+18** | **−49** |
+>
+> What changes in the reading below: the gap at the top is on two holes, the right thumb and the centre hole, not on the right thumb alone. The duct closes most of both. The left thumb agrees in sign (+19 against +13); the left index and the four holes from G5 to B5 move the wrong way with the duct (+19 to +29 against −8 to +1). On the thinner body the duct gives −64 on both top notes. The figures of the table below and of section 7 are of the old order.
+
 The same stored results as handover section 4.5 (`floor-equal-*.json`: cells of 2 mm, k_hole 0.938), re-read per hole instead of per note. k_hole is the hole's end correction. Cents: floor present minus floor removed.
 
 | Hole | OoT: note, cents | Ours at 63.8 cm³: note, cents | Gap |
@@ -135,7 +153,7 @@ Steps 1a to 1c and 2a to 2d were carried out in one unattended run. The full rec
 - **Section 1 and step 1a: the OoT right thumb is a duct through the floor.** A lens-shaped duct about 21.4 × 16.5 mm, twice the hole's area, wall about 0.9 mm, 12.0 mm from the outer rim to its outlet on the finger side. The "unsettled" point of section 3 is settled: there is no short collar with the floor 4 mm away. The OoT left thumb is a hole through a thick rim, not a tube. The Eclipse's six tubes are 6 to 8 mm from rim to inner end, but only 1.0 to 1.5 mm of each stands free in the chamber: the rest runs through a finger face 6 mm thick.
 - **Step 1a, the 5 mm rule:** as coded, `TUBE_CLEAR_WALL_MM` would not refuse any Eclipse tube, because it measures to the outer wall only and never sees a sheet. Three Eclipse tubes end 4.3 to 4.8 mm from its sheet.
 - **Step 1b (gate G1): unsettled on the desk, and the passage is the lever by the build.** On the real mesh, moving the hole's opening gives between 0 and 71 cents depending on how the move is built, on which thumb is open, and on one setting of the model. On our own body, a duct through the floor takes the right thumb's step from +18 to −55 cents, counted the way the real instrument's −71 is counted, and to −67 on the thinner body (at k_hole 0.8 instead of 0.938: −71 and −84). The duct's cost: the kernel asks for a right thumb of 14 to 15 mm on every duct tried, and the duct hangs 350 to 550 mm² inside the body. A floor dipped toward the hole to shorten the duct weakens the effect (−26).
-- **Step 1c (gate G2): tubes are not free in pitch on the real meshes**, where a plain hole of the same conductance plays 3 to 11 cents flatter (19 on the OoT left thumb). On our own builds, where the kernel resizes the holes, the network sees 4 cents at most. The network models a tube with the flush hole's end correction, so only a print can settle it.
+- **Step 1c (gate G2): tubes are not free in pitch on the real meshes**, where a plain hole of the same conductance plays 3 to 11 cents flatter (19 on the OoT left thumb; 18 in the 2026-12-09 rerun in the Taiwanese order, the same two holes over 10 cents). On our own builds, where the kernel resizes the holes, the network sees 4 cents at most. The network models a tube with the flush hole's end correction, so only a print can settle it.
 - **Step 2a: tubes work as a sizing device and fail on layout.** With 8 mm tubes sub1 grows from 2.97 to 4.84 mm and sub2 from 2.16 to 3.60 mm (print size), and a bore error counts about a third less. No tube should go on L_pinky (over its 10 mm limit). sub2 and R_middle cannot both carry one in the present layout. A tube lies level when the body stands on its bulb, so its lower half hangs: 140 to 500 mm² more inside the body.
 - **Step 2c of the plan (the thinner body; the night called it 2d): a lever on the low end only, and the best base for the duct.** The duct on the thinner body is the nearest to the real instrument built so far at k_hole 0.938 (right thumb −67 against −71, both subholes within 2 cents, next resonance 1.19 × F6 against 1.06); A4 overshoots (−68 against −50). With the depth stations at 0.65 the A4 gap to the real instrument halves and the next resonance comes down to 1.30 × F6. The right thumb's step does not move. The body fails `voicing_keepouts` beside the window and is not a print candidate.
 - **Section 2, the wall's height:** built, the ramped wall at 30% has its first capped mode at 1.291 to 1.300 × F6 depending on the grid, not 1.319. Its report is tracked in `addon_checks/chamber-experiments-2026-12-06/`. 20% is the tallest ramped wall that keeps a margin on this body.

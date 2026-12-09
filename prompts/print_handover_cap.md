@@ -222,4 +222,4 @@ Change one number at a time. All fixes are on the cap except the last, so the bo
 - **Barb strength.** 1.05 mm of wall at the shank, 0.75 mm at the nose's end. Push the tube on gently, with a twist.
 - **The 2.1 % low reading** is an upper bound from flow arithmetic, not a measurement. Step 6 checks it.
 - **The feel of the groove under the lips** when playing without the cap.
-- **Not run after this work:** the five full test suites. The three cone-neck tests pass.
+- **Tests:** the three cone-neck tests pass. The five full suites were run after this work on 2026-12-09 (finished 04:18) and all pass: kernel 166, plain 163, study 3, Blender 113 (1 skipped), extension 4. No test builds the cap or the groove; only a print checks them.

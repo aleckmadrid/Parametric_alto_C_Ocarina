@@ -175,7 +175,7 @@ class TestBodyP1(BodyCase):
     def test_subholes_follow_the_owner_decision(self):
         e = self.m["ergonomics"]["inner"]
         self.assertEqual((e["sub1"]["parent"], e["sub2"]["parent"]), ("L_middle", "R_middle"))
-        self.assertAlmostEqual(e["sub1"]["dist_3d"], 10.0, delta=0.01)             # 10 mm since 2026-11-18 (owner decision 1)
+        self.assertAlmostEqual(e["sub1"]["dist_3d"], 11.0, delta=0.01)             # 11 mm since 2026-12-09 (decision 29 a); 10 from 2026-11-18
         self.assertAlmostEqual(e["sub2"]["dist_3d"], 7.5, delta=0.01)
         self.assertLess(abs(e["sub1"]["off_normal_deg"]), 1.0)
         self.assertLess(abs(e["sub2"]["off_normal_deg"]), 1.0)

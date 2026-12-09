@@ -44,9 +44,9 @@
   {
    "name": "cavity_mode_computed",
    "status": "pass",
-   "value": 1.4041583397940083,
+   "value": 1.4041432807849272,
    "limit": 1.3,
-   "message": "first cavity mode of the capped air mesh (P2-80_air_capped.stl; holes and window closed): 1961 Hz = 1.40 \u00d7 F6 on a 1.5 mm grid of 23725 cells (2 mm grid: 1952 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test",
+   "message": "first cavity mode of the capped air mesh (P2-80_air_capped.stl; holes and window closed): 1961 Hz = 1.40 \u00d7 F6 on a 1.5 mm grid of 23726 cells (2 mm grid: 1952 Hz). Rule: pass at 1.3 \u00d7 F6 or more, needs_fem from 1 to 1.3, fail below 1. This is a desk check with closed holes: the 1.3 margin is a guess, and the Stage 2 spectra remain the real test",
    "expected": false
   },
   {
@@ -60,7 +60,7 @@
   {
    "name": "volume_capped_air",
    "status": "pass",
-   "value": 0.009199357010958309,
+   "value": 0.009197794552795457,
    "limit": 0.5,
    "message": "capped air measured on the final mesh 80.0074 cm\u00b3 (+0.0092 %), air mesh 80.0059 cm\u00b3 (+0.0074 %), against V0 80.0000 cm\u00b3 (limit 0.5 %)",
    "expected": false
@@ -124,9 +124,9 @@
   {
    "name": "hole_sizes_phase4_gate",
    "status": "pass",
-   "value": 0.0007149448394798696,
+   "value": 0.0006791820526146353,
    "limit": 0.05,
-   "message": "12 holes measured on the mesh against the kernel: largest diameter error +0.0000 mm (R_ring), largest chimney error -0.0007 mm (sub1); limit 0.05 mm",
+   "message": "12 holes measured on the mesh against the kernel: largest diameter error +0.0000 mm (R_ring), largest chimney error -0.0007 mm (L_ring); limit 0.05 mm",
    "expected": false
   },
   {
@@ -140,9 +140,9 @@
   {
    "name": "hole_spacing",
    "status": "pass",
-   "value": 4.129938317924192,
+   "value": 4.55868723553804,
    "limit": 3.4,
-   "message": "smallest edge gap 4.13 mm (sub1 to L_middle); at least 3.4 mm",
+   "message": "smallest edge gap 4.56 mm (sub2 to R_middle); at least 3.4 mm",
    "expected": false
   },
   {
@@ -150,7 +150,7 @@
    "status": "pass",
    "value": 0.0,
    "limit": 2.0,
-   "message": "record of moves: largest move from the layout position 0.00 mm (sub1; up to 2 mm allowed); layout 'template'; sub1 slides 10.00 mm from L_middle; sub2 slides 7.50 mm from R_middle; R_index: the sideways offset was limited from -12.1 to -8.7 mm (35 % of the half section there); L_pinky: the sideways offset was limited from +11.4 to +9.5 mm (35 % of the half section there); the finger pitch is never compressed: a deck that is too short shows in the ergo_* checks",
+   "message": "record of moves: largest move from the layout position 0.00 mm (sub1; up to 2 mm allowed); layout 'template'; sub1 slides 11.00 mm from L_middle; sub2 slides 7.50 mm from R_middle; R_index: the sideways offset was limited from -12.1 to -8.7 mm (35 % of the half section there); L_pinky: the sideways offset was limited from +11.4 to +9.5 mm (35 % of the half section there); the finger pitch is never compressed: a deck that is too short shows in the ergo_* checks",
    "expected": false
   },
   {
@@ -166,7 +166,7 @@
    "status": "pass",
    "value": 3.9999938735961913,
    "limit": 4.0,
-   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2322 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.25 mm (it must be at least 0.4 mm, one extrusion line)",
+   "message": "plain wall, cavity to outside along the normal: minimum 4.000 mm, median 4.000 mm (target 4.0 mm, 2322 rays). Thinnest plastic of the finished body away from the voicing and the tubes: 1.36 mm (it must be at least 0.4 mm, one extrusion line)",
    "expected": false
   },
   {
@@ -185,7 +185,7 @@
     16.5,
     20.5
    ],
-   "message": "finger pitch out of range: L_ring to L_pinky 16.4 mm. Measured: left 17.1 / 17.6 / 16.4 mm, right 17.1 / 18.0 / 16.8 mm (pinky, ring, middle, index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 18.4 / 18.8 / 17.5, right 17.4 / 18.0 / 16.9 mm",
+   "message": "finger pitch out of range: L_ring to L_pinky 16.4 mm. Measured: left 17.1 / 17.6 / 16.4 mm, right 17.1 / 18.0 / 16.8 mm (from the end hole: left index to pinky, right pinky to index; straight 3D distance); ok 16.5 to 20.5 mm; at the outer skin: left 18.4 / 18.8 / 17.5, right 17.4 / 18.0 / 16.9 mm",
    "expected": false
   },
   {
@@ -245,19 +245,19 @@
   {
    "name": "ergo_subholes",
    "status": "pass",
-   "value": 9.999999829328479,
+   "value": 10.99999945133921,
    "limit": [
     7.0,
     11.0,
     20.0
    ],
-   "message": "sub1 from L_middle: 10.0 mm, +0\u00b0 off the normal of the left-hand line (+9.9 mm forward, +0.0 mm toward the index); at the outer skin 11.0 mm; sub2 from R_middle: 7.5 mm, +0\u00b0 off the normal of the right-hand line (+7.5 mm forward, +0.0 mm toward the index); at the outer skin 8.5 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
+   "message": "sub1 from L_middle: 11.0 mm, +0\u00b0 off the normal of the left-hand line (+10.9 mm forward, +0.0 mm toward the index); at the outer skin 12.2 mm; sub2 from R_middle: 7.5 mm, +0\u00b0 off the normal of the right-hand line (+7.5 mm forward, +0.0 mm toward the index); at the outer skin 8.5 mm; ok 7 to 11 mm from the nearest finger hole, within 20\u00b0 of the normal",
    "expected": false
   },
   {
    "name": "ergo_rest_space",
    "status": "pass",
-   "value": 10.03662799972724,
+   "value": 10.036627999424582,
    "limit": 10.0,
    "message": "land past the pinky holes, from the hole edge along the hand axis: bulb 10.0 mm (centre 12.9), tail 12.3 mm (centre 14.4); ok at least 10 mm",
    "expected": false
@@ -297,8 +297,8 @@
  ],
  "measurements": {
   "topology": {
-   "vertices": 41104,
-   "triangles": 82256,
+   "vertices": 41103,
+   "triangles": 82254,
    "boundary_edges": 0,
    "nonmanifold_edges": 0,
    "inconsistent_edges": 0,
@@ -319,11 +319,11 @@
    "v0_target_cm3": 80.0,
    "v0_kernel_cm3": 80.0,
    "volume_factor": 1.0,
-   "capped_air_built_cm3": 80.00588103144702,
-   "capped_air_measured_cm3": 80.00735948560876,
+   "capped_air_built_cm3": 80.00588214850254,
+   "capped_air_measured_cm3": 80.00735823564223,
    "capped_air_measure_step_mm": 0.25,
-   "body_plastic_cm3": 55.02626831852057,
-   "air_fem_cm3": 80.25721920810645
+   "body_plastic_cm3": 55.02626721552558,
+   "air_fem_cm3": 80.25722032606625
   },
   "voicing": {
    "window_width_mm": 8.805960076592342,
@@ -334,7 +334,7 @@
    "window_tip_y_mm": 1.4254613114883519e-12,
    "window_area_method": "free opening seen along the normal",
    "window_width_free_mm": 8.8059554790505,
-   "window_area_mm2": 62.82951114383181,
+   "window_area_mm2": 62.82951113605605,
    "pocket_blend": {
     "radius_mm": 12.0,
     "on_the_chamber": true,
@@ -435,32 +435,32 @@
     "chimney_kernel_mm": 4.0,
     "tube_kernel_mm": 0.0,
     "moved_mm": 0.0,
-    "tilt_deg": 18.82058485426388,
+    "tilt_deg": 20.456564490447626,
     "centre": [
-     -8.68900193280014,
-     2.3610599948587474,
-     29.27441519906487
+     -8.43883919051687,
+     1.416117397895091,
+     29.01494441989584
     ],
     "axis": [
-     -0.1542091724089176,
-     -0.28336199585221006,
-     0.9465334175038983
+     -0.1514126865317663,
+     -0.3149960136903963,
+     0.9369374097112319
     ],
-    "d_measured_mm": 3.3427179548355705,
-    "d_error_mm": 6.106664063310063e-09,
-    "bore_r_min_mm": 1.6706879713382097,
-    "bore_r_max_mm": 1.6727033230024737,
-    "centre_offset_mm": 6.766811541120224e-08,
-    "chimney_measured_mm": 3.99928505516052,
+    "d_measured_mm": 3.342717247959919,
+    "d_error_mm": -7.007689872828848e-07,
+    "bore_r_min_mm": 1.6706714260244542,
+    "bore_r_max_mm": 1.6727028559350834,
+    "centre_offset_mm": 6.821816467963265e-07,
+    "chimney_measured_mm": 3.9995721111297584,
     "chimney_reference_mm": 4.0,
-    "chimney_error_mm": -0.0007149448394798696,
-    "bore_wall_mean_length_mm": 4.003197687942114,
-    "axis_vs_cavity_normal_deg": 0.6684318649180627,
-    "axis_vs_formula_deg": 0.0020250089083948346,
-    "bore_inner_end_mm": -0.05679380861901773,
-    "nearest_gap_mm": 4.129938317924192,
+    "chimney_error_mm": -0.0004278888702415884,
+    "bore_wall_mean_length_mm": 4.003612132910626,
+    "axis_vs_cavity_normal_deg": 1.0306514811215826,
+    "axis_vs_formula_deg": 0.0035957802980580303,
+    "bore_inner_end_mm": -0.06035505846063094,
+    "nearest_gap_mm": 5.129938293372749,
     "nearest_hole": "L_middle",
-    "nearest_ruled_gap_mm": 4.129938317924192,
+    "nearest_ruled_gap_mm": 5.129938293372749,
     "nearest_ruled_hole": "L_middle"
    },
    {
@@ -528,9 +528,9 @@
     "axis_vs_cavity_normal_deg": 0.38409540370757667,
     "axis_vs_formula_deg": 0.013900929044874522,
     "bore_inner_end_mm": -0.23878948396847816,
-    "nearest_gap_mm": 12.61504802676916,
+    "nearest_gap_mm": 12.615048025409887,
     "nearest_hole": "R_ring",
-    "nearest_ruled_gap_mm": 12.61504802676916,
+    "nearest_ruled_gap_mm": 12.615048025409887,
     "nearest_ruled_hole": "R_ring"
    },
    {
@@ -551,21 +551,21 @@
      0.0826662354631778,
      0.9890763662136642
     ],
-    "d_measured_mm": 4.8359531358451,
-    "d_error_mm": 1.0218110393367397e-06,
+    "d_measured_mm": 4.835953138563643,
+    "d_error_mm": 1.0245295829491852e-06,
     "bore_r_min_mm": 2.4170052971087403,
     "bore_r_max_mm": 2.4199500607024556,
-    "centre_offset_mm": 4.2105868062752e-07,
+    "centre_offset_mm": 4.218810573576402e-07,
     "chimney_measured_mm": 3.9999295005798317,
     "chimney_reference_mm": 4.0,
     "chimney_error_mm": -7.04994201683462e-05,
-    "bore_wall_mean_length_mm": 4.013045778592271,
-    "axis_vs_cavity_normal_deg": 0.7938080475144099,
+    "bore_wall_mean_length_mm": 4.0130457737215215,
+    "axis_vs_cavity_normal_deg": 0.7938080285588915,
     "axis_vs_formula_deg": 0.0022989009221069806,
     "bore_inner_end_mm": -0.17445127447538858,
-    "nearest_gap_mm": 12.61504802676916,
+    "nearest_gap_mm": 12.615048025409887,
     "nearest_hole": "R_pinky",
-    "nearest_ruled_gap_mm": 12.61504802676916,
+    "nearest_ruled_gap_mm": 12.615048025409887,
     "nearest_ruled_hole": "R_pinky"
    },
    {
@@ -703,9 +703,9 @@
     "axis_vs_cavity_normal_deg": 0.3844191523178327,
     "axis_vs_formula_deg": 0.01607963538697589,
     "bore_inner_end_mm": -0.2048358675666948,
-    "nearest_gap_mm": 4.129938317924192,
+    "nearest_gap_mm": 5.129938293372749,
     "nearest_hole": "sub1",
-    "nearest_ruled_gap_mm": 4.129938317924192,
+    "nearest_ruled_gap_mm": 5.129938293372749,
     "nearest_ruled_hole": "sub1"
    },
    {
@@ -726,21 +726,21 @@
      -0.08827530493143451,
      0.8718813478787248
     ],
-    "d_measured_mm": 5.806250639967109,
-    "d_error_mm": -1.0987051890509747e-07,
+    "d_measured_mm": 5.806250640572431,
+    "d_error_mm": -1.092651968903624e-07,
     "bore_r_min_mm": 2.901959481143331,
     "bore_r_max_mm": 2.9054601182305206,
-    "centre_offset_mm": 1.8759917257785114e-07,
+    "centre_offset_mm": 1.870215301777825e-07,
     "chimney_measured_mm": 3.9995702037811256,
     "chimney_reference_mm": 4.0,
     "chimney_error_mm": -0.0004297962188744009,
-    "bore_wall_mean_length_mm": 4.011501651242375,
-    "axis_vs_cavity_normal_deg": 0.2952616737681732,
-    "axis_vs_formula_deg": 0.0002535247742248933,
+    "bore_wall_mean_length_mm": 4.011501651017327,
+    "axis_vs_cavity_normal_deg": 0.2952592503522947,
+    "axis_vs_formula_deg": 0.0002514316278020344,
     "bore_inner_end_mm": -0.1706339935770863,
-    "nearest_gap_mm": 10.009319985207876,
+    "nearest_gap_mm": 10.009319984905215,
     "nearest_hole": "L_middle",
-    "nearest_ruled_gap_mm": 10.009319985207876,
+    "nearest_ruled_gap_mm": 10.009319984905215,
     "nearest_ruled_hole": "L_middle"
    },
    {
@@ -773,9 +773,9 @@
     "axis_vs_cavity_normal_deg": 0.5307903345016026,
     "axis_vs_formula_deg": 0.003786513746633674,
     "bore_inner_end_mm": -0.42415978605531357,
-    "nearest_gap_mm": 17.121871352322014,
+    "nearest_gap_mm": 17.12187135201935,
     "nearest_hole": "L_index",
-    "nearest_ruled_gap_mm": 17.121871352322014,
+    "nearest_ruled_gap_mm": 17.12187135201935,
     "nearest_ruled_hole": "L_index"
    },
    {
@@ -851,9 +851,9 @@
   ],
   "hole_to_voicing": {
    "sub1": {
-    "to_window_mm": 34.30305788112052,
-    "to_ramp_mm": 34.30305788112052,
-    "to_block_mm": 26.254054893971,
+    "to_window_mm": 33.70198840686458,
+    "to_ramp_mm": 33.70198840686458,
+    "to_block_mm": 25.596522228577378,
     "plastic_on_skin_at_rim_mm": 0.0
    },
    "sub2": {
@@ -869,9 +869,9 @@
     "plastic_on_skin_at_rim_mm": 0.0
    },
    "R_ring": {
-    "to_window_mm": 62.0143608911375,
-    "to_ramp_mm": 54.54900414396128,
-    "to_block_mm": 43.03854727645079,
+    "to_window_mm": 62.01436088977823,
+    "to_ramp_mm": 54.54900414260201,
+    "to_block_mm": 43.038547275091524,
     "plastic_on_skin_at_rim_mm": 0.0
    },
    "R_middle": {
@@ -899,9 +899,9 @@
     "plastic_on_skin_at_rim_mm": 0.0
    },
    "L_index": {
-    "to_window_mm": 39.236414454020874,
-    "to_ramp_mm": 34.77386933979288,
-    "to_block_mm": 24.579313481118287,
+    "to_window_mm": 39.23641445371821,
+    "to_ramp_mm": 34.77386933949022,
+    "to_block_mm": 24.579313480815628,
     "plastic_on_skin_at_rim_mm": 0.0
    },
    "L_thumb": {
@@ -927,11 +927,11 @@
    "shell_min_mm": 3.9999938735961913,
    "shell_median_mm": 3.999999834060669,
    "shell_samples": 2322,
-   "final_min_thickness_mm": 1.246601243019104,
+   "final_min_thickness_mm": 1.362174530029297,
    "final_min_thickness_at": [
-    -4.765945593516032,
-    -37.96198399861654,
-    5.45008118947347
+    4.5004777908325195,
+    -35.44300333658854,
+    4.826727390289307
    ],
    "final_samples": 6000
   },
@@ -998,13 +998,13 @@
     },
     "sub1": {
      "parent": "L_middle",
-     "dist": 9.94787658714191,
-     "forward": 9.947876587141911,
-     "toward_index": 2.5023316752026403e-10,
-     "off_normal_deg": 1.4412426880760532e-09,
+     "dist": 10.925372320730094,
+     "forward": 10.925372320730096,
+     "toward_index": 2.446391977883877e-09,
+     "off_normal_deg": 1.2829579739030914e-08,
      "nearest_same_hand": "L_middle",
-     "dist_same_hand": 9.94787658714191,
-     "dist_3d": 9.999999829328479
+     "dist_same_hand": 10.925372320730094,
+     "dist_3d": 10.99999945133921
     },
     "sub2": {
      "parent": "R_middle",
@@ -1125,15 +1125,15 @@
      }
     },
     "d_mm": {
-     "sub1": 3.3427179548355705,
+     "sub1": 3.342717247959919,
      "sub2": 2.429937137321458,
      "R_pinky": 4.161944824254458,
-     "R_ring": 4.8359531358451,
+     "R_ring": 4.835953138563643,
      "R_middle": 3.452688536293281,
      "R_index": 6.095851566636325,
      "L_ring": 7.143171826221894,
      "L_middle": 8.397405067973002,
-     "L_index": 5.806250639967109,
+     "L_index": 5.806250640572431,
      "L_thumb": 10.760901254267463,
      "R_thumb": 12.718625047723954,
      "L_pinky": 8.565327204237935
@@ -1201,13 +1201,13 @@
     },
     "sub1": {
      "parent": "L_middle",
-     "dist": 10.960208950933396,
-     "forward": 10.957344430223314,
-     "toward_index": -0.2505659305944361,
-     "off_normal_deg": -1.309976955513057,
+     "dist": 12.063063430704421,
+     "forward": 12.05969020160849,
+     "toward_index": -0.2852570322121295,
+     "off_normal_deg": -1.355008015056637,
      "nearest_same_hand": "L_middle",
-     "dist_same_hand": 10.960208950933396,
-     "dist_3d": 11.021295322649168
+     "dist_same_hand": 12.063063430704421,
+     "dist_3d": 12.15069065379775
     },
     "sub2": {
      "parent": "R_middle",
@@ -1328,15 +1328,15 @@
      }
     },
     "d_mm": {
-     "sub1": 3.3427179548355705,
+     "sub1": 3.342717247959919,
      "sub2": 2.429937137321458,
      "R_pinky": 4.161944824254458,
-     "R_ring": 4.8359531358451,
+     "R_ring": 4.835953138563643,
      "R_middle": 3.452688536293281,
      "R_index": 6.095851566636325,
      "L_ring": 7.143171826221894,
      "L_middle": 8.397405067973002,
-     "L_index": 5.806250639967109,
+     "L_index": 5.806250640572431,
      "L_thumb": 10.760901254267463,
      "R_thumb": 12.718625047723954,
      "L_pinky": 8.565327204237935
@@ -1354,8 +1354,8 @@
    "subholes": {
     "sub1": {
      "parent": "L_middle",
-     "slide_mm": 9.999999829328479,
-     "slide_nominal_mm": 10.0
+     "slide_mm": 10.99999945133921,
+     "slide_nominal_mm": 11.0
     },
     "sub2": {
      "parent": "R_middle",
@@ -1381,14 +1381,14 @@
    ],
    "smallest_gaps": [
     [
-     "sub1",
-     "L_middle",
-     4.129938338386999
-    ],
-    [
      "sub2",
      "R_middle",
      4.5586871237532565
+    ],
+    [
+     "sub1",
+     "L_middle",
+     5.129937960397731
     ],
     [
      "L_ring",
@@ -1418,28 +1418,28 @@
    "grids": [
     {
      "grid_mm": 1.5,
-     "cells": 23725,
-     "voxel_cm3": 80.071875,
-     "f1_hz": 1961.4869346326577,
-     "f2_hz": 3347.191439538543
+     "cells": 23726,
+     "voxel_cm3": 80.07525,
+     "f1_hz": 1961.4658985082237,
+     "f2_hz": 3347.1688323277795
     },
     {
      "grid_mm": 2.0,
-     "cells": 10027,
-     "voxel_cm3": 80.216,
-     "f1_hz": 1951.887793962561,
-     "f2_hz": 3327.873817471418
+     "cells": 10028,
+     "voxel_cm3": 80.224,
+     "f1_hz": 1951.8379689908925,
+     "f2_hz": 3327.82436563476
     }
    ],
-   "mesh_cm3": 80.00588103144702,
+   "mesh_cm3": 80.00588214850252,
    "grid_mm": 1.5,
-   "cells": 23725,
-   "voxel_cm3": 80.071875,
-   "f1_hz": 1961.4869346326577,
-   "f2_hz": 3347.191439538543,
+   "cells": 23726,
+   "voxel_cm3": 80.07525,
+   "f1_hz": 1961.4658985082237,
+   "f2_hz": 3347.1688323277795,
    "f_top_hz": 1396.9129257320155,
-   "ratio": 1.4041583397940083,
-   "seconds": 1.654932975769043,
+   "ratio": 1.4041432807849272,
+   "seconds": 1.8294148445129395,
    "solver": "numpy 2.5.5, scipy 1.18.1, python 3.12.16",
    "computed": true,
    "python": "/Volumes/Projects_SS/Parametric_alto_C_Ocarina/.venv/bin/python",
@@ -1448,22 +1448,22 @@
   },
   "stl_file": {
    "path": "addon_out/stage2/P2-80/P2-80.stl",
-   "triangles": 82256,
+   "triangles": 82254,
    "manifold": true,
-   "volume_cm3": 55.02626831852057,
-   "volume_in_memory_cm3": 55.02626831852057
+   "volume_cm3": 55.02626721552558,
+   "volume_in_memory_cm3": 55.02626721552558
   },
   "air_capped_stl": {
-   "triangles": 44196,
+   "triangles": 44186,
    "manifold": true,
    "shells": 1,
-   "volume_cm3": 80.00588103144702
+   "volume_cm3": 80.00588214850254
   },
   "air_fem_stl": {
-   "triangles": 45902,
+   "triangles": 45892,
    "manifold": true,
    "shells": 1,
-   "volume_cm3": 80.25721920810645
+   "volume_cm3": 80.25722032606625
   }
  },
  "booleans": [
@@ -1520,196 +1520,196 @@
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
    "volume_before_mm3": 57944.79385997574,
-   "volume_after_mm3": 57909.67910952446,
-   "delta_mm3": -35.11475045127736,
+   "volume_after_mm3": 57909.67798252416,
+   "delta_mm3": -35.115877451578854,
    "expected_mm3": -35.10341264833574,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 70334
+   "triangles": 70336
   },
   {
    "name": "hole sub2",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57909.67910952446,
-   "volume_after_mm3": 57891.12374479033,
-   "delta_mm3": -18.555364734129398,
+   "volume_before_mm3": 57909.67798252416,
+   "volume_after_mm3": 57891.12261804799,
+   "delta_mm3": -18.555364476167597,
    "expected_mm3": -18.549834750122237,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 70894
+   "triangles": 70896
   },
   {
    "name": "hole R_pinky",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57891.12374479033,
-   "volume_after_mm3": 57836.511492362595,
-   "delta_mm3": -54.612252427737985,
+   "volume_before_mm3": 57891.12261804799,
+   "volume_after_mm3": 57836.51036562026,
+   "delta_mm3": -54.61225242773071,
    "expected_mm3": -54.41798730390332,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 71480
+   "triangles": 71482
   },
   {
    "name": "hole R_ring",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57836.511492362595,
-   "volume_after_mm3": 57762.923159362246,
-   "delta_mm3": -73.58833300034894,
+   "volume_before_mm3": 57836.51036562026,
+   "volume_after_mm3": 57762.92203261988,
+   "delta_mm3": -73.58833300038532,
    "expected_mm3": -73.47064563281354,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 72062
+   "triangles": 72064
   },
   {
    "name": "hole R_middle",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57762.923159362246,
-   "volume_after_mm3": 57725.45872003926,
-   "delta_mm3": -37.4644393229828,
+   "volume_before_mm3": 57762.92203261988,
+   "volume_after_mm3": 57725.457593296946,
+   "delta_mm3": -37.46443932293187,
    "expected_mm3": -37.451107701744824,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 72638
+   "triangles": 72640
   },
   {
    "name": "hole R_index",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57725.45872003926,
-   "volume_after_mm3": 57608.49524451797,
-   "delta_mm3": -116.96347552129009,
+   "volume_before_mm3": 57725.457593296946,
+   "volume_after_mm3": 57608.49411777564,
+   "delta_mm3": -116.96347552130464,
    "expected_mm3": -116.73971151793037,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 73218
+   "triangles": 73220
   },
   {
    "name": "hole L_ring",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57608.49524451797,
-   "volume_after_mm3": 57448.01490243297,
-   "delta_mm3": -160.4803420850003,
+   "volume_before_mm3": 57608.49411777564,
+   "volume_after_mm3": 57448.01377569063,
+   "delta_mm3": -160.48034208500758,
    "expected_mm3": -160.29947500013608,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 73792
+   "triangles": 73794
   },
   {
    "name": "hole L_middle",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57448.01490243297,
-   "volume_after_mm3": 57226.17809265049,
-   "delta_mm3": -221.83680978248594,
+   "volume_before_mm3": 57448.01377569063,
+   "volume_after_mm3": 57226.176965908155,
+   "delta_mm3": -221.83680978247867,
    "expected_mm3": -221.5338396688224,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 74356
+   "triangles": 74358
   },
   {
    "name": "hole L_index",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57226.17809265049,
-   "volume_after_mm3": 57120.121432922104,
-   "delta_mm3": -106.05665972838324,
+   "volume_before_mm3": 57226.176965908155,
+   "volume_after_mm3": 57120.120306179764,
+   "delta_mm3": -106.05665972839051,
    "expected_mm3": -105.9110924079956,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 74926
+   "triangles": 74928
   },
   {
    "name": "hole L_thumb",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 57120.121432922104,
-   "volume_after_mm3": 56755.14835068568,
+   "volume_before_mm3": 57120.120306179764,
+   "volume_after_mm3": 56755.14722394334,
    "delta_mm3": -364.97308223642176,
    "expected_mm3": -363.7869993446775,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 75430
+   "triangles": 75432
   },
   {
    "name": "hole R_thumb",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 56755.14835068568,
-   "volume_after_mm3": 56244.68929491425,
+   "volume_before_mm3": 56755.14722394334,
+   "volume_after_mm3": 56244.68816817191,
    "delta_mm3": -510.45905577143276,
    "expected_mm3": -508.1947811362907,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 75896
+   "triangles": 75898
   },
   {
    "name": "hole L_pinky",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 56244.68929491425,
-   "volume_after_mm3": 56013.48709082007,
-   "delta_mm3": -231.20220409418107,
+   "volume_before_mm3": 56244.68816817191,
+   "volume_after_mm3": 56013.485964077736,
+   "delta_mm3": -231.2022040941738,
    "expected_mm3": -230.48241679124428,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 76464
+   "triangles": 76466
   },
   {
    "name": "window throat + labium ramp",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 56013.48709082007,
-   "volume_after_mm3": 55590.07713850479,
-   "delta_mm3": -423.4099523152763,
+   "volume_before_mm3": 56013.485964077736,
+   "volume_after_mm3": 55590.07601176243,
+   "delta_mm3": -423.4099523153054,
    "expected_mm3": -423.44559884822127,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 81648
+   "triangles": 81650
   },
   {
    "name": "windway",
    "operation": "DIFFERENCE",
    "solver": "MANIFOLD",
-   "volume_before_mm3": 55590.07713850479,
-   "volume_after_mm3": 55026.269138300326,
-   "delta_mm3": -563.8080002044662,
+   "volume_before_mm3": 55590.07601176243,
+   "volume_after_mm3": 55026.268011557986,
+   "delta_mm3": -563.8080002044444,
    "expected_mm3": -564.4110150674047,
    "bounds": null,
    "ok": true,
    "manifold": true,
    "shells": 1,
-   "triangles": 82350
+   "triangles": 82352
   }
  ]
 }

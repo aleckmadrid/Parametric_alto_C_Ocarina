@@ -259,8 +259,12 @@ def calibration_context(preset: dict, edited_shell: bool = False, identity: dict
     has the plain signature, so its constants match exactly; an edited one has "edited:" + a signature that includes the
     fingerprint, which matches only the same edit. Without an identity both carry the reserved "unverified:" prefix:
     calibration never treats them as exact or as a context-free legacy match."""
+    from . import holes_layout
     voicing = dict(options_from(preset), **{k: preset[k] for k in SHELL_KEYS if preset.get(k)})
     layout = {k: v for k, v in preset.items() if k not in NOT_LAYOUT_KEYS and k not in RECORD_KEYS and k not in UNHASHED_KEYS}
+    # 2026-12-09: the template's hole places by name. The left-hand rename moved names to other places with every preset
+    # value unchanged; a position factor fitted per name must not carry over to another place (handover 2 F).
+    layout["hole_places"] = {"template": holes_layout.MIRACLE, "relative": holes_layout.P0_RELATIVE}.get(preset.get("layout"), {})
 
     def sign(values, region):
         if not edited_shell:

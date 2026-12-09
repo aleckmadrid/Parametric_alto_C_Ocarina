@@ -252,7 +252,7 @@ def evaluate(m: dict, limits: dict | None = None, rest: dict | None = None, tape
     bad = [f"{n} {v:.1f} mm" for n, v in pairs if _outside(v, lo, hi) > 0]
     worst = max(pairs, key=lambda t: _outside(t[1], lo, hi))[1] if bad else min(v for _, v in pairs)
     msg = (f"left {' / '.join(f'{v:.1f}' for v in pitches['L'])} mm, right {' / '.join(f'{v:.1f}' for v in pitches['R'])} mm "
-           f"(pinky, ring, middle, index; {kind}); ok {_fmt_range((lo, hi))}")
+           f"(from the end hole: left index to pinky, right pinky to index; {kind}); ok {_fmt_range((lo, hi))}")
     if outer and "pitches_3d" in outer:
         po = outer["pitches_3d"]
         msg += f"; at the outer skin: left {' / '.join(f'{v:.1f}' for v in po['L'])}, right {' / '.join(f'{v:.1f}' for v in po['R'])} mm"
@@ -316,7 +316,7 @@ def evaluate(m: dict, limits: dict | None = None, rest: dict | None = None, tape
             if outer and s in outer:
                 part += f"; at the outer skin {outer[s].get('dist_3d', outer[s]['dist']):.1f} mm"
             parts.append(part)
-            if _outside(dist, lo, hi) > 0:
+            if _outside(dist, lo, hi) > 1e-3:      # a slide asked at the limit (11 mm) lands within 1e-6 mm of it
                 bad.append(f"{s} is {dist:.1f} mm from {r['parent']}")
             if abs(r["off_normal_deg"]) > lim_n:
                 bad.append(f"{s} lies {r['off_normal_deg']:+.0f}° off the normal" + (" (behind the finger)" if r["forward"] < 0 else ""))

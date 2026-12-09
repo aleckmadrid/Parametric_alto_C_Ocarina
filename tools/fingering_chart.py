@@ -1,6 +1,7 @@
 """Fingering chart (Taiwanese, 21 notes) on the prefab's own outline, seen from the finger side (2026-12-09).
 Reads the build in addon_out/, writes one SVG. Run: .venv/bin/python tools/fingering_chart.py docs/generated/fingering-chart-taiwanese.svg
-shortcut: the holes are drawn by place (left row sorted along the body), not by name; redo after the left-hand rename (handover 2 F)."""
+Since the left-hand rename (2026-12-09) the holes are drawn by name; the script stops if the left row is not, by place,
+index, middle, ring, pinky from the bulb end."""
 import json, sys, numpy as np, trimesh
 from scipy import ndimage
 from skimage import measure
@@ -22,8 +23,8 @@ print("bbox", P.min(0), P.max(0), "outline pts", len(c))
 for k, h in holes.items(): print(k, h["deck"], np.round(h["centre"], 1), round(h["d_kernel_mm"], 1))
 left = sorted([k for k in holes if k.startswith("L_") and holes[k]["deck"] == "top"], key=lambda k: holes[k]["centre"][0])
 print("left row by place:", left)
-H1, H2, H3, H4 = left
-ORDER = ["sub1", "sub2", "R_pinky", "R_ring", "R_middle", "R_index", H3, H2, H1, "L_thumb", "R_thumb", H4]   # Taiwanese, by place
+assert left == ["L_index", "L_middle", "L_ring", "L_pinky"], left
+ORDER = ["sub1", "sub2", "R_pinky", "R_ring", "R_middle", "R_index", "L_ring", "L_middle", "L_index", "L_thumb", "R_thumb", "L_pinky"]   # Taiwanese
 nat = lambda i: set(ORDER[:i])
 # Sharps as on the Nintendo/Otsuka, Aketagawa and STL charts: the low three use the subholes, the rest are the note above with R_ring closed.
 NOTES = [("A", nat(0)), ("A♯ B♭", {"sub2"}), ("B", nat(1)), ("C", nat(2)), ("C♯ D♭", {"sub1", "R_pinky"}), ("D", nat(3)),

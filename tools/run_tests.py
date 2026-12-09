@@ -50,7 +50,8 @@ def main(argv) -> int:
         r = subprocess.run(SUITES[name], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
         text = (r.stdout or "") + (r.stderr or "")
         ran = re.findall(r"Ran (\d+) tests? in", text)
-        last = [ln for ln in text.splitlines() if ln.strip()][-12:]
+        last = [ln for ln in text.splitlines() if ln.startswith(("FAIL:", "ERROR:"))]      # which tests, 2026-12-09
+        last += [ln for ln in text.splitlines() if ln.strip()][-12:]
         ok = r.returncode == 0 and bool(ran)
         if not ok:
             code = 1

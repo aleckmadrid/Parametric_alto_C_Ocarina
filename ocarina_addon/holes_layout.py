@@ -10,7 +10,7 @@ Two layouts
                  the section.
                  Subholes (docs/06 sections 3.2 and 5, owner decision of 2026-11-15): each subhole slides
                  from a named parent along the normal of its own hand's pinky -> index line, toward the
-                 fingertips. sub1 (sub_L) from L_middle (named L_ring until 2026-12-09), 10 mm (9.5 mm until 2026-11-18), toward the player; sub2 (sub_R) from
+                 fingertips. sub1 (sub_L) from L_middle (named L_ring until 2026-12-09), 11 mm in the P presets (9.5 mm until 2026-11-18, 10 until 2026-12-09), toward the player; sub2 (sub_R) from
                  R_middle, 7.5 mm, away from the player. Parent and slide are preset values. The normal is
                  taken in the plan view; the slide is the straight distance between the two hole centres.
                  Short decks (docs/06 section 3.5): the preset value `hand_overlap_mm` slides each hand
@@ -75,9 +75,10 @@ SUBHOLES = ("sub1", "sub2")
 # every P0 body from 65 to 125 cm3). The thumb places did not move: the left one has the D6 hole, the right
 # one the E6 hole.
 P0_RELATIVE = {
-    # 2026-12-09: the names follow the Taiwanese charts by place, bulb end to centre: C6, B5, A5, F6 (handover 2 F).
-    # The note above about 2026-11-18 is history: that move put A5 and C6 at each other's place.
-    "L_index": (-0.395, -0.077), "L_middle": (-0.293, 0.089), "L_ring": (-0.153, -0.051), "L_pinky": (-0.089, 0.153),
+    # 2026-12-09 (owner, decision 29 a): the 2026-11-18 places stand. This body has no hand, so the Taiwanese charts'
+    # places do not apply; following them for a few hours on 2026-12-09 put the larger A5 hole beside sub1 and failed
+    # the round-2 edge gap.
+    "L_ring": (-0.395, -0.077), "L_middle": (-0.293, 0.089), "L_index": (-0.153, -0.051), "L_pinky": (-0.089, 0.153),
     "sub1": (-0.268, -0.077),
     "R_index": (0.102, -0.128), "R_middle": (0.217, 0.026), "R_ring": (0.319, -0.077), "R_pinky": (0.421, 0.038),
     "sub2": (0.128, 0.064),

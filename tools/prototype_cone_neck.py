@@ -56,7 +56,7 @@ CHAMBER_LENGTH_75_MM = 129.33  # shortcut: the chamber's length at 75 cm3, read 
 # counts as a move of the hole and fails hole_layout (more than 2 mm).
 SUBHOLE_SLIDES = dict(sub1_slide_mm=7.4, sub2_slide_mm=5.7, subhole_gap_mm=2.5)
 # The holes that have a subhole, and their subholes, are sized by diameter alone: no tube inward (owner, 2026-12-05).
-NO_TUBES = dict(no_tube_holes=["L_ring", "sub1", "R_middle", "sub2"])
+NO_TUBES = dict(no_tube_holes=["L_middle", "sub1", "R_middle", "sub2"])
 # 2026-12-06: chamber trials share the same outer shell recipe, voicing settings and test subhole gap.
 NO_WALL = dict(thumb_partitions=0, thumb_patch_bowl_clear=True)   # without the left wall the left pocket must leave the window's
 #                                                                   bowl its plastic, or the bowl leaves a pad outside (2026-12-06)
@@ -91,7 +91,7 @@ NOTE_OFFSETS = {
 }  # the "-tuned" trials are made below, after every trial they copy
 # Inward tubes of a fixed length on the low-note holes, after the ECAN3 Eclipse (docs/15 step 2a, decision 23; 2026-12-08):
 # a small hole gets a larger bore. hole_tubes_mm changes only holes, so it is not in the voicing hash.
-LOW_HOLES = ("sub1", "sub2", "R_pinky", "R_ring", "R_middle", "L_pinky")
+LOW_HOLES = ("sub1", "sub2", "R_pinky", "R_ring", "R_middle", "L_index")   # the bulb-end hole: "L_pinky" until 2026-12-09, and not a low-note hole (C6)
 CHAMBER_TRIALS["tubes6-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 6.0))
 CHAMBER_TRIALS["tubes8-all"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(LOW_HOLES, 8.0))
 CHAMBER_TRIALS["tubes8-sub"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict.fromkeys(("sub1", "sub2"), 8.0))
@@ -133,7 +133,7 @@ CHAMBER_TRIALS["spencer-ramp30"] = dict(CHAMBER_TRIALS["spencer-printable"], thu
 # with the 8 mm bore's outer radius). Holes only: not in the voicing hash.
 CHAMBER_TRIALS["tubes-mixed"] = dict(CHAMBER_TRIALS["pockets"], hole_tubes_mm=dict(sub1=6.0, sub2=6.0, R_pinky=6.0, R_ring=8.0))
 CHAMBER_TRIALS["eclipse-sheet-tubes-clear"] = dict(CHAMBER_TRIALS["eclipse-sheet"], hole_tubes_mm=dict(
-    sub1=6.3, sub2=5.7, R_pinky=8.0, R_ring=8.0, R_middle=4.3, L_pinky=8.0))
+    sub1=6.3, sub2=5.7, R_pinky=8.0, R_ring=8.0, R_middle=4.3, L_index=8.0))
 # docs/15 step 2f (2026-12-08): shorter ducts (--volume 63.8). The floor dipped to 4 mm over the chamber wall round R_thumb
 # (as the collar trial) with the duct through it; and the duct on the thinner body. Lengths: the sheet's far face read
 # round the duct's ring on the collar and oot-floor-thin builds, plus about 1 mm (duct_ring_2f.py). Not in the hash.
